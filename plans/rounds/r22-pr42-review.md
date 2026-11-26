@@ -6,7 +6,7 @@ Reviewer: cs22c, `openai-codex/gpt-6.1-sol`, 2026-11-25. **Draft for Kareem/Clau
 
 Reviewed BBender's [PR #42](https://github.com/hiKareeem/Clawshot/pull/42) at **ceab0744c0**, against merge base **f854c2eb5f7542bd9f50c5dbaa0e7d6567e62efd**:13 commits,31 text paths,+2,883/-151. Original commits are untouched. Comparison main is **874f30a**. Line16 comparison is cs22g's resolved, not-yet-frozen lifts working tree read at22:30; this is not a gate claim for its eventual commit.
 
-**Recommendation: land line16 first; integrate PR42 afterward, without rebasing Bender's commits.** Do not treat this PR's entire enabled palette as individually played. The crossed floor-ocarina pairs and ten other songs remain analogy, and the second-ocarina Skulltula case has a recorded remaining failure. Kareem owns acceptance of representative evidence and that exception.
+**Recommendation: land line16 first; integrate PR42 afterward, without rebasing Bender's commits.** Kareem has now accepted the ten inferred songs by analogy and TB4 as sound/model only; both ocarinas function identically in game. Five remaining play rows are planned against the future integration (section7). The matrix still distinguishes observed play from accepted analogy.
 
 No production edits, tests, seeds, sweeps, runtime launches, lock acquisitions, pushes or GitHub posts were performed for this review. Existing test/play reports are attributed below, not rerun or relabelled as this reviewer's proof.
 
@@ -34,7 +34,7 @@ The ten inferred songs are Epona's Song, Saria's Song, Sun's Song, Song of Time,
 - **Native floor geometry is still conditional:** the same generated Lullaby first disappeared at the waterfall ledge. Raising the origin fixed that spot; the record leaves other prop-adjacent origins, e.g. Valley's SmallShrine, open (351–361). Structural Hash/group preservation cannot prove collision/retrieval at all14 floor hearts or8 bosses.
 - **Final revision caveat:** these are the contributor's reported earlier QA runs. They are not a play receipt on a future main+line16+PR42 integration, or a complete fresh-seed playthrough.
 
-**Kareem decision:** under the rule that loosenings need play, retain unplayed pairs/members held, or explicitly approve the narrower representative-family inference. Do not silently describe all admitted combinations as played. Request the two crossed floor-ocarina plays, usable boss-song proof, and a GrottoScrub representative if that separate destination is to be called played. Decide explicitly whether the TB4 exception is acceptable; inventory ownership alone does not prove which instrument is active.
+**Kareem decision,2026-11-25 via Claude:** the ten inferred songs are **ACCEPTED BY ANALOGY**; TB4 is **ACCEPTED AS COSMETIC**, with both instruments confirmed to function identically. Remaining play: Time at a boss heart, Fairy at a free-standing heart, an ocarina at a GrottoScrub, actual use of Prelude/Lullaby from a boss heart, and the Heart Container + equipment/bottle spin/accounting sample. The five-row future-integration packet is `E:/OOTRemake/work/r22-pr42/PLAY.md`; no generation or play was performed to prepare it.
 
 ## 2. Main and line16 overlap; landing and adaptation
 
@@ -112,7 +112,9 @@ There are no dependency, `LICENSE` or `NOTICE` changes. New production code impo
 
 **Limit:** diff inspection is not proof of independent authorship or licensing provenance. No NX2navi or other prohibited source was opened for comparison, and no claim is made that matching/absent strings can establish originality. No apparent new external attribution requirement was identified; any later provenance disclosure still needs maintainer review.
 
-## 6. Draft review comment — unsent, Kareem approval required
+## 6. Original draft review comment — HELD; do not post
+
+Kareem may edit this unsent draft. Its requests about accepting the ten songs/TB4 are superseded by the decisions above; the old wording below is retained for him, not approved for sending. No GitHub post is authorized.
 
 > Please integrate this after the line16 lifts merge, preserving its settings-selected mandatory ocarina model, audited-receipt refusal and destination scopes. The generated pickup and song support then adds to that common path rather than replacing its safety checks.
 >
@@ -129,4 +131,27 @@ The specific catalogue overstatement is PR `data/token_rewards.toml:48`; its fin
 - Review worktree: `E:/OOTRemake/clawshot-r22/pr42`; fetched `pr42` and `r22/pr42-review` retain original ceab074. Final documentation branch **`r22/pr42-review-docs` is based on main874f30a**, not on the unapproved PR. Its only authored change is this review document; it can land without merging PR42's product changes.
 - Evidence: pinned PR diff/history, local source/tests and records, existing PR body, line16 resolved source snapshot, and independent read-only animation/donor and dump/provenance review slices. **No pytest/format/lint/generation command was run for this task.**
 - A deferred integration-gate/sweep request was posted to Claude at22:36. It is conditional on line16 landing, an immutable integration source and Kareem's evidence/exception decisions. No slot is assumed and no lock is held.
-- **Open maintainer decisions:** representative-family acceptance versus holds; TB4 exception; I15 retry versus screened precheck; whether I16's superseded Fairy-native-donor note gets a pointer in the lifts record. That note remains true for main's old native path until generated-donor integration actually lands.
+- **Still open:** five future-integration play rows; I15 retry versus screened precheck; whether I16's superseded Fairy-native-donor note gets a pointer in the lifts record. The ten-song analogy and TB4 cosmetic exception are decided, not open questions. The old native-donor note remains true for main until generated-donor integration actually lands.
+
+## 7. Accepted decisions, play packet and short TB4 check
+
+Kareem via Claude accepted the ten-song analogy and the TB4 cosmetic exception, then confirmed explicitly that **both ocarinas function identically in game**. That confirmation supersedes the earlier concern that the visible Fairy might change gameplay; it does not turn the remaining floor/GrottoScrub grants or boss-song acquisition into played results.
+
+`work/r22-pr42/PLAY.md` plans exactly five rows on **one future main-after-line16 + PR42 integration**, with proposed private seeds924201–924205: Time at Gohma's heart; Fairy at the Kakariko cow-shed pickup; Time at the Field password GrottoScrub; Prelude from Gohma followed by a real warp before Continue; and three Skulltulas giving Heart Container, Milk Bottle and red rupee. It specifies stable identities, copied-save prerequisites, actual loaded resources, immediate use, re-entry/Continue, rupee/token totals and source completion. First four rows target5min; the three-pickup spin row allows8min. These are estimates, not measured timings.
+
+**Not built:** no test seeds, mods, launchers, profiles or save edits were created. Generation, native generating tests/gates/sweeps and required boot checks remain Claude-lock work. The packet lists those prerequisites and cannot be called READY until the pinned integration, manifests and isolated launchers exist.
+
+### Bounded consumer check
+
+The short check found **no gameplay gate that reads the stale live/held instrument** in the inspected event/graph evidence:
+
+- The existing r11 active-version audit contains640 decoded EVFL files. The instrument-name/selector census found stock checks, learned-song flags and recognized-melody queries, not an EVFL query on the held actor. A Fairy-specific `EventQueryIsExistInPouch` in `Npc_Kokiri_005_Child` is a stock condition, not a live-instrument condition; TB4 retains both stocks.
+- **Door of Time:** `DoorOfTime` Event27 calls `Dm_SY_Ocarina:PlayOcarinaSequence` with melody4; Event28 branches on `GameSystemActor.EventQueryIsRecommendedMelody`. This is a melody-result gate, not a Fairy/Time actor-name gate.
+- **Time blocks:** `TriggerSongOfTimeBlock` uses the free-play/recommended-melody result and `Player_Event.EventQueryCheckPlayerContactSongOfTimeBlock`. **Warp songs:** `Dm_SY_Ocarina` dispatches recognized melodies to six `OcarinaWarp` calls and destination data, not a held-instrument predicate. `WarpEvent`'s Farore's Wind checks are a separate system and are not evidence about warp songs.
+- Existing PouchSystem event-root AINB evidence reads static PouchActorInfo/get-window data; instrument-holder references in the inspected demo flows are presentation actions. Native evidence already recorded in r18, getter **0x00a76650**, reads saved `PlayerStatus.EquipOcarina` member0x527936b8 and its PouchActorInfo `OcarinaTypeValue`; it does not read the live held actor. TB4's saved selector is Time despite Fairy's stale presentation.
+
+Scope: the640-file name census, inspected gate nodes and existing decoded graph/native excerpts, not a fresh proof of every player scheduler or native recognition implementation. New native ELF autoanalysis was stopped on the instruction to keep this short; no additional engine result is claimed. **No contrary gameplay consumer was found, consistent with Kareem's confirmed in-game equivalence.** No new test, game run or seed was needed.
+
+**One-line Known issue draft:** After collecting the Ocarina of Time from a Skulltula while Fairy is active, Fairy's model/sound may remain until Save/Continue; Time is owned/equipped and song gameplay is unaffected.
+
+Private evidence remains outside the repository: `r11-ocarina-cs11f/audit/flows/{DoorOfTime,Dm_SY_Ocarina,TriggerSongOfTimeBlock,Npc_Kokiri_005_Child}.json`, its PouchSystem event-root extracts, and `r18-issue34/native/instrument-type-getter.txt` / `findings.md`. Only facts and references are recorded here, not decoded game data. The held review comment remains unposted.
