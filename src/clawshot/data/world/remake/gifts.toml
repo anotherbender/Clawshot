@@ -13,6 +13,8 @@ keep_vanilla = "D39: the captain's native hand-over advances Spirit Step02; a mo
 source = "Kareem, 2026-11-12 17:20; plans/decisions.md D39 and plans/rounds/r13-gerudo-card.md. SageOfSpirit:Meet_FourCarpenter_ClearEvent grants Item_Token_Gerudo via Dm_Gerudo_0025/Event294, then Event146 advances Step02. Keep the check and item out of every shuffle; logic remains unchanged."
 
 [locations."GC Rolling Goron as Adult"]
+rule = "is_adult and 'Stop GC Rolling Goron as Adult'"
+was = "'Stop GC Rolling Goron as Adult'"
 source = "cs22c, native build e0f3ccfa, plans/rounds/r22-shops.md: adult GoronCity Prefab118a NPC/quest dispatch -> SageOfFire StopDaruniaJr/TalkDaruniaJr participant schedules in Pack/AIScheduleParam -> Step02_Npc_Goron_DaruniaJr_Adult_Talk -> Event320 first-talk/choice chain -> Event38 hand-over fork -> Event18 GetInEvent_NotTurn(Obj_Armor_Goron). Post-grant local DoorOpen/AfterTalk calls reach Event13 MoveStatue. FirstTalked is not completion; tunic ownership is only a Navi heat hint. Existing Stop GC Rolling Goron as Adult rule retained; its stopping methods remain separately sourced."
 
 [locations."ZD King Zora Thawed"]
