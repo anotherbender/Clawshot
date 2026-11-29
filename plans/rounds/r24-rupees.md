@@ -801,3 +801,230 @@ save mounted, one mod/eight RomFS entries. Receipt
 `work/rounds/r24/bootcheck-area-domain.txt`; Kareem's page **R11**. Recorded in Domain PLAY,
 READY and the area index; all eleven primary packets now have boot PASS. This is not a human
 route result. No check rerun or gate; idle until Kareem's results, as Claude directed.
+
+### Kareem's R1–R5 observations — Longshot3.2.0, AREAS packets
+
+Relayed by Claude while Kareem is still playing R6–R11. These are his observations, not a blanket
+per-Hash completion or full-option PASS. No boots, launches or new sessions during this research.
+
+- **R1 FIELD:** rupees are in a shallow pool; walking over the surface cannot take them, diving
+  is required. His dive used about half the oxygen bar. **Kareem's inference, not tested without
+  Silver Scale:** Silver Scale probably is not needed. He reports the rupees gone after reload.
+  Retain the Silver Scale requirement unless the requested native-depth check proves otherwise.
+- **R2 GRAVE:** he used free cam to find the rupees. Previously collected ones stayed gone.
+  Getting them all inside60seconds was difficult; he failed and reran several times and thinks
+  he did not get all of them. The race is repeatable at will. **Kareem's view:** requirements
+  are the same as Dampé's first race. He did **not explicitly answer either of the two
+  first-race-branch questions**; repeatability does not resolve those source-specific holds.
+- **R3 KOKIRI_CHILD:** he thinks he got all six. Wallet42, of which5 came from a Mido chest.
+  He reports no item requirement and access from the start. Exact six-Hash completion and
+  wallet accounting are to be checked read-only against the private played save.
+- **R4 KOKIRI_ADULT:** he reports adult plus the bean planted as a child are required. His
+  played save had Forest completed. **Kareem's question, not a before-Forest play result:**
+  these may also be reachable before the Forest Temple; inspect the native pre-Forest layer.
+- **R5 CRATER — corrected by Kareem via Claude:** **both groups are EVALUATED, not played**.
+  He had neither Longshot nor Scarecrow's Song and used noclip/flight to inspect the routes.
+  The temporary clarification calling the gully “played” was explicitly withdrawn. He reports
+  Hookshot does not reach the gully targets and infers Longshot for entry and return from Bolero.
+  The ridge route loops round a twin peak, hooks to two scarecrow spots, then walks uphill;
+  no drop from above. Ignore every R5 collection flag as route proof, whether set or unset.
+  Earlier summit-drop/gully-Hookshot proposals are not played facts and do not override his report.
+
+#### Read-only played-save audit
+
+Private reproducible evidence: `work/r24-rupees/played-r1-r5-audit.json`, produced by
+`audit_played_r1_r5.py`. Read the launchers' **human candidate users**, not the tagged boot-check
+controls. For each profile, inspected every `save/` and `save-work/` progress snapshot; selected
+the latest persisted snapshot by mtime, never a union of slots. Selected save/work bytes agree
+for every area. **38 read inputs retain identical before/after SHA256, size and mtime**; no
+save, profile, log, game input or mod was written. Each human log contains the expected
+`mods: Banc/<area>/<actual-age>_Dynamic... <- <its own candidate mod>` loading line.
+
+“Yes/no” below means the **saved native source-Hash flag**, not proof of a particular approach,
+an unsaved runtime pickup, or a transformed reward. R5's persisted **and working** progress bytes
+still equal its original baseline; collection there is not established by the available saves.
+
+| Page | Baseline → saved wallet | Delta | Newly saved source value / planned fresh total | Accounting |
+|---|---:|---:|---:|---|
+| R1 FIELD | 58→71 | +13 | 13 / 13 pool rupees | Exact; all9 pool sources newly set. Seven grotto reference sources remain unset, not missing pool pickups. |
+| R2 GRAVE | 148→152 | +4 | 4 / 6 remaining greens | Exact for four newly set Hashes; two fresh targets remain unset. Two other greens were already set. |
+| R3 KOKIRI_CHILD | 11→42 | +31 | 26 / 26 six singles | +26 sources plus Kareem's reported +5 Mido chest. An intermediate save has wallet16 and zero of the six set. |
+| R4 KOKIRI_ADULT | 20→78 | +58 | 58 / 58 ring rupees | Exact: eight greens plus purple, all9 newly set; enclosure reference was already set. |
+| R5 CRATER | 20→20 | 0 | 0 / 78 total (ring56, gully22) | No saved collection; do not convert reported tool requirements into a collection PASS. |
+
+| Page | Source Hash | Saved collected | Change from baseline |
+|---|---|---|---|
+| R1 | 693126994387192480 | yes | new, pool centre |
+| R1 | 8235277831792843095 | yes | new, pool east |
+| R1 | 8955407423151725378 | yes | new, pool north |
+| R1 | 11917730692592781756 | yes | new, pool northeast |
+| R1 | 629760094542173614 | yes | new, pool northwest |
+| R1 | 2067586981487636357 | yes | new, pool south |
+| R1 | 3689958676603857333 | yes | new, pool southeast |
+| R1 | 18080167579417541655 | yes | new, pool southwest |
+| R1 | 5355103373173124554 | yes | new, pool west |
+| R1 | 2314514470754031061 | no | unchanged, grotto reference |
+| R1 | 16437715071442568790 | no | unchanged, grotto reference |
+| R1 | 15135356131305809944 | no | unchanged, grotto reference |
+| R1 | 14398093248612909712 | no | unchanged, grotto reference |
+| R1 | 13785854691967032815 | no | unchanged, grotto reference |
+| R1 | 7268667473541116466 | no | unchanged, grotto reference |
+| R1 | 5620885265123329978 | no | unchanged, grotto reference |
+| R2 | 12976212884789503099 | yes | new, Branch Hall |
+| R2 | 4184471392680640567 | yes | new, Root Corridor |
+| R2 | 2669035957658688527 | yes | new, Split Chamber |
+| R2 | 3236392495739397075 | yes | new, Start Alcove |
+| R2 | 8404733154085657768 | yes | already set, East Corner |
+| R2 | 1718356088455579946 | yes | already set, First Corridor |
+| R2 | 8987278980043647768 | no | unchanged, East ReDead Hall |
+| R2 | 17177665557365847615 | no | unchanged, First-Race ReDead Bend |
+| R3 | 1564209214895161222 | yes | new, Fado perch |
+| R3 | 14381003020707329822 | yes | new, shop corner |
+| R3 | 2056926167552020049 | yes | new, Mido-gate pool |
+| R3 | 4490005694725260163 | yes | new, village-pool northwest |
+| R3 | 11219803099333988363 | yes | new, southwest stones |
+| R3 | 6079532033038180376 | yes | new, west stepping stone |
+| R3 | 6618764049130440222 | no | unchanged, enclosure reference |
+| R3 | 16647730239269178270 | no | unchanged, enclosure reference |
+| R4 | 17212015369679208115 | yes | new, ring centre/purple |
+| R4 | 10327775662812412709 | yes | new, ring east |
+| R4 | 9667799371071602538 | yes | new, ring north |
+| R4 | 2512122383157745514 | yes | new, ring northeast |
+| R4 | 4576019929976975366 | yes | new, ring northwest |
+| R4 | 4462556192312188043 | yes | new, ring south |
+| R4 | 8686048425858269244 | yes | new, ring southeast |
+| R4 | 3669266735444406174 | yes | new, ring southwest |
+| R4 | 12079876816721924835 | yes | new, ring west |
+| R4 | 6618764049130440222 | yes | already set, enclosure reference |
+| R5 | 9089638521355540295 | no | unchanged, gully Fire-Temple end |
+| R5 | 2137181062354999972 | no | unchanged, gully middle |
+| R5 | 14962149652005504200 | no | unchanged, gully red |
+| R5 | 17170677546946622823 | no | unchanged, ridge-side pad end |
+| R5 | 16794923646428529814 | no | unchanged, ridge-side wall end |
+| R5 | 11105674007629451672 | no | unchanged, spire-side pad end |
+| R5 | 4077912846886775366 | no | unchanged, spire-side wall end |
+| R5 | 17524442172396680694 | no | unchanged, ring wall side |
+| R5 | 6794008535785537922 | no | unchanged, ring warp-pad side |
+| R5 | 12599391464019187002 | no | unchanged, ring purple |
+
+R1 still owns Silver Scale; its no-Scale claim remains an inference. R3's selected save has both
+Scale stocks0, no Hookshot/Longshot, and all six source flags newly set: this directly supports
+the reported starting-child access, including both pools, rather than retaining the old speculative
+Scale requirement there. R4's selected save has Forest Medallion1; it cannot itself answer the
+pre-Forest question. Native verification confirms
+`IsPlantedMagicBean_SmallFarm.6092667454768667954` is the correct saved Bool, key3042626269,
+reset24/file0; it is false in baseline and final, with bean stock0 in both. Do not infer a
+planting action, that the leaf was actually ridden, or that the reported bean requirement is
+wrong from the ring's collection flags. The scout's initial “wrong key”/“bean1→0” guesses
+were retracted. R2's first-chest Bool remains true across baseline and selected snapshots. The newly
+set Branch Hall Hash is evidence of a post-chest collection, but free-camera search and saved
+flags do not answer the exact ordinary backtracking route or the still-unset first-race bend.
+
+#### R5 corrected scope and single confirmation authorization
+
+**Latest Claude/Kareem correction supersedes the interim gully-PLAYED message:** gully proposal
+`is_adult and can_use(Goron_Tunic) and can_use(Longshot)` for entry **and return** from Bolero
+is **noclip-EVALUATED**; ridge proposal
+`is_adult and can_use(Goron_Tunic) and can_use(Scarecrow)` (Hookshot plus registered song)
+is also **noclip-EVALUATED**. The native checks must identify the gully hook targets/ranges and
+both adult Pierre spots. Source collection flags cannot certify either route.
+
+Claude authorizes **one combined candidate-only R5b row, at most8minutes**, on an unedited
+natural backup with Longshot and Goron Tunic. Include the ridge only if Scarecrow's Song is
+already registered; otherwise gully only. No inventory/song grants, extra sessions or game boot
+by cs24d; post READY for Claude's scratch check after the actual launcher dry run.
+
+#### R5b staged — one design-question follow-up, gully only
+
+`work/r24-rupees/AREAS/CRATER_R5B/{PLAY.md,READY.json}` is **READY (play-held)**,
+5–8minutes with hard cap8. One unedited after-Water natural adult slot has Longshot1,
+Hookshot1, Goron Tunic1, Time Ocarina1/Bolero, wallet119 and all three gully sources unset.
+The existing provenance-qualified natural-history audit covers210 snapshots with no
+`IsGet.Item_Melody_ScarecrowSong` true; the selected source is freshly checked false.
+Therefore **gully only**, not a fabricated song kit or a ridge confirmation.
+
+The question is ordinary Longshot entry **and safe return to the Bolero pad side**; Teleport,
+noclip, warp/death/void-out are not accepted as return proof. Native rewards total22
+(red20+two greens), so119→141 if nothing else changes the wallet. Per-Hash grant/return/
+Continue ticks are secondary to the route within the cap. No separate control or additional row.
+
+Parent staging on pinned ce0df765 writer/main59892fda proves exact three sources/copies,
+both identity Dynamic files byte-identical to native, sufficient RSC allocations, original
+four-file baseline equality and unchanged input SHA256/size/mtime. Both new human/scratch
+profiles stay unchanged by the **actual launcher dry-run exit0**; natural caption viewed.
+READY paths, song/tool preconditions and one-mod layout match the emitted manifest.
+No boot or human result, save edit, changed reward, body adaptation or source admission.
+Original R5 and all prior packets stay untouched. The authorized follow-up adds at most8min,
+not new primary source identities.
+
+#### Native checks and conservative proposals
+
+Parent-executed, sequential low-priority read-only verification:
+`work/r24-rupees/r1-r4-r5-native-parent-proof.json` and `r4-r5-native-supplement.json`.
+The main proof checks19 read inputs and the supplement3; all before/after SHA256/size/mtime
+comparisons pass. No tests, seed generation, boots or launches. Scout decoded-data leads were
+cross-checked against live native Banc/actor packs/GameDataList; their inability to hash live
+inputs was not called a pass. The precise live Field surface differs by about2mm from the
+old rounded156.57m reference, so the numbers below use native floats.
+
+**R1 depth:** water-plane Hash14450415423111497985 in
+`Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs` is at y156.567810.
+All nine pool origins in `HyruleField_Child_Dynamic` are **3.096329–3.099152m** below it.
+`GameData/GameDataList.Product.110.byml.zs`, Float Hash1632005153
+(`PlayerStatus.DiveDepth`), has default3.0. Native
+`Pack/Actor/Item_Scale_{Silver,Gold}.pack.zs` expansion-ability parameters set depth6.0/9.0.
+R1's played scalar is6.0; R3's is3.0. The rupee origins lie about0.10m beyond the nominal
+no-Scale depth. The player reference point/clamp and automatic pickup margin remain code-side:
+**data does not prove no-Scale R1 collection**, and oxygen-bar use cannot settle it.
+Retain Silver Scale; no extra no-Scale session is staged.
+
+**R4 before Forest:** native KF has Child/Adult Static/Dynamic, no separate post-Forest layer.
+The soil Hash6092667454768667954 is child-presence-gated; leaf
+`Obj_SmallFarm_A_03`9056685805267501527 is adult-presence-gated, `Plant`-linked to that soil
+and rail11353259376015158714. The adult rail has WaitFrame180 at point14361375587023265098,
+beside the waterfall-lip ring. All nine ring sources exist in Adult_Dynamic, absent from
+Child_Dynamic, without per-source Presence/Links/Dynamic or incoming source-group gates.
+The soil/leaf/rail/ring chain has **no identified Forest-completion gate**: the decoded graph
+lead and live leaf root both use the planted-family driver, not a Forest flag; live root has
+the planted-family literal and no SageOfForest literal. Forest-gated adult NPC/door content
+does not gate these placements. **Data supports pre-Forest adult availability**, not a
+before-Forest played dismount/ride. No Forest-clear term is justified solely by the fixture.
+Keep adult plus child-planted bean; do not invent Hover Boots, hooks or another local route.
+
+**R5 native ranges:** `Weapon_Range_Hookshot.pack.zs` member
+`Component/HookshotParam/Weapon_Range_Hookshot.game__component__HookshotParam.bgyml`
+sets Range10.0; Longshot's corresponding member inherits it and overrides Range20.0.
+These are distinct from Pierre call-area sizes and camera/presentation distances.
+
+| Native comparison | 3D actor/area-origin distance, m | Meaning / limit |
+|---|---:|---|
+| Bolero pad14542468430635124838 → gully post A_01 13542924634949659798 | 15.350 | Beyond nominal Hookshot10, within Longshot20; shot/landing not proved. |
+| Same pad → gully post A_03 2768125135360870370 | 15.866 | Same tier separation, not a safe return proof. |
+| Pierre01 call-area1366471025640248883 → spawn255096336880413397 | 12.818 | Call-box centre is not a required standing point. |
+| Pierre02 call-area13590302152587147367 → spawn13361453387075904320 | 10.372 | Close to the Hookshot boundary; stand position and muzzle offset matter. |
+
+Both Pierre placements are in `DeathMountainCrater_Adult_Static`. Marker/NPC pairs
+15425945561112497174/255096336880413397 and 4903461719124624000/13361453387075904320
+share their respective positions, with complementary
+`Appear_SCARECROW_DEATH_MOUNTAIN_CRATER_01/02` Presence conditions. The native call areas
+and appearance flow match the two-stop loop Kareem evaluated. Closer positions inside a
+sensor volume are **not proof those points are standable**; no geometry-only Hookshot pass.
+The gully measurements support the reported Hookshot insufficiency from the pad, but do not
+prove Longshot landing or the OUT path. No explicit pad-side return target was identified;
+near-post distances inside the pocket alone do not explain the whole return. R5b asks for
+the actual safe return, not an assumed inverse shot. Neither group becomes PLAYED from data.
+
+**Proposals only — no world rule or source admission changed:**
+
+| Area / sources | Conservative rule / disposition |
+|---|---|
+| R1 outdoor pool9 | `is_child and can_dive` (Silver Scale retained). Grotto7 remain separate under their existing bomb-cover region. |
+| R2 course8 | Keep the existing Hookshot entry/windmill-return envelope; no blanket local-True clearance. Branch Hall now has a post-chest saved collection, but the exact ordinary branch route is unanswered; First-Race ReDead Bend remains unset and potentially missable. East ReDead Hall also remains unset. Do not reduce109 or rewrite race mode. |
+| R3 six singles | `is_child`, including both shallow pools: all six were collected with saved DiveDepth3.0 and no Scale. Enclosure pair retains its independent child rule. |
+| R4 ring9 | `is_adult and here(can_plant_bean)`, using the existing bean-helper convention. No Forest Temple completion term; pre-Forest availability is data-backed, not a new played result. |
+| R5 gully3 | `is_adult and can_use(Goron_Tunic) and can_use(Longshot)` **EVALUATED**, not admitted until the authorized ordinary entry/return confirmation. No unplayed child alternative. |
+| R5 ridge7 | `is_adult and can_use(Goron_Tunic) and can_use(Scarecrow)` **EVALUATED**: two Pierre stages then walk up; no summit-drop alternative. No registered-song natural kit found, so not staged or promoted to played. |
+
+R2's unresolved first-race missability remains a maintainer design question within all109.
+One R5b gully-only confirmation is staged as authorized; no extra R1/R4/ridge session, no
+pickup-body adaptation, gate, sweep, FROZEN or output admission follows from this research.
