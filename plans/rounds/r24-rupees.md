@@ -14,7 +14,7 @@ RUP-05 owned-shield presentation/grant observations recorded below, without an u
 Thus **34 route-eligible / 75 held** at the initial audit, not delivery admission.
 **Kareem selected all 109 together; no proven-only subset.** cs24a's existing-exit correction
 reached main59892fda; merged `--no-ff` into this track as ce0df765. The six Domain sources now
-have one candidate-only natural adult-Hammer room/leaf/corner packet, awaiting boot/play.
+have one candidate-only natural adult-Hammer room/leaf/corner packet, boot PASS, awaiting play.
 No sweep/full gate or cs24d game launch; world bindings remain unadmitted and Rupee without the
 complete catalogue refuses output. Eleven grouped sessions are staged; FROZEN awaits Kareem.
 
@@ -789,10 +789,15 @@ natural Hammer history and asserted its direct Hammer stock. Its account/options
 match original bytes. Actual launcher dry-run exits0; both new users and all read inputs retain
 their hashes/size/mtime. Six identity Banc include cover Static and rupee Dynamic in all three
 layers; every emitted Banc is byte-identical to native, exact cover/18 actor copies and RSC
-allocations pass. Viewed the natural caption. Separate tagged scratch user is ready for Claude;
-no boot/human result is claimed. Existing ten packets and played builders are untouched.
+allocations pass. Viewed the natural caption. Existing ten packets and played builders are untouched.
 
 The area index/coverage now include eleven primary packets, **103 catalog identities**, all69
 play-held routes plus six Domain candidates; six data-backed Trail identities need no extra trip.
 The former Domain reserve is now included in the **114–156minute** staged estimate, not added
 twice. FROZEN still waits for Kareem's per-session results and full all109 qualification.
+
+Claude reports **DOMAIN boot PASS**, Longshot3.2.0 headless/tagged scratch: crash0, fatal0,
+save mounted, one mod/eight RomFS entries. Receipt
+`work/rounds/r24/bootcheck-area-domain.txt`; Kareem's page **R11**. Recorded in Domain PLAY,
+READY and the area index; all eleven primary packets now have boot PASS. This is not a human
+route result. No check rerun or gate; idle until Kareem's results, as Claude directed.
