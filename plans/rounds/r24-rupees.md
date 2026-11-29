@@ -1028,3 +1028,37 @@ the actual safe return, not an assumed inverse shot. Neither group becomes PLAYE
 R2's unresolved first-race missability remains a maintainer design question within all109.
 One R5b gully-only confirmation is staged as authorized; no extra R1/R4/ridge session, no
 pickup-body adaptation, gate, sweep, FROZEN or output admission follows from this research.
+
+#### Claude's accepted rules and deferred batch implementation
+
+Claude accepted the following decisions after the read-only audit; Kareem may override the
+ridge decision. These supersede the earlier proposals where different. **Record only:
+do not change world rules until R2b, R5b and R6–R11 results arrive; implement together.**
+
+| Sources | Accepted disposition |
+|---|---|
+| R1 outdoor pool9 | `is_child and can_dive`: Silver Scale retained. |
+| R3 six singles | `is_child`, including the shallow pools. |
+| R4 ring9 | `is_adult and here(can_plant_bean)`, no Forest-completion term; accepted as data-backed. |
+| R5 gully3 | Held for R5b entry/return confirmation; Claude is boot-checking it, not a recorded boot PASS yet. |
+| R5 ridge7 | Admit as **EVALUATED + data**, not PLAYED, with `is_adult and can_use(Goron_Tunic) and can_use(Distant_Scarecrow)`. |
+
+The existing `Distant_Scarecrow` helper in `src/clawshot/data/world/helpers.toml:15`
+requires `(Progressive_Hookshot, 2) and can_play(Scarecrow_Song)`; its adult-item
+classification is at line76. Reuse `can_use(Distant_Scarecrow)`, rather than adding another
+helper or retaining ordinary Hookshot for this ridge.
+
+**Ridge decision owner and reason: Claude.** Pierre02 is10.372m from its call-area centre,
+at the boundary of the native Hookshot's10m range. Claude deliberately chose Longshot plus
+Scarecrow's Song as a stricter access requirement to avoid granting the evaluated route at
+the shorter tier. Call-area centres are not mandatory standing points; this conservative
+restriction is not new route proof. Both R5 groups remain noclip-evaluated in the play record,
+and their collection flags remain inadmissible as route evidence.
+
+**R2b is Claude's rerun of existing GRAVE, not a new staged packet.** Its launcher copies
+the baseline only for a new profile and otherwise preserves Kareem's progress. The remaining
+targets are East ReDead Hall8987278980043647768 and First-Race ReDead Bend17177665557365847615.
+No baseline reset, launcher change or new staging is authorized by this decision.
+
+R2b/R5b and R6–R11 remain pending. No world edits, FROZEN, sweep, gate or game launch follows
+from recording these decisions.
