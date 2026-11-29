@@ -87,6 +87,7 @@ in chests only; see [Progressive items](#progressive-items).
 | `BossHeart` | Eight boss-heart checks, off by default. Limited to the floor palette below (five native pickups, both ocarinas, songs with `--songs anywhere`). King Dodongo's Hylian Shield grant/no-respawn was observed; not every combination. |
 | `Freestanding` | Fourteen anchored floor Heart Pieces, off by default; the native five, Ocarina of Time and songs with `--songs anywhere`. Fairy Ocarina is excluded after the empty original-child roof failure; BossHeart/chest/NPC delivery stays admitted. Ranch tower Hylian Shield collected/equipped with its saved Hash set; other surfaces, underwater pickup and complete reload coverage are not all verified. |
 | `Token` | All 100 native Gold Skulltulas, off in both presets; needs `Chest` (Token alone is refused). Admitted rewards: native tokens, fixed Boomerang/Hammer, shields/swords/boots/tunics, new empty/Milk bottles, all rupee colours, Heart Pieces/Containers, fixed Nut/Stick capacity, ordinary arrow/bomb/nut/stick bundles, Bombchus, magic jars/spells/arrows, Lens, Echo Gem, Double Defense, Scrub Business Seed, both ocarinas and (with `--songs anywhere`) the twelve songs. Core, packets 1–3 and the separate first-Time-ocarina part passed on rc.3; each catalogue member still needs its own native structural check, not every member/boundary was played. See `src/clawshot/data/token_rewards.toml`. Tokens spill only into shuffled chests; non-token grants add no token. The Field tree works by day, the ranch tower needs night/retrieval, and wetlands needs the child wall kill before the adult crate. |
+| `Rupee` | **Freestanding rupees (experimental)**: off by default and in both presets; built, not played in game. Ordinary native green, blue, red and purple floor rupees placed in the world; rupees from pots, crates, enemies and scrubs, and silver rupees, stay unchanged. A changed spot keeps its native identity, its saved `Hash` on every child and adult copy; completion is that source Hash, never `IsGet.<reward>`. Rewards are limited to item families already proven as floor pickups: each further family needs its own played check, and no other major item goes there. Which spots take part is an explicit list in this generator version, never counted from the dump or a save. Existing settings strings and presets are unchanged. |
 
 The windmill floor check is in logic only through its adult approach from Dampé's grave, not
 child Boomerang retrieval. The cow-shed roof pickup remains a separate native check, not the
@@ -132,9 +133,9 @@ Played on **Longshot 3.0.0 stable, 2026-11-20**: the first reward gave Hammer at
 then the native repeating 200-rupee gold payout. This does not certify every possible replacement
 ([100-token reward checks](../plans/rounds/r19-tokens.md)).
 
-Cows, pots, crates, loose rupees, recovery hearts, Treasure Chest Game keys and
-silver-rupee puzzles stay unchanged. Dungeon rewards have their own default-off
-option below. Pot and ground-rupee
+Cows, pots, crates, recovery hearts, Treasure Chest Game keys and
+silver-rupee puzzles stay unchanged; loose rupees change only with `Rupee` above. Dungeon rewards have
+their own default-off option below. Round 10's pot and ground-rupee
 experiments are not seed options: grants were observed, but a thrown pot stranded and lost its
 reward. Completion and recovery are not solved by a destruction flag.
 Cow work remains research only: no cow locations, option or production patch shipped

@@ -12,8 +12,9 @@ focused tests. **RUP-00 READY (play-held)**: Claude boot-check PASS both arms, n
 candidate-only human checklist, control optional if the candidate looks wrong. S2 accounts for all
 109/167: 40 data-backed local routes, 69 play holds, plus six Domain entrance holds within the 40.
 Thus **34 route-eligible / 75 held**, not delivery admission. Claude requests both admission designs
-below for Kareem's choice; S3 may continue only on their shared contracts. No sweep/gate or cs24d
-game launch; no lock held. The production option is not implemented or admitted yet.
+below for Kareem's choice; shared S3 contracts are built and focused-verified, without selecting
+admission. No sweep/full gate or cs24d game launch; no lock held. The production source set and
+per-spot world bindings remain unadmitted; selecting Rupee without them refuses output.
 
 ## Authority and evidence boundary
 
@@ -471,3 +472,71 @@ implemented; today's code does not select B or expose an automatic partial mode.
 the r22 selector switches after opening the first chest. If either named source is permanently
 missable, maintainers choose its handling after play. No agent-authored race-mode rewrite,
 permissive rule, or progression placement behind an irreversible unchecked branch.
+
+### Shared S3 foundation built — not an admission/merge head
+
+Both designs now share:
+
+- Census kind `rupee`, exact four native denominations, scrub/non-world exclusions and contradictory
+  copy refusal. `data/rupee_copies.toml` holds all 109 exact file sets and the eight exceptional
+  float32-position checksums, with no decoded coordinates or route/admission policy. Global
+  tolerance remains unchanged for every other source.
+- All 109 metadata-only `locations.toml` rows and matching readable `location_names.toml` entries,
+  each with its native Hash, actor and source files. No world `Rupee` node or held-source admission
+  was invented; legacy `oot_randomizer_name` remains empty for these remake-only identities.
+- `--shuffle ... Rupee`, canonical Settings/CS1 and the real app card, **Freestanding rupees
+  (experimental)**; off in every unchanged preset. No independent boolean or partial-mode setting.
+- `patch/rupees.seed_setup(world, settings, census, definitions, vanilla, *, banc, game_data)`
+  validates each caller-admitted source before fill; it does not choose 34 or 109. The eight-item
+  structural palette reuses the four native denominations and existing native floor five (red is
+  shared), intersects caller restrictions and uses the existing ordered fill/external checks.
+  Generated ocarina/song/body/attention adaptations and their play rows are not admitted here.
+- Additive patch orchestration registers the source-qualified step before filling. With no globally
+  admitted source, the public seed entry refuses before native I/O, rather than silently shuffling
+  none. Legitimate area slices need not contain a source if the global world admits the kind.
+- Source-parameter cases accept native colours only; River non-rupee destinations require explicit
+  world item exclusions before fill and are also rejected by the writer. Lake script-bound
+  sources still refuse. Native replacements change only Gyaml, with no extra lift/body changes.
+- Tracker recognizes the world kind through the existing floor-placement Hash reader. Same-reward
+  sources remain independent; reward ownership never completes a source. Unset Hash remains
+  **unknown**, not certified uncollected, pending lifecycle play.
+
+Actual additional shared edits: `census/scan.py`, `data/locations.toml`,
+`data/location_names.toml`, `patch/__init__.py`, `tracker/seeds.py`, `__main__.py`,
+`app/settings.toml`, `app/schema.py`, `README.md`, `docs/settings.md`, `docs/logic.md`,
+`tests/test_tracker_state.py`, `tests/test_names.py`; new `data/rupee_copies.toml` and
+`tests/test_rupee_census.py`; expanded own `patch/rupees.py` / `tests/test_rupees.py`.
+No shared pickup builder, PR43-owned writer/song/ocarina/pack-source path, `generate/fill.py`,
+preset or Domain override changed. Existing pack resource patterns already cover every native
+input used here (all Banc plus GameDataList); no new native pack/body input was added.
+
+Focused verification, executed **only by cs24d**, player count 0 at each native/test stage:
+
+- Scoped ruff format/check passed on nine changed Python files. The first dry-run formatter
+  printed four formatting corrections and lint printed import ordering; applied those exact
+  corrections through edits, then the check passed. No unchanged rerun.
+- OOT variables unset, `CLAWSHOT_WORKERS=1`, parent pytest `--with pytest-xdist -n 2 -q`:
+  census, rupee census/pickup, tracker state, settings, `test_app*`, `test_ui*`, freestanding:
+  **360 passed in 60.67s**. These include source/copy refusals, serialized native floor inverse,
+  ordered fill conservation, explicit held-node exclusion, same-reward Hash independence and
+  public all-held refusal. Permanent fill regressions use fixed seeds, not a miniature sweep.
+- Catalog identity/presentation/route/item-name contracts: **17 passed in 7.31s**; scoped
+  `tests/test_names.py` format/lint passed.
+- Existing dump oracle `test_census_dump.py`, `OOT_ROMFS` set, other OOT inputs unset,
+  n2/worker1: **1 passed in 8.83s** (all committed native placement/gift identities agree).
+- Read-only native proof `work/r24-rupees/s3-native-census-proof.json`: **109/167**, all eight
+  checksum contracts and catalog actor/file/Hash parity pass; **107 structurally qualified**
+  ordinary native sources and exactly the two expected Lake script holds. Native input
+  SHA256/size/mtime unchanged. Structural qualification is not route or engine-play proof.
+- Real headless Chromium (Microsoft Edge), in-memory preferences and native actions disabled:
+  card toggles through the page, resulting versioned CS1 string decodes with Rupee, Defaults
+  and Recommended both restore it off, zero page errors. Viewed both screenshots:
+  `work/r24-rupees/s3-ui/{rupee-enabled.png,recommended-rupee-off.png}`; receipt alongside.
+  No game or seed generated; no user browser/window/preferences touched.
+- Actual CLI `uv run --frozen python -m clawshot --print-settings --shuffle Chest Rupee`
+  emitted `CS1.eNqrVirOKE1Ly0lVsopWcs5ILS5R0lEKKi1ITVWKrQUAlM0JyA`.
+
+**Still held:** Kareem's admission choice and Domain answer; per-spot world bindings and any
+source-specific reward limits; remaining staged RUP rows; native registration/NUP recipes;
+rebase/current-main shared checks; the locked 200+50+50 sweep and exact-head full gate. Nothing
+above substitutes for those, RUP-00 human play, or full-109 readiness.

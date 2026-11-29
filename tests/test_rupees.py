@@ -1,14 +1,18 @@
 """Synthetic native-rupee identity and fail-closed qualification contracts."""
 
 import copy
+from collections import Counter
 from dataclasses import replace
 
 import pytest
 
-from clawshot.census.scan import Location
+from clawshot.census.definitions import Definition
+from clawshot.census.scan import RUPEE, RUPEE_ACTORS, Location
 from clawshot.formats import byml
 from clawshot.formats.byml import U32, U64
-from clawshot.patch import rupees
+from clawshot.generate import Settings, generate, prepare
+from clawshot.generate.fill import allowed
+from clawshot.patch import drops, rupees
 from clawshot.patch.plan import PatchError
 
 CHILD = "Banc/Test/Test_Child_Dynamic.bcett.byml.zs"
@@ -16,7 +20,7 @@ ADULT = "Banc/Test/Test_Adult_Dynamic.bcett.byml.zs"
 
 
 def location(actor_id=42, actor="Obj_Rupee_Blue", files=(CHILD, ADULT)):
-    return Location(actor_id, "rupee", "Test", None, files, "both", (1, 2, 3), actor, actor, None, True)
+    return Location(actor_id, RUPEE, "Test", None, files, "both", (1, 2, 3), actor, actor, None, True)
 
 
 def tree(actor_id=42, actor="Obj_Rupee_Blue"):
@@ -49,8 +53,8 @@ def qualify(loc=None, banc=None, game_data=None):
     return rupees.qualify(loc, banc, flags(loc.id) if game_data is None else game_data), banc
 
 
-@pytest.mark.parametrize("original", sorted(rupees.ACTORS))
-@pytest.mark.parametrize("pickup", sorted(rupees.ACTORS))
+@pytest.mark.parametrize("original", sorted(RUPEE_ACTORS))
+@pytest.mark.parametrize("pickup", sorted(RUPEE_ACTORS))
 def test_native_colour_swap_keeps_every_copy_and_all_other_tree_fields(original, pickup):
     source, banc = qualify(location(actor=original))
     changes = rupees.changes({42: pickup}, [source])
@@ -65,6 +69,23 @@ def test_native_colour_swap_keeps_every_copy_and_all_other_tree_fields(original,
         result = byml.read(output)
         actor = result["Actors"][0]
         assert actor["Gyaml"] == pickup
+        actor["Gyaml"] = original
+        assert byml.same(result, banc[path])
+
+
+@pytest.mark.parametrize("original", sorted(RUPEE_ACTORS))
+@pytest.mark.parametrize("pickup", sorted(rupees.PICKUPS - RUPEE_ACTORS))
+def test_native_floor_pickups_keep_every_copy_without_lift_or_other_field_changes(original, pickup):
+    source, banc = qualify(location(actor=original))
+    changes = rupees.changes({42: pickup}, [source])
+    assert set(changes) == set(source.location.files)
+    for path, transform in changes.items():
+        encoded = byml.write(banc[path])
+        output = transform(encoded)
+        assert transform(encoded) == output
+        result = byml.read(output)
+        actor = result["Actors"][0]
+        assert (actor["Gyaml"], actor["Translate"]) == (pickup, [1.0, 2.0, 3.0])
         actor["Gyaml"] = original
         assert byml.same(result, banc[path])
 
@@ -170,17 +191,32 @@ def test_writer_refuses_a_new_incoming_script_binding_after_qualification():
         transform(byml.write(banc[CHILD]))
 
 
-def test_river_parameter_is_preserved_for_the_same_native_rupee_mechanism():
+def river():
     path = "Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs"
-    loc = replace(location(files=(path,)), area="ZoraRiver")
     banc = {path: tree()}
     banc[path]["Actors"][0]["Dynamic"] = {"IsInZoraRiver": True}
+    return path, replace(location(files=(path,)), area="ZoraRiver"), banc
+
+
+def test_river_parameter_is_preserved_for_the_same_native_rupee_mechanism():
+    path, loc, banc = river()
     source, _ = qualify(loc, banc)
     result = byml.read(rupees.changes({42: "Obj_Rupee_Red"}, [source])[path](byml.write(banc[path])))
     assert result["Actors"][0]["Dynamic"] == {"IsInZoraRiver": True}
 
 
-@pytest.mark.parametrize("pickup", ["Item_Hookshot", "Obj_Arrow_Fire", "Obj_Heart_Piece", "Obj_Token_Gold", ""])
+@pytest.mark.parametrize("pickup", sorted(rupees.PICKUPS - RUPEE_ACTORS))
+def test_river_parameter_refuses_every_non_rupee_floor_pickup(pickup):
+    path, loc, banc = river()
+    source, _ = qualify(loc, banc)
+    with pytest.raises(PatchError, match="IsInZoraRiver"):
+        rupees.changes({42: pickup}, [source])
+
+
+@pytest.mark.parametrize(
+    "pickup",
+    ["Item_Hookshot", "Obj_Arrow_Fire", "Obj_GerudoValley_Heart_Piece", "Obj_Token_Gold", "", *sorted(drops.LIFTED)],
+)
 def test_raw_writer_cannot_widen_the_native_rupee_palette(pickup):
     source, _ = qualify()
     with pytest.raises(PatchError, match="native rupee replacement"):
@@ -199,3 +235,182 @@ def test_an_extra_physical_copy_cannot_be_silently_omitted():
     banc = {path: tree() for path in (CHILD, ADULT)}
     with pytest.raises(PatchError, match="copy files differ"):
         qualify(location(files=(CHILD,)), banc)
+
+
+RUPEE_SPOTS = {"Green A": (42, "Obj_Rupee_Green", "Rupee (1)"), "Blue B": (43, "Obj_Rupee_Blue", "Rupees (5)")}
+
+
+def seed_inputs(area="Test"):
+    """Two selected world rupees, a held world rupee without a source, and a catalogue-only scripted source."""
+    files = tuple(f"Banc/{area}/{area}_{age}_Dynamic.bcett.byml.zs" for age in ("Adult", "Child"))
+    vanilla = {name: item for name, (_, _, item) in RUPEE_SPOTS.items()}
+    vanilla |= {"Held C": "Rupee (1)", "Sword": "Sword", "Heart": "Piece of Heart", "Shield": "Hylian Shield"}
+    vanilla["Red"] = "Rupees (20)"
+    spec = {
+        "start": "Root",
+        "goal": "Sword",
+        "settings": {"starting_age": "child"},
+        "items": {item: {"class": "progression" if item == "Sword" else "normal"} for item in vanilla.values()},
+        "regions": [{"name": "Root", "area": area, "locations": {name: "True" for name in vanilla}}],
+        "locations": {
+            name: {"type": rupees.SHUFFLE if name in RUPEE_SPOTS else "Chest", "vanilla": item}
+            for name, item in vanilla.items()
+        },
+    }
+    spec["locations"]["Held C"] |= {"type": rupees.SHUFFLE, "keep_vanilla": "qualification held"}
+    sources = [(i, actor, name) for name, (i, actor, _) in RUPEE_SPOTS.items()]
+    sources.append((44, "Obj_Rupee_Green", "Catalogue D"))
+    census = [
+        Location(i, RUPEE, area, None, files, "both", (1, 2, 3), actor, actor, None, True) for i, actor, _ in sources
+    ]
+    definitions = [Definition(i, RUPEE, area, name, actor, name) for i, actor, name in sources]
+    banc = {}
+    for path in files:
+        banc[path] = tree(42, "Obj_Rupee_Green")
+        banc[path]["Actors"][1:1] = [tree(i, actor)["Actors"][0] for i, actor, _ in sources[1:]]
+        banc[path]["AiGroups"][0]["References"].append({"Reference": U64(44), "Id": "Scripted"})
+        if area == "ZoraRiver":
+            for actor in banc[path]["Actors"][:3]:
+                actor["Dynamic"] = {"IsInZoraRiver": True}
+    data = flags()
+    data["Data"]["Bool64bitKey"] = [row for i, _, _ in sources for row in flags(i)["Data"]["Bool64bitKey"]]
+    return spec, census, definitions, banc, data
+
+
+def rupee_setup(spec, census, definitions, banc, data, settings, vanilla=None):
+    _, world = prepare(spec, settings)
+    return rupees.seed_setup(world, settings, census, definitions, vanilla or {}, banc=banc, game_data=data)
+
+
+def test_selected_world_rupees_fill_a_native_palette_and_unmoved_rewards_write_nothing():
+    spec, census, definitions, banc, data = seed_inputs()
+    before = copy.deepcopy(spec), byml.write(banc[census[0].files[0]])
+    settings = Settings(shuffle=("Chest", rupees.SHUFFLE))
+    _, world = prepare(spec, settings)
+    effective, step = rupee_setup(spec, census, definitions, banc, data, settings)
+    assert (spec, byml.write(banc[census[0].files[0]])) == before
+    palette = ("Hylian Shield", "Piece of Heart", "Rupee (1)", "Rupees (20)", "Rupees (5)")
+    assert effective.location_type_items == {rupees.SHUFFLE: palette}
+    seed = generate(spec, 0, effective, attempts=1)
+    assert Counter(seed.placements[name] for name in seed.shuffled) == Counter(
+        world.locations[name].vanilla for name in seed.shuffled
+    )
+    assert seed.placements["Held C"] == "Rupee (1)" and "Held C" not in seed.shuffled
+    assert all(allowed(seed.world, effective, name, seed.placements[name]) for name in seed.shuffled)
+    assert {seed.placements[name] for name in RUPEE_SPOTS} <= set(palette)
+    assert step({"Green A": "Rupee (1)", "Blue B": "Rupees (5)"}) == {}
+    transforms = step({"Green A": "Hylian Shield", "Blue B": "Rupees (5)"})
+    assert set(transforms) == set(census[0].files)
+    for path, transform in transforms.items():
+        result = byml.read(transform(byml.write(banc[path])))
+        assert [a["Gyaml"] for a in result["Actors"][:3]] == ["Obj_Shield_Hylian", "Obj_Rupee_Blue", "Obj_Rupee_Green"]
+        result["Actors"][0]["Gyaml"] = "Obj_Rupee_Green"
+        assert byml.same(result, banc[path])
+    for placements in ({"Green A": "Sword", "Blue B": "Rupees (5)"}, {"Blue B": "Rupees (5)"}):
+        with pytest.raises(PatchError, match="palette"):
+            step(placements)
+
+
+def test_a_given_palette_only_narrows_the_native_rupee_palette():
+    given = {rupees.SHUFFLE: ("Rupee (1)", "Rupees (5)", "Sword"), "BossHeart": ("Piece of Heart",)}
+    settings = Settings(shuffle=("Chest", rupees.SHUFFLE), location_type_items=given)
+    effective, step = rupee_setup(*seed_inputs(), settings)
+    assert effective.location_type_items == {**given, rupees.SHUFFLE: ("Rupee (1)", "Rupees (5)")}
+    with pytest.raises(PatchError, match="palette"):
+        step({"Green A": "Piece of Heart", "Blue B": "Rupees (5)"})
+
+
+def test_choosing_rupee_without_admitted_world_locations_refuses_rather_than_shuffling_none():
+    spec, census, definitions, banc, data = seed_inputs()
+    for name in RUPEE_SPOTS:
+        spec["locations"][name]["keep_vanilla"] = "qualification held"
+    with pytest.raises(PatchError, match="qualification is held"):
+        rupee_setup(spec, census, definitions, banc, data, Settings(shuffle=("Chest", rupees.SHUFFLE)))
+    native = Settings(shuffle=("Chest",))
+    assert rupee_setup(spec, census, definitions, banc, data, native) == (native, None)
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "definition",
+        "duplicate",
+        "kind",
+        "census",
+        "census_duplicate",
+        "stale",
+        "area",
+        "item",
+        "remake",
+        "colour",
+        "shared",
+        "flag",
+        "copy",
+        "script",
+    ],
+)
+def test_missing_stale_duplicate_or_held_sources_refuse_seed_setup(fault):
+    spec, census, definitions, banc, data = seed_inputs()
+    vanilla = {}
+    if fault == "definition":
+        definitions.pop(0)
+    elif fault == "duplicate":
+        definitions.append(replace(definitions[0], id=99, name="Copy"))
+    elif fault == "kind":
+        definitions[0] = replace(definitions[0], kind="freestanding")
+    elif fault == "census":
+        census.pop(0)
+    elif fault == "census_duplicate":
+        census.append(census[0])
+    elif fault == "stale":
+        definitions[0] = replace(definitions[0], vanilla_item="Obj_Rupee_Purple")
+    elif fault == "area":
+        spec["locations"]["Green A"]["area"] = "Other"
+    elif fault == "item":
+        spec["locations"]["Green A"]["vanilla"] = "Rupees (20)"
+    elif fault == "remake":
+        vanilla = {"Green A": "Piece of Heart"}
+    elif fault == "colour":
+        spec["locations"]["Blue B"]["vanilla"] = "Rupee (1)"
+    elif fault == "shared":
+        spec["locations"]["Blue B"]["vanilla"] = "Rupee (1)"
+        definitions[1] = replace(definitions[1], id=42, vanilla_item="Obj_Rupee_Green")
+    elif fault == "flag":
+        data["Data"]["Bool64bitKey"] = [row for row in data["Data"]["Bool64bitKey"] if row["Hash"] != 42]
+    elif fault == "copy":
+        banc.pop(census[0].files[0])
+    else:
+        banc[census[0].files[0]]["AiGroups"][0]["References"].append({"Reference": U64(42), "Id": "Scripted"})
+    with pytest.raises(PatchError):
+        rupee_setup(spec, census, definitions, banc, data, Settings(shuffle=("Chest", rupees.SHUFFLE)), vanilla)
+
+
+def test_river_sources_need_world_exclusions_and_still_refuse_non_rupee_writes():
+    spec, census, definitions, banc, data = seed_inputs("ZoraRiver")
+    settings = Settings(shuffle=("Chest", rupees.SHUFFLE))
+    with pytest.raises(PatchError, match="excluded_items"):
+        rupee_setup(spec, census, definitions, banc, data, settings)
+    colours = Settings(shuffle=settings.shuffle, location_type_items={rupees.SHUFFLE: ("Rupee (1)", "Rupees (5)")})
+    effective, _ = rupee_setup(spec, census, definitions, banc, data, colours)
+    assert effective.location_type_items == colours.location_type_items
+    for name in RUPEE_SPOTS:
+        spec["locations"][name]["excluded_items"] = ["Hylian Shield", "Piece of Heart"]
+    effective, step = rupee_setup(spec, census, definitions, banc, data, settings)
+    seed = generate(spec, 0, effective, attempts=1)
+    assert {seed.placements[name] for name in RUPEE_SPOTS} <= {"Rupee (1)", "Rupees (5)", "Rupees (20)"}
+    for path, transform in step({"Green A": "Rupees (20)", "Blue B": "Rupees (5)"}).items():
+        result = byml.read(transform(byml.write(banc[path])))
+        assert all(actor["Dynamic"] == {"IsInZoraRiver": True} for actor in result["Actors"][:3])
+    with pytest.raises(PatchError, match="IsInZoraRiver"):
+        step({"Green A": "Piece of Heart", "Blue B": "Rupees (5)"})
+
+
+def test_public_seed_entry_refuses_an_all_held_rupee_catalog_before_reading_a_dump(tmp_path):
+    from clawshot.patch import make_seed
+
+    spec, *_ = seed_inputs()
+    for info in spec["locations"].values():
+        if info["type"] == rupees.SHUFFLE:
+            info["keep_vanilla"] = "qualification held"
+    with pytest.raises(PatchError, match="no admitted Rupee sources"):
+        make_seed(tmp_path / "no-dump-needed", 0, Settings(shuffle=("Chest", rupees.SHUFFLE)), spec)

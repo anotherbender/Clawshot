@@ -16,7 +16,8 @@ from pathlib import Path
 from typing import Any
 
 from clawshot.census import definitions as census_definitions
-from clawshot.census.scan import scan
+from clawshot.census.scan import GAME_DATA_LIST, RUPEE, read_romfs_byml, scan
+from clawshot.formats import zsdic
 from clawshot.generate import Seed, Settings, from_placements, generate, key_families, play_note, prepare, spoiler
 from clawshot.generate import hints as stone_hints
 from clawshot.generate import names as location_names
@@ -31,6 +32,7 @@ from clawshot.patch import (
     freestanding,
     gamedata,
     gifts,
+    rupees,
     scrubs,
     shops,
     text,
@@ -118,6 +120,11 @@ def make_seed(
     if freestanding.SHUFFLE in settings.shuffle:
         spec = freestanding.restrict_spec(spec, definitions)
     fast_settings = gamedata.load()
+    if rupees.SHUFFLE in settings.shuffle and not any(
+        info.get("type") == rupees.SHUFFLE and not info.get("keep_vanilla") and not info.get("n64_only")
+        for info in spec.get("locations", {}).values()
+    ):
+        raise PatchError("Freestanding rupee admission is held: this world has no admitted Rupee sources")
     if settings.dungeon_rewards:
         from clawshot.patch import rewards
 
@@ -137,7 +144,9 @@ def make_seed(
     shuffled = shuffled_locations(world, settings)
     chests = [name for name in shuffled if world.locations[name].type == "Chest"]
     shop_locations = tuple(name for name in shuffled if world.locations[name].type == "Shop")
-    floor_pickups = sum(world.locations[name].type in (drops.SHUFFLE, freestanding.SHUFFLE) for name in shuffled)
+    floor_pickups = sum(
+        world.locations[name].type in (drops.SHUFFLE, freestanding.SHUFFLE, rupees.SHUFFLE) for name in shuffled
+    )
     key_pickups = sum(
         world.locations[name].type in (key_families.FLOOR_KEY_SOURCE, key_families.HIDEOUT_KEY_SOURCE)
         for name in shuffled
@@ -173,6 +182,15 @@ def make_seed(
         extra_steps = (*extra_steps, step)
     if drops.SHUFFLE in settings.shuffle:
         settings, step = drops.seed_setup(world, settings, census, definitions, vanilla)
+        extra_steps = (*extra_steps, step)
+    if rupees.SHUFFLE in settings.shuffle and any(world.locations[name].type == rupees.SHUFFLE for name in shuffled):
+        dicts = zsdic.Dictionaries.from_romfs(romfs)
+        rupee_files = sorted({path for loc in census if loc.kind == RUPEE for path in loc.files})
+        rupee_banc = {path: read_romfs_byml(Path(romfs), dicts, path) for path in rupee_files}
+        rupee_data = read_romfs_byml(Path(romfs), dicts, GAME_DATA_LIST)
+        settings, step = rupees.seed_setup(
+            world, settings, census, definitions, vanilla, banc=rupee_banc, game_data=rupee_data
+        )
         extra_steps = (*extra_steps, step)
     if placements is None:
         out = generate(spec, seed, settings, vanilla=vanilla)

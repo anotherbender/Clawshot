@@ -581,3 +581,19 @@ attribution from `NOTICE`, and verify remake routes/grants rather than assuming 
 N64 behavior supplies them. Clawshot's own tracker reads saved games, not live memory
 ([contract above](#tracker-in-logic-contract)); any other tracker likewise needs its own observation/import
 mechanism, and the spoiler is an offline description, not a live state feed.
+
+## Experimental Rupee sources
+
+The native rupee catalog and world admission are separate. A `Rupee` world location must bind to
+one saved native source, with its exact file/Hash copies; eight position variants also require
+their audited float32 checksum. Neither coordinates nor imported N64 rupee ordinals are identities.
+All 109 native sources have catalog labels and source-Hash metadata, but the participating world
+set is pending the [maintainer admission choice](../plans/rounds/r24-rupees.md#alternative-admission-design--proposal-only-no-codepolicy-selected).
+Selecting the option without admitted sources refuses output, never silently shuffles zero checks.
+
+Setup supplies the allowed native floor items to the existing ordered fill and external-assignment
+checks before placement. The writer preserves the source Hash and every other actor field when
+changing its native reward actor; it does not certify engine persistence, lift, water physics or
+generated own-AI rewards. Untraced instance parameters allow native rupee colours only; script-bound
+sources stay refused. Tracker completion uses the source Hash, never owning the replacement item;
+an unset Hash remains unknown until the replacement's saved-state behavior is certified.
