@@ -113,6 +113,17 @@ so Bracelet + Bow reaches the Bomb Bag without bag explosives or a durable sword
 carried to each cited wall; a Hammer hitting a growing fruit does not imply transport or a working
 staircase chain. No global strength/rock policy changes. [Per-rule audit](../plans/rounds/r22-logic.md).
 
+**Adult Rolling Goron (0.3.0):** Bow alone no longer stops him in logic. Kareem's repeated arrows
+and Hammer swings with no strength did not stop him (Longshot 3.2.0, 2026-11-28); Hammer was never
+in this event's rule. Bombchus (with the Bomb Bag) and the default-off Din's Fire trick remain
+unplayed alternatives pending private checks. The tunic gift requires adult Link even after the
+persistent stop event is set; the same stop tightening delays adult shop and Darunia's chamber
+access, without changing their child routes. [Evidence and audit](../plans/rounds/r24-goron.md).
+The same native-age audit makes King Zora's thaw gift, eight adult trade hand-ins and Granny's
+potion sale adult-only after their persistent events, and Saria's bridge farewell child-only.
+Trade holds, story prerequisites and physical-world state events are unchanged; unresolved native
+giver ages are listed in the audit rather than inferred from an actor's name alone.
+
 **Bombchus need the Bomb Bag (0.2.9).** Kareem (Longshot 3.2.0, a 0.2.6 seed, 2026-11-24): Bombchus
 bought before the Bomb Bag showed a count of 0 and could not be used, also with the Goron's Bracelet,
 and no strength refusal played; the bought amount appeared once he had the bag. Every Bombchus helper
