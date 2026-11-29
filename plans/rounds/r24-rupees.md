@@ -12,10 +12,11 @@ focused tests. **RUP-00/01/02 candidate PASS**, played by Kareem on Longshot 3.2
 RUP-05 owned-shield presentation/grant observations recorded below, without an unreported persistence claim. S2 accounts for all
 109/167: 40 data-backed local routes, 69 play holds, plus six Domain entrance holds within the 40.
 Thus **34 route-eligible / 75 held** at the initial audit, not delivery admission.
-**Kareem selected all 109 together; no proven-only subset.** Domain's bomb/Hammer entrance
-correction belongs to cs24a; its six blues remain held until that existing-exit fix reaches main.
-No sweep/full gate or cs24d game launch; per-spot world bindings remain unadmitted and selecting
-Rupee without them refuses output. Candidate-only grouped route sessions are being staged below.
+**Kareem selected all 109 together; no proven-only subset.** cs24a's existing-exit correction
+reached main59892fda; merged `--no-ff` into this track as ce0df765. The six Domain sources now
+have one candidate-only natural adult-Hammer room/leaf/corner packet, awaiting boot/play.
+No sweep/full gate or cs24d game launch; world bindings remain unadmitted and Rupee without the
+complete catalogue refuses output. Eleven grouped sessions are staged; FROZEN awaits Kareem.
 
 ## Authority and evidence boundary
 
@@ -442,7 +443,7 @@ route, lifetime, native binding and allowed reward family is qualified. No unres
 The complete accounting remains **109 identities / 167 copies** and exact denominations
 78 green / 25 blue / four red / two purple. All-source fill and tracker integration must use that
 same reviewed source set; unresolved sources block release rather than reducing the check count.
-The six Domain sources wait for cs24a's existing-exit correction on main, not a local copy.
+Main59892fda's existing Domain exit correction is merged; its six source observations remain held.
 
 Existing shared S3 contracts remain the foundation: one default-off `Rupee` kind, canonical
 settings/schema/CS1/CLI/app help, exact source/copy validation, source-Hash completion, palette
@@ -528,9 +529,9 @@ dictionary, both unsliced (109 sources) and sliced (zero); no dump or output was
 attempt printed the missing world-item catalogue; using the canonical world spec fixed that cause.
 No unresolved world rule, staged packet or shared pickup builder changed; this is not a full gate.
 
-**Still held:** cs24a's Domain correction on main; per-spot world bindings and source-specific reward
-limits; remaining route/lifecycle observations; native registration/NUP recipes; final main integration,
-locked 200+50+50 sweep and exact-head full gate. Initial candidate passes do not certify the full option.
+**Still held:** per-spot world bindings and source-specific reward limits; remaining route/lifecycle
+observations; native registration/NUP recipes; locked 200+50+50 sweep and exact-head full gate.
+Main59892fda is integrated below; initial candidate passes do not certify the full option.
 
 ### RUP-01/02 staged; candidate-only and one Kokiri session
 
@@ -766,3 +767,32 @@ Each report is recorded in its work-folder PLAY and READY metadata; the index no
 primary boot checks PASS. Domain is deferred until goron2 merges. No project test rerun was needed
 for these documentation/native-identity diagnostics; actual dry-run/readback/coverage outputs are
 the proof. No full-option, human-route, FROZEN, sweep or exact-head gate claim.
+
+### Main59892fda integration and Domain READY
+
+Claude's 05:05 MAIN MOVED instruction authorized `--no-ff main` and one Domain hole session.
+Merge **ce0df76512820f1bad4f6234a218b38d2f164784** includes goron2/main
+**59892fda669228185155e776037ca3946f68878a**, without conflicts or a local Domain override.
+Parent-only focused run, native inputs unset, n2/worker1: rupees/census, Domain and adult Goron
+world rules, settings, tracker state, names, app/UI and freestanding: **407 passed in59.63s**.
+No sweep, full gate, gate lock or FROZEN.
+
+`work/r24-rupees/AREAS/DOMAIN/{PLAY.md,READY.json}` is **READY (play-held)**, 5–8minutes.
+Use **DOMAIN-candidate.bat**: one unedited natural fire-Hammer adult slot, Hammer1, bombs4
+owned but not used, rupees20, all six blue source flags false. Hammer opening, dry room, native
+leaf exit and two wall-corner routes are the questions; each Hash has separate +5/return/Continue
+ticks. No Storms repeat, second age/layer, changed reward, new body or admitted source.
+
+The first child-bomb kit probe printed an unavailable native strength field (`None`) before any
+output was created. Rather than infer ownership or edit a save, selected the already inspected
+natural Hammer history and asserted its direct Hammer stock. Its account/options/progress/caption
+match original bytes. Actual launcher dry-run exits0; both new users and all read inputs retain
+their hashes/size/mtime. Six identity Banc include cover Static and rupee Dynamic in all three
+layers; every emitted Banc is byte-identical to native, exact cover/18 actor copies and RSC
+allocations pass. Viewed the natural caption. Separate tagged scratch user is ready for Claude;
+no boot/human result is claimed. Existing ten packets and played builders are untouched.
+
+The area index/coverage now include eleven primary packets, **103 catalog identities**, all69
+play-held routes plus six Domain candidates; six data-backed Trail identities need no extra trip.
+The former Domain reserve is now included in the **114–156minute** staged estimate, not added
+twice. FROZEN still waits for Kareem's per-session results and full all109 qualification.
