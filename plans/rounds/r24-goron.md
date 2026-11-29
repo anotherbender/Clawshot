@@ -356,3 +356,30 @@ that harness error, corrected before its one successful rerun. Throwaway runner 
 
 FROZEN will be posted with this commit; full format/lint/synthetic/dump gates await Claude's
 gate-order slot. The tightening needs no new play; the unrun shortcut rows remain pending.
+
+## 0.3.1 shortcut results
+
+Supersedes the earlier NOT RUN / pending status: after opening Mido's near-left chest, Kareem
+played the `f3b9dcf56f` candidate packets on **Longshot3.2.0**, supported build `e0f3ccfa`;
+Claude relayed these results on2026-11-29.
+
+- **RG-WB FAIL**, seed24010073: Bow does not light the Bomb Flower. Remove only Bow from the
+  City-side `GC Woods Warp Open` event in its existing `remake/adult_goron_city.toml` override.
+- **RG-WD PASS**, seed24010074: Din's Fire opens the shortcut from Goron City.
+- **RG-WD-LW PASS**, independent original closed-wall profile, same private seed24010074:
+  Din's Fire opens it from Lost Woods. Its translated event already accepts Din; no second
+  override or loosening is necessary. Keep Din on both sides.
+
+The failed rolling-Goron Din method remains a separate tightening (`1125d99514`).
+This shortcut change is its own commit, per Claude. The old FROZEN head is superseded.
+An ordered-lock impact audit will generate **v0.3.0 `132a10c3`**, keep its placements fixed,
+remove **only** the Bow shortcut branch, and compare the complete collected-location closure
+and win/return safety per seed (Broad200, Defaults50, Recommended50). No ZD/Din-stop or later
+world correction is included in that compatibility counterfactual. Broken-seed counts must be
+posted before paired/full gating; any broken seed stops that plan for Claude's hotfix decision.
+
+Shortcut-topic focused proof: OOT variables unset, one generator worker, `pytest -n2` on
+`tests/test_r22_goron_flowers.py tests/test_world_remake_adult_goron_city.py
+tests/test_tracker_logic_ui.py`: **100 passed in35.32s**. Scoped Ruff format/check passed;
+no player processes at stage start. Covers Bow denial, retained Din from each side and existing
+stop/age/tracker consumers. No seeds or full gates were run for this topic commit.

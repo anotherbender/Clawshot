@@ -113,6 +113,14 @@ so Bracelet + Bow reaches the Bomb Bag without bag explosives or a durable sword
 carried to each cited wall; a Hammer hitting a growing fruit does not imply transport or a working
 staircase chain. No global strength/rock policy changes. [Per-rule audit](../plans/rounds/r22-logic.md).
 
+**Lost Woods ↔ Goron City shortcut (0.3.1):** Bow is not a Bomb Flower ignition method here:
+Kareem's RG-WB candidate failed after he acquired the private Mido chest's Bow.
+Din's Fire opened the shortcut from both the City and Lost Woods sides (RG-WD / RG-WD-LW,
+Longshot3.2.0, report2026-11-29). Remove only the City-side Bow alternative; retain Din's
+on both sides and the existing explosives/Hammer/played flower-lift methods.
+This does not restore Din's Fire as a method of stopping the rolling Goron.
+[Played packet results](../plans/rounds/r24-goron.md#031-shortcut-results).
+
 **Adult Rolling Goron (0.3.1):** Bow alone no longer stops him in logic. Kareem's repeated arrows
 and Hammer swings with no strength did not stop him (Longshot 3.2.0, 2026-11-28); Hammer was never
 in this event's rule. In the private candidate checks reported 2026-11-29, one Bombchu stopped him

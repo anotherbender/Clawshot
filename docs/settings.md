@@ -48,7 +48,9 @@ counts it. `logic_link_goron_dins=true` was already refused by0.3.0's CLI/app/na
 with “isn't supported in the remake yet”; there was no UI switch to enable it. Explicit `false`
 in old settings remains accepted; enabled input is refused, never silently changed to off.
 Bombchus with the Bomb Bag remain valid: one stopped him in the played check.
-This does not settle Bow/Din's Fire at the Lost Woods shortcut: those rows were not run.
+The shortcut checks are separate: Bow failed to ignite its Bomb Flower (RG-WB), while Din's
+Fire opened it from both sides (RG-WD / RG-WD-LW), after acquiring the private Mido chest item.
+Thus only the shortcut's Bow alternative is removed; Din's remains on both sides.
 [Played results and build](../plans/rounds/r24-goron.md#031-played-follow-up).
 
 Reproduction needs the same seed, settings, generator source/version and world data. Generator
