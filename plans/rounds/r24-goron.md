@@ -290,3 +290,69 @@ synthetic and dump gate. The owned lock remains held; the detached below-normal 
 player CIM before each test tier and uses the requested n8/4 and n8/3 caps only with no player
 game (otherwise n2/one worker). Gate results and final SHA will be posted to `cs-r24` without
 another code/receipt commit, preserving the exact tested merge head.
+
+## 0.3.1 played follow-up
+
+Claude relayed Kareem's results on2026-11-29: **Longshot3.2.0**, supported game build
+`e0f3ccfa` (Version1.1.1), the private candidate packets built from `f3b9dcf56f`;
+the code shipped via `26eb1aaf` (receipt-only final head `d3d6379e`), release0.3.0 `132a10c3`.
+
+- **RG-C PASS**, private seed24010071: one Bombchu stopped the adult Rolling Goron.
+  Natural adult fixture, Bomb Bag, no Bracelet/other strength. Keep Bombchus through
+  `has_explosives`; its existing Bomb Bag requirement remains.
+- **RG-D FAIL**, private seed24010072: Din's Fire's cast is too slow even to hit him.
+  Remove that alternative from the stop event. This does not prove fire immunity.
+- **RG-WB / RG-WD NOT RUN**, not failed: Kareem reported no Bow / no Din's Fire;
+  Claude is checking whether he opened the private Mido near-left chest. Do not alter
+  either shortcut rule. **RG-WD-LW:** no result supplied; still pending.
+
+At Claude's request, branch `r24/goron2` starts from main `248beae0` and targets0.3.1.
+No version bump, game launch, save/mod write or packet rebuild. Native reactions are unchanged.
+The stop event's remaining adult alternatives are strength/played fixed Bracelet/Bomb Flowers
+and explosives. Its gift, adult shop, Darunia's chamber and trade-route consumer keep the same
+event; only a forced Din-only route loses credit. Child routes are untouched.
+
+### Sole-purpose trick withdrawal and release-note correction
+
+`logic_link_goron_dins` had one live remake rule consumer: this stop event. Remove that branch.
+The translated `goron_city.toml` and false trick declaration remain translation history, not a
+live alternative. Do not edit generated files or remove the false-value input compatibility.
+Existing shared `validate_logic_overrides` already refuses enabled input at CLI, app/import and
+native generation boundaries; no second validation/retirement convention is needed.
+`tests/test_settings_native_logic.py` already parametrizes this exact key over all four boundaries.
+
+**One-line0.3.0 release-note correction:** players cannot enable it today:
+`--logic logic_link_goron_dins=true --print-settings` exits2 with
+“isn't supported in the remake yet”; no UI switch exists. Observed before edits on main248beae0.
+The standalone world model already refuses explicit true too ("stays off until it is verified");
+only editing a custom research specification could have made the imported branch live.
+The generic CS1 codec stays generic, old explicit `false` remains accepted, and true is not silently
+rewritten to off. Public settings/logic docs now distinguish this from the still-unplayed shortcut.
+
+### Verification and default-placement impact
+
+Focused run, OOT variables unset, `CLAWSHOT_WORKERS=1`, pytest `-n2`:
+`tests/test_world_remake_adult_goron_city.py tests/test_r22_goron_flowers.py
+tests/test_native_gift_ages.py tests/test_settings_native_logic.py tests/test_settings.py
+tests/test_app_schema.py tests/test_tracker_logic_ui.py`.
+Initial result: **951 passed,1 failed in120.68s**. The new test had incorrectly expected the
+standalone model to accept true; its printed WorldError proved the existing guard at
+`world/load.py:333`. Corrected that test to require refusal, not bypass it. Only the two changed
+parameter cases were rerun: **2 passed in5.26s**. Scoped Ruff format/check passed.
+The retained Bombchu tests cover no bag, bag alone, and bag+Bombchus without strength,
+including the gift and both adult doors. Two non-bootcheck processes were observed; all focused
+work stayed at the safe n2/one-worker cap. No full suites, lock acquisition or seed generation.
+
+**No paired sweep is needed:** the trick defaults false and enabled public inputs were already
+refused. `Compiler._bool_op` short-circuits false before compiling the Din operand. A throwaway
+comparison reinserted the old event expression and compared compiled function code, defaults and
+closures, dependency reads and effective settings against the corrected expression. All are
+identical for **Defaults, Recommended, Broad and explicit legacy-false/free-time-travel**.
+The event's seven dependencies contain no Din/magic count. All other rules/fill code are unchanged;
+therefore default placements/spheres cannot change. This is compiler-equivalence evidence, not
+a claim of a seed sweep. Receipt: `work/r24-goron/default-equivalence-031.json`.
+The proof initially assumed a raw string node; printing the actual rule/source dict identified
+that harness error, corrected before its one successful rerun. Throwaway runner deleted.
+
+FROZEN will be posted with this commit; full format/lint/synthetic/dump gates await Claude's
+gate-order slot. The tightening needs no new play; the unrun shortcut rows remain pending.

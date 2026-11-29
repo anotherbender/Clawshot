@@ -113,12 +113,16 @@ so Bracelet + Bow reaches the Bomb Bag without bag explosives or a durable sword
 carried to each cited wall; a Hammer hitting a growing fruit does not imply transport or a working
 staircase chain. No global strength/rock policy changes. [Per-rule audit](../plans/rounds/r22-logic.md).
 
-**Adult Rolling Goron (0.3.0):** Bow alone no longer stops him in logic. Kareem's repeated arrows
+**Adult Rolling Goron (0.3.1):** Bow alone no longer stops him in logic. Kareem's repeated arrows
 and Hammer swings with no strength did not stop him (Longshot 3.2.0, 2026-11-28); Hammer was never
-in this event's rule. Bombchus (with the Bomb Bag) and the default-off Din's Fire trick remain
-unplayed alternatives pending private checks. The tunic gift requires adult Link even after the
-persistent stop event is set; the same stop tightening delays adult shop and Darunia's chamber
-access, without changing their child routes. [Evidence and audit](../plans/rounds/r24-goron.md).
+in this event's rule. In the private candidate checks reported 2026-11-29, one Bombchu stopped him
+(Bomb Bag, no strength), but Din's Fire was too slow even to hit him. Bombchus stay; the Din's
+alternative and its sole-purpose imported trick are withdrawn. This is a timing observation,
+not a claim of fire immunity. The native CLI/app already refuse
+`logic_link_goron_dins=true`; there is no player-facing switch. Legacy explicit `false` remains valid.
+The tunic gift still requires adult Link after the persistent stop event; the same stop rule gates
+adult shop and Darunia's chamber access, without changing their child routes.
+[Evidence and audit](../plans/rounds/r24-goron.md).
 The same native-age audit makes King Zora's thaw gift, eight adult trade hand-ins and Granny's
 potion sale adult-only after their persistent events, and Saria's bridge farewell child-only.
 Trade holds, story prerequisites and physical-world state events are unchanged; unresolved native

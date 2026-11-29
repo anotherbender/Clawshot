@@ -42,6 +42,15 @@ makes them true. The same policy applies to CLI settings strings, app validation
 and native seed generation; new imported OoT keys are not implicitly supported.
 The CS1 codec and standalone logic-model APIs remain generic for research.
 
+**Adult Rolling Goron Din's Fire trick withdrawn (0.3.1).** Kareem's candidate check on
+Longshot3.2.0 failed: the cast was too slow even to hit the rolling Goron. The logic no longer
+counts it. `logic_link_goron_dins=true` was already refused by0.3.0's CLI/app/native seed policy
+with “isn't supported in the remake yet”; there was no UI switch to enable it. Explicit `false`
+in old settings remains accepted; enabled input is refused, never silently changed to off.
+Bombchus with the Bomb Bag remain valid: one stopped him in the played check.
+This does not settle Bow/Din's Fire at the Lost Woods shortcut: those rows were not run.
+[Played results and build](../plans/rounds/r24-goron.md#031-played-follow-up).
+
 Reproduction needs the same seed, settings, generator source/version and world data. Generator
 defaults are in `src/clawshot/data/settings.toml`; logic defaults are in `src/clawshot/data/world/`.
 A version label alone does not identify the exact source. The generator reads an extracted RomFS;
