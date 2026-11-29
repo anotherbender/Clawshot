@@ -17,7 +17,7 @@ With a gift or reward check moved, the event that gives it shows and names the i
 - **Models, setting `event_item_models`** (D3, D7, default on): the event's prop shows the given item's get-pose
   model (D4): container actors for flowchart and timeline props, the placed object's own model at the moat and in
   Jabu-Jabu, a hand bind for Link's look at the moat, songs as their ocarina with the song's effect (Sun's Song's
-  effect does not follow a moving prop: known issue).
+  effect does not follow a moving prop: known issue, accepted for merge by Kareem2026-11-29; see below).
 - **Saria's farewell, every seed** (Q2): the bridge Saria has an actor of her own, so the farewell shows one ocarina
   (the remake's own glitch before Gohma, also without mods).
 
@@ -134,7 +134,7 @@ serves several events.
 - **From the model actor:** its ModelInfo in a member of its own (with `ModelVariationAnims` and a reference to the
   model's own `AnimationParam`, D15), its `AnimationRef` and `ELinkRef`, its animation set unless `DemoDummy`/`Dummy`
   (D16b, so `Rotate_GetDemo` in the Light Arrows scene spins it). Rows: the donor's with the model's visual fields.
-- **Physical ocarinas** (adoption, cs24c 2026-11-28, for review F1; built, not played): the Fairy and Time
+- **Physical ocarinas** (adoption, cs24c 2026-11-28, review F1; Kareem played LA-F/LA-T2026-11-29: both spin): the Fairy and Time
   ocarinas' native packs have no animation set, so their containers take the visuals of the pack the mandatory
   get-model step writes (`getitem.patch_ocarina_pack`, PR #40); the performer stays the donor's
   (`plans/rounds/r24-pr43.md`).
@@ -182,7 +182,8 @@ Link's look in `Dm_MelodyGet_Time` (cuts C01-C04) shows his equipped ocarina thr
 container bound to `Player_Event` `Weapon_L` before C01, offstage before C05 (run E10, pilot arm A). The bind holds
 the item by its middle: `TransOffset` is the template's plus (native held item's model box centre - shown model's),
 from ActorInfo `ModelAabbMin`/`ModelAabbMax` of the dump rows (`plan_hands`, `add_hand_bind`; run S6). Hiding Link's
-own ocarina was tried (arm B, key renamed) and did not help: a known issue.
+own ocarina was tried (arm B, key renamed) and did not help: a known issue. Kareem saw the own-Time hand at OF and
+the own-Fairy pickup overlay at MOAT-PIECE/SHOW-SUN-MOAT on Longshot3.2.0 and accepted it for merge2026-11-29.
 
 ### Saria's farewell (plan tasks 12, 13; Q2)
 
@@ -246,7 +247,7 @@ BBender's unless noted. Spec decisions 2026-11-25, later ones as dated.
 | Q5 | (2026-11-25) Queen Gohma's Key Items caption is rewritten like the lines. |
 | Q6 | (2026-11-25) Ruto's stone in Jabu-Jabu follows Barinade's reward, as the moat object. |
 | Q7 | (2026-11-25) The Master Sword pull is out of scope (played as a vanilla control). BBender's idea for a later shuffle: the first pull shows and names the item placed there. Design only: `plans/rounds/r18-master-sword-design.md`. |
-| Sun's Song | (2026-11-27) Its effect does not follow the prop in events: known issue, maybe a later PR. |
+| Sun's Song | (2026-11-27) Its effect does not follow the prop in events. Kareem saw Saria/moat showcases on Longshot3.2.0 and accepted this known issue for merge2026-11-29; a fix attempt may be considered next round. |
 
 ## Rebase onto main (Claude, recommended, for BBender to confirm)
 
@@ -329,12 +330,16 @@ Runs the code and decisions cite (earlier builds; the final run replays their ca
   2026-11-28).
 - **Not played:** Biggoron and the Eyedrops trade (trade chain, no save yet); the second LW Target branch (same
   container as the first, checked statically); Zelda's Notes (no Switch App connection).
-- **Known issue:** at the moat Link also holds his equipped ocarina beside the given item (D19 section).
-- **Known issue:** Sun's Song's effect does not follow the prop in events: at Saria's farewell and during Zelda's
-  throw at the moat it shows in the wrong place or not at all (Sun's `Cloth_00` is built from an emitter template
-  whose particles stay where they are born; pilots P1, P2 and S8 did not fix it). Maybe a later PR.
-- Both known issues: Kareem, 2026-11-28, no fix authorized in the adoption; shown as known issues, never counted as
-  a pass.
+- **Known issue, ACCEPTED for merge (Kareem,2026-11-29):** at the moat Link also holds his equipped ocarina beside
+  the given item (D19 section). OF showed his own Time in hand; MOAT-PIECE and SHOW-SUN-MOAT showed the own-Fairy
+  pickup overlay/duplicate. Acceptance does not mean the extra instrument was removed.
+- **Known issue, ACCEPTED for merge (Kareem,2026-11-29):** Sun's Song's effect does not follow the prop in events.
+  At the moat it stayed at Zelda's position; at Saria's farewell Kareem liked the look (“kinda cool”), with no
+  ocarina grant. Sun's `Cloth_00` is built from an emitter template whose particles stay where they are born;
+  pilots P1, P2 and S8 did not fix it.
+- Both issues were shown and accepted on Longshot3.2.0; no fix attempted in this adoption. A fix attempt may be
+  considered next round, not promised. Full Tier1 observations, including GOHMA's unreported Save/Continue and
+  the supplemental Ganondorf hint consistent with core A's Light Arrows placement, are in `plans/rounds/r24-pr43.md`.
 - **Later, when the checks can move:** GC Darunias Joy and HC Zeldas Letter (`keep_vanilla`) have their props ready;
   Darunia's line will keep describing the bracelet. Marks for re-offers and repeat sales (rule D) to reconsider.
 - **Open:** what Queen Gohma's Key Items screen shows when she gives an item that is not a key item.
