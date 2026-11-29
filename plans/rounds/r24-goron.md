@@ -429,3 +429,61 @@ cs24d is not gating and follows goron2. Freeze this code, take the lock atomical
 LOCK HELD; audit0.3.0 first. Any broken sample stops before paired/full gating. Otherwise retain
 the lock for paired350 versus248beae0, then a receipt-only round-file commit/re-FROZEN and
 one full gate on that exact final head; no product changes between those stages.
+
+## Released0.3.0 impact audit — before031 gating
+
+Candidate code FROZEN **cdf1ddcade0ae523b74b1636adc1ef844f8a35f7** (Bow topic14884cc196,
+ZD topiccdf1ddcade; prior Din-stop1125 retained). Corrected line4 lock acquired and posted
+03:12 on2026-11-29 after cs24c's01:27 release; player count0, six workers, detached
+windowless BelowNormal, no deadline. No paired or full gate ran before this result.
+
+Source is exact released **v0.3.0 /132a10c3**, production preparation captured separately
+for each preset. Generate each old seed normally, retain all placements, rebuild its old
+world changing **only** the GC-side shortcut event to remove Bow, replay from the original
+starting inventory. Compare the complete original collected-location closure, not just the
+goal; require goal/return safety too. This counterfactual includes neither the ZD loosening
+nor the separate Din-stop change. No re-fill or regenerated replacement placements.
+
+| Preset | Old seeds | Broken | Lost-location seeds | Unsafe goal/return | Sphere changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Broad | 200 | 0 | 0 | 0 | 1 |
+| Defaults | 50 | 0 | 0 | 0 | 0 |
+| Recommended | 50 | 0 | 0 | 0 | 0 |
+
+All300 cases unique and completed; audit errors0, retries0, exhausted0.
+Every location the original seed collected remains collectible. Broad private seed24011045
+changes spheres but retains every collected location and a safe win/return; other299 have
+identical sphere hashes. **No sampled0.3.0 seed breaks**; this is not a proof over every seed.
+Whether to hotfix remains the maintainers' release decision. Main agent reviewed and posted
+the counts before authorizing paired350; own lock retained.
+
+Audit587.0s. Private evidence (no game data copied into this repo):
+`E:/OOTRemake/work/r24-goron/followup-031/impact-v030/report.json` and
+`E:/OOTRemake/work/r24-goron/followup-031/audit-cdf1ddcade0ae523b74b1636adc1ef844f8a35f7/`.
+
+## Paired350 —031 candidate versus248beae0
+
+Under the same corrected-line4 lock, after reviewing/posting the0.3.0 result, compare
+exact baseline **248beae0** with code **cdf1ddcade**. Both use the existing production
+preparation harness and identical private seeds/settings. Broad200, Defaults50,
+Recommended50, BowEarly50 (Broad with explicit Bow kit). Player count0 before both arms;
+six workers, detached/windowless BelowNormal, no deadline. Baseline622.0s, candidate609.0s.
+
+| Preset | Seeds per arm | Exhausted baseline/candidate | Retried baseline/candidate | Placements changed | Spheres changed |
+| --- | ---: | --- | --- | ---: | ---: |
+| Broad | 200 | 0 / 0 | 0 / 0 | 0 | 1 |
+| Defaults | 50 | 0 / 0 | 0 / 0 | 0 | 0 |
+| Recommended | 50 | 0 / 0 | 0 / 0 | 0 | 0 |
+| BowEarly | 50 | 0 / 0 | 0 / 0 | 0 | 5 |
+
+All700 generated seeds pass goal/return checks. **Measured placement movers are0 for
+every preset**, not an assumed nonzero effect from ZD's looser exit: the current grotto
+has no admitted locations and Fairy=false. Sphere timing changes in1 Broad and5 BowEarly
+cases; unchanged placements are not the same claim as unchanged access timing.
+Evidence: `E:/OOTRemake/work/r24-goron/followup-031/paired-counts.json`,
+`paired/sweep-main/report.json`, `paired/sweep-head/report.json`, and
+`paired-cdf1ddcade0ae523b74b1636adc1ef844f8a35f7/result.json` under that same private root.
+
+This receipt-only commit makes no product/test/pin changes after the paired sweep.
+Re-FROZEN exact head and the single full gate's receipts are published to cs-r24;
+the owned lock spans these stages and is released only after that gate succeeds.
