@@ -540,3 +540,43 @@ Focused verification, executed **only by cs24d**, player count 0 at each native/
 source-specific reward limits; remaining staged RUP rows; native registration/NUP recipes;
 rebase/current-main shared checks; the locked 200+50+50 sweep and exact-head full gate. Nothing
 above substitutes for those, RUP-00 human play, or full-109 readiness.
+
+### RUP-01/02 staged; candidate-only and one Kokiri session
+
+Claude authorized staging these while admission/Domain decisions remain open, then required
+candidate-only human play with optional controls, and a shared Kokiri session/resume point
+(2026-11-28). **READY (play-held)** posted at 22:24. Candidate snapshot **3a0a0dc4dd**,
+current-main control **7ad5444bcf78088bbe65756d8cb0fbbf472d3b6b**; no production code changed.
+
+- Combined `work/r24-rupees/KOKIRI/{PLAY.md,Kokiri-Rupees.bat,READY.json}` chains RUP-00
+  then RUP-01, **14–20 minutes estimated, not timed**. RUP-00 remains pinned to its original
+  candidate snapshot; RUP-01 uses 3a0a0dc4dd. Resume directly at
+  `RUP01/candidate/RUP01-candidate.bat`; never repeat completed RUP-00 just for the chain.
+- Same original natural early-ranch baseline, byte-identical four-file copies for RUP-00/01:
+  child, 68 rupees, maximum four hearts, southwest source unset. **Not** the post-pickup
+  RUP-00 save: its already-collected Hash would suppress RUP-01. Independent fresh profiles
+  preserve that invariant without flag clearing, save edits or a new natural-history hunt.
+- RUP-01: exact child-only `16647730239269178270` southwest enclosure blue becomes native
+  `Obj_Heart_Piece`; require one heart-piece advance, no blue rupee, absent after real Lost
+  Woods area return and Save/Continue. R10 grant remains prior evidence only.
+- `work/r24-rupees/RUP02/{PLAY.md,READY.json}`: candidate **10–15 minutes estimated**.
+  Exact Field west-puddle blue `5620885265123329978` becomes native `Obj_Shield_Hylian`
+  in **both age copies**. Natural after-Jabu child manual history: 58 rupees, six-heart max,
+  bag1/Bracelet1/bombs6, Hylian stock0 and history false, target unset. Original and private
+  baseline bytes match; no edit needed. Viewed `RUP02/natural-caption.jpg` for fixture ID.
+  Require correct text, immediate equip/child guard usability, no +5 blue, area return and
+  Save/Continue absence. This is not an adult/shared-age route proof.
+- Each row has optional main-control launcher (native blue +5), exact absolute human and
+  separate `bootcheck_user` paths in each arm's manifest and READY.json. **No control is
+  auto-launched.** Optional controls add their own time, excluded from candidate estimates.
+- Four actual arm dry runs exit0; chained Kokiri actual dry run describes exactly two
+  candidate launches, exit0, no profile changes. Native whole-tree inverse/readback and
+  resource allocations pass for every copy; controls emit byte-identical native Banc.
+  Original save/dump SHA256/size/mtime unchanged. Only Gyaml changes; no body/attention/lift,
+  groups or source-flag change. Native diagnostic numbers 92424001/2, not filled seeds.
+- At READY posting, RUP-01/02 had not been booted or human-played. Current boot receipts
+  and play status live in their work-folder checklists/READY metadata. No persistence/engine
+  pickup success is claimed; cs24d has launched no game.
+
+No world admission, sweep, full gate, shared builder edit or Domain override accompanies
+these packets. Later RUP dispositions and source-specific adaptations remain open.
