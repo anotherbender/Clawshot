@@ -467,13 +467,15 @@ The shared foundation now supports the selected all-source design:
 - `--shuffle ... Rupee`, canonical Settings/CS1 and the real app card, **Freestanding rupees
   (experimental)**; off in every unchanged preset. No independent boolean or partial-mode setting.
 - `patch/rupees.seed_setup(world, settings, census, definitions, vanilla, *, banc, game_data)`
-  validates each caller-admitted source before fill; it does not choose 34 or 109. The eight-item
-  structural palette reuses the four native denominations and existing native floor five (red is
-  shared), intersects caller restrictions and uses the existing ordered fill/external checks.
+  validates each caller-admitted source before fill; public seed admission separately requires the
+  complete catalogue. The eight-item structural palette reuses the four native denominations and
+  existing native floor five (red is shared), intersects caller restrictions and uses the existing
+  ordered fill/external checks.
   Generated ocarina/song/body/attention adaptations and their play rows are not admitted here.
-- Additive patch orchestration registers the source-qualified step before filling. With no globally
-  admitted source, the public seed entry refuses before native I/O, rather than silently shuffling
-  none. Legitimate area slices need not contain a source if the global world admits the kind.
+- Additive patch orchestration registers the source-qualified step before filling. The public seed
+  entry requires all 109 catalogued world names together before native I/O: missing, held,
+  N64-only or uncatalogued sources refuse rather than silently enabling a partial shuffle.
+  This global check precedes area slicing; a legitimate selected area need not contain a rupee.
 - Source-parameter cases accept native colours only; River non-rupee destinations require explicit
   world item exclusions before fill and are also rejected by the writer. Lake script-bound
   sources still refuse. Native replacements change only Gyaml, with no extra lift/body changes.
@@ -515,6 +517,16 @@ Focused verification, executed **only by cs24d**, player count 0 at each native/
   No game or seed generated; no user browser/window/preferences touched.
 - Actual CLI `uv run --frozen python -m clawshot --print-settings --shuffle Chest Rupee`
   emitted `CS1.eNqrVirOKE1Ly0lVsopWcs5ILS5R0lEKKi1ITVWKrQUAlM0JyA`.
+
+All-109 admission follow-through (cs24d implementing Kareem's decision above): scoped format/lint
+passed; native inputs unset, n1/worker1 `tests/test_rupees.py`: **122 passed in 1.85s**. Fourteen
+public-entry cases cover empty, one-source, one-missing, one-held, all-held, N64-only and same-count
+uncatalogued substitutions, both globally and with a zero-rupee area slice. The first fixture run
+printed `areas=None`; fixed it to the Settings contract's empty tuple before rerunning.
+A throwaway public-entry proof with all 109 catalogue names reached the expected missing native
+dictionary, both unsliced (109 sources) and sliced (zero); no dump or output was written. Its first
+attempt printed the missing world-item catalogue; using the canonical world spec fixed that cause.
+No unresolved world rule, staged packet or shared pickup builder changed; this is not a full gate.
 
 **Still held:** cs24a's Domain correction on main; per-spot world bindings and source-specific reward
 limits; remaining route/lifecycle observations; native registration/NUP recipes; final main integration,

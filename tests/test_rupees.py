@@ -405,12 +405,39 @@ def test_river_sources_need_world_exclusions_and_still_refuse_non_rupee_writes()
         step({"Green A": "Piece of Heart", "Blue B": "Rupees (5)"})
 
 
-def test_public_seed_entry_refuses_an_all_held_rupee_catalog_before_reading_a_dump(tmp_path):
+@pytest.mark.parametrize("case", ["none", "one", "missing", "held", "all_held", "n64_only", "impostor"])
+@pytest.mark.parametrize("areas", [(), ("Elsewhere",)])
+def test_public_seed_entry_refuses_an_incomplete_global_rupee_catalog_before_native_io(tmp_path, case, areas):
+    from clawshot.census.definitions import load
     from clawshot.patch import make_seed
 
-    spec, *_ = seed_inputs()
-    for info in spec["locations"].values():
-        if info["type"] == rupees.SHUFFLE:
+    definitions = [d for d in load() if d.kind == RUPEE]
+    selected = definitions[: {"none": 0, "one": 1, "missing": len(definitions) - 1}.get(case, len(definitions))]
+    locations = {d.oot_randomizer_name or d.name: {"type": rupees.SHUFFLE, "vanilla": "Rupee (1)"} for d in selected}
+    if case == "held":
+        next(iter(locations.values()))["keep_vanilla"] = "qualification held"
+    elif case == "all_held":
+        for info in locations.values():
             info["keep_vanilla"] = "qualification held"
-    with pytest.raises(PatchError, match="no admitted Rupee sources"):
-        make_seed(tmp_path / "no-dump-needed", 0, Settings(shuffle=("Chest", rupees.SHUFFLE)), spec)
+    elif case == "n64_only":
+        next(iter(locations.values()))["n64_only"] = True
+    elif case == "impostor":
+        locations["Synthetic Uncatalogued Rupee"] = locations.pop(next(iter(locations)))
+    spec = {
+        "start": "Root",
+        "goal": "True",
+        "settings": {"starting_age": "child"},
+        "items": {"Rupee (1)": {"class": "normal"}},
+        "regions": [
+            {"name": "Root", "exits": {"Rupee Region": "True", "Elsewhere": "True"}},
+            {"name": "Rupee Region", "area": "Rupee Area", "locations": dict.fromkeys(locations, "True")},
+            {"name": "Elsewhere", "area": "Elsewhere"},
+        ],
+        "locations": locations,
+    }
+    settings = Settings(shuffle=("Chest", rupees.SHUFFLE), areas=areas)
+    # This is a valid synthetic world even when the selected area contains no rupees.
+    # A leaked partial admission would continue to the missing dump, not fail world construction.
+    prepare(spec, settings)
+    with pytest.raises(PatchError):
+        make_seed(tmp_path / "no-dump-needed", 0, settings, spec)

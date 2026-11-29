@@ -120,11 +120,19 @@ def make_seed(
     if freestanding.SHUFFLE in settings.shuffle:
         spec = freestanding.restrict_spec(spec, definitions)
     fast_settings = gamedata.load()
-    if rupees.SHUFFLE in settings.shuffle and not any(
-        info.get("type") == rupees.SHUFFLE and not info.get("keep_vanilla") and not info.get("n64_only")
-        for info in spec.get("locations", {}).values()
-    ):
-        raise PatchError("Freestanding rupee admission is held: this world has no admitted Rupee sources")
+    if rupees.SHUFFLE in settings.shuffle:
+        required = {d.oot_randomizer_name or d.name for d in definitions if d.kind == RUPEE}
+        admitted = {
+            name
+            for name, info in spec.get("locations", {}).items()
+            if info.get("type") == rupees.SHUFFLE and not info.get("keep_vanilla") and not info.get("n64_only")
+        }
+        if not required or admitted != required:
+            raise PatchError(
+                f"Freestanding rupee admission is held: all {len(required)} catalogued Rupee sources "
+                f"must be admitted together; missing {len(required - admitted)}, "
+                f"unexpected {len(admitted - required)}"
+            )
     if settings.dungeon_rewards:
         from clawshot.patch import rewards
 
