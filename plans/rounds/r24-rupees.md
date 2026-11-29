@@ -651,3 +651,11 @@ conditional/non-admission, not permission for Lens/gauntlet rewards. RUP-10's ex
 holds retain S0 evidence; runtime closure is unclaimed. RUP-11 and RUP-12 await selected source
 bindings and played fixed-item delivery. These are explicit open dispositions, not omitted acceptance
 criteria or a full-option completion claim. No FROZEN or merge readiness is posted.
+
+**Subsequent Claude ruling — RUP-06 PARKED:** keep the packet, do not boot-check it or add it to
+Kareem's page. His reason: vanilla OoT consumes a rupee at full wallet and loses the money; losing
+junk rupees changes neither logic nor check count, so neither outcome changes this design. This is
+a maintainer ruling, not a new remake play result. Revisit only if a **non-rupee reward or held check
+depends on wallet space**. Work-folder PLAY/READY status now reflects parking; fixture/mod files are
+retained. Admission and Domain-cover answers remain pending with Kareem; no repeated decision request,
+extra coverage-only play packet, FROZEN or gate follows from this ruling.
