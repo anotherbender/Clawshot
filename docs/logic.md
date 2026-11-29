@@ -197,6 +197,17 @@ does not bypass the downstream wall. Kareem met it going downstream on Longshot 
 this mirrors the already verified upstream predicate, a tightening only.
 [Evidence](../plans/rounds/r22-logic.md).
 
+**Zora's Domain hidden hole (0.3.1):** `Zoras Domain -> ZD Storms Grotto` requires
+`can_blast_or_smash`, not Song of Storms, at either age. The internal region name is historical.
+Kareem reported bomb/Hammer entry on Longshot3.2.0; native cover
+`Land_Zora_HidingHoleCover_A_01` Hash13590128656727522529 inherits the bomb-breakable
+WallCrack class, with Bomb/Hammer rates100 and no ocarina sensor. Edit the existing
+`remake/child_zoras_domain.toml` exit only; the tracker rebuilds that same shared world.
+The grotto has six native blue rupees but no currently admitted checks or fairy source on
+the0.3.0 base. This does not admit the pending Rupee sources.
+[Native evidence and audit](../plans/rounds/r24-goron.md#031-zoras-domain-hidden-hole).
+
+
 **Jabu Jabu's Compass chest needs no Ruto.** It stays `True` inside `Jabu Jabus Belly Depths`, which already
 requires the Boomerang. On Longshot 3.2.0 (2026-11-26), on a test seed, the room-12 chest opened both with Ruto
 left in the entryway and with her carried into the room. That is one played purple-rupee reward, not every

@@ -383,3 +383,49 @@ Shortcut-topic focused proof: OOT variables unset, one generator worker, `pytest
 tests/test_tracker_logic_ui.py`: **100 passed in35.32s**. Scoped Ruff format/check passed;
 no player processes at stage start. Covers Bow denial, retained Din from each side and existing
 stop/age/tracker consumers. No seeds or full gates were run for this topic commit.
+
+## 0.3.1 Zora's Domain hidden hole
+
+Separate topic commit, at Claude's request. Kareem (Longshot3.2.0, report2026-11-29)
+says its cover opens with bomb or Hammer, not Song of Storms. cs24d's native evidence:
+`E:/OOTRemake/work/r24-rupees/s2-zora/report.md`, lines48-57:
+`Land_Zora_HidingHoleCover_A_01` Hash13590128656727522529 inherits
+`Land_HidingHoleCover_BrokenBomb_Base`, LifeRef WallCrack; CrackStoneObject Bomb/Hammer100,
+no ocarina sensor; prefab `HidingHole_Level_Hole_29_Prefab_d055` /
+`CorrectSound_TheHiddenHole_CrackedFloor`. The separate River Storms cover has an ocarina
+sensor; do not generalize that mechanism to Domain.
+
+Change the existing `[exits."Zoras Domain"."ZD Storms Grotto"]` rule in
+`remake/child_zoras_domain.toml` to `can_blast_or_smash`; retain its translated
+`was = "can_open_storm_grotto"`, not the already-overridden Storms expression.
+No second override, region rename or rupee admission. Correct the old Fairy source's
+descriptive "Song of Storms hole" wording; its rule stays false.
+
+Whole-source audit: no adult override duplicates this exit. The shared region/exit applies
+to both ages despite the child filename. Tracker route logic rebuilds `patch.logic_world`
+and uses the authoritative Search; its only Storms entries are legitimate song inventory
+mapping, not this route. No tracker-specific rule or patch is needed.
+On base248beae0 the grotto has no locations and Fairy=false, so this changes region access
+without necessarily changing current placements; report measured paired-sweep deltas.
+
+ZD-topic focus: OOT variables unset, `CLAWSHOT_WORKERS=1`, pytest `-n2` on
+`tests/test_world_remake_zoras_domain.py tests/test_r22_goron_flowers.py
+tests/test_world_remake_adult_goron_city.py tests/test_tracker_logic_ui.py`:
+**111 passed in20.54s**; scoped Ruff format/check passed. The shared-age cases cover child
+bombs, adult bombs/Hammer, unusable child Hammer, bag-only failure, Bombchus and Storms-only failure.
+No player processes at stage start.
+
+Pre-FROZEN native pin/production contract: `pytest -n2 -q tests/test_event_registration.py`,
+round24 OOT_ROMFS/NUP/DUMP paths, one worker, detached BelowNormal/no deadline:
+**15 passed in263.40s**. Existing coverage pins bind; no re-pin.
+An earlier over-broad focus command included `test_world_data.py` and hit its240s tool cap
+without an assertion failure. Inspection showed that file includes200 generated seeds; this was
+an inappropriate outside-lock workload, not accepted sweep evidence. No matching pytest process
+remained; the bulk file is deferred unchanged to the ordered full synthetic gate, not removed or
+counted as passed. The actual four-module focus above then completed uncapped/detached.
+
+Claude corrected the dependency order: **line4 goron2 GO**, after cs24c's01:27 LOCK RELEASED;
+cs24d is not gating and follows goron2. Freeze this code, take the lock atomically and post
+LOCK HELD; audit0.3.0 first. Any broken sample stops before paired/full gating. Otherwise retain
+the lock for paired350 versus248beae0, then a receipt-only round-file commit/re-FROZEN and
+one full gate on that exact final head; no product changes between those stages.
