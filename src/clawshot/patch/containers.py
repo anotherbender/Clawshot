@@ -225,6 +225,7 @@ def native_inputs(actors: Iterable[str]) -> tuple[str, ...]:
         zsdic.PACK_PATH,
         rstb.TABLE_PATH,
         ACTOR_INFO,
+        *((pack_path(getitem.DONOR),) if models.intersection(getitem.OCARINAS) else ()),
         GAME_ACTOR_INFO,
         pack_path(DONOR),
         *((songs.ELINK, pack_path(songs.EFFECT_DONOR)) if songs_shown else ()),
@@ -254,6 +255,14 @@ def changes(
     song_models = [m for m in models if m in getitem.SONG_MODELS]
 
     def model_pack(model: str) -> dict[str, bytes]:
+        if model in getitem.OCARINAS:
+            # Use the same effective visual resources as the later mandatory get-model step.
+            # build_pack keeps only visuals; its performer remains the event-prop donor's.
+            return sarc.read(
+                getitem.patch_ocarina_pack(
+                    sarc.write(members(model)), actor=model, donor=sarc.write(members(getitem.DONOR))
+                )
+            )
         if model not in getitem.SONG_MODELS:
             return members(model)
         heart = sarc.write(members(songs.EFFECT_DONOR))

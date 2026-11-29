@@ -11,10 +11,13 @@ With a gift or reward check moved, the event that gives it shows and names the i
 
 - **Text, every seed** (D2): the event's display-only get windows and Zelda's Notes targets name the given item.
 - **Lines, every seed** (D8, Q3, Q8): the words in NPC lines that name the item as given, sold, won or handed over
-  are replaced by the given item's name, in all 16 languages, from hand-read marks (no grammar fix, 5.6).
+  are replaced by the given item's name, in each of the 16 languages whose line names it, from hand-read marks (no
+  grammar fix, 5.6). Merchants' offers keep their native words; Talon's first-prize lines take main's neutral wording
+  (see "Rebase onto main").
 - **Models, setting `event_item_models`** (D3, D7, default on): the event's prop shows the given item's get-pose
   model (D4): container actors for flowchart and timeline props, the placed object's own model at the moat and in
-  Jabu-Jabu, a hand bind for Link's look at the moat, songs as their ocarina with the song's effect.
+  Jabu-Jabu, a hand bind for Link's look at the moat, songs as their ocarina with the song's effect (Sun's Song's
+  effect does not follow a moving prop: known issue).
 - **Saria's farewell, every seed** (Q2): the bridge Saria has an actor of her own, so the farewell shows one ocarina
   (the remake's own glitch before Gohma, also without mods).
 
@@ -50,23 +53,27 @@ of Time Item. Notes go to the Nintendo Switch App, which Longshot does not conne
 ### Hand-read marks
 
 **Which lines change.** A line changes where it names the item as what is given, sold, the prize or handed over
-(Q8); lines that describe or comment on the item stay. BBender read every line of the gift checks' message files
-with 18 agents (one per group of files, English first, then all 16 languages); where a language uses a pronoun, the
-mark goes to the earlier box of the exchange that names the item. Rules for the doubtful cases (BBender,
-2026-11-27/28):
+(Q8); lines that describe or comment on the item stay. 18 agents read every line of the gift checks' message files
+for BBender (one per group of files, English first, then all 16 languages); where a language uses a pronoun, the mark
+goes to the earlier box of the exchange that names the item. BBender decided the doubtful groups. This is a reading
+of the text, not a play of each language: no non-English play is recorded. Rules for the doubtful cases (BBender,
+2026-11-27/28; descriptions paraphrased, no game text):
 
-- A (described, not named: "heart-shaped prize", "a special song", "a new power"): replace where it is the prize at
-  the moment of giving.
+- A (the prize described rather than named: by its shape, as an unnamed song, as a power): replace where it is the
+  prize at the moment of giving.
 - B (rupees by amount): replace.
 - C (right after the hand-over, reminding or explaining: Pierre, the Gerudo pass, the prescription): keep (Q8); the
-  song lessons' closing lines (Requiem, Nocturne) are replaced, like "Keep the Sun's Song in your heart".
-- D (re-offers, refusals, repeat sales: replacement shield, Zora Tunic "one per customer", Medigoron after the knife
-  breaks, spoiled eye drops): native; to be considered when such checks can move.
+  song lessons' closing lines (Requiem, Nocturne) are replaced, like the Sun's Song lesson's reminder
+  (`Dm_MelodyGet_Sun_0014`).
+- D (re-offers, refusals, repeat sales: the Kokiri replacement shield, the Zora Tunic refused once Link has had one,
+  Medigoron's offer after the knife breaks, the spoiled eye drops): native; to be considered when such checks can
+  move.
 - E (a translation names the item where English uses a pronoun): replace there too.
-- F (Link's own answers: "Magic beans?"): replace.
+- F (Link's own choice answers naming the item, such as buying magic beans): replace.
 - G (Din's Great Fairy naming what her sisters give): keep. BBender's idea: a later hint option.
-- H (Queen Gohma "this Spiritual Stone— the Kokiri Emerald"): only the item's own name.
-- I (descriptors around the name: "bombs called Bombchus", "holds 40 bombs"): as marked.
+- H (Queen Gohma's line naming both the stone's kind and its own name, `Dm_Kokiri_0130_0004`): only the item's own
+  name.
+- I (descriptors around the name: what Bombchus are, a bag's bomb capacity): as marked.
 - J (final run, F18): a line about strengthening what Link has (the castle fairy's spin attack) is not a gift: no
   mark.
 - K (final run, F19, F25): the Great Fairies' explanation lines naming the spell just given are replaced (overrides
@@ -127,6 +134,10 @@ serves several events.
 - **From the model actor:** its ModelInfo in a member of its own (with `ModelVariationAnims` and a reference to the
   model's own `AnimationParam`, D15), its `AnimationRef` and `ELinkRef`, its animation set unless `DemoDummy`/`Dummy`
   (D16b, so `Rotate_GetDemo` in the Light Arrows scene spins it). Rows: the donor's with the model's visual fields.
+- **Physical ocarinas** (adoption, cs24c 2026-11-28, for review F1; built, not played): the Fairy and Time
+  ocarinas' native packs have no animation set, so their containers take the visuals of the pack the mandatory
+  get-model step writes (`getitem.patch_ocarina_pack`, PR #40); the performer stays the donor's
+  (`plans/rounds/r24-pr43.md`).
 - **Never:** `PouchContentRef`, `ActorNameRef`, `GameParameterTableRef`, `AIRef`, `CaptureRef`, `SLinkRef`; no
   `ActorName` in the row. No native item behaviour in events.
 - **Subflows:** Zelda's Letter's grant calls `Dm_SY_GetInEvent`/`GetInEvent_Zeldaletter`, whose letter is the same
@@ -218,7 +229,7 @@ BBender's unless noted. Spec decisions 2026-11-25, later ones as dated.
 | D4 | The event shows the model Link's get pose shows: songs their ocarina (`getitem.SONG_MODELS`), Nothing and another player's item Zelda's Letter (`custom_items.DONOR`, synthetic tests only: Nothing is placed only at chests), every other item its own actor's model. |
 | D5 | Moat: Zelda's thrown prop, the object in the water and Link's look all show the given item. |
 | D6 | Native bone, pose and offsets; no per-item tuning. Clipping and odd sizes are intended (it's funny), never a defect. D19 changes it for the binds this feature adds. |
-| D7 | New setting `event_item_models`, "Show shuffled items in events", default **on**, model swaps only. Settings are a maintainers' call: Q1 in the PR. |
+| D7 | New setting `event_item_models`, "Show shuffled items in events", default **on**, model swaps only. Settings are a maintainers' call: Q1 in the PR; Kareem, 2026-11-28: stays on by default (`plans/rounds/r24-pr43.md`). |
 | D8, Q3, Q8 | NPC lines that name the item are rewritten where they name it as what is given or the prize (Q8, 2026-11-27); describing lines stay. Applied through the hand-read marks and their rules A-K. |
 | 5.6 | No made-up text, grammar does not matter: only the words naming the item are replaced by the given item's name; a language that does not name it keeps its line. |
 | D9, Q2 | Saria's farewell fix (N9) applies in **every seed**. |
@@ -251,7 +262,8 @@ earlier branch: `backup/event-items-pre-rebase`, `-pre-rebase-2` (local).
 - Talon's Cucco game (main's `talon.py`): with a moved prize main writes neutral English in his first-prize lines
   (`Talk_09_2`, `Talk_29`, its D26) and keeps the repeat prize (`Talk_11`, `Talk_56`) and the milk sale (`Talk_57`)
   native. The dump suite caught the clash; all five Talon marks wait (`event_lines.WRITTEN_ELSEWHERE`). Naming the
-  given item in the first-prize lines instead is a question for the maintainers.
+  given item in the first-prize lines instead was a question for the maintainers; Kareem, 2026-11-28: the neutral
+  wording stays (`plans/rounds/r24-pr43.md`).
 - main's `test_gift_display_dump.py` checked only get windows; it now accepts the declared Notes targets too.
 
 Suites after the rebase onto `69dfe92`: synthetic 5184 passed, 967 skipped; tunic, gift, display and event-line dump
@@ -311,16 +323,21 @@ Runs the code and decisions cite (earlier builds; the final run replays their ca
 
 ## Open questions and known issues
 
-- **Q1 (Kareem, in the PR):** should `event_item_models` be a setting, and default on? (D7)
-- **Rebase decisions** above: for BBender to confirm; Talon's first-prize lines for the maintainers.
+- **Q1 (Kareem, in the PR):** should `event_item_models` be a setting, and default on? (D7) Answered (Kareem,
+  2026-11-28): a setting, on by default.
+- **Rebase decisions** above: the merchants for BBender to confirm; Talon's first-prize lines stay neutral (Kareem,
+  2026-11-28).
 - **Not played:** Biggoron and the Eyedrops trade (trade chain, no save yet); the second LW Target branch (same
   container as the first, checked statically); Zelda's Notes (no Switch App connection).
 - **Known issue:** at the moat Link also holds his equipped ocarina beside the given item (D19 section).
-- **Known issue:** Sun's Song's effect does not follow the prop in events (Sun's `Cloth_00` is built from an emitter
-  template whose particles stay where they are born; pilots P1, P2 and S8 did not fix it). Maybe a later PR.
+- **Known issue:** Sun's Song's effect does not follow the prop in events: at Saria's farewell and during Zelda's
+  throw at the moat it shows in the wrong place or not at all (Sun's `Cloth_00` is built from an emitter template
+  whose particles stay where they are born; pilots P1, P2 and S8 did not fix it). Maybe a later PR.
+- Both known issues: Kareem, 2026-11-28, no fix authorized in the adoption; shown as known issues, never counted as
+  a pass.
 - **Later, when the checks can move:** GC Darunias Joy and HC Zeldas Letter (`keep_vanilla`) have their props ready;
   Darunia's line will keep describing the bracelet. Marks for re-offers and repeat sales (rule D) to reconsider.
 - **Open:** what Queen Gohma's Key Items screen shows when she gives an item that is not a key item.
 - **Not from this branch** (also on main): the pause menu's Key Items tab opens only with a Spiritual Stone, so a
-  medallion first leaves it "???"; the Threads of Time castle quest entry shows MsgNotFound after the `kaepora` fast
-  start plus the Deku Tree blue warp.
+  medallion first leaves it unlabelled (question marks); the Threads of Time castle quest entry shows MsgNotFound
+  after the `kaepora` fast start plus the Deku Tree blue warp.

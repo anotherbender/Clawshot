@@ -44,13 +44,16 @@ def test_dump_every_container_writes_only_new_paths_and_byte_identical_native_co
             assert table.get(member) is None, f"{member}: a native resource already lives at this path"
         for member, source in new.copied.items():
             if source not in natives:
-                natives[source] = sarc.read(_written_song_pack(romfs, dicts, source) or _read(romfs, dicts, source))
+                natives[source] = sarc.read(_written_model_pack(romfs, dicts, source) or _read(romfs, dicts, source))
             assert natives[source][member] == members[member], (model, member)
 
 
-def _written_song_pack(romfs: Path, dicts, path: str) -> bytes | None:
-    """A song's pack as the song step writes it (a song container copies from it), else None."""
+def _written_model_pack(romfs: Path, dicts, path: str) -> bytes | None:
+    """A model's pack as the required get-display step writes it, else None."""
     song = path.removeprefix("Pack/Actor/").removesuffix(".pack.zs")
+    if song in getitem.OCARINAS:
+        donor = _read(romfs, dicts, getitem.pack_path(getitem.DONOR))
+        return getitem.patch_ocarina_pack(_read(romfs, dicts, path), actor=song, donor=donor)
     if song not in getitem.SONG_MODELS:
         return None
     heart = _read(romfs, dicts, getitem.pack_path(songs.EFFECT_DONOR))
@@ -113,6 +116,32 @@ def test_dump_a_container_takes_its_models_animation_set_or_keeps_the_dummy(romf
         donor, growth = new.members[actor_member(name)]
         need = rstb.required_size(actor_member(name), len(param), len(byml.read(param)["Components"]))
         assert table.get(donor) + growth >= need, (model, table.get(donor), growth, need)
+
+
+@pytest.mark.parametrize("actor", getitem.OCARINAS)
+def test_dump_physical_ocarina_scene_props_have_the_effective_spin_without_inventory_behavior(romfs, built, actor):
+    """Light Arrows requests Rotate_GetDemo: both instruments need PR40's effective AS and animation resources."""
+    (_, packs), _ = built
+    name = containers.container_name(actor)
+    new = packs[getitem.pack_path(name)]
+    members = sarc.read(new.data)
+    components = byml.read(members[actor_member(name)])["Components"]
+    assert components["ASRef"] == "?" + getitem.ANIMATION_SET
+    animation = getitem.animation_member(actor)
+    assert components["AnimationRef"] == "?" + animation
+    assert byml.read(members[animation]) == {
+        "AnimationResources": [
+            {"ModelProjectName": getitem.COMMON_ANIMATION},
+            {"ModelProjectName": f"{actor}_Animation"},
+        ]
+    }
+    assert new.copied[animation] == getitem.pack_path(actor)
+    dicts = zsdic.Dictionaries.from_romfs(romfs)
+    donor = sarc.read(_read(romfs, dicts, getitem.pack_path(containers.DONOR)))
+    native = byml.read(donor[actor_member(containers.DONOR)])["Components"]
+    assert components["EventPerformerRef"] == native["EventPerformerRef"]
+    assert not set(containers.NEVER).intersection(components)
+    assert getitem.PERFORMER not in members
 
 
 def test_dump_the_row_tables_gain_exactly_one_row_per_container(romfs, built):
