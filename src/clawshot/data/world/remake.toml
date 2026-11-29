@@ -24,7 +24,9 @@
 
 [locations."LW Gift from Saria"]
 vanilla_fixed = "Fairy Ocarina"
-source = "D16; Saria gives the Fairy Ocarina (round 2)"
+rule = "is_child"
+was = "True"
+source = "D16; Saria gives the Fairy Ocarina (round 2). Native child-only farewell: plans/rounds/r14-steps.md:72-76, KokiriForest_Child_Level_All_02_ddcd contact -> Goto_HyruleCastle:KokiriForest_ArriveLostWood -> Dm_Kokiri_0155/Event68; bridge participant is Npc_Kokiri_Saria_Child (r21-pr40.md:309-319). Require child Link at the source, not adult reachability of the bridge. plans/rounds/r24-goron.md."
 
 [locations."LW Target in Woods"]
 vanilla_fixed = "Bullet Bag (40)"

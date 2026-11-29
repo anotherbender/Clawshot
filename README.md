@@ -283,14 +283,14 @@ Kareem reported these played checks:
   Shield and both tunics. His earlier report of a shield that would not sell there was not reproduced, and no
   potion-shop fix is included (see Known issues).
 - **Jabu-Jabu's Compass chest:** opened both with Ruto carried into the room and with her left outside.
+- **Lake Hylia tree vines:** the wall that blocks the hook at the upper vines now stays only until you own the
+  Longshot, wherever you found it, instead of until the Water Temple's Longshot chest is opened. Always on. On an
+  adult save that owned the Longshot but had never opened that chest, the Longshot latched onto the vines and Link
+  climbed (Longshot 3.2.0).
 
 Story-dialogue skipping is not available yet; it is withdrawn for 0.2.3.
 
 ### Known issues
-
-- **Lake Hylia tree vines:** new overlays make the hook-blocking wall follow Longshot acquisition, wherever it
-  was obtained, instead of the Water Temple chest's room-progress flag. Always on; no Water Temple state is
-  pre-set. The patch is built and structurally checked, **not yet tested in game**.
 
 - **Older seed outputs can skip Dampé's first prize.** The former item-based selector always chose the second
   race with a Hookshot/Longshot owned. New seeds repair this, but do not rewrite an older seed's overlay.

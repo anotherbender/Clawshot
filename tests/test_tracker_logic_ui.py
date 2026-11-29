@@ -4,7 +4,9 @@ under Node."""
 import pytest
 from test_tracker_options import NODE, render_tracker
 
+from clawshot.tracker.logic import _flag_open
 from clawshot.ui.server import ASSETS, STATIC
+from clawshot.world import Search, build_world, load_spec
 
 pytestmark = pytest.mark.skipif(NODE is None, reason="Node is needed only for frontend rendering tests")
 AGE_KEY = "clawshot.tracker.age"
@@ -424,6 +426,22 @@ def test_the_side_panel_shows_the_pointed_checks_directions_save_and_logic(tmp_p
     assert rendered["posts"] == []  # pointing only selects
     done = tab(tmp_path, snap, actions=[{"check": "Done Chest", "event": "pointerover"}])["details"]
     assert "Collected (your save)" in done["body"] and "records this chest once it is opened" in done["body"]
+
+
+def test_stopped_adult_goron_is_not_labelled_in_logic_for_both_ages(tmp_path):
+    spec = load_spec()
+    spec["start"] = "Goron City"
+    world = build_world(spec, {"free_time_travel": True})
+    search = Search(world, ["Goron Bracelet"])
+    name = "GC Rolling Goron as Adult"
+    entry = check(name, False)
+    _flag_open([entry], world, search)
+    assert entry["in_logic"] == {"child": False, "adult": True, "either": True}
+    snap = snapshot()
+    snap["state"]["areas"] = [{"name": "Goron City", "collected": 0, "total": 1, "checks": [entry]}]
+    rendered = tab(tmp_path, snap, actions=[{"check": name, "event": "pointerover"}])
+    assert "In logic as adult; child can't reach it yet" in rendered["details"]["body"]
+    assert "In logic for child and adult" not in rendered["details"]["body"]
 
 
 def test_rows_drop_their_areas_prefix_and_the_panel_keeps_the_full_name(tmp_path):

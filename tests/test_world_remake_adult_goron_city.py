@@ -2,6 +2,7 @@
 
 import pytest
 
+from clawshot.generate import Settings, prepare
 from clawshot.world import ADULT, CHILD, Search, build_world, load_spec
 
 
@@ -115,3 +116,36 @@ def test_medigoron_requires_adult_and_verified_room_access_not_a_wallet_upgrade(
     world = build_world(spec)
     search = Search.child_only(world, items) if age == CHILD else Search.adult_after_pull(world, items)
     assert search.can_access(world.locations["GC Medigoron"], age) is available
+
+
+@pytest.mark.parametrize(
+    "items",
+    [
+        ["Progressive Quiver"],
+        ["Progressive Quiver", "Progressive Bomb Bag"],
+        ["Progressive Quiver", "Progressive Bomb Bag", "Megaton Hammer"],
+    ],
+)
+def test_arrows_do_not_stop_the_adult_goron_or_open_his_doors(items):
+    spec = load_spec()
+    spec["start"] = "Goron City"
+    _, world = prepare(spec, Settings())
+    search = Search.adult_after_pull(world, items)
+    assert not search.can_access(world.locations["GC Rolling Goron as Adult"], ADULT)
+    assert not search.holds("Stop GC Rolling Goron as Adult")
+    assert not search.can_reach("GC Shop", ADULT)
+    assert not search.can_reach("GC Darunias Chamber", ADULT)
+
+
+def test_adult_stop_event_does_not_give_the_child_the_tunic_gift():
+    spec = load_spec()
+    spec["start"] = "Goron City"
+    world = build_world(spec, {"free_time_travel": True})
+    search = Search(world, ["Goron Bracelet"])
+    gift = world.locations["GC Rolling Goron as Adult"]
+    assert search.can_access(gift, ADULT)
+    assert search.holds("Stop GC Rolling Goron as Adult")
+    assert search.can_reach("Goron City", CHILD)
+    assert not search.can_access(gift, CHILD)
+    assert search.can_reach("GC Shop", ADULT)
+    assert search.can_reach("GC Darunias Chamber", ADULT)
