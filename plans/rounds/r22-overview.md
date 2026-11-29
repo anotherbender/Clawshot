@@ -54,4 +54,23 @@ The round 20 caps stand:
 
 ## Outcome
 
-(Written at round close.)
+Closed 2026-11-28 by Claude. Every track merged. Two releases came from this round: 0.2.8 (2026-11-25, the Goron
+City grotto hotfix) and 0.2.9 (2026-11-26, `5dcb21b`). The work that followed 0.2.9 on this round's thread is
+recorded as round 23 ([r23-overview.md](r23-overview.md)). What each track played, and on which build, is in its
+round file.
+
+| Track | Outcome | Merges on `main` |
+|---|---|---|
+| dampe | Dampé's first race comes back, with a refusal line, and its chest may hold progression; the Jabu Compass chest record (Ruto not needed). | `f5d97f5`, `626161b`, `77e03a1` |
+| tracker | Bombchus need the Bomb Bag; Deku Stick and Nut drop rules; event-item markers; silver rupees mapped. | `a52dc20` |
+| shops | The Goron and King Zora tunic gifts are shuffled checks. | `874f30a` |
+| logic | Played logic fixes for Goron City, Dodongo's Cavern, Beamos and Zora's River. | `1fc1c54` |
+| scenes | Story gift recovery, heart captions and Talon's table. | `d99ab8c` |
+| games | Skull Kids' first-win prize and the opt-in bag bombs without the Bracelet; gate and sweep receipts merged at the close. | `63fa85e`, `04ea64a` |
+| lifts | Deku Stick and Nut capacities as Gold Skulltula rewards; eight played gift items and two capacities can be found in chests. | `f854c2e`, `1aaa9d5` |
+| pr41 | BBender's PR #41: songs show an ocarina with their own effect. | `70ece9c`, `5a6460b` |
+| tracker-2 (added) | BBender's tracker reports: saved event gates, vanilla shop purchases, area badges. | `b98fb9b` |
+| merchants (added) | Medigoron's room needs explosives or the Hammer (in 0.2.9); shuffled merchant sales with normal repeat services (after 0.2.9). | `9895d54`, `a4d474b` |
+
+The PR #42 review record merged at the close (`60b0fb1`). Every round 20 to 23 worktree was removed at the close;
+the superseded pre-fix trials commits from round 20 stay on branch `archive/r20-trials-pre-fix`.

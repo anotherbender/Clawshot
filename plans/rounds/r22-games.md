@@ -257,13 +257,48 @@ both NUP and layered-dump working-set checks, and the new option-on cache/full-d
 both sources. No seed re-pin or new dependency gap. Log: `work/r22-games/focused-native-post-rebase.log`.
 
 Player detection now uses CIM exact names excluding `*bootcheck*`, as Claude instructed on the thread.
-It initially reported one player, then zero at the successful rerun. Focused caps stay -n2/workers1;
-no sweep has started.
+It initially reported one player, then zero at the successful rerun. Focused caps stayed -n2/workers1;
+no sweep had started at that checkpoint.
 
-## Remaining work
+## Frozen gate receipt (2026-11-25)
 
 Post-rebase focused shared/native contracts, FROZEN gate queue, locked full gates and at least
 200 broad + 50 Defaults + 50 Recommended seeds, with main digests and a binding cohort.
+
+## Gate and sweep receipts (frozen head `e86687a`)
+
+Product head remains `e86687a2438b05e458905e88dc682117ffc6a67b`; main comparison remains
+`5bc5577369d429d426dc2059461918e41b5c5302`. Per Claude's frozen/no-ff instructions, no rebase,
+re-freeze or product change during the gate. This receipt-only round update does not change tested code.
+
+Line 9 acquired the explicit guarded directory lock after cs22e's release and Claude's go.
+Owner-checked release posted at 05:49. CIM exact `longshot.exe`/`hookshot.exe` checks, excluding
+`*bootcheck*`, found zero players at every stage start. No failed gate rerun.
+
+- `uv run --offline ruff format --check`: **569 files unchanged**; `ruff check`: **all checks passed**.
+- Whole synthetic suite: **4429 passed, 847 skipped**, 445.23 s, `-n 8`, workers4; dump inputs unset.
+- Whole dump suite: **844 passed**, 24 parametrization deprecation warnings, 3258.84 s, `-n 8`,
+  workers3; `OOT_ROMFS`, `OOT_NUP`, private `games-layered-dump` set.
+
+Canonical generation sweeps used workers6 and accepted **350/350 per arm, zero exhausted**.
+Reused the validated shared main300 baseline; the extra main50 used an immutable archive of `5bc5577`.
+Paired recipe/seed keys, digest encoding and effective settings matched; only the candidate bomb option
+differs in the two Broad cohorts. No mod output was written by these sweeps.
+
+| Cohort | Seeds | Bomb option | Different placements | Different spheres | First-try failures, main / candidate | Max attempts, either arm |
+|---|---|---|---|---|---|---|
+| Broad | 200 | on | 46 | 138 | 0 / 0 | 1 |
+| Defaults | 50 | off | 0 | 0 | 1 / 1 | 2 |
+| Recommended | 50 | off | 0 | 0 | 2 / 2 | 2 |
+| BroadStartingBag | 50 | on | 24 | 50 | 0 / 0 | 1 |
+
+The extra starting-Bag cohort binds in all 50 sphere digests. Public Defaults/Recommended retain
+identical placement and sphere digests and identical retry counts against main.
+Private evidence is under `E:/OOTRemake/work/r22-games/`: `gate-receipt-e86687a.json`,
+`gate-format.log`, `gate-lint.log`, `gate-synthetic.log`, `gate-dump.log`,
+`gate-sweep-control.log`, `gate-sweep-candidate.log`, per-arm `sweep-*-results.json`,
+and `sweep-comparison.json`. Shared baseline: `work/rounds/r22/main-5bc5577-sweep/`.
+No private settings, game data or seed output added to the repository.
 
 ## Played results (2026-11-25, Longshot 3.2.0)
 
