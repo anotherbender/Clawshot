@@ -4,6 +4,7 @@ import pytest
 
 from clawshot.generate import Settings, prepare
 from clawshot.world import ADULT, CHILD, Search, build_world, load_spec
+from clawshot.world.load import WorldError
 
 
 def test_goron_city_ceiling_token_needs_hookshot():
@@ -149,3 +150,38 @@ def test_adult_stop_event_does_not_give_the_child_the_tunic_gift():
     assert not search.can_access(gift, CHILD)
     assert search.can_reach("GC Shop", ADULT)
     assert search.can_reach("GC Darunias Chamber", ADULT)
+
+
+@pytest.mark.parametrize("trick", [False, True])
+def test_dins_fire_cannot_unlock_the_adult_stop_with_a_retired_trick_input(trick):
+    spec = load_spec()
+    spec["start"] = "Goron City"
+    if trick:
+        with pytest.raises(WorldError, match="logic_link_goron_dins stays off until it is verified"):
+            build_world(spec, {"logic_link_goron_dins": True})
+        return
+    world = build_world(spec, {"logic_link_goron_dins": False})
+    search = Search.adult_after_pull(world, ["Dins Fire", "Magic Meter"])
+    assert not search.holds("Stop GC Rolling Goron as Adult")
+    assert not search.can_access(world.locations["GC Rolling Goron as Adult"], ADULT)
+    assert not search.can_reach("GC Shop", ADULT)
+    assert not search.can_reach("GC Darunias Chamber", ADULT)
+
+
+@pytest.mark.parametrize(
+    ("items", "stopped"),
+    [
+        (["Bombchus (20)"], False),
+        (["Progressive Bomb Bag"], False),
+        (["Progressive Bomb Bag", "Bombchus (20)"], True),
+    ],
+)
+def test_bombchus_with_the_bag_stop_the_adult_goron_without_strength(items, stopped):
+    spec = load_spec()
+    spec["start"] = "Goron City"
+    _, world = prepare(spec, Settings())
+    search = Search.adult_after_pull(world, items)
+    assert search.holds("Stop GC Rolling Goron as Adult") is stopped
+    assert search.can_access(world.locations["GC Rolling Goron as Adult"], ADULT) is stopped
+    assert search.can_reach("GC Shop", ADULT) is stopped
+    assert search.can_reach("GC Darunias Chamber", ADULT) is stopped

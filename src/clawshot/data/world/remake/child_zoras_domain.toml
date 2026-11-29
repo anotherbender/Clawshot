@@ -9,11 +9,11 @@
 # metres, y up.
 
 [exits."Zoras Domain"."ZD Storms Grotto"]
-rule = "can_play(Song_of_Storms)"
+rule = "can_blast_or_smash"
 was = "can_open_storm_grotto"
-source = "Eurogamer, 17 changes (https://www.eurogamer.net/all-new-changes-zelda-ocarina-of-time-switch-2): every grotto entrance is visible and shows whether it needs a bomb or the Song of Storms; the Stone of Agony is now the Echo Gem, which finds Gold Skulltulas (Main, round 4). Data: Land_Zora_HidingHoleCover_A_01 13590128656727522529 covers the hole at (17,100,-18)"
+source = "Kareem via Claude, report 2026-11-29, Longshot 3.2.0: the Domain hidden hole opens with a bomb or Hammer, not Song of Storms. Native supported build e0f3ccfa: Land_Zora_HidingHoleCover_A_01 Hash13590128656727522529 at (17,100,-18) inherits Land_HidingHoleCover_BrokenBomb_Base, LifeRef WallCrack, CrackStoneObject Bomb/Hammer100; no ocarina sensor. Prefab HidingHole_Level_Hole_29_Prefab_d055 / CorrectSound_TheHiddenHole_CrackedFloor. cs24d evidence E:/OOTRemake/work/r24-rupees/s2-zora/report.md lines48-57; plans/rounds/r24-goron.md. Existing shared exit applies to both ages despite this override filename; keep the translated was and do not duplicate the override."
 
 [events."ZD Storms Grotto"."Fairy"]
 rule = "False"
 was = "has_bottle"
-source = "data: the room under the Song of Storms hole (17,100,-18), at y 60, holds six Obj_Rupee_Blue and no fairy; no ZoraDomain file places a fountain fairy (no Obj_Fairy_HidingHole_FairyFountain, as Zora's River's fairy grotto has)"
+source = "data: the room under the bomb-cover hole (17,100,-18), at y 60, holds six Obj_Rupee_Blue and no fairy; no ZoraDomain file places a fountain fairy (no Obj_Fairy_HidingHole_FairyFountain, as Zora's River's fairy grotto has)"
