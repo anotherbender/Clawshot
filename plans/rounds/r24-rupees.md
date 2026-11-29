@@ -953,7 +953,7 @@ both identity Dynamic files byte-identical to native, sufficient RSC allocations
 four-file baseline equality and unchanged input SHA256/size/mtime. Both new human/scratch
 profiles stay unchanged by the **actual launcher dry-run exit0**; natural caption viewed.
 READY paths, song/tool preconditions and one-mod layout match the emitted manifest.
-No boot or human result, save edit, changed reward, body adaptation or source admission.
+At staging, no boot or human result, save edit, changed reward, body adaptation or source admission.
 Original R5 and all prior packets stay untouched. The authorized follow-up adds at most8min,
 not new primary source identities.
 
@@ -1040,7 +1040,7 @@ do not change world rules until R2b, R5b and R6–R11 results arrive; implement 
 | R1 outdoor pool9 | `is_child and can_dive`: Silver Scale retained. |
 | R3 six singles | `is_child`, including the shallow pools. |
 | R4 ring9 | `is_adult and here(can_plant_bean)`, no Forest-completion term; accepted as data-backed. |
-| R5 gully3 | Held for R5b entry/return confirmation; Claude is boot-checking it, not a recorded boot PASS yet. |
+| R5 gully3 | Boot PASS (Claude); held for R5b human entry/return confirmation. |
 | R5 ridge7 | Admit as **EVALUATED + data**, not PLAYED, with `is_adult and can_use(Goron_Tunic) and can_use(Distant_Scarecrow)`. |
 
 The existing `Distant_Scarecrow` helper in `src/clawshot/data/world/helpers.toml:15`
@@ -1062,3 +1062,14 @@ No baseline reset, launcher change or new staging is authorized by this decision
 
 R2b/R5b and R6–R11 remain pending. No world edits, FROZEN, sweep, gate or game launch follows
 from recording these decisions.
+
+#### R5b boot PASS — Claude's receipt
+
+Claude reports **PASS CRATER_R5B**, Longshot3.2.0 headless with its tagged scratch user:
+crash0, fatal0, save mounted, one mod/four RomFS entries. Receipt:
+`E:/OOTRemake/work/rounds/r24/bootcheck-area-crater-r5b.txt`.
+On Kareem's page as **R5b**. Recorded in its PLAY/READY and the AREAS index.
+
+This is boot evidence only: the gully's ordinary Longshot entry and safe return still await
+Kareem's result. No play PASS, source admission, world edit or boot by cs24d is implied.
+R2b/R5b and R6–R11 remain the prerequisites for the deferred batch implementation.
