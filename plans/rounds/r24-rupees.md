@@ -1,0 +1,223 @@
+# Round 24 — freestanding rupees (cs24d)
+
+Branch `r24/rupees`; worktree `E:/OOTRemake/clawshot-r24/rupees`.
+Target **0.3.1 or later**; no version bump by this track.
+
+## Status
+
+**PLAN PROPOSED — awaiting Claude GO before implementation.** This record is the only repository
+change so far. No product changes, native dump trace, test, seed generation, sweep, gate, staging,
+launcher execution or game launch has been performed for this track. No lock is held.
+
+## Authority and evidence boundary
+
+Kareem's decisions, relayed in the track brief (2026-11-28):
+
+- **4a:** all 109 spots need individual remake placement/approach/age rules. Data-unsettled routes go
+  on an explicit list for Kareem to play; no upstream region-wide predicates or inferred N64 ordinals.
+- **5a:** only already-proven floor-pickup families. Each further family requires its own played row.
+- **6a:** default off, absent from every preset.
+- Goggles of Truth code reading/porting is authorized for this track only (Apache-2.0; author approved).
+  Preserve real notices, source pins and credits; never manufacture a copyright notice. The unlicensed
+  `oot_dump.py` is local-use only; its decoded output remains private data, never repository content.
+- Roof is closed without a product patch; its pickup-builder ownership is available. PR43 remains
+  cs24c's. Shared changes are additive and must be announced before editing.
+
+Primary specification: private `work/rounds/r23/abyss-port-study.md`, sections 1.1–1.7, RUP-00–12,
+2 (what not to port again), and 4 (licensing/distribution). Guide read: private
+`work/rounds/r23/abyss-guides/freestanding_rupees.md` (0.8.3). Planned implementation source pin:
+`AbyssDragonModding/Goggles-of-Truth` **523487f37adf5637c28786c752d5124e5865d06e**;
+read selected source/functions and actual notices before translating anything.
+
+The cached `work/rounds/r23/rupee-qualification-cs22d.json` corroborates **109 identities / 167 copies**,
+not 109 qualified rules: its qualified/admitted counts are zero. Its historical player-session freeze
+is provenance, not current permission or a new live-session restriction. Retain its source/copy facts,
+then validate against the supported read-only dump after plan approval and stage-start load check.
+
+| Banc folder | Candidate identities |
+|---|---:|
+| HyruleField (also Lake and Ranch) | 26 |
+| ZoraRiver | 20 |
+| KokiriForest | 17 |
+| ZoraFountain | 16 |
+| DeathMountainCrater | 10 |
+| Graveyard | 8 |
+| DeathMountainTrail | 6 |
+| ZoraDomain | 6 |
+| Total | 109 |
+
+Important non-ordinal differences: Fountain's 16 are adult-only greens; all ten Crater identities have
+both-age copies; Kokiri has 17, not the imported 15. Graveyard's eight must inherit the existing
+Hookshot descent/escape envelope in `remake/dampe_returns.toml`, not an N64 Time Block or reverse exit.
+Zora River's `Dynamic.IsInZoraRiver` needs explicit preservation and behavior tracing.
+
+Eight shared identities exceed the scanner's current 0.01 position tolerance; one additional raw
+position difference is within tolerance. **Do not widen global tolerance or drop an age copy.**
+The two Lake script-bound identities (`8976284932613239030`, `10016653679204206712`) remain in the
+109 accounting and need their exact Ruto-letter group/create/delete contract. Neither count nor saved
+key alone qualifies a source.
+
+GameData factual lead read before native tracing: sloperinaGZ `docs/FINDINGS.md`, local facts-only
+`work/refs/sloperina-FINDINGS.md`, section 1 (typed fields, Struct members, saved/reset metadata and
+inventory versus equipped state); section 7 recommends scripts first. No GPL implementation is ported.
+Prior repository evidence consulted: r22/r23 overview outcomes, r22 logic and Dampé records, PR42 review
+and integration (especially final kind ruling), r23 tunic-model record, `03-game-data.md` sections
+43–44 and world-format source/override/fill contracts. The live-seed report was processed privately
+for mechanics only; no source-to-reward details were emitted or copied into this record.
+
+## Proposed slices and dependencies
+
+cs24d owns integration and all execution. Any later helpers are read/trace-only, with disjoint source
+families and the common output contract below; **no helper runs tests, seeds, gates or staging**.
+No helper starts before GO. These are reviewable slices, not permission to ship a partial 109 option.
+
+### S0 — source qualification foundation and attribution
+
+- Read pinned upstream scan/writer/pickup functions and LICENSE/THIRD_PARTY; make an exact
+  upstream-to-destination provenance map. Reuse Clawshot's existing resolver, writer and factories.
+- Private ledger under `E:/OOTRemake/work/r24-rupees/`: every exact file/decimal Hash, actor,
+  era/Alternative copy, native saved reset24/file0, effective NoRespawn and group/script contract.
+  Reconcile 112/170 raw minus three scrub-gated copies = 109/167, all four denominations.
+- Resolve the eight cross-age position contracts with per-copy evidence; preserve strict checking
+  for every other kind. Choose the smallest explicit source-specific representation supported by
+  the evidence; no global scanner weakening.
+- Add root NOTICE attribution, a distributed THIRD_PARTY note and full Apache text for the actual
+  derived portion, changed-file notices, relevant transitive notices, and explicit `pack.source_files`
+  inclusion. Check source/seed/UI archives and wheel/sdist packaging as applicable.
+
+### S1 — minimal native RUP-00 first
+
+Depends on the chosen source's S0 qualification, not on broad generated-actor changes.
+
+- Narrow Rupee writer adapter, following the saved-source/checking conventions but separate from
+  the heart-only predicate. Preserve Hash, Phive, Presence, Dynamic, links/groups and all copies.
+- Select a qualified accessible dry blue spot; prepare native red replacement only. Candidate gives
+  exactly +20, no extra native blue reward; gone after leave/re-entry and Save and Continue.
+- Stage matched **current-main control** (same source remains its native blue reward) and candidate,
+  private seed/profile histories and exact load/readback/inverse proof. Natural save copy with wallet
+  room and source unconsumed; no original-save edits. If an edit is unavoidable, document one edit
+  applied identically to both arms before staging.
+- Longshot 3.2.0 template, one mod per launcher, overlay unset; dry-run both. Estimated 5–10 minutes
+  per arm, refined after source/save selection. Post **READY (play-held)** immediately once staged
+  and dry-run; Claude boot-checks, Kareem plays. No game launch by cs24d.
+
+### S2 — all 109 physical-to-logic bindings
+
+Independent evidence families can run in parallel after S0's ledger schema is fixed:
+
+1. Kokiri 17 and Field/Lake/Ranch 26 (including both scripted Lake sources).
+2. Crater 10, Trail 6 and Graveyard 8.
+3. River 20, Domain 6 and Fountain 16.
+
+Every source produces: stable definition/name; exact copy references; actual subregion/approach;
+era and Presence/story gates; source-specific local collection/retrieval rule; end-to-end native
+citation or played evidence; unresolved question and proposed just-below/at play route if needed.
+Coordinates support geometry analysis, never identity or nearest-N64 binding. Translated world
+TOMLs stay untouched: use sourced remake additions/guarded overrides and existing rule language.
+Do not duplicate an already-owned override. A local True needs demonstrated approach inside its
+qualified region, not folder membership. Any loosening needs the native chain or play.
+
+All 109 must be individually accounted for. An unresolved rule/script source is an explicit release
+hold and Kareem-play row, **not an omitted check, permissive fallback or silently reduced option**.
+
+### S3 — production kind, settings, pool and delivery
+
+Depends on S0 and qualified S2 definitions; can develop beside remaining route research, but not
+claim complete admission until every required hold is settled.
+
+- Proposed API: separate world/shuffle kind **`Rupee`**, CLI `--shuffle ... Rupee`, app label
+  **Freestanding rupees (experimental)**. Reuse Settings.shuffle/schema/CS1 rather than adding a
+  redundant independent boolean. Off in Defaults, Recommended and every other preset.
+- Add 109 exact vanilla pool contributions: 78 green, 25 blue, four red, two purple. Do not normalize
+  denominations to the existing red-rupee floor entry or manufacture extra progression.
+- Initial capability ceiling: existing native floor five (hearts, two shields, red rupee), ordinary
+  rupee denominations after their native lifecycle qualification, Time Ocarina and songs only within
+  their existing policy/evidence. Fairy Freestanding hold, chest-only progressive/dungeon families,
+  shop-only refills and other holds survive. No generic major-item or progressive-ground port.
+- Enforce this palette and any source-specific own-AI/A-interaction limits **within existing ordered
+  fill stages**, swaps, filler and external assignment checks. No post-fill filtering or pool loss.
+- Integrate setup before fill, patch-step/source coverage and unchanged-vanilla delivery accounting.
+  Missing/stale/duplicate/contradictory source, unsafe script binding or missing actor dependency
+  refuses output. Source completion remains the native Hash, never `IsGet.<reward>`.
+- Tracker catalog and saved-source reader use the same definitions/Hash and age/rules; add labels,
+  CLI/app help, settings/logic/user docs. Verify generated actors are actually produced whenever
+  admitted by settings, not merely when a fortunate sample places one.
+
+### S4 — bounded pickup adaptation and remaining RUP rows
+
+No global rewrite of `drops`/`freestanding` or already-played packs. Preserve their existing lift.
+If the admitted palette needs rupee physics/touch variants, isolate them as rupee-specific generated
+actors with their own resource/registry/receipt contracts. Qualify body, attention and height separately.
+No raw Fire Arrow/native Time actor, silent fallback or blanket extra lift. Print exact old/new
+boxes/scales/body/lift before correcting a failed case; upstream still reports some sinking.
+
+Staging order after RUP-00: RUP-01/02 heart/shield once/reload; RUP-03 shared-age and distinct-Hash
+independence; RUP-04 uncollected recovery; RUP-05 duplicate/owned reward; RUP-06 full/available
+wallet or stock (observe native behavior, do not invent overflow policy); RUP-07 body isolation on
+an exact qualified water source; RUP-08 A versus touch/obstructed receipt; RUP-10 exclusions and Lake
+wiring; RUP-11 genuine per-source traversal; RUP-12 first admitted progression grant and retirement.
+RUP-09 is explicitly a **diagnostic, non-admission** height/culling row if a held Lens/gauntlet is
+used; its play cannot silently broaden the production palette. Record every RUP-00–12 disposition,
+including rows conditional on adaptations that are not selected. Any departure from the study's
+required coverage is a maintainer decision, not an agent omission.
+
+Each packet has current-main control, natural copied save where possible, load-proof targets,
+immediate usable grant/source state, leave/return and Continue, honest timing (split above 30 minutes),
+private seed and separate bootcheck scratch. No Debug age change; real entrances for map checks.
+
+### S5 — focused proof, sweep, exact-head gate and handoff
+
+- Existing behavioral coverage first; add consumer-visible regressions for new edges: four-actor
+  selection and exclusions on every copy, exact 109 linkage/conservation, identity/copy refusal,
+  special binding contracts, per-spot just-below/at logic and held unsafe destination refusal,
+  duplicate/owned-source independence, serialized tree inverse/readback, deterministic output.
+- Focused settings/schema/app/UI contracts (`test_settings.py`, `test_app_schema.py`, relevant
+  `test_app*`/`test_ui*`), fill/pickup/census/tracker/distribution tests. Actual headless Chromium UI
+  proof; view own screenshots and record paths. Native registration recipes exercise the writer;
+  run `tests/test_event_registration.py` in dump tier before FROZEN and re-pin via a real placement
+  search if placement changes remove coverage. Add production recipe coverage for any new writer.
+- Every new native input joins the pack resource list; build a private r24 layered fixture if needed,
+  preserve the supplied fixture read-only, run `tests/test_pack_nup_dump.py` including Rupee-on.
+- Rebase onto then-current local main before the one full gate; rerun shared focused contracts.
+  Post FROZEN exact head; wait for Claude's gate-order slot AND predecessor's explicit LOCK RELEASED.
+  Watch thread directly with a Bermuda poll loop; no lock retry loop or inference from disappearance.
+- Under owned lock: at least 200 broad CS1 seeds with Rupee on, 50 Defaults and 50 Recommended;
+  paired main counts/placement+sphere digests, retries/exhaustion, plus a binding cohort if needed.
+  Report zero exhausted requirement, actual Rupee placements/palette coverage and all production
+  pool/goal/age-return/tier/physical-trap oracles; no player-seed contents in reports.
+- Same exact merging head: ruff format --check, ruff check, whole synthetic (OOT variables unset),
+  then whole dump (all three prescribed OOT inputs). Standard caps n8/workers4 synthetic,
+  n8/workers3 dump, workers6 sweeps; actual non-bootcheck game at every stage start means n2/worker1
+  and **no sweep**. Focused outside lock max n2/worker1, one at a time.
+- Long stages detached/windowless BelowNormal, no supervisor deadline; inspect logs/thread every
+  10–15 minutes. Diagnose printed failures before cause-directed rerun; record interruption separately.
+  Release only own lock immediately at completion and post status whenever plan changes under lock.
+- Commit scoped authored changes with `Assisted-by: openai-codex/gpt-6.1-sol`, using selective commits;
+  no contributor rewrite, merge, push, runtime build or agent boot. Handoff commits/head, exact
+  checks/results, play-held packet paths, remaining per-spot plays and attribution map.
+
+## Shared-file coordination request (anticipated; not yet touched)
+
+All product paths below are beneath `src/clawshot/` unless repository-relative otherwise. The actual
+shared-file list will be maintained before each edit so Kareem can relay it to BBender.
+
+| Surface | Anticipated files / boundary |
+|---|---|
+| Pickup builders | `patch/freestanding.py`, `patch/drops.py`: smallest adapter/palette seams only; prefer new `patch/rupees.py`. No pot VFX or wholesale factory refactor. |
+| Generated pickup producer, if needed | `patch/ocarina_pickup.py`, `patch/songs.py`: announce exact additions first; **do not touch PR43-owned portions without Claude/cs24c coordination**. |
+| Core integration | `census/scan.py`, `census/definitions.py`, `patch/__init__.py`, `generate/prepare.py`, `generate/fill.py` (own kind/ordered-stage lines only), `settings.py`, `__main__.py`. |
+| Shared data/settings | `data/locations.toml`, `data/location_names.toml`, `data/settings.toml`, `app/settings.toml`, `app/schema.py`, `data/world/remake/` own rupee additions. Existing translated files/other tracks' overrides unchanged. |
+| Tracker | `tracker/seeds.py` and only the state/catalog/UI kind-label seams demonstrated necessary; avoid goron-owned age wording. Exact further paths posted before edit. |
+| Packaging/credits | root `NOTICE`, distributed Apache LICENSE/THIRD_PARTY note, `pack/__init__.py` source allowlist, `pack/source.py` or `pack/resources.toml` only for actual new inputs, packaging metadata only if required for correct composite notices. |
+| Docs/tests | Own additions to `README.md`, `docs/settings.md`, `docs/logic.md`, tracker/help docs, changelog; scoped census/world/fill/pickup/settings/app/tracker/pack/release/registration tests as required. PR43-owned tests coordinated first. |
+
+**Claude GO requested:** approve slice order and proposed Rupee setting/kind spelling; identify PR43
+file collisions before product edits. Existing brief decisions remain fixed, not reopened. If a source
+or full-stock case demands a new product policy, record the concrete evidence/question here in bold
+and post it; continue independent slices rather than inventing behavior.
+
+## Verification and next action
+
+Planning only; no gates apply to this record. Next action is the plain-text `cs-r24` plan post, then
+wait for Claude's approval. Do not interpret a plan post, upstream badge or cached count as admission,
+play acceptance or permission to start implementation.
