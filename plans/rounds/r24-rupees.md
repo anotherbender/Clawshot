@@ -8,8 +8,8 @@ Target **0.3.1 or later**; no version bump by this track.
 **GO received from Claude.** Approved order S0–S5, with RUP-00 first; kind `Rupee`, CLI
 `--shuffle ... Rupee`, label **Freestanding rupees (experimental)**, off in every preset
 (Claude's call; Kareem may rename). S0 audit/provenance complete; S1 native adapter passes 56
-focused tests. **RUP-00 READY (play-held)**: Claude boot-check PASS both arms, not played;
-candidate-only human checklist, control optional if the candidate looks wrong. S2 accounts for all
+focused tests. **RUP-00/01/02 candidate PASS**, played by Kareem on Longshot 3.2.0;
+RUP-05 owned-shield presentation/grant observations recorded below, without an unreported persistence claim. S2 accounts for all
 109/167: 40 data-backed local routes, 69 play holds, plus six Domain entrance holds within the 40.
 Thus **34 route-eligible / 75 held**, not delivery admission. Claude requests both admission designs
 below for Kareem's choice; shared S3 contracts are built and focused-verified, without selecting
@@ -659,3 +659,60 @@ a maintainer ruling, not a new remake play result. Revisit only if a **non-rupee
 depends on wallet space**. Work-folder PLAY/READY status now reflects parking; fixture/mod files are
 retained. Admission and Domain-cover answers remain pending with Kareem; no repeated decision request,
 extra coverage-only play packet, FROZEN or gate follows from this ruling.
+
+### Kareem's played candidates and missing-neighbour investigation — 2026-11-29
+
+Reported by Claude from Kareem's play, **Longshot 3.2.0**, candidate packets:
+
+| Row | Result | Observed |
+|---|---|---|
+| RUP-00 | **PASS** | Southwest enclosure source was red and spinning; correct text, +20 and full item get. Did not return after revisit or reload. |
+| RUP-01 | **PASS** | Piece of Heart at the same southwest source; correct model, text and item get; pickup persists, no rupees. |
+| RUP-02 | **PASS** | Hylian Shield spinning under the small waterfall; item get, equippable, stays gone. |
+| RUP-05 | **Played observations; no grant issue reported** | Second/already-owned shield gave a small Hylian Shield popup instead of the full item get; shield remained equipped, no other issue reported. Neither shield spot added rupees. Nearby money at the first shield was from unchanged native rupees, not a stacked source reward. |
+
+Do not invent RUP-05 revisit/Continue results or promote these bounded source/reward cases to full
+palette, route or 109-source acceptance. Source bindings/admission and Domain-cover decisions remain
+pending. RUP-06 remains parked; these reports trigger no patch, new play row or body/attention change.
+
+The own-profile human logs contain the required `mods: <file> <- <own candidate mod path>` proof:
+RUP-00 line **3006** and RUP-01 line **2307** load
+`Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs`; RUP-02 line **2749** and
+RUP-05 line **2170** load `Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs`.
+Full paths and exact lines are retained privately in `work/r24-rupees/rup00-ne-blue-audit.json`;
+each log is the human user's `longshot_log.txt`, not a bootcheck log.
+
+**RUP-00 missing northeast blue: pre-existing saved collection state, not a candidate Banc deletion.**
+Read-only inspection of Hash **6618764049130440222** (NE/shared-age), compared with target
+**16647730239269178270** (SW/child-only):
+
+| Inspected save | NE Hash set | SW Hash set | Rupees |
+|---|---|---|---|
+| Original natural history, `2026-11-07_llr-tower-before-pickup/slot_01/progress.sav` | yes | no | 68 |
+| RUP-00 candidate baseline, `slot_01/progress.sav` | yes | no | 68 |
+| RUP-00 control baseline, `slot_01/progress.sav` | yes | no | 68 |
+| Played candidate `save/…/slot_00` and `slot_01`, plus both `save-work` copies | yes in all four | yes in all four | 88 in all four |
+
+- The original and both baselines remain byte-identical to the staged manual save:
+  SHA256 `450eaf011b5654ce5f6e4a2bf7dc1d79feb68efaae5153203fb0339e11e4b8b7`.
+  NE is present in the actual `Bool64bitKey` u64 list at byte offset **123764**, before any candidate
+  play; SW is absent there. The pre-play `RUP00/PLAY.md` already noted that NE was collected.
+- In the played candidate's two `save` and two `save-work` progress files, NE remains set;
+  SW is now set, consistent with the reported +20/persistence. These are not reward-ownership flags.
+- NE still exists exactly once as `Obj_Rupee_Blue` in the native, staged control and played
+  candidate child Banc. Its entire canonical actor encoding is identical across all three:
+  SHA256 `7d291b2d871ff296f577d976f6eaf6f130c37429681e282d9fb9be8b6489c4f5`.
+- Complete typed-tree comparison, including float-bit checks, finds **one** candidate/native
+  difference: SW Hash `16647730239269178270`, Gyaml `Obj_Rupee_Blue` → `Obj_Rupee_Red`.
+  No NE field, other actor or group differs. Control/native tree differences: **zero**.
+  The candidate mod contains only the child Banc, no adult override.
+- Candidate compressed Banc SHA256
+  `6554c401cc529cff91d5fb625a32a05e20814d5eb74699329ef22ce2f5247b8f`
+  still matches its staging manifest. Human log line3006 proves this packet's resource loaded.
+
+[INFERENCE] The evidence supports prior vanilla one-time collection as the reason for NE's absence, rather than
+an unintended change to the neighbour. No flag was cleared to manufacture a visible second rupee.
+Inspection command: `uv run --frozen python E:/OOTRemake/work/r24-rupees/rup00_ne_blue_audit.py`.
+Every read save, Banc, dictionary pack and log retained its SHA256, size and mtime during inspection;
+only the private evidence JSON was written. No source/profile/mod/dump edit, game launch, test rerun,
+production patch or additional play request. The decoded material stays outside the repository.
