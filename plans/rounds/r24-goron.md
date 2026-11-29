@@ -145,9 +145,10 @@ These diagnose existing alternatives, not a gameplay patch: candidate/control ar
 show the same native reaction, not an artificial fixed/control contrast. A failing alternative
 will be removed later in its own tightening commit; no such future outcome is assumed here.
 
-### RG-C — Bombchus (private seed 24010071; estimated 6–8 minutes per arm)
+### RG-C — Bombchus (private seed 24010071; estimated 6–8 minutes, candidate arm only)
 
-1. After Claude's boot check, use `work/r24-goron/RG-C-control.bat --live`, then candidate separately.
+1. After Claude's boot check, use `work/r24-goron/RG-C-candidate.bat --live`.
+   Control is **OPTIONAL**, only if the candidate looks wrong.
    Both are **Longshot 3.2.0**. Default double-click stays dry; `--live --dry-run` also stays dry.
    Never run both arms together. Load the sole natural adult Death Mountain Trail save:
    28 November2026,17:48; thumbnail described above. Do not load another seed.
@@ -161,9 +162,10 @@ will be removed later in its own tightening commit; no such future outcome is as
    **Fail:** clear contacting Bombchu explosions never stop him and that talk cannot start.
    A brief flinch without stopping/talk is not pass. Note contact count and remaining ammo; save the log.
 
-### RG-D — Din's Fire (private seed 24010072; estimated 6–8 minutes per arm)
+### RG-D — Din's Fire (private seed 24010072; estimated 6–8 minutes, candidate arm only)
 
-1. Independently use `RG-D-control.bat --live`, then candidate, same **Longshot 3.2.0** and natural
+1. Independently use `RG-D-candidate.bat --live`, same **Longshot 3.2.0** and natural
+   profile; control is **OPTIONAL**, only if the candidate looks wrong. Load the
    DMT thumbnail. Verify no strength, Bomb Bag/Bow present, Din's Fire owned, full magic; no Bombchus.
 2. Follow RG-C's approach. Stand on the rolling route and cast Din's Fire as he passes through the
    expanding fire. No other stopping method, item grant or age change.
@@ -173,10 +175,12 @@ will be removed later in its own tightening commit; no such future outcome is as
 
 For both rows, retain the arm's `longshot_log.txt` and its own
 `mods: Banc/GoronCity/GoronCity_Adult_Dynamic.bcett.byml.zs <- <arm mod path>` proof.
-No new modified native stop flow is claimed: this Banc is an unchanged diagnostic copy in both arms.
+No stopping/rock-damage mechanism is patched. Each Banc has ordinary shuffled chest reward fields;
+all other actors match the dump, and candidate/control Banc hashes match within each row.
 No need to collect the tunic or disclose unrelated rewards; the native conversation beginning decides
 the stop alternative. Exit Longshot before changing arms. Save/Continue is not needed to establish a
-one-hit stopping mechanism. These rows are **staging instructions, not READY until dry-run receipts**.
+one-hit stopping mechanism. These rows are **READY (play-held)** after20 successful dry-runs;
+Claude is separately boot-checking the five candidate mods. No native reaction is certified by that.
 
 ## 3. Shortcut and 5. Sweep/gates
 
@@ -206,7 +210,12 @@ plant/fruit/rock/Din inventory packs from the read-only dump; detailed research 
 
 The Nov28 rolling fixture has `GoronCity_LostWood_WallCrack_Broke=true`; it is **not** suitable for
 shortcut rows. No flag reset is hidden in the one-item allowance. A separate natural closed-wall
-fixture is being qualified before RG-WB/RG-WD staging. Sweeps/full gates not yet run.
+fixture is now qualified: the native-aged r16 Temple first-pull adult copy cited in
+`r18-equipment.md:79`, SHA256 `adaaaa8a87c43514740565e6d09999aff7ca73efa0d8007ae346e8b02068afae`.
+Wall remains false; no strength/Bag/Hammer/Bombchus/Bow/Din, magic0, Mido chests unspent.
+No shortcut save edit: the private seed supplies the tested item naturally at Mido's near-left
+chest. The pool-preserving swap passes the beatability oracle in each arm. Paired sweeps are
+complete below; the exact-head full gate follows the receipt-only commit.
 
 Age-class focused proof before final rebase, all OOT variables unset, one worker:
 `uv run --with pytest-xdist pytest -n2 -q tests/test_native_gift_ages.py
@@ -225,3 +234,59 @@ reject adult mask access after a persistent unlock, and reject a child with a ju
 at the carpet merchant. Existing song tests already exercise child/adult Colossus with each Ocarina.
 An initial shell-quoted CIM query was invalid; the corrected query printed zero player processes.
 The focused run used the safe n2/one-worker cap regardless.
+
+### Paired release-candidate sweep
+
+Completed baseline `7ad5444b` versus candidate `f3b9dcf56f`, identical recipe strings and private
+seed ranges, six workers. The baseline is the original successful350; the cancelled150-row
+old candidate is excluded. Counts/digests only: `work/r24-goron/paired-sweep-counts.json`.
+
+| Cohort | Seeds per arm | Main exhausted | Candidate exhausted | Retried, each arm | Changed placements | Changed spheres |
+|---|---:|---:|---:|---:|---:|---:|
+| Broad | 200 | 0 | 0 | 0 | 11 | 75 |
+| Defaults | 50 | 0 | 0 | 0 | 0 | 0 |
+| Recommended | 50 | 0 | 0 | 0 | 0 | 0 |
+| BowEarly | 50 | 0 | 0 | 0 | 5 | 45 |
+
+Broad explicitly has **Gift shuffle on**, including round23's merchant sales, and
+**songs anywhere**. Production admission proof `broad-admission-proof.json` confirms songs and
+ocarinas remain eligible for PR42's new source families: BossHeart, Cutscene, NPC, Scrub, Token
+and KeyPickup; Ocarina of Time/songs also allow Freestanding. Fairy Ocarina's Freestanding hold
+remains respected. These are eligibility facts, not a claim that every sampled item used each type.
+The effective expanded shuffle kinds and identical per-arm recipe strings are retained in receipts.
+No settings changed from0.2.9.
+
+BowEarly is Broad plus starting Ocarina of Time/Bow, open Forest/door, free time travel and shuffled
+Master Sword. It binds the change:5 placement/45 sphere deltas, and all50 lose the old Bow-only
+adult gift credit. The same independent source probe loses that credit in all350 candidates.
+All350 seeds per arm finished without exhausted or retried fills.
+
+### Private packet dry-run receipt
+
+**READY (play-held), built not played:** RG-C, RG-D, RG-WB, RG-WD, RG-WD-LW in that human order.
+Kareem plays each **candidate only**; every control is **OPTIONAL**, only if its candidate looks
+wrong (Claude's review, 2026-11-28). `work/r24-goron/PLAY.md` is the standalone checklist:
+candidate launchers, correct thumbnail, inventory qualification, steps, pass/fail/inconclusive
+criteria and one-arm estimates (C/D6–8 minutes; each shortcut12–15 minutes).
+
+Eight independent native mod builds (candidate `f3b9dcf56f`, control `7ad5444b`) plus separate
+Lost Woods approach copies yield ten user/mod pairs. All20 dry-runs passed: default launch
+and `--live --dry-run`, even with parent `CLAWSHOT_DRY_RUN=0`. Each enables exactly one own mod,
+loads only its own slot00, uses Longshot3.2.0 and clears HOS_FS_OVERLAY.
+`packets-dry-run.json` and per-arm build/save receipts retain arguments, hashes and paths.
+C/D private copies change exactly the tested item's IsGet/stock words; W copies are byte-identical
+to their closed-wall base. Source save hashes remain unchanged.
+
+A diagnostic whole-file-equality assertion failed: the generator legitimately patched four City
+chests. Printed every arm/dump hash, then compared actors by Hash: only Obj_TBox_A_01
+Drop__DropActor/GetEventName fields differ; stop/flower/rock actors are unchanged.
+All four candidate/control Banc pairs have equal hashes; `native-diagnostic-diff.json` records
+the cause. Corrected earlier "unchanged diagnostic copy" wording; no mod rebuild is needed.
+cs24a did not launch Longshot. Claude is boot-checking five candidate mods in separate
+bootcheck-tagged profiles; native reactions still require Kareem's play.
+
+This receipt-only round-file commit is the final source head for one full format/lint,
+synthetic and dump gate. The owned lock remains held; the detached below-normal runner checks
+player CIM before each test tier and uses the requested n8/4 and n8/3 caps only with no player
+game (otherwise n2/one worker). Gate results and final SHA will be posted to `cs-r24` without
+another code/receipt commit, preserving the exact tested merge head.
