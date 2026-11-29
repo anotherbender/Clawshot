@@ -41,7 +41,46 @@ adult NPC's gift. No search-engine or tracker-specific exception was added.
 The regression feeds actual corrected world reachability through `_flag_open` and the shipped JS:
 `child=false, adult=true, either=true`; details say **In logic as adult**, not both ages.
 
-Comparable-event/native-one-age audit is in progress; findings will be recorded before freeze.
+### Comparable-check audit and fixes
+
+Proposed by cs24a from the existing native census/flow evidence. These are tightenings, not new
+shuffle admissions; existing `keep_vanilla` and `more` holds remain. All use explicit age at the
+location, never an age tag on a persistent event. New overrides retain the translated `was`.
+
+| Location | Persistent requirement retained | Native one-age evidence |
+|---|---|---|
+| ZD King Zora Thawed | King Zora Thawed | adult red-ice EventRequest11896564388441894476 -> SageOfWater Event242; r22-shops |
+| Kak Anju Trade Pocket Cucco | Cojiro Access | Npc_Hylia_049_Adult ShowPocketCucco/Event234; gifts.toml |
+| Kak Granny Trade Odd Mushroom | Odd Potion Access | SubEvent_GetSwordBigGoron Step04, Npc_Hylia_053_Adult/Event167 |
+| LW Trade Cojiro | Odd Mushroom Access | Npc_Hylia_017_Adult/Event100/116; 03-game-data section19 |
+| LW Trade Odd Potion | Poachers Saw Access | Step05, Npc_Kokiri_Fado_Adult/Event123 |
+| GV Trade Poachers Saw | Broken Sword Access | Step06, Npc_Hylia_012_Adult/Event58 |
+| DMT Trade Broken Sword | Prescription Access | Step07, Npc_Goron_Biggoron_Adult/Event232 |
+| ZD Trade Prescription | Eyeball Frog Access | Npc_Zora_KingZora_adult/Event87/131; 03-game-data section19 |
+| LH Trade Eyeball Frog | Eyedrops Access | Npc_Hylia_045_Adult/Event26/27/45; 03-game-data section19 |
+| Kak Granny Buy Blue Potion | bottle and existing trade-unlock alternatives | Npc_Hylia_053_Adult/Event12; r22-merchants |
+| LW Gift from Saria | previously True; now child-only | child-level contact group -> arrival ->0155/Event68, r14-steps72-76; child participant r21-pr40:309-319 |
+
+The eight hand-ins additionally require native adult-usable shown trade variants:
+`work/r13-item-grants/trade/REPORT.md` sections3-4, PouchTable Pa_ItemIcon_23 and native
+ShowItemReplaceEvents. This is more than an actor-name suffix assumption.
+The Saria guard is added to its existing `remake.toml` entry, not a duplicate override.
+
+Literal world sweep for events named `as Adult`/`as Child` finds the adult Goron stop event;
+the similarly named child Goron and Anju locations already have age guards. Event-only location
+audit also reviewed trade Access, mask access, boss/door/world-state and song-source rules.
+Physical-state events remain shared: well drain, gates, King Zora's moved position, Fire Temple
+pillar, planted beans, and this shortcut must not be relocked merely because age changed.
+DMT Eyedrops/Biggoron already require adult, and Song from Windmill already has its adult guard
+(native Npc_Hylia_009_Adult lesson reader, 03-game-data section19). Child Castle/gallery/frog/song
+checks are age- or region-guarded. Ice Cavern's lesson deliberately permits either age.
+
+**Unresolved native ages, unchanged:** Market Mask Shop Items1–8 (child-created access events;
+adult-era shop presence untraced); Wasteland Bombchu Salesman (child Colossus/Requiem approach and
+merchant presence untraced); Sheik at Colossus (same child approach, lesson dispatch untraced);
+LH Lab Dive (grant is in Npc_Hylia_045_Child/Event113, but an adult actor calling the shared child
+flow is not ruled out by that filename). Other Sheik lessons retain existing adult guards; their
+native child dispatch is not newly certified. No age change is inferred from the flow suffix alone.
 
 ## Focused proof so far
 
@@ -65,6 +104,13 @@ to the native Gift kind before the recorded captures. Throwaway browser runner d
 Scoped Ruff format/check: two files formatted, all checks passed.
 Covers Bow alone, Bow+Bag, Bow+Bag+Hammer without strength; the stop event, both adult doors,
 and the adult gift after a real flower-capable stop with both ages reachable.
+
+After the core commit `523fbbbee2`, `git rebase main` reported already up to date.
+The Bow regression now uses production progressive-copy counters, matching the reported Quiver:
+the focused command also includes `tests/test_r22_goron_flowers.py`; **92 passed in35.29s**.
+Native focused proof, OOT_ROMFS/NUP/DUMP set to the round24 paths and one worker:
+`uv run --with pytest-xdist pytest -n2 -q tests/test_event_registration.py tests/test_tunic_gifts.py`:
+**19 passed in294.55s**. Existing production coverage pins still bind; no re-pin.
 
 ## 2. Private rolling checks: preparation
 
@@ -123,5 +169,38 @@ one-hit stopping mechanism. These rows are **staging instructions, not READY unt
 
 ## 3. Shortcut and 5. Sweep/gates
 
-Native flower reaction/placement trace and Lost Woods-side audit in progress. No shortcut alternative
-has changed yet. Sweeps/full gates not yet run; no READY or gameplay certification claimed.
+Native data audit is complete; no shortcut rule changes are justified. Parent freshly read the
+plant/fruit/rock/Din inventory packs from the read-only dump; detailed research is
+`work/r24-goron/{gc-woods-warp-trace.md,native-reaction-packs.json,native-din-runtime.json}`.
+
+- `Obj_BombFlower_A_03` holder component creates `_A_01` fruit. Fruit
+  `Life/DamageParameters/BombFlower_Fruit`: Arrow1499870550 and Fire1305706849 rates1, life1.
+  Fruit-root nodes42/44/43 ->51 request death; native BombFruit attack is Bomb3237216321, power2,
+  with `Chemical/ElementParam/BombFruit_ExplodeBlast` Size4.3.
+- Wall `Obj_Goron_BrokenRock_A_01` inherits WallCrack; CrackStoneObject rates Arrow/Fire0,
+  Bomb/Hammer100, life6. Logic `Gimmick_GoronCity_BrokenRock_4403` death node7 ->6 ->4 sets
+  `GoronCity_LostWood_WallCrack_Broke`, identifying the actual tunnel blocker.
+- Adult rock8668774813841012997 has nearby adult flowers5910886142396158289/3696732274688834923
+  (1.71/2.75m), plus the earlier cited pair9706505068154001370/7238665186396676143 (3.00/3.35m).
+  Thus Bow has a real candidate fruit mechanism, not direct rock damage. Din has a Fire-sensitive
+  fruit but its actual cast registration/contact path is not established by its inventory pack.
+- **Unresolved:** Size's effective damage radius/shape, receiver/LOS and in-place blast reach.
+  Fruit chemistry also overrides IsBurn=false, so a generic Fire rate alone is not proof of a
+  Din ignition. Retain both inherited alternatives; stage RG-WB/RG-WD, not a speculative removal.
+- Lost Woods side: `lost_woods.toml:43` freely reaches `GC Woods Warp`; `goron_city.toml:58`
+  sets the same event from blast/smash or Din, `:61` gates City, `:62` returns Woods.
+  No flower is placed in LostWood and no second rock exists there. Direct fire damage is0,
+  but reaching a City-side fruit through/behind the blocker remains a geometry/contact question.
+  That side has no Bow alternative to remove; retain its Din until the separate approach check.
+
+The Nov28 rolling fixture has `GoronCity_LostWood_WallCrack_Broke=true`; it is **not** suitable for
+shortcut rows. No flag reset is hidden in the one-item allowance. A separate natural closed-wall
+fixture is being qualified before RG-WB/RG-WD staging. Sweeps/full gates not yet run.
+
+Age-class focused proof before final rebase, all OOT variables unset, one worker:
+`uv run --with pytest-xdist pytest -n2 -q tests/test_native_gift_ages.py
+tests/test_world_remake_adult_goron_city.py tests/test_r22_goron_flowers.py
+tests/test_tracker_logic_ui.py tests/test_gifts.py`: **160 passed in20.65s**.
+The ten extra adult checks are tested both without and with their persistent event, with both
+ages able to reach the source region; Saria is tested at the bridge for both ages.
+Scoped Ruff format/check: three files formatted; all checks passed.

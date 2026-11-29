@@ -18,6 +18,8 @@ was = "'Stop GC Rolling Goron as Adult'"
 source = "cs22c, native build e0f3ccfa, plans/rounds/r22-shops.md: adult GoronCity Prefab118a NPC/quest dispatch -> SageOfFire StopDaruniaJr/TalkDaruniaJr participant schedules in Pack/AIScheduleParam -> Step02_Npc_Goron_DaruniaJr_Adult_Talk -> Event320 first-talk/choice chain -> Event38 hand-over fork -> Event18 GetInEvent_NotTurn(Obj_Armor_Goron). Post-grant local DoorOpen/AfterTalk calls reach Event13 MoveStatue. FirstTalked is not completion; tunic ownership is only a Navi heat hint. Existing Stop GC Rolling Goron as Adult rule retained; its stopping methods remain separately sourced."
 
 [locations."ZD King Zora Thawed"]
+rule = "is_adult and 'King Zora Thawed'"
+was = "'King Zora Thawed'"
 source = "cs22c, native build e0f3ccfa, plans/rounds/r22-shops.md: adult ZoraDomain Static EventRequestActor Hash11896564388441894476; Common1b33 nodes0/7/8/9 require red ice isHitBlueFire and not HavePlayedEvent.SageOfWater_KingZora_IsMelted_Ice -> SageOfWater_KingZora_IsMelted_Ice EventSetting -> KingZora_IsMelted_Ice -> Event156 hand-over fork -> Event242 GetInEvent_NotTurn_PosCamera(Obj_Armor_Zora) -> Event69 saved completion. Tunic ownership changes hints/BGM and separate trade dialogue, not this grant. Existing is_adult and Blue_Fire thaw rule retained."
 
 # R13 (proposed by cs13b from native data, kept vanilla at the user's request, 2026-11-12): every adult trade
@@ -32,6 +34,8 @@ keep_vanilla = "R13: the Pocket Egg starts the native adult trade chain the logi
 source = "cs13b, build e0f3ccfa: Npc_Hylia_049_Adult/Event264 grants Item_PocketEgg; Access events need adult_trade_shuffle = false; Pa_ItemIcon_23 variant choice native 0xa6ef20 (E:/OOTRemake/work/r13-item-grants/trade/REPORT.md)"
 
 [locations."Kak Anju Trade Pocket Cucco"]
+rule = "is_adult and 'Cojiro Access'"
+was = "'Cojiro Access'"
 keep_vanilla = "R13: shown Item_PocketCucco must give the native Cojiro the next shown hand-in needs"
 source = "cs13b, build e0f3ccfa: ShowItemReplaceEvent Npc_Hylia_049_Adult_ShowPocketCucco, Event234 grants Item_CojiroCucco; LW Trade Cojiro (SubEvent_GetSwordBigGoron_Step03) needs Cojiro shown"
 
@@ -44,24 +48,48 @@ was = "is_adult and at_day and 'Wake Up Adult Talon'"
 source = "Kareem, in game on 0.2.5, 2026-11-22 (E:/OOTRemake/work/rounds/r21/tracker-ui-notes.md): woken adult Talon complains about Ingo and stays; Anju by day says Link woke him but still has to help him, so Cojiro also needs Epona freed from Ingo (event Epona, child_lon_lon_ranch.toml). Tightening"
 
 [locations."Kak Granny Trade Odd Mushroom"]
+rule = "is_adult and 'Odd Potion Access'"
+was = "'Odd Potion Access'"
 keep_vanilla = "R13: shown Item_OddMushroom must give the native Odd Potion the next shown hand-in needs"
 source = "cs13b, build e0f3ccfa: SubEvent_GetSwordBigGoron_Step04 shows OddMushroom to Npc_Hylia_053_Adult, Event167 grants Item_OddPowder; Fado's Step05 shows OddPowder"
 
 [locations."LW Trade Odd Potion"]
+rule = "is_adult and 'Poachers Saw Access'"
+was = "'Poachers Saw Access'"
 keep_vanilla = "R13: shown Item_OddPowder must give the native Poacher's Saw the next shown hand-in needs"
 source = "cs13b, build e0f3ccfa: SubEvent_GetSwordBigGoron_Step05 shows OddPowder to Npc_Kokiri_Fado_Adult, Event123 grants Item_PoacherSaw; carpenter's Step06 shows PoacherSaw"
 
 [locations."GV Trade Poachers Saw"]
+rule = "is_adult and 'Broken Sword Access'"
+was = "'Broken Sword Access'"
 keep_vanilla = "R13: a shuffled Broken Goron Sword in a child gift hid the Cucco needed to wake Talon"
 source = "cs13b, build e0f3ccfa: SubEvent_GetSwordBigGoron_Step06 shows PoacherSaw to Npc_Hylia_012_Adult, Event58 grants Item_BrokenSword; Biggoron's Step07 shows BrokenSword. Player report C, 2026-11-12"
 
 [locations."DMT Trade Broken Sword"]
+rule = "is_adult and 'Prescription Access'"
+was = "'Prescription Access'"
 keep_vanilla = "R13: shown Item_BrokenSword must give the native Prescription the next shown hand-in needs"
 source = "cs13b, build e0f3ccfa: SubEvent_GetSwordBigGoron_Step07 shows BrokenSword to Npc_Goron_Biggoron_Adult, Event232 grants Item_Prescription; King Zora's Step08 shows Prescription"
 
 [locations."DMT Trade Eyedrops"]
 keep_vanilla = "R13: shown Item_EyeDrop must give the native Claim Check that DMT Biggoron needs"
 source = "cs13b, build e0f3ccfa: SubEvent_GetSwordBigGoron_Step10 shows EyeDrop to Npc_Goron_Biggoron_Adult, Dm_DeathMtTrail_0050/Event21 grants Item_ClaimCheck; DMT Biggoron (Step11) shows ClaimCheck and stays shuffled"
+
+# R24: persistent adult trade Access events do not make their native hand-ins child checks.
+[locations."LW Trade Cojiro"]
+rule = "is_adult and 'Odd Mushroom Access'"
+was = "'Odd Mushroom Access'"
+source = "Native build e0f3ccfa, plans/03-game-data.md section 19: Npc_Hylia_017_Adult/Event100 and Event116 give Odd Mushroom after showing Cojiro; r13-item-grants/trade/REPORT.md sections 3-4 establish the adult-only usable trade variants and native hand-ins. Preserve the existing more-class hold; only tighten the giver age. plans/rounds/r24-goron.md."
+
+[locations."ZD Trade Prescription"]
+rule = "is_adult and 'Eyeball Frog Access'"
+was = "'Eyeball Frog Access'"
+source = "Native build e0f3ccfa, plans/03-game-data.md section 19: Npc_Zora_KingZora_adult/Event87 and Event131 give Eyeball Frog after showing Prescription; r13-item-grants/trade/REPORT.md sections 3-4 establish the adult-only usable trade variants and native Step08 hand-in. Preserve the existing more-class hold; only tighten the giver age. plans/rounds/r24-goron.md."
+
+[locations."LH Trade Eyeball Frog"]
+rule = "is_adult and 'Eyedrops Access'"
+was = "'Eyedrops Access'"
+source = "Native build e0f3ccfa, plans/03-game-data.md section 19: Npc_Hylia_045_Adult/Event26, Event27 and Event45 give Eyedrops after showing Eyeball Frog; r13-item-grants/trade/REPORT.md sections 3-4 establish the adult-only usable trade variants and native Step09 hand-in. Preserve the existing more-class hold; only tighten the giver age. plans/rounds/r24-goron.md."
 
 [locations."Kak 40 Gold Skulltula Reward"]
 vanilla = "Bombchus (20)"
@@ -110,7 +138,7 @@ was = "Progressive_Wallet and can_jumpslash and (shuffle_expensive_merchants or 
 source = "cs8d supported dump: Npc_Hylia_044_Adult/Event3 price90 fits native default200 wallet; native choice, funds and capacity remain. Approach/jumpslash remains OoTR Overworld.json:1113; saved success Bool is normalized for identity assignments too. cs22d active play candidate, release held."
 
 [locations."Kak Granny Buy Blue Potion"]
-rule = "has_bottle and ('Odd Potion Access' or ((selected_adult_trade_item == 'Odd Potion' or selected_adult_trade_item == 'Poachers Saw' or selected_adult_trade_item == 'Broken Sword' or selected_adult_trade_item == 'Prescription' or selected_adult_trade_item == 'Eyeball Frog' or selected_adult_trade_item == 'Eyedrops' or selected_adult_trade_item == 'Claim Check') and not adult_trade_shuffle))"
+rule = "is_adult and has_bottle and ('Odd Potion Access' or ((selected_adult_trade_item == 'Odd Potion' or selected_adult_trade_item == 'Poachers Saw' or selected_adult_trade_item == 'Broken Sword' or selected_adult_trade_item == 'Prescription' or selected_adult_trade_item == 'Eyeball Frog' or selected_adult_trade_item == 'Eyedrops' or selected_adult_trade_item == 'Claim Check') and not adult_trade_shuffle))"
 was = "Progressive_Wallet and ('Odd Potion Access' or ((selected_adult_trade_item == 'Odd Potion' or selected_adult_trade_item == 'Poachers Saw' or selected_adult_trade_item == 'Broken Sword' or selected_adult_trade_item == 'Prescription' or selected_adult_trade_item == 'Eyeball Frog' or selected_adult_trade_item == 'Eyedrops' or selected_adult_trade_item == 'Claim Check') and not adult_trade_shuffle))"
 source = "cs22d active play candidate: native100 price fits default200 wallet; default-wallet Blue Potion grant must pass before release. cs8d Npc_Hylia_053_Adult/Event12 retains native unlock, empty-bottle check and Odd Mushroom trade. Saved success-only purchase also applies to identity assignments."
 
