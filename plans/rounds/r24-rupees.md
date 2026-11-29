@@ -8,8 +8,9 @@ Target **0.3.1 or later**; no version bump by this track.
 **GO received from Claude.** Approved order S0–S5, with RUP-00 first; kind `Rupee`, CLI
 `--shuffle ... Rupee`, label **Freestanding rupees (experimental)**, off in every preset
 (Claude's call; Kareem may rename). S0 audit/provenance complete; S1 native adapter passes 56
-focused tests. RUP-00 staging is next. No seed fill, sweep, launcher execution or game launch.
-No lock is held. The 109-check production option is not implemented or admitted yet.
+focused tests. **RUP-00 READY (play-held)**: both arms built and actual launchers dry-run; not booted
+or played. S2 per-spot rule research is in progress. No fill/sweep/gate or game launch; no lock held.
+The 109-check production option is not implemented or admitted yet.
 
 ## Authority and evidence boundary
 
@@ -295,3 +296,46 @@ scoped `ruff check` passed; `uv run --frozen --with pytest-xdist pytest -n 2 -q
 tests/test_rupees.py`: **56 passed in 0.94s**. Synthetic whole-tree inverse/readback covers all
 native colour pairs and every age copy, independent same-reward Hashes, saved-row/source
 exclusions, copy mismatch, stale actor fields, late bindings and palette refusal.
+
+### RUP-00 READY (play-held), staged before S2
+
+Private packet `E:/OOTRemake/work/r24-rupees/RUP00/{PLAY.md,READY.json}`; diagnostic number
+92424000, **not a randomized/beatability-certified seed**. Candidate source snapshot
+`1daf460f245c341e08d726901685e2d75e5f54f6`; main-control snapshot
+`7ad5444bcf78088bbe65756d8cb0fbbf472d3b6b`. Separate archives/imported writer paths pin both arms.
+
+| Arm | Launcher beneath RUP00 | Expected native grant |
+|---|---|---|
+| Control | `control/RUP-00-control.bat` | Blue, +5 |
+| Candidate | `candidate/RUP-00-candidate.bat` | Red, +20, not +25 |
+
+Target is the exact child-only southwest training-enclosure blue
+`16647730239269178270` in `Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs`.
+Its northeast shared-age neighbour is already collected in the chosen baseline; typed recheck
+confirms target false, neighbour true, child and 68 rupees. The dry enclosure description is
+inherited route evidence/inference, not a new geometry or minimal-rule claim.
+
+Both are single-Banc mods with independent byte-identical four-file natural baseline histories,
+human users and separate `bootcheck_user` scratch profiles named in each manifest. No save edits.
+Main's emitted raw Banc is byte-identical to native; candidate changes only target Gyaml, retains
+every other actor/tree field and the native saved Hash. Both raw outputs invert/read back;
+deterministic compression and the 511176 allocation suffice (native raw510884, candidate510904).
+Original dump and backup SHA256/size/mtime stay unchanged. Independent staged-profile/file readback
+passes: exact baseline parity, human/scratch isolation, one mod and pinned Longshot 3.2.0 only.
+
+Actual `cmd.exe /d /c` runs with `CLAWSHOT_DRY_RUN=1` both exited **0**, displayed the correct
+own-user/own-mod/pinned stable executable, and changed no profile files. Logs are each arm's
+`launcher-dry-run.txt`; this is CLI surface proof, **not a game or bootstrap run**.
+No `hookshot.exe` in either launcher; overlay is cleared. Source template is the prescribed
+`test-launcher-template-longshot.bat`.
+
+Checklist estimate **8–12 minutes per arm**, 16–24 paired (not timed); two independent launchers.
+Control first, then candidate: actual before/after rupee delta; a real Lost Woods loading-screen
+round trip; Save, quit/title, Continue and return; exact changed-Banc mod-load line and no extra
+blue reward. Teleport/clock only, no Debug age change or state edits. RUP-01 will use a separate
+fresh profile even though its study source is the same Hash.
+
+Posted READY (play-held) at 21:07; Claude must boot-check only manifest scratch users before
+Kareem runs human launchers. **No bootstrap, play, persistence, full-gate or 109-source readiness
+claim.** S2's three disjoint read/trace-only families run next (43 Forest/Field, 24 Mountain/Grave,
+42 Zora); only cs24d executes tests/staging.
