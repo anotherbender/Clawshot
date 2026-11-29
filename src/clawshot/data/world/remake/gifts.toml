@@ -133,9 +133,9 @@ was = "is_adult and Progressive_Wallet and (can_blast_or_smash or Progressive_St
 source = "cs22d active play candidate: room WallCrack barriers take Bomb/Hammer, not an unproved strength-only flower route; native price200 fits default200 wallet. Default-wallet purchase remains play-held for release. cs8d Event11 private success grant and independent saved Bool retained."
 
 [locations."Wasteland Bombchu Salesman"]
-rule = "can_jumpslash"
+rule = "is_adult and can_jumpslash"
 was = "Progressive_Wallet and can_jumpslash and (shuffle_expensive_merchants or not free_bombchu_drops or has_bombchus)"
-source = "cs8d supported dump: Npc_Hylia_044_Adult/Event3 price90 fits native default200 wallet; native choice, funds and capacity remain. Approach/jumpslash remains OoTR Overworld.json:1113; saved success Bool is normalized for identity assignments too. cs22d active play candidate, release held."
+source = "Kareem, 2026-11-28 via Claude, plans/rounds/r24-goron.md: the carpet merchant is adult-only; age tightening. cs8d supported dump: Npc_Hylia_044_Adult/Event3 price90 fits native default200 wallet; native choice, funds and capacity remain. Approach/jumpslash remains OoTR Overworld.json:1113; saved success Bool is normalized for identity assignments too. cs22d active play candidate, release held."
 
 [locations."Kak Granny Buy Blue Potion"]
 rule = "is_adult and has_bottle and ('Odd Potion Access' or ((selected_adult_trade_item == 'Odd Potion' or selected_adult_trade_item == 'Poachers Saw' or selected_adult_trade_item == 'Broken Sword' or selected_adult_trade_item == 'Prescription' or selected_adult_trade_item == 'Eyeball Frog' or selected_adult_trade_item == 'Eyedrops' or selected_adult_trade_item == 'Claim Check') and not adult_trade_shuffle))"
@@ -188,3 +188,45 @@ vanilla = "Rupees (20)"
 rule = "is_adult and Bow and 'Kak Gallery Normal Clear'"
 keep_vanilla = "D15: new saved first-expert gift awaits Kareem's isolated test"
 source = "Kareem approved Rupees (20) pool, 2026-11-09 via Claude. Native MiniGame_HitTarget/Event599 is repeat70 after normal completion and IsHardMode; specialization adds one D22 saved Bool, later expert wins remain70. Normal adult/Bow access retained."
+
+# R24: Kareem confirmed the native Mask Shop items are child-only (2026-11-28 via Claude).
+# Keep every mask-quest alternative; persistent access does not change the giver's age.
+[locations."Market Mask Shop Item 1"]
+rule = "is_child and 'Mask of Truth Access'"
+was = "'Mask of Truth Access'"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."
+
+[locations."Market Mask Shop Item 2"]
+rule = "is_child and 'Mask of Truth Access'"
+was = "'Mask of Truth Access'"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."
+
+[locations."Market Mask Shop Item 3"]
+rule = "is_child and 'Mask of Truth Access'"
+was = "'Mask of Truth Access'"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."
+
+[locations."Market Mask Shop Item 4"]
+rule = "is_child and 'Mask of Truth Access'"
+was = "'Mask of Truth Access'"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."
+
+[locations."Market Mask Shop Item 5"]
+rule = "is_child and (complete_mask_quest or at('Kakariko Village', is_child and Keaton_Mask))"
+was = "complete_mask_quest or at('Kakariko Village', is_child and Keaton_Mask)"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."
+
+[locations."Market Mask Shop Item 6"]
+rule = "is_child"
+was = "True"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."
+
+[locations."Market Mask Shop Item 7"]
+rule = "is_child and (complete_mask_quest or at('Graveyard', is_child and at_day and Spooky_Mask))"
+was = "complete_mask_quest or at('Graveyard', is_child and at_day and Spooky_Mask)"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."
+
+[locations."Market Mask Shop Item 8"]
+rule = "is_child and (complete_mask_quest or at('Lost Woods', is_child and can_play(Sarias_Song) and Skull_Mask))"
+was = "complete_mask_quest or at('Lost Woods', is_child and can_play(Sarias_Song) and Skull_Mask)"
+source = "Kareem statement, 2026-11-28 via Claude: Market Mask Shop items are child-only. Age tightening only; plans/rounds/r24-goron.md."

@@ -75,12 +75,23 @@ DMT Eyedrops/Biggoron already require adult, and Song from Windmill already has 
 (native Npc_Hylia_009_Adult lesson reader, 03-game-data section19). Child Castle/gallery/frog/song
 checks are age- or region-guarded. Ice Cavern's lesson deliberately permits either age.
 
-**Unresolved native ages, unchanged:** Market Mask Shop Items1–8 (child-created access events;
-adult-era shop presence untraced); Wasteland Bombchu Salesman (child Colossus/Requiem approach and
-merchant presence untraced); Sheik at Colossus (same child approach, lesson dispatch untraced);
-LH Lab Dive (grant is in Npc_Hylia_045_Child/Event113, but an adult actor calling the shared child
-flow is not ruled out by that filename). Other Sheik lessons retain existing adult guards; their
-native child dispatch is not newly certified. No age change is inferred from the flow suffix alone.
+### Kareem's age answers, 2026-11-28 (via Claude)
+
+- **Confirmed:** Market Mask Shop Items1–8 are child-only. Add explicit location guards, retaining
+  their existing quest/remote-visit requirements and persistent Mask of Truth Access event.
+- **Confirmed:** Wasteland Bombchu Salesman/carpet merchant is adult-only. Retain jumpslash,
+  native price/capacity and all current shuffle holds; tighten only the location's age.
+- **PLAYED today as child:** Sheik at Colossus works; the native adult cutscene morphs child
+  Link's model, but the lesson functions. Current rule is already `Ocarina`, with no adult guard,
+  so no loosening or post-0.3.0 code change is necessary. Existing tests cover both instruments
+  at both ages; append the played provenance to the lesson source.
+- **Unresolved, unchanged:** LH Lab Dive. Kareem is unsure; native
+  Npc_Hylia_045_Child/Event113 alone does not rule out adult shared-flow dispatch.
+  Other Sheik lessons retain existing adult guards; their child dispatch is not newly certified.
+
+Claude requested these two tightenings before 0.3.0. The candidate on `1dbbf115bf70` was
+stopped at a returned-row boundary; its partial results are superseded. Baseline350 stands,
+and cs24a retains the gate lock for focused tests, new FROZEN, candidate350 and the full gate.
 
 ## Focused proof so far
 
@@ -204,3 +215,13 @@ tests/test_tracker_logic_ui.py tests/test_gifts.py`: **160 passed in20.65s**.
 The ten extra adult checks are tested both without and with their persistent event, with both
 ages able to reach the source region; Saria is tested at the bridge for both ages.
 Scoped Ruff format/check: three files formatted; all checks passed.
+
+Additional age answers focused proof (all OOT variables unset, `CLAWSHOT_WORKERS=1`, pytest `-n2`):
+`tests/test_native_gift_ages.py tests/test_world_remake_adult_goron_city.py
+tests/test_r22_goron_flowers.py tests/test_tracker_logic_ui.py tests/test_gifts.py
+tests/test_song_lessons.py tests/test_gifts_merchants.py`: **258 passed in30.09s**.
+Scoped Ruff format/check passed. The added cases preserve incomplete/completed mask requirements,
+reject adult mask access after a persistent unlock, and reject a child with a jumpslash weapon
+at the carpet merchant. Existing song tests already exercise child/adult Colossus with each Ocarina.
+An initial shell-quoted CIM query was invalid; the corrected query printed zero player processes.
+The focused run used the safe n2/one-worker cap regardless.

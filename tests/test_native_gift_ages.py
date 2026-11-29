@@ -42,3 +42,27 @@ def test_sarias_farewell_is_child_only_even_when_the_adult_reaches_the_bridge():
     assert search.can_access(location, CHILD)
     assert search.can_reach(location.region, ADULT)
     assert not search.can_access(location, ADULT)
+
+
+@pytest.mark.parametrize("index", range(1, 9))
+@pytest.mark.parametrize("completed", [False, True])
+def test_mask_shop_keeps_child_quest_requirements_without_adult_access(index, completed):
+    world = build_world(load_spec(), {"free_time_travel": True, "complete_mask_quest": completed})
+    location = world.locations[f"Market Mask Shop Item {index}"]
+    world.start = location.region
+    search = Search(world)
+    assert search.can_reach(location.region, ADULT)
+    assert search.can_access(location, CHILD) is (completed or index == 6)
+    search.collect("Mask of Truth Access")
+    assert search.can_access(location, CHILD) is (completed or index <= 4 or index == 6)
+    assert not search.can_access(location, ADULT)
+
+
+def test_carpet_merchant_is_adult_only_even_with_a_child_jumpslash_weapon():
+    world = build_world(load_spec(), {"free_time_travel": True})
+    location = world.locations["Wasteland Bombchu Salesman"]
+    world.start = location.region
+    search = Search(world, ["Kokiri Sword"])
+    assert search.can_reach(location.region, CHILD)
+    assert search.can_access(location, ADULT)
+    assert not search.can_access(location, CHILD)

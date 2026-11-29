@@ -20,7 +20,7 @@
 [locations."Sheik at Colossus"]
 rule = "Ocarina"
 was = "True"
-source = "Interim lesson rule (header): Dm_MelodyGet_Spilit runs the play-along Event8/Event9/Event19 before its song step Event17."
+source = "Interim lesson rule (header): Dm_MelodyGet_Spilit runs the play-along Event8/Event9/Event19 before its song step Event17. PLAYED by Kareem as child, 2026-11-28 via Claude: lesson works despite the native adult-cutscene model morph. No age guard; plans/rounds/r24-goron.md."
 
 [locations."Sheik in Crater"]
 rule = "is_adult and Ocarina"
