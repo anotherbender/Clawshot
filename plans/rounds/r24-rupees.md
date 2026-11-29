@@ -580,3 +580,74 @@ current-main control **7ad5444bcf78088bbe65756d8cb0fbbf472d3b6b**; no production
 
 No world admission, sweep, full gate, shared builder edit or Domain override accompanies
 these packets. Later RUP dispositions and source-specific adaptations remain open.
+
+### Moved-main integration and bounded design diagnostics
+
+Claude reports main **248beae0c146048c3c774dfff3d18ae952eb8ff2**, released 0.3.0
+(tag v0.3.0 = 132a10c3); this track still targets **0.3.1**, without bumping the version.
+Rebased all six track commits onto that main successfully; resulting code head
+**8cbdfaea0ffc3c8e2c4e3efb7846e6cc972ec9af**. Existing staged packets retain their immutable
+old-main/candidate snapshots as native diagnostics, explicitly accepted by Claude. New RUP-06
+uses current-main 248beae0 and candidate 8cbdfaea snapshots. No old-main sweep/gate is carried
+forward; none has been claimed for this track. Gate order remains cs24c then cs24d, no lock held.
+
+Post-rebase shared focused contracts, parent execution only, player count0, OOT variables unset,
+CLAWSHOT_WORKERS=1, `uv run --frozen --with pytest-xdist pytest -n 2 -q`:
+`test_census.py`, `test_census_gifts.py`, `test_rupee_census.py`, `test_rupees.py`,
+`test_tracker_state.py`, `test_settings.py`, all `test_app*.py` / `test_ui*.py`,
+`test_freestanding.py`, `test_names.py`: **368 passed in 50.06s**. This is a focused
+integration check, not the exact-head full gate, native registration/NUP check or required sweep.
+
+Additional private work, with no new production admission, builder or Domain change:
+
+- `work/r24-rupees/RUP0304/{PLAY.md,READY.json}`: shared Field southeast green
+  `14398093248612909712` and separate child-only Kokiri blue `16647730239269178270` both
+  become native red. Main session **18–25 minutes** tests cross-age once-only and distinct-Hash
+  independence; independent uncollected Save/Continue arm **8–10 minutes**, estimates not timed.
+  Candidate-only, optional controls. All four actual launchers dry-run successfully; three exact
+  Banc copies pass inverse/readback/resource proofs. Natural fire-Hammer adult history has
+  20 rupees, Forest Medallion1, Time Ocarina1, Master Sword1, bag1/bombs4 and both flags unset;
+  normal pedestal travel only. The earlier "after-forest" snapshot had medal0 and was rejected
+  instead of assuming its name proved age-return eligibility. No save edits or play claim.
+- `work/r24-rupees/floor-destination-contracts.json`: reuses S0 rupee facts and resolves four
+  additional native floor donors, Fire Arrow, native world Time and the inventory Time donor;
+  inspects the current generated Time pack in memory. All native floor-five destinations and
+  the current generated Time reference **NoRespawn**. Its body remains unavailable, so this is
+  reference/structure evidence, not saved-Hash or engine-persistence proof. Heart Piece has its
+  own AI and A attention; Heart Container also has A attention. Shields and ordinary rupees use
+  walk-over attention. Current generated Time retains Fire Arrow body/A attention, while native
+  world Time uses ObjectDefault physics. Existing +0.3 lift and every played builder are unchanged.
+  These differences require source-specific usability qualification, not blanket water/wall admission.
+  First audit lookup printed `PICKUPS` after failing on world name `Obj_Ocarina_Time`; corrected
+  to actual factory identity `Item_Ocarina_Time`, then the cause-directed run completed.
+- `work/r24-rupees/RUP05/{PLAY.md,READY.json}`: two exact Field grotto sources
+  `14398093248612909712` / `5620885265123329978` both become Hylian Shield. Fresh untouched
+  after-Jabu baseline starts stock0; collecting A creates the already-owned case for B without an
+  inventory edit. **10–15 minutes estimated**, candidate-only, optional native control. Both
+  actual dry runs and every-copy inverse/resource proof pass. Native full-stock receipt/refusal
+  is an observation for review, not an invented duplicate/conversion guarantee. Claude reports
+  candidate boot **PASS**, crash0/fatal0/save mounted/exactly one mod, tagged scratch only;
+  receipt `work/rounds/r24/bootcheck-rup05.txt`. Work-folder checklist/metadata record it.
+  Kareem's page lists optional **3c after RUP-00/RUP-02**; human pickup/persistence is unplayed.
+- `work/r24-rupees/RUP06/{PLAY.md,READY.json}`: **optional design question**, not another
+  mandatory play-page session. Same qualified Field west-blue source becomes native red; compare
+  full wallet with space to determine native refusal/preservation versus consumption before
+  maintainers choose overflow policy. Full observation **6–10 minutes**; complete comparison
+  **10–20 total**, estimated/not timed. If refusal preserves the source, ordinary shopping can
+  create space in the same profile; otherwise use the separate available arm. No flag clearing.
+  All four current-main/candidate full/space actual dry runs and inverse/resource proofs pass.
+  Available fixture remains natural58/200. All 42 documented natural snapshots hold less than200;
+  full fixture is a **new private copy with one explicit Int edit**, CurrentRupee58→200 at offset84164.
+  Candidate/control share identical adjusted bytes. Typed reader and byte inverse prove every
+  other entry, source flag, save type/version unchanged; account/options/caption unchanged.
+  `fixture-edit.json` records hashes and the edit. No original or existing copied save was modified.
+  No game launched by cs24d; RUP-06 boot/play remains pending.
+
+**Play-budget boundary (Claude):** further RUP rows must settle a design question, not merely
+accumulate coverage. Do not stage body/attention/height variants or additional route sessions just
+to fill the row table while admission and the Domain cover remain undecided. RUP-07/08 need the
+exact water-source/interaction qualification and an actual adaptation question; RUP-09 remains
+conditional/non-admission, not permission for Lens/gauntlet rewards. RUP-10's exclusions/Lake
+holds retain S0 evidence; runtime closure is unclaimed. RUP-11 and RUP-12 await selected source
+bindings and played fixed-item delivery. These are explicit open dispositions, not omitted acceptance
+criteria or a full-option completion claim. No FROZEN or merge readiness is posted.
