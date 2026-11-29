@@ -423,9 +423,10 @@ its linked planning records describe each track's scope and observations.
 
 ## Credits and licence
 
-Clawshot's original code is [MIT licensed](LICENSE); the Lake Hylia Longshot-vine adaptation from
-[Goggles of Truth by AbyssDragonModding](https://github.com/AbyssDragonModding/Goggles-of-Truth)
-is Apache-2.0, with its [full licence](src/clawshot/patch/_goggles/LICENSE.txt) included in distributions.
+Clawshot's original code is [MIT licensed](LICENSE); the Lake Hylia Longshot-vine and freestanding-rupee
+adaptations from [Goggles of Truth by AbyssDragonModding](https://github.com/AbyssDragonModding/Goggles-of-Truth)
+are Apache-2.0, with the [full licence](src/clawshot/patch/_goggles/LICENSE.txt) and
+[attribution note](src/clawshot/patch/_goggles/THIRD_PARTY.md) included in distributions.
 [NOTICE](NOTICE) lists the pinned sources and licences: OoT Randomizer's world, rule language, search and fill;
 Archipelago's safe fill swap; a55uka's NUP reader; and fab918's NX format specification, from which the NX reader
 was written. Their work is credited without implying endorsement. Nintendo owns the game and its

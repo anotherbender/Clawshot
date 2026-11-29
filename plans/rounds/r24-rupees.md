@@ -5,9 +5,11 @@ Target **0.3.1 or later**; no version bump by this track.
 
 ## Status
 
-**PLAN PROPOSED — awaiting Claude GO before implementation.** This record is the only repository
-change so far. No product changes, native dump trace, test, seed generation, sweep, gate, staging,
-launcher execution or game launch has been performed for this track. No lock is held.
+**GO received from Claude.** Approved order S0–S5, with RUP-00 first; kind `Rupee`, CLI
+`--shuffle ... Rupee`, label **Freestanding rupees (experimental)**, off in every preset
+(Claude's call; Kareem may rename). S0 audit/provenance complete; S1 native adapter passes 56
+focused tests. RUP-00 staging is next. No seed fill, sweep, launcher execution or game launch.
+No lock is held. The 109-check production option is not implemented or admitted yet.
 
 ## Authority and evidence boundary
 
@@ -211,13 +213,85 @@ shared-file list will be maintained before each edit so Kareem can relay it to B
 | Packaging/credits | root `NOTICE`, distributed Apache LICENSE/THIRD_PARTY note, `pack/__init__.py` source allowlist, `pack/source.py` or `pack/resources.toml` only for actual new inputs, packaging metadata only if required for correct composite notices. |
 | Docs/tests | Own additions to `README.md`, `docs/settings.md`, `docs/logic.md`, tracker/help docs, changelog; scoped census/world/fill/pickup/settings/app/tracker/pack/release/registration tests as required. PR43-owned tests coordinated first. |
 
-**Claude GO requested:** approve slice order and proposed Rupee setting/kind spelling; identify PR43
-file collisions before product edits. Existing brief decisions remain fixed, not reopened. If a source
-or full-stock case demands a new product policy, record the concrete evidence/question here in bold
-and post it; continue independent slices rather than inventing behavior.
+Claude's ownership clarification at GO: PR43 owns `patch/songs.py`, `patch/getitem.py`,
+`patch/gifts.py`, `patch/containers.py`, `patch/ocarina.py`, `patch/write.py`, `pack/source.py`
+and new `event_*` files. Post before touching any; prefer new `patch/rupees.py`.
+`__main__.py`, `app/settings.toml`, `data/settings.toml`, `generate/fill.py`, and
+`patch/__init__.py` are shared-additive: only own lines. Goron owns
+`data/world/remake/adult_goron_city.toml`, `data/world/remake/gifts.toml` and tracker age wording.
+PR43 is expected to merge first; integrate then-current main without rewriting contributor commits.
+
+Actual shared-file edits so far: root `NOTICE`, `README.md` (credits only),
+`src/clawshot/pack/__init__.py` (notice allowlist), `pyproject.toml` (license-files only), and
+`tests/test_ui_release.py` (fixture/archive attribution coverage). New attribution file:
+`src/clawshot/patch/_goggles/THIRD_PARTY.md`. No pickup builder or PR43-owned path changed.
+New product/test files: `src/clawshot/patch/rupees.py`, `tests/test_rupees.py`; neither changes
+the shared heart/boss builders or PR43's files. The native adapter is not enabled by settings yet.
+
+Claude approved the proposed slice order and spelling; the PR43 boundary above is binding.
+If a source or full-stock case demands a new product policy, record the concrete evidence/question
+here in bold and post it; continue independent slices rather than inventing behavior.
 
 ## Verification and next action
 
-Planning only; no gates apply to this record. Next action is the plain-text `cs-r24` plan post, then
-wait for Claude's approval. Do not interpret a plan post, upstream badge or cached count as admission,
-play acceptance or permission to start implementation.
+S0 is authorized. No cached count or upstream badge constitutes admission or play acceptance.
+No gates apply to the planning record alone.
+
+## S0 execution evidence
+
+- Python LSP unavailable: `lsp references` reports no pyright/basedpyright/pylsp/ty/ruff server
+  executable. No symbol rename/refactor is attempted through text substitution.
+- Native-only port source review: pinned `world.zig:321–335,351–353,804–977` and
+  `patches.zig:1119–1131`; no OotrR-derived clone/token/shop/parameter-resolution routine is ported.
+  Reuse existing canonical Apache text; preserve scoped provenance in the distributed note and NOTICE.
+- `unset OOT_ROMFS OOT_NUP OOT_DUMP; CLAWSHOT_WORKERS=1 uv run --frozen --with pytest-xdist pytest
+  -n 2 -q tests/test_ui_release.py`: **2 passed in 1.54s**. Source/UI zip contains full unchanged
+  Apache text and byte-identical NOTICE/THIRD_PARTY note. No game process at stage-start check.
+- `uv build --out-dir E:/OOTRemake/work/r24-rupees/s0-distributions`: sdist and wheel built.
+  Independent ZIP/tar readback found byte-identical root LICENSE/NOTICE and complete Apache
+  LICENSE/THIRD_PARTY files, including the wheel's `.dist-info/licenses/` payload. No version bump.
+- Copied the documented natural early-ranch backup to private `work/r24-rupees/s0-save-baseline/`
+  before read-only inspection. All six snapshots are child, target `16647730239269178270` unset;
+  chosen slot01 has 68 rupees (space for +20). Four-file packet baseline can reuse its untouched
+  account/options/progress/caption. Original source SHA256/size/mtime unchanged; no save edit.
+  Private typed receipt `s0-save-report.json`; chosen progress SHA256
+  `450eaf011b5654ce5f6e4a2bf7dc1d79feb68efaae5153203fb0339e11e4b8b7`.
+- Viewed private copied caption thumbnail `work/r24-rupees/s0-natural-baseline-slot01.jpg`:
+  child Link beside a floating Heart Piece in a stone room. This is fixture identification, not
+  a rupee grant, route, persistence or current-player-seed observation.
+
+### S0 native result and explicit holds
+
+Private current-dump ledger `work/r24-rupees/s0-native/rupee-s0-native-audit.json` and `report.md`:
+112 identities/170 copies minus three scrub-gated copies = **109/167**; exact cached/native
+file/Hash/actor sets and every cached field match. All native Phive IDs equal Hash; each source
+has one saved reset24/file0 row. All four colours share native DropItem/NoRespawn-name, rupee body,
+walk-over attention and pickup/death contract; bundles grant 1/5/20/50.
+
+NoRespawn's body is unavailable as data; connecting its respawn flag to the saved Hash remains
+inference. Pickup return/reload is unplayed, not certified by the metadata. No candidate has
+Presence. The eight over-tolerance identities are retained, not merged by proximity or omitted;
+two Domain differences concern Alternative copies, not child/adult positions.
+
+Lake prefab 9e98 creates both rupees unconditionally; only the letter has a deletion flag.
+The five pickups' Dead signals plus letter history select an unsaved NPC dialogue Bool, not a
+new grant or story gate. Group lifetime/non-rupee retirement and physical depth still require
+qualification/play. River's 20 sources retain `IsInZoraRiver=true`; its reader is unresolved,
+so native-rupee parity is not permission for non-rupee replacements. Every per-spot rule is S2.
+Exact field/graph citations and all decoded material remain private in the S0 report.
+
+### S1 native adapter
+
+`patch/rupees.py` qualifies every supplied census copy against one permanent saved row, exact
+actor/Phive identity, source fields and an unbound source contract; holds script/group sources.
+Its writer snapshots the complete original actor, refuses stale fields/new incoming bindings,
+and changes only Gyaml to another native rupee colour. It never alters source flags, groups,
+coordinates, physics, attention, grant packs or existing heart builders. A native unchanged
+reward needs no semantic output delta. No broad floor-family admission is implied.
+
+Focused stage, player-process count **0**, OOT variables unset, CLAWSHOT_WORKERS=1:
+`uv run --frozen ruff format --check src/clawshot/patch/rupees.py tests/test_rupees.py` passed;
+scoped `ruff check` passed; `uv run --frozen --with pytest-xdist pytest -n 2 -q
+tests/test_rupees.py`: **56 passed in 0.94s**. Synthetic whole-tree inverse/readback covers all
+native colour pairs and every age copy, independent same-reward Hashes, saved-row/source
+exclusions, copy mismatch, stale actor fields, late bindings and palette refusal.
