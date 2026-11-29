@@ -11,10 +11,11 @@ Target **0.3.1 or later**; no version bump by this track.
 focused tests. **RUP-00/01/02 candidate PASS**, played by Kareem on Longshot 3.2.0;
 RUP-05 owned-shield presentation/grant observations recorded below, without an unreported persistence claim. S2 accounts for all
 109/167: 40 data-backed local routes, 69 play holds, plus six Domain entrance holds within the 40.
-Thus **34 route-eligible / 75 held**, not delivery admission. Claude requests both admission designs
-below for Kareem's choice; shared S3 contracts are built and focused-verified, without selecting
-admission. No sweep/full gate or cs24d game launch; no lock held. The production source set and
-per-spot world bindings remain unadmitted; selecting Rupee without them refuses output.
+Thus **34 route-eligible / 75 held** at the initial audit, not delivery admission.
+**Kareem selected all 109 together; no proven-only subset.** Domain's bomb/Hammer entrance
+correction belongs to cs24a; its six blues remain held until that existing-exit fix reaches main.
+No sweep/full gate or cs24d game launch; per-spot world bindings remain unadmitted and selecting
+Rupee without them refuses output. Candidate-only grouped route sessions are being staged below.
 
 ## Authority and evidence boundary
 
@@ -356,21 +357,20 @@ Evidence: `s2-forest-field/report.md` (43/53), `s2-mountain-grave/report.md` (24
 just-below/at requests in their JSON ledgers. Decoded placements, navmesh/AI outputs and save
 inspection stay outside the repository. No imported N64 ordinal is used as a binding.
 
-**Domain hard hold — Claude, 2026-11-28:** do not touch `remake/child_zoras_domain.toml` until
-Kareem answers how the remake opens the hole. Native cover
-`Land_Zora_HidingHoleCover_A_01` Hash `13590128656727522529` inherits the bomb/Hammer cover
-class without an ocarina sensor; the existing exit requires Song of Storms. The six dry-grotto
-blue rupees have data-backed local `True`, but their entrance is disputed. All six stay held.
-Any entrance correction changes non-rupee logic for every seed and must be a **separate commit**,
-not a duplicate override or a rupee-only workaround.
+**Domain integration hold — Kareem's answer, 2026-11-29:** the hole opens with **bomb or Hammer,
+not Song of Storms**. Native cover `Land_Zora_HidingHoleCover_A_01` Hash `13590128656727522529`
+inherits the bomb/Hammer cover class without an ocarina sensor; all six dry-room local routes
+are data-backed. **cs24a owns the edit of the existing exit on r24/goron2 for 0.3.1.** Merge main
+after it lands, then use that corrected route. Until then hold all six; no copied fix, duplicate
+override or rupee-only workaround. Gate order: **cs24a goron2 first, then cs24d (line5); no lock**.
 
-### Area counts for Kareem's design choice
+### Area counts for all-source qualification
 
 Counts are physical areas, not Banc folders: HyruleField's 26 split into Field 16 and Lake 10.
 “Eligible” means data-backed approach with no outstanding entrance hold; pickup-family/lifecycle
 play gates remain separate. No row below is a claim that the option is ready to ship.
 
-| Physical area | All spots | Route-eligible now | Held native in alternative | Hold |
+| Physical area | All spots | Route-eligible at audit | Route-held at audit | Hold |
 |---|---:|---:|---:|---|
 | Kokiri Forest / shop | 17 | 2 | 15 | Six child singles; nine adult waterfall-ledge spots |
 | Hyrule Field | 16 | 7 | 9 | Underwater waterfall-pool ring |
@@ -379,18 +379,18 @@ play gates remain separate. No row below is a claim that the option is ready to 
 | Death Mountain Crater | 10 | 0 | 10 | Seven ridge, three lava-gully sources |
 | Graveyard | 8 | 0 | 8 | Race access/retirement; first-race branch question below |
 | Zora's River | 20 | 0 | 20 | Flowing-water collection and `IsInZoraRiver` |
-| Zora's Domain | 6 | 0 | 6 | Disputed grotto entrance, pending Kareem |
+| Zora's Domain | 6 | 0 | 6 | Bomb/Hammer confirmed; waiting for cs24a's existing-exit fix on main |
 | Zora's Fountain | 16 | 12 | 4 | Four separate underwater ledges |
 | **Total** | **109** | **34** | **75** | **69 play holds + six entrance holds** |
 
-### Consolidated play plan — one grouped session per area
+### Grouped play sessions — one natural save per session
 
-**Proposal by cs24d at Claude's request; not staged/booted/played.** These are area sessions,
-not 69 individual launches. Use one isolated **natural-save history per session**, its own
-human/scratch profiles, and normal Temple-of-Time age travel where needed; no Debug age change,
-inventory grants, flag clears or edited kits. Teleport is travel only, never a substitute for the
-tested approach. Record the first successful ordinary route; do not exhaust optional weaker-item
-alternatives once a conservative sufficient rule is established.
+**Staged candidate-only, not human-played.** Current entry point:
+`work/r24-rupees/AREAS/PLAY.md`; every primary packet has PLAY/READY/manifest/rows, an actual
+dry-run transcript, natural thumbnail, separate human/scratch users and a pinned one-mod root.
+Child/adult legs split only where one natural history could not supply both kits and fresh sources.
+No Debug age change, inventory grants, flag clears or edited kits. Teleport is travel only,
+never the tested approach. Record the first sufficient ordinary method per Hash, not every trick.
 
 Natural-fixture audit: seven documented natural backups were copied privately, then 42 snapshots
 read with typed stock/song/source fields. Original SHA256/size/mtime unchanged; no edits. Existing
@@ -410,72 +410,52 @@ only on a folder name, no synthetic reset, and no claim all necessary fixtures a
 
 | Area/session | Natural-save basis / prerequisites | What to inspect at each held spot | Minutes |
 |---|---|---|---:|
-| Kokiri Forest | Time-travel-capable natural history for child/adult legs; early all-uncollected child history supplies missing-source comparison if necessary. Bean initially unplanted; plant normally before adult leg. | Child: Fado perch, Mido-gate pool, village-pool northwest, west stepping stone, southwest stones, shop back corner: record the actual path and first collection method separately. Try the two pools before learning Scale if that snapshot permits, then with Silver Scale. Adult: ride/dismount at the waterfall lip; collect/identify **all nine** ring spots; record whether a non-bean foot route exists before planting. | 25–30 |
-| Hyrule Field | Natural child with Silver Scale; no-scale snapshot from same history for below test. | Walk into the east waterfall pool, not the bomb grotto. Visit **all nine** ring positions; record surface/wade/dive method and whether each can be collected. The seven bomb-grotto sources need no new traversal play for admission. | 10–15 |
-| Lake Hylia | Natural time-travel-capable history after refill; letter pair needs an earlier untouched child snapshot because inspected later saves already collected them. This is an explicit fixture prerequisite. | Islet: swim/climb from the refilled lake, note any pre-refill route if available. Letter pair: identify each native green, collect one before and one after the letter; check group survival, area return and Continue independently. This is native-group evidence, **not** admission of non-rupee replacements. | 10–15 |
-| Death Mountain Crater | Natural adult with Goron Tunic/Hookshot; normal age travel for child gully. Scarecrow/bean prerequisites must be acquired normally if those alternatives are needed. | Ridge: try the simplest summit drop first, then Pierre/range or bean dismount only if needed; inspect purple centre and each of six greens. Gully: child rocks and each of three pickups; adult drop, collection and real escape with/without using Hookshot. Record a sufficient rule per cluster, not a folder-wide predicate. | 20–30 |
-| Graveyard course | Natural adult, Hookshot, first chest unopened; select snapshot with all eight flags unset or keep missing-source rows fixture-held. | During laps identify all eight named course spots, including alcove, root corridor, east hall and split chamber. Failed-lap retry, leave/return and Save/Continue must not restore a collected source. Preserve existing Hookshot descent/escape; no Time Block or invented reverse race. Branch question is the next short row. | 10–15 |
-| **Dampé first-race question** | Separate fresh copy of that natural history with first chest unopened; do not consume the two target rupees before switching mode. | Open the first-race chest normally; run PlayingSecond and try backtracking to **17177665557365847615** and **12976212884789503099** before the goal closes. Reachable in second race, or permanently retired by the first chest? Stop after answering this; if retired, maintainers choose policy, not the agent. | **5–8** |
-| Zora's River | Natural no-scale child history first; normal age travel/adult snapshot of same history for adult comparison. Boots/Scale are escalation only. | Work upstream through all **20** individually labelled spots, grouped as lower bend, middle channels, upper channel, top pool. Observe drift while approaching, then wade → surface swim → dive. Record the first successful method per spot/age; only retry failures with Scale/boots. Keep `IsInZoraRiver`; native colour swaps only until its non-rupee behavior is separately played. | 15–20 |
+| Kokiri Forest | Separate unedited early child (all six singles unset/no Scale) and fire-Hammer adult (all nine ledges unset, Time/Master Sword/Forest Medallion, bean unplanted). | Child six singles individually; adult foot route first, then normally bought/planted bean if needed. Normal pedestal travel only. Each leg has a resume point; no transfer of progressed profiles. | 25–30 |
+| Hyrule Field | Untouched after-Jabu child with Silver Scale; all nine outdoor-pool sources unset. | Walk into the outdoor east waterfall pool, not the bomb grotto; each ring point's first method separately. Dive results are Scale-sufficient, not no-Scale proof. Seven grotto sources are reference, no repeated trip. | 10–15 |
+| Lake Hylia | Separate unedited naturally played seed8 child with Golden Scale/letter untaken/both greens unset, and after-Water adult with actual refill event true/islet unset. Provenance r21-pr40:171–177, r22-lifts:115–120. | Child one green before letter, one after, group survival and return/Continue; Gold-sufficient, not Silver-only. Adult swim/climb islet without using owned ranged tools. Old unpublished no-Scale kit-preparation packet is not scheduled. | 10–15 |
+| Death Mountain Crater | Natural fire-Hammer adult, Tunic/Hookshot/Time/Forest Medallion; all ten unset. No Longshot or Scarecrow kit invented. | Summit-drop ridge first; each of seven ring points. Gully three plus actual Hookshot/post escape. Any child/bean branch uses normal acquisition/travel and stays within the session cap; unresolved approaches remain explicit. | 20–30 |
+| Graveyard **merged primary** | One untouched after-Forest adult, Hookshot1, named first-chest Bool already true; both question targets unset. Two other greens already collected, route-only. | First lap includes both DAMPE branch questions; then course, failed-lap/area/Continue observations and actual Hookshot/windmill escape. Use **GRAVE/GRAVE-candidate.bat**. | 15–20 |
+| Dampé short fallback, **not additional** | Same exact natural snapshot as GRAVE; retained intact only if Claude needs a shorter fallback. | Both first-branch questions are the first5–8minutes of the merged primary. Do not schedule a second load/race. An unopened+Hookshot kit is not fabricated. | included |
+| Zora's River | Separate early child/no Scale/all20 unset and after-Water adult/owned Scale+Boots/ten unset, ten route-only. | All20 have landmark directions and separate method/drift ticks. Preserve30-second observed-source watches; no10-second shortcut or assumed Longshot retrieval. Two legs12–14 and7–9minutes, with bank resume points. | 19–23 |
 | Zora's Fountain | Natural adult with Iron Boots + Zora Tunic; no scale-only/child assumption. | Swim above and sink separately onto west ledge **4077060633972129211**, southeast ledges **16981113694024920682 / 2207729956021615024**, north ledge **11672626208313429634**. Collect each and show a safe return. Existing bottom ring/slope 12 are confirmatory observations on the same trip, not 12 extra launches. | 10–15 |
-| Zora's Domain, conditional | **Wait for Kareem's answer first.** Natural child/adult history; normal age/state transitions only. Six shared flags require separate untouched copies if all three layer states are checked. | At cracked cover beside diving Zora, determine bomb/Hammer versus Storms. If further play is needed, drop into dry room and inspect all six blues, exit leaf and wall-corner pickup access. Do not schedule three redundant layer runs unless the answer leaves a layer-specific question. | 5–8 |
+| Zora's Domain, after main fix | Hold until cs24a's bomb/Hammer exit fix lands; use one natural child/adult history, no duplicate fix. | Bomb/Hammer opening is answered; only a remaining room/leaf/wall-corner question warrants the 5–8-minute slot. No redundant Storms or three-layer reruns. | 5–8 |
 
-**Core estimated total: 110–156 minutes**, including the conditional Domain session and separate
-Dampé question, excluding fixture acquisition/preparation and optional weaker-route exploration.
-No timings measured. Optional Trail Storms-grotto confirmation adds **5–8 minutes** (total
-**115–164**); it is not a current route hold. RUP-00's **8–12 minutes** and later changed-reward
-lifecycle/body rows are separate, not hidden in this traversal budget. Final packets must split
-any actual checklist that exceeds 30 minutes rather than silently extending a session.
+**Staged primary total: 109–148 minutes.** Conditional Domain reserve5–8 gives **114–156 minutes**,
+near the original110–156 estimate. Timings are estimates, not measured. Merging Grave/Dampé saved
+up to3minutes, reassigned to River drift observation instead of silently shortening the watch.
+No optional Trail repeat is scheduled: its six routes are data-backed. Later changed-reward/body
+qualification is not hidden in this native traversal budget. Stop/resume at the stated session cap.
 
 Per-spot identity, human direction, vanilla colour and individual below/at request are in the
 private normalized 109-row ledger; the area checklist must carry those individual tick boxes.
 No play result is auto-inferred from collecting another point in the same ring. Reuse one
 area-return/Continue round trip for all sources collected in that session, recording each flag.
 
-### Alternative admission design — proposal only, no code/policy selected
+### Selected admission — all 109
 
-**Choice A: wait for all 109.** Keep the option unreleased until every source's route, source
-lifetime, native binding and allowed reward family are qualified. Admit all 109 together; all
-75 currently held rows block the feature. The 69 unknown approaches are not replaced by `True`,
-an N64 regional rule, or “adult copy exists”.
+**Kareem, 2026-11-29: all 109 together, no proven-only subset.** Players must not need to remember
+which ordinary spots shuffle. The alternative subset design is dropped, not an implementation
+option, tracker mode or automatic fallback. Keep the option unreleased until every source's
+route, lifetime, native binding and allowed reward family is qualified. No unresolved route gets
+`True`, an N64 regional rule, hidden vanilla treatment or an omitted pool contribution.
 
-**Choice B: data-backed subset, held sources native.** Initially **34 route-eligible spots**
-(table above), subject to the same RUP delivery/palette proofs, participate. All **75 held**
-spots remain their exact native rupees, including all six Domain sources. These are explicit
-held catalog rows, not omitted identities. Kareem must approve this scope change before it is
-implemented; today's code does not select B or expose an automatic partial mode.
+The complete accounting remains **109 identities / 167 copies** and exact denominations
+78 green / 25 blue / four red / two purple. All-source fill and tracker integration must use that
+same reviewed source set; unresolved sources block release rather than reducing the check count.
+The six Domain sources wait for cs24a's existing-exit correction on main, not a local copy.
 
-- **Fill:** partition the complete native catalog *before* pool construction and any ordered
-  fill stage. Only admitted sources contribute vanilla items and accept destinations. A held
-  source contributes **zero shuffled pool items**, accepts no progression/filler/swap/external
-  assignment, and retains its own native actor/flags/copies. Do not add its rupee to the pool
-  elsewhere, replace it with junk, or delete it after fill. Route-unknown catalog rows do not
-  get invented reachable world nodes. Known native checks may remain fixed vanilla observations;
-  none can satisfy a shuffled progression or placement obligation.
-- **Tracker:** catalog all 109 by the same file/Hash identity. Show held rows in a separate
-  **native / not shuffled — qualification held** section with the reason; do not include them
-  in randomized-check denominators, shuffled-item hints or sphere claims. Native Bool64 source
-  collection may still be shown (or unknown if unsupported), never `IsGet.<reward>`. Keep those
-  observations distinct from shuffled completion. Seed manifests pin that generator version's
-  admitted/held IDs so old trackers cannot silently change their check set.
-- **Later admission:** a played source/approach/family row is reviewed and committed, then joins
-  the next generator version's pool/catalog. No runtime auto-learning, dump-dependent count,
-  save-based admission, new user preset or implicit widening. Existing seed bytes/counts stay
-  pinned. Unknown River non-rupee behavior, Lake group behavior, explosion loss and timed-race
-  own-AI rewards remain source-specific holds even when an approach has passed.
-- **Shared S3 work authorized now by Claude:** one `Rupee` kind and default-off settings/schema/
-  CS1/CLI/app help, exact source/copy contracts, source-identity completion, palette enforcement,
-  patch dispatch and tests. Keep the eventual admitted-source set an explicit input to those
-  contracts; do not hard-code 34 or 109 as a hidden admission decision. No preset includes it.
+Existing shared S3 contracts remain the foundation: one default-off `Rupee` kind, canonical
+settings/schema/CS1/CLI/app help, exact source/copy validation, source-Hash completion, palette
+constraints before ordered fill and patch dispatch. No preset includes the option.
 
-**Dampé safety question remains independent of A/B:** native PI1 closes in PlayingSecond and
+**Dampé safety question remains independent of source count:** native PI1 closes in PlayingSecond and
 the r22 selector switches after opening the first chest. If either named source is permanently
 missable, maintainers choose its handling after play. No agent-authored race-mode rewrite,
 permissive rule, or progression placement behind an irreversible unchecked branch.
 
 ### Shared S3 foundation built — not an admission/merge head
 
-Both designs now share:
+The shared foundation now supports the selected all-source design:
 
 - Census kind `rupee`, exact four native denominations, scrub/non-world exclusions and contradictory
   copy refusal. `data/rupee_copies.toml` holds all 109 exact file sets and the eight exceptional
@@ -536,10 +516,9 @@ Focused verification, executed **only by cs24d**, player count 0 at each native/
 - Actual CLI `uv run --frozen python -m clawshot --print-settings --shuffle Chest Rupee`
   emitted `CS1.eNqrVirOKE1Ly0lVsopWcs5ILS5R0lEKKi1ITVWKrQUAlM0JyA`.
 
-**Still held:** Kareem's admission choice and Domain answer; per-spot world bindings and any
-source-specific reward limits; remaining staged RUP rows; native registration/NUP recipes;
-rebase/current-main shared checks; the locked 200+50+50 sweep and exact-head full gate. Nothing
-above substitutes for those, RUP-00 human play, or full-109 readiness.
+**Still held:** cs24a's Domain correction on main; per-spot world bindings and source-specific reward
+limits; remaining route/lifecycle observations; native registration/NUP recipes; final main integration,
+locked 200+50+50 sweep and exact-head full gate. Initial candidate passes do not certify the full option.
 
 ### RUP-01/02 staged; candidate-only and one Kokiri session
 
@@ -716,3 +695,62 @@ Inspection command: `uv run --frozen python E:/OOTRemake/work/r24-rupees/rup00_n
 Every read save, Banc, dictionary pack and log retained its SHA256, size and mtime during inspection;
 only the private evidence JSON was written. No source/profile/mod/dump edit, game launch, test rerun,
 production patch or additional play request. The decoded material stays outside the repository.
+
+### All-source decision, area staging and boot receipts
+
+Kareem chose **all109, no proven-only subset**; the alternative design was removed from the current
+round/README/logic reference. His Domain answer is bomb or Hammer, not Storms. **cs24a owns the
+existing-exit correction on r24/goron2**, gates/merges first, then cs24d (gate-order line5). The six
+Domain blues remain held until that change reaches main; no copied fix, Domain override or lock.
+
+Ten primary native route packets are READY (play-held), each posted with its exact mod root:
+`AREAS/{FIELD,GRAVE,KOKIRI_CHILD,KOKIRI_ADULT,CRATER,FOUNTAIN,RIVER_CHILD,RIVER_ADULT,LAKE_CHILD_SCALE,LAKE_ADULT}`.
+Each root is `work/r24-rupees/AREAS/<SESSION>/ingame/mods/r24-rupees-area-<lowercase-hyphen-session>-candidate`;
+READY.json pins the full absolute path and separate tagged bootcheck user. The consolidated index
+lists every actual launcher and priority. No control arm, game launch, shuffled fill or source admission.
+
+Parent-executed staging uses the pinned8cbdfaea writer snapshot and current Longshot3.2.0 template.
+All ten **actual launcher dry runs exit0**. Every emitted Banc decompresses **byte-identically to
+native**, exact expected file/Hash/actor copies exist, RSC allocations suffice, and original/private
+source saves plus read dump files retain SHA256/size/mtime. Every session baseline is an unedited
+four-file natural snapshot; each human/scratch profile stays unchanged by the dry run. Viewed all
+distinct natural thumbnails. Research scripts/decoded data/saves/generated mods remain outside repo.
+
+`AREAS/coverage.json` reconciles the packets: **97 catalog identities**, all **69 play-held route
+identities** individually covered. **67** have a fresh/uncollected instance in a primary packet;
+Grave First Corridor1718356088455579946 and East Corner8404733154085657768 are explicitly route-only,
+not fresh grant/persistence proofs. The remaining catalog entries are six data-backed Trail sources
+and six Domain sources waiting for main. This is session coverage, not109 approved world bindings.
+
+**Fixture correction from printed values:** the old S2 `dampe_first_chest_open` inventory field
+incorrectly read a Bool64 actor key. The actual selector is the named Bool
+`IsTreasureBoxOpen.16041366920820397198`. All copied natural adults with Hookshot have it true;
+the closed-chest adults have no Hookshot. The private reproducer now uses `save.flag` correctly;
+the old inventory artifact is historical, not a valid first-chest premise. GRAVE/DAMPE use the
+same post-open natural snapshot with both question greens unset, so one PlayingSecond lap answers
+the missability question under both native and repaired selectors. Claude requested the merge:
+**GRAVE is primary15–20min; DAMPE remains fallback only**. No new race-flow patch or invented kit.
+
+**Lake budget choice by cs24d:** no vanilla natural snapshot combines an owned Scale and untouched
+letter pair. Rather than unmeasured dungeon/kit acquisition, use the existing **unedited naturally
+played seed8 history** documented in r21-pr40 and r22-lifts. Child Gold Scale1/Silver0,78rupees,
+actual letter Bool false and both greens unset were checked after copying. No original randomizer
+mod/placements are loaded. This proves Gold-sufficient diving/group lifetime, not Silver-only or
+no-Scale collection. The unpublished no-Scale LAKE_CHILD preparation packet is **not scheduled**.
+Adult Lake uses an untouched after-Water history with `HavePlayedEvent.Dm_LakeHrl_0020=true`,
+not a name-based refill assumption. All fixture limitations are explicit in PLAY/READY.
+
+Claude's reported headless tagged-scratch boot results, **not human route results**:
+
+| Primary packet | Page | Result / receipt under `work/rounds/r24/` |
+|---|---|---|
+| FIELD | R1 | PASS, crash0/fatal0/save mounted/one mod/four RomFS entries; `bootcheck-area-field.txt`. Banc not loaded at title, expected for an identity mod; actual area-load proof still needed. |
+| GRAVE, merged | R2 | PASS, crash0/fatal0/save mounted/one mod; `bootcheck-area-grave.txt`. |
+| KOKIRI_CHILD, KOKIRI_ADULT, CRATER | R3–R5 | PASS, crash0/fatal0/save mounted/one mod each; `bootcheck-areas-2.txt` also records fallback DAMPE. |
+| FOUNTAIN | R6 | PASS, crash0/fatal0/save mounted/one mod; `bootcheck-area-fountain.txt`. |
+| RIVER_CHILD, RIVER_ADULT, LAKE_CHILD_SCALE, LAKE_ADULT | R7–R10 | PASS, crash0/fatal0/save mounted/one mod each; `bootcheck-areas-3.txt`. Superseded LAKE_CHILD stays off the page. |
+
+Each report is recorded in its work-folder PLAY and READY metadata; the index now shows all ten
+primary boot checks PASS. Domain is deferred until goron2 merges. No project test rerun was needed
+for these documentation/native-identity diagnostics; actual dry-run/readback/coverage outputs are
+the proof. No full-option, human-route, FROZEN, sweep or exact-head gate claim.

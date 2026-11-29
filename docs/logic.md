@@ -587,8 +587,9 @@ mechanism, and the spoiler is an offline description, not a live state feed.
 The native rupee catalog and world admission are separate. A `Rupee` world location must bind to
 one saved native source, with its exact file/Hash copies; eight position variants also require
 their audited float32 checksum. Neither coordinates nor imported N64 rupee ordinals are identities.
-All 109 native sources have catalog labels and source-Hash metadata, but the participating world
-set is pending the [maintainer admission choice](../plans/rounds/r24-rupees.md#alternative-admission-design--proposal-only-no-codepolicy-selected).
+All 109 native sources have catalog labels and source-Hash metadata. Kareem selected
+[all 109 together](../plans/rounds/r24-rupees.md#selected-admission--all-109), not a partial
+data-backed subset. Per-spot route and delivery qualification still blocks admission.
 Selecting the option without admitted sources refuses output, never silently shuffles zero checks.
 
 Setup supplies the allowed native floor items to the existing ordered fill and external-assignment
