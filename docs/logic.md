@@ -113,12 +113,24 @@ so Bracelet + Bow reaches the Bomb Bag without bag explosives or a durable sword
 carried to each cited wall; a Hammer hitting a growing fruit does not imply transport or a working
 staircase chain. No global strength/rock policy changes. [Per-rule audit](../plans/rounds/r22-logic.md).
 
-**Adult Rolling Goron (0.3.0):** Bow alone no longer stops him in logic. Kareem's repeated arrows
+**Lost Woods ↔ Goron City shortcut (0.3.1):** Bow is not a Bomb Flower ignition method here:
+Kareem's RG-WB candidate failed after he acquired the private Mido chest's Bow.
+Din's Fire opened the shortcut from both the City and Lost Woods sides (RG-WD / RG-WD-LW,
+Longshot3.2.0, report2026-11-29). Remove only the City-side Bow alternative; retain Din's
+on both sides and the existing explosives/Hammer/played flower-lift methods.
+This does not restore Din's Fire as a method of stopping the rolling Goron.
+[Played packet results](../plans/rounds/r24-goron.md#031-shortcut-results).
+
+**Adult Rolling Goron (0.3.1):** Bow alone no longer stops him in logic. Kareem's repeated arrows
 and Hammer swings with no strength did not stop him (Longshot 3.2.0, 2026-11-28); Hammer was never
-in this event's rule. Bombchus (with the Bomb Bag) and the default-off Din's Fire trick remain
-unplayed alternatives pending private checks. The tunic gift requires adult Link even after the
-persistent stop event is set; the same stop tightening delays adult shop and Darunia's chamber
-access, without changing their child routes. [Evidence and audit](../plans/rounds/r24-goron.md).
+in this event's rule. In the private candidate checks reported 2026-11-29, one Bombchu stopped him
+(Bomb Bag, no strength), but Din's Fire was too slow even to hit him. Bombchus stay; the Din's
+alternative and its sole-purpose imported trick are withdrawn. This is a timing observation,
+not a claim of fire immunity. The native CLI/app already refuse
+`logic_link_goron_dins=true`; there is no player-facing switch. Legacy explicit `false` remains valid.
+The tunic gift still requires adult Link after the persistent stop event; the same stop rule gates
+adult shop and Darunia's chamber access, without changing their child routes.
+[Evidence and audit](../plans/rounds/r24-goron.md).
 The same native-age audit makes King Zora's thaw gift, eight adult trade hand-ins and Granny's
 potion sale adult-only after their persistent events, and Saria's bridge farewell child-only.
 Trade holds, story prerequisites and physical-world state events are unchanged; unresolved native
@@ -184,6 +196,17 @@ played save-edit control, not a normal-progression or modded Clawshot certificat
 does not bypass the downstream wall. Kareem met it going downstream on Longshot 3.2.0 (0.2.6);
 this mirrors the already verified upstream predicate, a tightening only.
 [Evidence](../plans/rounds/r22-logic.md).
+
+**Zora's Domain hidden hole (0.3.1):** `Zoras Domain -> ZD Storms Grotto` requires
+`can_blast_or_smash`, not Song of Storms, at either age. The internal region name is historical.
+Kareem reported bomb/Hammer entry on Longshot3.2.0; native cover
+`Land_Zora_HidingHoleCover_A_01` Hash13590128656727522529 inherits the bomb-breakable
+WallCrack class, with Bomb/Hammer rates100 and no ocarina sensor. Edit the existing
+`remake/child_zoras_domain.toml` exit only; the tracker rebuilds that same shared world.
+The grotto has six native blue rupees but no currently admitted checks or fairy source on
+the0.3.0 base. This does not admit the pending Rupee sources.
+[Native evidence and audit](../plans/rounds/r24-goron.md#031-zoras-domain-hidden-hole).
+
 
 **Jabu Jabu's Compass chest needs no Ruto.** It stays `True` inside `Jabu Jabus Belly Depths`, which already
 requires the Boomerang. On Longshot 3.2.0 (2026-11-26), on a test seed, the room-12 chest opened both with Ruto

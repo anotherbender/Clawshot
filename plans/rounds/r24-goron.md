@@ -290,3 +290,200 @@ synthetic and dump gate. The owned lock remains held; the detached below-normal 
 player CIM before each test tier and uses the requested n8/4 and n8/3 caps only with no player
 game (otherwise n2/one worker). Gate results and final SHA will be posted to `cs-r24` without
 another code/receipt commit, preserving the exact tested merge head.
+
+## 0.3.1 played follow-up
+
+Claude relayed Kareem's results on2026-11-29: **Longshot3.2.0**, supported game build
+`e0f3ccfa` (Version1.1.1), the private candidate packets built from `f3b9dcf56f`;
+the code shipped via `26eb1aaf` (receipt-only final head `d3d6379e`), release0.3.0 `132a10c3`.
+
+- **RG-C PASS**, private seed24010071: one Bombchu stopped the adult Rolling Goron.
+  Natural adult fixture, Bomb Bag, no Bracelet/other strength. Keep Bombchus through
+  `has_explosives`; its existing Bomb Bag requirement remains.
+- **RG-D FAIL**, private seed24010072: Din's Fire's cast is too slow even to hit him.
+  Remove that alternative from the stop event. This does not prove fire immunity.
+- **RG-WB / RG-WD NOT RUN**, not failed: Kareem reported no Bow / no Din's Fire;
+  Claude is checking whether he opened the private Mido near-left chest. Do not alter
+  either shortcut rule. **RG-WD-LW:** no result supplied; still pending.
+
+At Claude's request, branch `r24/goron2` starts from main `248beae0` and targets0.3.1.
+No version bump, game launch, save/mod write or packet rebuild. Native reactions are unchanged.
+The stop event's remaining adult alternatives are strength/played fixed Bracelet/Bomb Flowers
+and explosives. Its gift, adult shop, Darunia's chamber and trade-route consumer keep the same
+event; only a forced Din-only route loses credit. Child routes are untouched.
+
+### Sole-purpose trick withdrawal and release-note correction
+
+`logic_link_goron_dins` had one live remake rule consumer: this stop event. Remove that branch.
+The translated `goron_city.toml` and false trick declaration remain translation history, not a
+live alternative. Do not edit generated files or remove the false-value input compatibility.
+Existing shared `validate_logic_overrides` already refuses enabled input at CLI, app/import and
+native generation boundaries; no second validation/retirement convention is needed.
+`tests/test_settings_native_logic.py` already parametrizes this exact key over all four boundaries.
+
+**One-line0.3.0 release-note correction:** players cannot enable it today:
+`--logic logic_link_goron_dins=true --print-settings` exits2 with
+“isn't supported in the remake yet”; no UI switch exists. Observed before edits on main248beae0.
+The standalone world model already refuses explicit true too ("stays off until it is verified");
+only editing a custom research specification could have made the imported branch live.
+The generic CS1 codec stays generic, old explicit `false` remains accepted, and true is not silently
+rewritten to off. Public settings/logic docs now distinguish this from the still-unplayed shortcut.
+
+### Verification and default-placement impact
+
+Focused run, OOT variables unset, `CLAWSHOT_WORKERS=1`, pytest `-n2`:
+`tests/test_world_remake_adult_goron_city.py tests/test_r22_goron_flowers.py
+tests/test_native_gift_ages.py tests/test_settings_native_logic.py tests/test_settings.py
+tests/test_app_schema.py tests/test_tracker_logic_ui.py`.
+Initial result: **951 passed,1 failed in120.68s**. The new test had incorrectly expected the
+standalone model to accept true; its printed WorldError proved the existing guard at
+`world/load.py:333`. Corrected that test to require refusal, not bypass it. Only the two changed
+parameter cases were rerun: **2 passed in5.26s**. Scoped Ruff format/check passed.
+The retained Bombchu tests cover no bag, bag alone, and bag+Bombchus without strength,
+including the gift and both adult doors. Two non-bootcheck processes were observed; all focused
+work stayed at the safe n2/one-worker cap. No full suites, lock acquisition or seed generation.
+
+**No paired sweep is needed:** the trick defaults false and enabled public inputs were already
+refused. `Compiler._bool_op` short-circuits false before compiling the Din operand. A throwaway
+comparison reinserted the old event expression and compared compiled function code, defaults and
+closures, dependency reads and effective settings against the corrected expression. All are
+identical for **Defaults, Recommended, Broad and explicit legacy-false/free-time-travel**.
+The event's seven dependencies contain no Din/magic count. All other rules/fill code are unchanged;
+therefore default placements/spheres cannot change. This is compiler-equivalence evidence, not
+a claim of a seed sweep. Receipt: `work/r24-goron/default-equivalence-031.json`.
+The proof initially assumed a raw string node; printing the actual rule/source dict identified
+that harness error, corrected before its one successful rerun. Throwaway runner deleted.
+
+FROZEN will be posted with this commit; full format/lint/synthetic/dump gates await Claude's
+gate-order slot. The tightening needs no new play; the unrun shortcut rows remain pending.
+
+## 0.3.1 shortcut results
+
+Supersedes the earlier NOT RUN / pending status: after opening Mido's near-left chest, Kareem
+played the `f3b9dcf56f` candidate packets on **Longshot3.2.0**, supported build `e0f3ccfa`;
+Claude relayed these results on2026-11-29.
+
+- **RG-WB FAIL**, seed24010073: Bow does not light the Bomb Flower. Remove only Bow from the
+  City-side `GC Woods Warp Open` event in its existing `remake/adult_goron_city.toml` override.
+- **RG-WD PASS**, seed24010074: Din's Fire opens the shortcut from Goron City.
+- **RG-WD-LW PASS**, independent original closed-wall profile, same private seed24010074:
+  Din's Fire opens it from Lost Woods. Its translated event already accepts Din; no second
+  override or loosening is necessary. Keep Din on both sides.
+
+The failed rolling-Goron Din method remains a separate tightening (`1125d99514`).
+This shortcut change is its own commit, per Claude. The old FROZEN head is superseded.
+An ordered-lock impact audit will generate **v0.3.0 `132a10c3`**, keep its placements fixed,
+remove **only** the Bow shortcut branch, and compare the complete collected-location closure
+and win/return safety per seed (Broad200, Defaults50, Recommended50). No ZD/Din-stop or later
+world correction is included in that compatibility counterfactual. Broken-seed counts must be
+posted before paired/full gating; any broken seed stops that plan for Claude's hotfix decision.
+
+Shortcut-topic focused proof: OOT variables unset, one generator worker, `pytest -n2` on
+`tests/test_r22_goron_flowers.py tests/test_world_remake_adult_goron_city.py
+tests/test_tracker_logic_ui.py`: **100 passed in35.32s**. Scoped Ruff format/check passed;
+no player processes at stage start. Covers Bow denial, retained Din from each side and existing
+stop/age/tracker consumers. No seeds or full gates were run for this topic commit.
+
+## 0.3.1 Zora's Domain hidden hole
+
+Separate topic commit, at Claude's request. Kareem (Longshot3.2.0, report2026-11-29)
+says its cover opens with bomb or Hammer, not Song of Storms. cs24d's native evidence:
+`E:/OOTRemake/work/r24-rupees/s2-zora/report.md`, lines48-57:
+`Land_Zora_HidingHoleCover_A_01` Hash13590128656727522529 inherits
+`Land_HidingHoleCover_BrokenBomb_Base`, LifeRef WallCrack; CrackStoneObject Bomb/Hammer100,
+no ocarina sensor; prefab `HidingHole_Level_Hole_29_Prefab_d055` /
+`CorrectSound_TheHiddenHole_CrackedFloor`. The separate River Storms cover has an ocarina
+sensor; do not generalize that mechanism to Domain.
+
+Change the existing `[exits."Zoras Domain"."ZD Storms Grotto"]` rule in
+`remake/child_zoras_domain.toml` to `can_blast_or_smash`; retain its translated
+`was = "can_open_storm_grotto"`, not the already-overridden Storms expression.
+No second override, region rename or rupee admission. Correct the old Fairy source's
+descriptive "Song of Storms hole" wording; its rule stays false.
+
+Whole-source audit: no adult override duplicates this exit. The shared region/exit applies
+to both ages despite the child filename. Tracker route logic rebuilds `patch.logic_world`
+and uses the authoritative Search; its only Storms entries are legitimate song inventory
+mapping, not this route. No tracker-specific rule or patch is needed.
+On base248beae0 the grotto has no locations and Fairy=false, so this changes region access
+without necessarily changing current placements; report measured paired-sweep deltas.
+
+ZD-topic focus: OOT variables unset, `CLAWSHOT_WORKERS=1`, pytest `-n2` on
+`tests/test_world_remake_zoras_domain.py tests/test_r22_goron_flowers.py
+tests/test_world_remake_adult_goron_city.py tests/test_tracker_logic_ui.py`:
+**111 passed in20.54s**; scoped Ruff format/check passed. The shared-age cases cover child
+bombs, adult bombs/Hammer, unusable child Hammer, bag-only failure, Bombchus and Storms-only failure.
+No player processes at stage start.
+
+Pre-FROZEN native pin/production contract: `pytest -n2 -q tests/test_event_registration.py`,
+round24 OOT_ROMFS/NUP/DUMP paths, one worker, detached BelowNormal/no deadline:
+**15 passed in263.40s**. Existing coverage pins bind; no re-pin.
+An earlier over-broad focus command included `test_world_data.py` and hit its240s tool cap
+without an assertion failure. Inspection showed that file includes200 generated seeds; this was
+an inappropriate outside-lock workload, not accepted sweep evidence. No matching pytest process
+remained; the bulk file is deferred unchanged to the ordered full synthetic gate, not removed or
+counted as passed. The actual four-module focus above then completed uncapped/detached.
+
+Claude corrected the dependency order: **line4 goron2 GO**, after cs24c's01:27 LOCK RELEASED;
+cs24d is not gating and follows goron2. Freeze this code, take the lock atomically and post
+LOCK HELD; audit0.3.0 first. Any broken sample stops before paired/full gating. Otherwise retain
+the lock for paired350 versus248beae0, then a receipt-only round-file commit/re-FROZEN and
+one full gate on that exact final head; no product changes between those stages.
+
+## Released0.3.0 impact audit — before031 gating
+
+Candidate code FROZEN **cdf1ddcade0ae523b74b1636adc1ef844f8a35f7** (Bow topic14884cc196,
+ZD topiccdf1ddcade; prior Din-stop1125 retained). Corrected line4 lock acquired and posted
+03:12 on2026-11-29 after cs24c's01:27 release; player count0, six workers, detached
+windowless BelowNormal, no deadline. No paired or full gate ran before this result.
+
+Source is exact released **v0.3.0 /132a10c3**, production preparation captured separately
+for each preset. Generate each old seed normally, retain all placements, rebuild its old
+world changing **only** the GC-side shortcut event to remove Bow, replay from the original
+starting inventory. Compare the complete original collected-location closure, not just the
+goal; require goal/return safety too. This counterfactual includes neither the ZD loosening
+nor the separate Din-stop change. No re-fill or regenerated replacement placements.
+
+| Preset | Old seeds | Broken | Lost-location seeds | Unsafe goal/return | Sphere changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Broad | 200 | 0 | 0 | 0 | 1 |
+| Defaults | 50 | 0 | 0 | 0 | 0 |
+| Recommended | 50 | 0 | 0 | 0 | 0 |
+
+All300 cases unique and completed; audit errors0, retries0, exhausted0.
+Every location the original seed collected remains collectible. Broad private seed24011045
+changes spheres but retains every collected location and a safe win/return; other299 have
+identical sphere hashes. **No sampled0.3.0 seed breaks**; this is not a proof over every seed.
+Whether to hotfix remains the maintainers' release decision. Main agent reviewed and posted
+the counts before authorizing paired350; own lock retained.
+
+Audit587.0s. Private evidence (no game data copied into this repo):
+`E:/OOTRemake/work/r24-goron/followup-031/impact-v030/report.json` and
+`E:/OOTRemake/work/r24-goron/followup-031/audit-cdf1ddcade0ae523b74b1636adc1ef844f8a35f7/`.
+
+## Paired350 —031 candidate versus248beae0
+
+Under the same corrected-line4 lock, after reviewing/posting the0.3.0 result, compare
+exact baseline **248beae0** with code **cdf1ddcade**. Both use the existing production
+preparation harness and identical private seeds/settings. Broad200, Defaults50,
+Recommended50, BowEarly50 (Broad with explicit Bow kit). Player count0 before both arms;
+six workers, detached/windowless BelowNormal, no deadline. Baseline622.0s, candidate609.0s.
+
+| Preset | Seeds per arm | Exhausted baseline/candidate | Retried baseline/candidate | Placements changed | Spheres changed |
+| --- | ---: | --- | --- | ---: | ---: |
+| Broad | 200 | 0 / 0 | 0 / 0 | 0 | 1 |
+| Defaults | 50 | 0 / 0 | 0 / 0 | 0 | 0 |
+| Recommended | 50 | 0 / 0 | 0 / 0 | 0 | 0 |
+| BowEarly | 50 | 0 / 0 | 0 / 0 | 0 | 5 |
+
+All700 generated seeds pass goal/return checks. **Measured placement movers are0 for
+every preset**, not an assumed nonzero effect from ZD's looser exit: the current grotto
+has no admitted locations and Fairy=false. Sphere timing changes in1 Broad and5 BowEarly
+cases; unchanged placements are not the same claim as unchanged access timing.
+Evidence: `E:/OOTRemake/work/r24-goron/followup-031/paired-counts.json`,
+`paired/sweep-main/report.json`, `paired/sweep-head/report.json`, and
+`paired-cdf1ddcade0ae523b74b1636adc1ef844f8a35f7/result.json` under that same private root.
+
+This receipt-only commit makes no product/test/pin changes after the paired sweep.
+Re-FROZEN exact head and the single full gate's receipts are published to cs-r24;
+the owned lock spans these stages and is released only after that gate succeeds.

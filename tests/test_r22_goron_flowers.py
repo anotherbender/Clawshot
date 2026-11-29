@@ -35,3 +35,19 @@ def test_child_cannot_collect_the_adult_gorons_gift_with_the_bracelet(world):
     search = Search.child_only(world, ["Goron Bracelet"])
     assert not search.holds("Stop GC Rolling Goron as Adult")
     assert not search.can_access(world.locations["GC Rolling Goron as Adult"], CHILD)
+
+
+def test_bow_does_not_ignite_the_shortcut_bomb_flower(world):
+    search = Search.adult_after_pull(world, ["Progressive Quiver"])
+    assert not search.holds("GC Woods Warp Open")
+
+
+@pytest.mark.parametrize("start", ["Goron City", "GC Woods Warp"])
+def test_dins_fire_opens_the_shortcut_from_either_played_side(start):
+    spec = load_spec()
+    spec["start"] = start
+    _, world = prepare(spec, Settings())
+    search = Search.adult_after_pull(world, ["Dins Fire", "Progressive Magic"])
+    assert search.holds("GC Woods Warp Open")
+    assert search.can_reach("Goron City", ADULT)
+    assert search.can_reach("GC Woods Warp", ADULT)
