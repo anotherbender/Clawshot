@@ -68,8 +68,8 @@ data. Otherwise in-logic is off with the reason shown and item tracking continue
 ## Dungeon entrances (experimental)
 
 `--dungeon-entrances off|paired` (app: **Dungeon entrances (experimental)**) defaults to `off`
-in both presets. **Built, not played; not yet gameplay-qualified.** The first routing proof remains
-the separately staged WALK-01, not a title boot or a successful seed build.
+in both presets. **Built, not played; not yet gameplay-qualified.** Product qualification needs its own
+paired-mouth routing and Save/Continue check; the separately staged Deku/DC WALK-01 is prototype-only.
 
 `paired` selects one deterministic, reciprocal front-mouth map shared by both ages:
 

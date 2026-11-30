@@ -1,8 +1,8 @@
 # Round 25 — entrance shuffle research (cs25f)
 
-**Current phase: product implementation on `r25/dungeon-entrances`, built not played.**
-Focused proof is recorded below; full gates/sweeps await Claude's assigned line, and all entrance play
-remains held behind unchanged WALK-01. The research-only READY below is the earlier, merged docs phase.
+**Current phase: PRODUCT-01 staged for Claude's boot-check; product code frozen, built not played.**
+The adult production row below is distinct from the untouched Deku/DC prototype WALK-01.
+Gates await Kareem's result and Claude's line; the earlier research-only READY is the merged docs phase.
 
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
 `0203456e40af39dbce0b59cefd177145ce978a0d`. No product, setting, world, fill or location changes;
@@ -652,3 +652,62 @@ Private oracle receipts: `work/r25-entrances/gamebanc-sizing-oracle.json` and
 No routing result has been received. No new packet was offered or game started by this track.
 The production routing/persistence/age/native-clear rows in the plan remain play-held; build/readback,
 tracker visibility and a native size oracle are not gameplay qualification or merge readiness.
+
+## PRODUCT-01 — product packet READY for boot-check, play-held
+
+Claude's next instruction: stage the **product's own** decisive row from head
+`9a6ae1b05483e1a301f7e07fe362fa9f7ff6ec9b`; WALK-01 tests a Deku/DC prototype that this product leaves fixed.
+One private paired seed, natural adult checkpoint, Forest mouth and preferably Fire mouth,
+ordinary entry/reciprocal return and Save → Continue, **≤10 gameplay minutes**, candidate only,
+controls optional. Post READY for Claude's boot-check, then FROZEN; gate line follows Kareem's result.
+**No MAIN integration unless Claude sends MAIN MOVED.** This instruction advances product staging
+independently of the older WALK-first plan; no WALK-01 file, mod or result is changed or substituted.
+
+### Staged artifact and natural checkpoint
+
+- **Product source head:** `9a6ae1b054` (allocation prerequisite `3cf212c597`).
+  No product code changed during staging, no main merge/rebase, no version bump.
+- **Seed 6, Defaults + paired**, exact copy of the previously verified full product output:
+  **138 RomFS resources**, all byte-identical, real folders/no links, including the 24 entrance resources.
+  No regeneration, hand-retargeting, route-only subset or prototype files.
+- **HOS_MODS root:** `E:/OOTRemake/work/r25-entrances/ingame/mods/dungeon-paired-seed6-9a6ae1b054`.
+  Exactly one child mod, also named `dungeon-paired-seed6-9a6ae1b054`, containing `romfs/`.
+- **Launcher:** `E:/OOTRemake/work/r25-entrances/ingame/Product - paired Forest-Fire.bat`.
+  **Checklist:** same folder's `PRODUCT-CHECKLIST.md`. Longshot **3.2.0**, supported game `e0f3ccfa`.
+- Natural original backup `2026-11-10_1254-main-fire-temple/save/<UID>/slot_05`;
+  source progress SHA-256 `62dcbb1702ff07059b2e797fb89338eda629fc3100998c0f72913cfa5173cd68`.
+  Read-only typed state and actual caption identify **adult in Fire Temple's four-torch entry hall,
+  stairs ahead/main exit behind Link**, seven full hearts. Hookshot, Time Ocarina and Goron Tunic
+  each stock1; Minuet and Bolero learned; Forest quest Complete. No item/age/quest/position edit.
+  This natural checkpoint already reaches both physical mouths with its held tools/songs.
+- Separate `user-dungeon-paired-seed6-9a6ae1b054` and
+  `bootcheck-dungeon-paired-seed6-9a6ae1b054` under `ingame/`, selected by `CLAWSHOT_BOOTCHECK`.
+  Both contain only that checkpoint plus original account/options, byte-identical. Relaunch retains
+  this private progress rather than resetting it. No installed profile or played output is written.
+- Candidate only; no control staged, using Claude's explicit optional-control allowance.
+
+### Decisive row and observed staging proof
+
+The natural Fire lobby start first exits to the **Forest-mouth landing in Meadow**. Re-enter the
+physical Forest mouth normally → **Fire lobby**, Save/title/Continue safely there, exit → Meadow.
+Then use owned, unshuffled **Bolero**, Goron Tunic and the native Crater approach to enter the physical
+Fire mouth → **Forest entrance lobby**, Save/title/Continue safely there, front exit → **Crater's
+Fire-mouth landing**. Ordinary movement is required at every landing. The private checklist budgets
+the first half by minute5, the second by minute10, then hard stop/report partial legs; no combat,
+pickups, boss warps, debug movement or missing-tool detour.
+
+`work/r25-entrances/product-stage-proof.json` records the seed-copy hashes, all four actual staged
+adult route bundles, typed source/copy state, profiles and **4/4 cmd dry-runs PASS**: fresh and retained
+human users, fresh and retained bootcheck users. The actual launcher clears overlay/debug settings,
+pins stable3.2.0 and prints the correct isolated mod/user paths. Original save family, source seed,
+WALK-01 launchers/checklist and both prototype mod trees remain hash-identical.
+Private reproducible stager: `work/r25-entrances/stage-product.py`; no full test gate/sweep ran.
+
+**Boot-check and every gameplay leg are still UNPLAYED/UNOBSERVED.** Claude must boot-check this new
+packet, using its separate user, before offering it. Retain runtime load evidence for the four reached
+adult Static Bancs (Fire, SFM Adult, Forest, Crater Adult) and corresponding front-prefetch parameters.
+Only actual movement, both destination pairs and both lobby Save/Continue results qualify the row.
+This does not qualify Shadow/Spirit, child ages, first visits, death/void/cold restart, native clears
+or blue warps. Product code is **FROZEN / PLAY-HELD**, not merge-ready; no gates or MAIN integration
+are authorized by staging, a dry-run, or a title boot.
+
