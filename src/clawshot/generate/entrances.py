@@ -136,11 +136,16 @@ def prepare_spec(
         regions[inner.lobby]["exits"][outer.return_region] = returning[target]
     for mouth in definitions.values():
         warp = regions[mouth.blue_warp]
-        if len(warp["exits"]) != 1:
+        rules = [
+            rule
+            for rule in warp["exits"].values()
+            if (rule.get("rule") if isinstance(rule, Mapping) else rule) != "False"
+        ]
+        if len(rules) != 1:
             raise FillError(f"unsupported native blue-warp graph for {mouth.name}")
-        rule = next(iter(warp["exits"].values()))
-        # Native first-clear final landing, not the paired door's inverse. MAIN Forest audit
-        # is cs25c's separate item: this changes only a paired-mode copy of the spec.
+        rule = rules[0]
+        # Native final landing, not the paired door's inverse. MAIN can retain explicitly
+        # closed historical edges; preserve the single live rule and its clock metadata.
         warp["exits"] = {mouth.blue_warp_target: rule}
     flags = dict(spec.get("flags", {}))
     if "ensure_tod_access" not in flags:

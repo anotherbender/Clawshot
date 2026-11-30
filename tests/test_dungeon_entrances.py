@@ -12,7 +12,7 @@ from clawshot.tracker.seeds import Seed as TrackedSeed
 from clawshot.tracker.seeds import installed_version
 from clawshot.tracker.state import build_state
 from clawshot.world.load import load_spec
-from clawshot.world.rules import CHILD
+from clawshot.world.rules import ADULT, CHILD
 from clawshot.world.search import Search
 
 
@@ -56,11 +56,15 @@ def test_default_strings_and_graph_stay_native():
     assert settings.to_string() == "CS1"
     assert "dungeon_entrances" not in settings.as_dict()
     spec = load_spec()
+    spec["start"] = "Phantom Ganon Blue Warp"
     original = deepcopy(spec)
     _, world = prepare(spec, settings, seed=3)
     assert spec == original
     assert not world.entrances
-    assert targets(world, "Phantom Ganon Blue Warp") == {"Sacred Forest Meadow"}
+    search = Search(world)
+    search.update()
+    assert search.can_reach("Kokiri Forest", ADULT)
+    assert not search.can_reach("Sacred Forest Meadow", ADULT)
     assert "Forest Temple Lobby" in targets(world, "SFM Forest Temple Entrance Ledge")
 
 

@@ -542,8 +542,8 @@ remain fixed. No physical age blocker, boss door, blue warp or warp song is chan
 
 Source access rules remain at the outer mouth; dungeon traversal, locations and key ownership remain
 inside. Native Spirit hand routes remain separate. The on-mode graph uses native blue-warp final
-landings, not inverse shuffled returns. In particular Forest ends in Kokiri Forest; MAIN's inherited
-Sacred Forest Meadow discrepancy is cs25c's separate audit item, not an off-mode change here.
+landings, not inverse shuffled returns. Forest ends in Kokiri Forest; MAIN now agrees after
+cs25c's separate BW1 audit, integrated at `fdf03079`. No blue-warp game resource is patched here.
 Existing first-clear clock metadata is retained; it is not a claim that repeat warps reset the clock.
 
 On mode enables actual time-access predicates without enabling inherited OoTR entrance shortcuts.

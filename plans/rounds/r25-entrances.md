@@ -1,8 +1,8 @@
 # Round 25 — entrance shuffle research (cs25f)
 
-**Current phase: FROZEN / PLAY-HELD after MAIN v0.3.1 integration and focused proof.**
-EN-01 has Claude's boot-check PASS and awaits Kareem; its product `9a6ae1b054` artifact stays immutable.
-Current branch targets 0.3.2. Full gates/sweeps still await Kareem's result and Claude's assigned line.
+**Current phase: FROZEN / PLAY-HELD after audit MAIN integration; focused run failed, guard repair directly verified.**
+EN-01 still awaits Kareem on its immutable boot-qualified product `9a6ae1b054` artifact.
+Target remains 0.3.2. No second pytest run, generation, sweep, boot or gate; full focus is not claimed green.
 
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
 `0203456e40af39dbce0b59cefd177145ce978a0d`. No product, setting, world, fill or location changes;
@@ -754,4 +754,50 @@ No game/runtime started, new human packet, full gate, cache matrix or sweep.
 **FROZEN / PLAY-HELD again.** EN-01 still refers to its boot-qualified original product artifact;
 neither this offline build nor MAIN's release qualifies the integrated branch in game. Wait for
 Kareem's result and Claude's gate-order authorization; the free lock is not permission to acquire it.
+
+
+## Audit MAIN MOVED — single focused run and bounded repair
+
+Read Claude's **17:44 cs-r25 post**; merged MAIN
+`fdf0307995685a53e2b42316bf244594204c5376` **--no-ff** at **`d7417f06dc`**, clean/no conflicts.
+Any future paired placement/sphere comparison uses **fdf03079**, not the old MAIN; no comparison
+or generation was run here. All staged play files/profiles and original build-head labels stay as built.
+
+Grep covered the changed DC Lobby/Torch/Climb/Bomb Bag/Staircase names and dependent scrub checks,
+Shadow Before Boss/SoT/Invisible Blades hearts, SFM upper hole/chest/stone, Din's Fire admission
+and Phantom Ganon warp, across tests (including inline fixtures) and the owned integration fixtures.
+Found one stale owned assertion pinning off-mode Forest warp to Meadow. Replaced it with actual
+native-warp reachability: Kokiri reachable, Meadow not bypassed, spec still unmodified and front
+door still native. No other fixture contract needed a pre-run edit. Updated the owned logic-doc
+paragraph to acknowledge MAIN's now-merged BW1 correction.
+
+### Exactly one focused pytest invocation
+
+Windowless **BelowNormal**, **`-n 2`, `CLAWSHOT_WORKERS=1`**. xdist was absent in this worktree;
+used ephemeral **`uv run --frozen --with pytest-xdist==3.8.0`**, no dependency/lockfile edits.
+Same ten-file focused set as before, plus the single native GameBancParam oracle node in that
+invocation (`OOT_ROMFS` read-only): **196 collected;181 passed,1 failed,14 setup errors,73.93s**.
+Scoped20-file Ruff format/check passed before pytest. Full commands, output and nonzero status:
+`work/r25-entrances/audit-main-d7417f06dc-focus.log`.
+
+The failures share a real compiler shape assumption, **not stale expectations to suppress**:
+`generate/entrances.py` required exactly one stored warp exit. Printed native Forest payload is
+**Meadow rule=`False`, Kokiri rule=`at_day`**, with separate source records. MAIN deliberately
+retains the disabled historical edge, so paired preparation and app replay refused the graph.
+
+Fixed the guard to exclude **only literal `False` rules**, including sourced rule records, before
+requiring exactly one live exit. It preserves the live rule/source and clock metadata; two live
+edges remain refused. No MAIN edge was reopened, clock weakened, or Forest-specific bypass added.
+Existing paired preparation/patch/tracker/UI tests already cover this consumer path; no new test
+was needed. Product change is limited to that guard and its superseded audit comment.
+
+**No pytest rerun.** One direct bounded repair probe, BelowNormal/windowless/one worker,
+**PASS in5.118s**: seed6 paired preparation, app settings replay (seed0), original spec unchanged,
+live `at_day` source record and clock preserved, two-live-exit graph still rejected.
+Receipt: `work/r25-entrances/audit-main-warp-repair-probe.log`. This was graph preparation only,
+not seed fill/generation or a game boot. No post-repair full-focus or Ruff pass is claimed.
+
+**Re-FROZEN / PLAY-HELD, not an all-green handoff.** Keep the failed-run receipt; verification
+after repair is the bounded probe above. EN-01 remains its original boot-qualified packet.
+No generation batch, sweep, boot, gate lock or full gate; await Kareem and Claude's next instruction.
 
