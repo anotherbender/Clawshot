@@ -62,3 +62,34 @@ def test_hammer_opens_the_lower_right_wall_but_not_the_unplayed_flower_chain():
     spec["start"] = "Dodongos Cavern Staircase Room"
     _, world = prepare(spec, Settings())
     assert not Search.adult_after_pull(world, ["Megaton Hammer"]).can_reach("Dodongos Cavern Climb", ADULT)
+
+
+def test_adult_without_a_fight_method_cannot_take_the_lobby_ledge(world):
+    search = Search.adult_after_pull(world, ["Goron Bracelet"])
+    assert search.can_reach("Dodongos Cavern Lower Right Side", ADULT)
+    assert not search.can_reach("Dodongos Cavern Torch Room", ADULT)
+    search.collect("Progressive Quiver")
+    assert search.can_reach("Dodongos Cavern Torch Room", ADULT)
+    assert search.can_access(world.locations["Dodongos Cavern Bomb Bag Chest"], ADULT)
+
+
+@pytest.mark.parametrize("tool", ["Hover Boots", "Longshot"])
+def test_unplayed_climb_shortcuts_cannot_supply_the_bomb_bag(tool):
+    spec = load_spec()
+    spec["start"] = "Dodongos Cavern Climb"
+    _, world = prepare(spec, Settings(shuffle_master_sword=True, logic={"free_time_travel": True}))
+    search = Search.adult_after_pull(world, [tool])
+    assert not search.can_access(world.locations["Dodongos Cavern Bomb Bag Chest"], ADULT)
+    search.collect("Goron Bracelet")
+    search.collect("Progressive Quiver")
+    assert search.can_access(world.locations["Dodongos Cavern Bomb Bag Chest"], ADULT)
+
+
+def test_dins_fire_cannot_start_the_staircase_flower_chain():
+    spec = load_spec()
+    spec["start"] = "Dodongos Cavern Staircase Room"
+    _, world = prepare(spec, Settings(shuffle_master_sword=True, logic={"free_time_travel": True}))
+    search = Search.adult_after_pull(world, ["Dins Fire", "Progressive Magic"])
+    assert not search.can_reach("Dodongos Cavern Climb", ADULT)
+    search.collect("Goron Bracelet")
+    assert search.can_reach("Dodongos Cavern Climb", ADULT)

@@ -53,9 +53,13 @@ variants; its owl/Hookshot roof route is unchanged. The nonexistent Ice Cavern l
 is excluded. Native tokens have a different, liftable pickup contract: this is not a blanket
 Boomerang ban. [Per-rule evidence and unplayed alternatives](../plans/rounds/r20-audit.md).
 Dodongo's torch-room route accepts plain adult arrows through its permanently lit candle: Kareem
-played that method on Longshot 3.2.0 (0.2.6), without Fire Arrows. Child Sticks and Din's remain valid.
-Its three candles open the room-8 door to the room-9 floor switch, which opens the staircase door;
-they do not directly open the latter. The adult's possible 3 m lobby ledge shortcut remains unplayed.
+played that method on Longshot 3.2.0 (0.2.6), without Fire Arrows. Child Sticks and Din's remain valid
+**for those candles**. Its three candles open the room-8 door to the room-9 floor switch, which opens
+the staircase door; they do not directly open the latter. The unplayed adult lobby ledge and
+Climb→Bomb Bag ledge Hover/Longshot shortcuts are closed (R25 T1/T2); the lower-Lizalfos/candle and
+upper-Lizalfos/timed-eye approaches remain. Din's is not admitted as staircase Bomb Flower-chain
+startup (T3): its ignition-to-manager timing is unproved. Normal explosives and carried flowers
+remain; no Hammer startup or disabled movement trick is newly admitted.
 
 **DMT cavern-roof Heart Piece:** adult Link must ride the bean sprout. The rule retains
 `here(can_plant_bean and (plant_beans or has_explosives or Progressive_Strength_Upgrade))`,
