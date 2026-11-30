@@ -5,7 +5,7 @@ label = "What to shuffle"
 kind = "multi"
 display = "cards"
 status_labels = { on = "Shuffled", off = "Vanilla" }
-choices = ["Chest", "Shop", "Gift", "Scrub", "BossHeart", "Freestanding", "Token"]
+choices = ["Chest", "Shop", "Gift", "Scrub", "BossHeart", "Freestanding", "Token", "Rupee"]
 group = "Items"
 help = "Choose where you want to find shuffled rewards. Point at a card to see what it includes and what has been tried in game."
 [dungeon_items]
@@ -157,7 +157,7 @@ label = "Show shuffled items in events"
 kind = "boolean"
 group = "World"
 # Contributor-played evidence: plans/event-items.md (2026-11-25–28, Longshot 3.2.0, BBender); R24 integration play-held.
-help = "On by default. Changes only scene models, not grants or text: gift and reward scenes show the item the seed gives there. Played instruments keep their native models. Songs show their ocarina and effect, except Sun's Song's effect does not follow the moving prop at Saria's farewell or Zelda's moat throw. Native poses can clip; Link holds the moat item by its model's centre, beside his still-visible equipped ocarina. Off keeps native scene models. In every seed Saria's farewell uses the single-ocarina fix, and get windows plus marked gift/prize words name the reward. Unmarked lines and languages stay unchanged; merchant offers keep their words, and Talon's first-prize lines stay neutral. BBender's Longshot 3.2.0 play record and remaining limits are in plans/event-items.md; the round 24 integration is built, not played."
+help = "On by default. Changes only scene models, not grants or text: gift and reward scenes show the item the seed gives there. Played instruments keep their native models. Songs show their ocarina and effect, except Sun's Song's effect does not follow the moving prop at Saria's farewell or Zelda's moat throw. Native poses can clip; Link holds the moat item by its model's centre, beside his still-visible equipped ocarina. Off keeps native scene models. In every seed Saria's farewell uses the single-ocarina fix, and get windows plus marked gift/prize words name the reward. Unmarked lines and languages stay unchanged; merchant offers keep their words, and Talon's first-prize lines stay neutral. BBender played it on Longshot 3.2.0, and Kareem replayed Saria's farewell, Zelda's moat throw and Gohma's heart there before it merged; remaining limits are in plans/event-items.md."
 [shop_prices]
 label = "Shop prices"
 kind = "choice"
@@ -244,6 +244,7 @@ Scrub = "One-time scrub sales"
 BossHeart = "Boss heart containers"
 Freestanding = "Floor heart pieces"
 Token = "Gold Skulltula tokens"
+Rupee = "Freestanding rupees (experimental)"
 [dungeon_items.labels]
 own_dungeon = "Own dungeon"
 anywhere = "Small keys anywhere"
@@ -290,6 +291,8 @@ Scrub = "One-time Deku Scrub purchases. Repeat vendors do not change. The adult 
 BossHeart = "Heart containers after bosses can become hearts, heart pieces, shields, a red rupee, either ocarina or (with songs anywhere) a song. King Dodongo's replacement shield was collected without adding a heart and did not return in Kareem's test. Both ocarinas were played at Queen Gohma's heart. Prelude of Light was picked up there, then played to warp and again after Continue; Zelda's Lullaby has pickup/no-respawn evidence, not a separately demonstrated use. Other source/reward combinations are not all played."
 Freestanding = "Heart pieces lying around the world can become the same items as boss hearts. The ranch tower's replacement shield was collected and equipped without adding a heart piece in Kareem's test."
 Token = "Gold Skulltulas can give other rewards, and tokens can be found in shuffled chests; needs Chest shuffle, off in both presets. All 100 native sources take part. Played families allow tokens, fixed majors/equipment, new bottles, all rupee colours, hearts/capacity, ordinary ammo/Bombchus, magic jars/spells/arrows, Lens, Echo Gem, Double Defense, Scrub Business Seed, both ocarinas and, with songs anywhere, the twelve songs. Each member still needs its own native structural check. Ammo needs an existing container; Bombs/Bombchus need a Bomb Bag (D25), never a free bag or weapon. Progressive copies/tiers, keys/maps/compasses, Buy*/shop stock, trade items and Gerudo Pass stay excluded at Skulltulas. Field/ranch trees work by day; tower needs night/retrieval; wetlands needs child kill then adult crate. Seed use without buying does not consume it."
+# Round 24: kind, label and off-in-every-preset per Claude's GO; evidence in plans/rounds/r24-rupees.md.
+Rupee = "Experimental, off in both presets. Ordinary green, blue, red and purple rupees lying in the world can hold other rewards; rupees from pots, crates, enemies and scrubs, and silver rupees, stay as usual. Each spot is saved on its own and stays collected, as child and as adult. Every spot, in water and in Zora's River's current too, can hold hearts, heart pieces, Deku and Hylian Shields, rupees, the Ocarina of Time and (with songs anywhere) songs; never the Fairy Ocarina or other major items. Kareem tried each kind of spot, but not every spot or reward. In the river his rewards stayed put in the current. Counter the current, then press the pick-up button (A with Switch-style layout; on an Xbox-style controller that's the B position by default). These are controller defaults; use your configured pick-up action if you changed the bindings."
 [dungeon_items.choice_help]
 own_dungeon = "Find a dungeon's keys, maps and compasses only inside that dungeon."
 anywhere = "Small keys can be in any shuffled chest, including the Well floor key. Its floor pickup gives its own key or 20 rupees and keeps a key-shaped model. Recovery and once-only leave/return/Continue passed in game. Shadow's floor key stays in its usual place until it has been tested in game. Needs Chest shuffle. Fortress jail keys have a separate switch. Messages name the key's dungeon; counters show only the dungeon you are in."

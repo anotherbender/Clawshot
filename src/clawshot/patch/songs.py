@@ -563,7 +563,7 @@ def songs_can_move(shuffle: Iterable[str]) -> bool:
     return bool(getitem.gift_kinds(shuffle))
 
 
-PICKUP_KINDS = ("Token", "BossHeart", "Freestanding")
+PICKUP_KINDS = ("Token", "BossHeart", "Freestanding", "Rupee")
 """The location kinds where a song stands as its floor pickup (ocarina-song-drops-everywhere): a Skulltula drop
 (``patch.tokens``) or a floor (``patch.drops``)."""
 
@@ -571,7 +571,7 @@ PICKUP_KINDS = ("Token", "BossHeart", "Freestanding")
 def pickups_possible(shuffle: Iterable[str], songs_setting: str) -> bool:
     """Whether the settings could put a song at a kind of :data:`PICKUP_KINDS`: the song step runs
     (:func:`songs_can_move`), ``songs = anywhere`` (only then do songs join the Skulltula and floor pools) and Token,
-    BossHeart or Freestanding is shuffled. A seed gets :func:`build` with ``pickups`` exactly then: Kareem's rule that
+    BossHeart, Freestanding or Rupee is shuffled. This follows Kareem's rule that
     the pickups are written only once a feature places them (2026-11-23, rounds/r21-pr41.md finding 4), as a settings
     rule like the other get-display steps (PR #41, the maintainers' option 2). A seed whose placements need a pickup
     without it is refused (:func:`placed_pickups`, S8)."""
