@@ -22,6 +22,7 @@ def synthetic_source(root):
         "src/clawshot/pack/_nup/LICENSE.txt",
         "src/clawshot/pack/_nx/LICENSE.txt",
         "src/clawshot/patch/_goggles/LICENSE.txt",
+        "src/clawshot/patch/_goggles/THIRD_PARTY.md",
         "src/clawshot/__init__.py",
         "src/clawshot/data/world.toml",
         *EXTRA,
@@ -56,6 +57,7 @@ def test_release_lists_only_source_and_local_assets_with_no_game_and_does_not_ov
         assert {"LICENSE", "NOTICE", "uv.lock", "src/clawshot/data/world.toml", "READ ME FIRST.txt"} <= names
         assert {"src/clawshot/pack/_nup/LICENSE.txt", "src/clawshot/pack/_nx/LICENSE.txt"} <= names
         assert "src/clawshot/patch/_goggles/LICENSE.txt" in names
+        assert "src/clawshot/patch/_goggles/THIRD_PARTY.md" in names
         assert all(b"invented forbidden payload" not in archive.read(name) for name in archive.namelist())
         for launcher in ("clawshot.sh", "Clawshot.command"):
             assert archive.getinfo(f"Clawshot-2.4.6/{launcher}").external_attr >> 16 & 0o111
@@ -73,3 +75,5 @@ def test_release_ships_the_complete_apache_license_with_the_adaptation(tmp_path)
         assert hashlib.sha256(licence).hexdigest() == "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
         assert archive.read(f"{folder}/NOTICE") == (ROOT / "NOTICE").read_bytes()
         assert f"{folder}/src/clawshot/patch/_goggles/longshot_vines.py" in archive.namelist()
+        attribution = "src/clawshot/patch/_goggles/THIRD_PARTY.md"
+        assert archive.read(f"{folder}/{attribution}") == (ROOT / attribution).read_bytes()

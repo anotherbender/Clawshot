@@ -380,7 +380,7 @@ def _classify(
         return "gift", TRACK, (), (), None, False
     if name in _gift_rules():
         return "gift", NO_RECORD, (), (), "this gift keeps no saved record of being given", False
-    if location_type in ("BossHeart", "Collectable", "Freestanding"):
+    if location_type in ("BossHeart", "Collectable", "Freestanding", "Rupee"):
         kind = "boss_heart" if location_type == "BossHeart" else "freestanding"
         hashes = _hash_ids(list(ids))
         if not hashes:

@@ -486,3 +486,26 @@ def test_scripted_key_pickups_use_source_bools_and_remote_fortress_keys_keep_the
     fortress = next(row for row in state["dungeons"] if row["id"] == "GerudoFortress")
     assert fortress["name"] == "Gerudo Fortress"
     assert fortress["small_keys"] == {"held": 2, "found": 4, "total": 4, "first_found": True}
+
+
+def test_rupee_completion_uses_each_source_hash_not_shared_reward_history(tmp_path, monkeypatch):
+    first, second = 2**63 + 41, 2**63 + 42
+    names = ("Synthetic Rupee West", "Synthetic Rupee East")
+    monkeypatch.setattr(seeds, "location_index", lambda: {name: Place("Synthetic", None, "Rupee") for name in names})
+    root = make_seed(
+        tmp_path,
+        placements={name: "Rupees (20)" for name in names},
+        locations={
+            name: {"name": name, "where": "Synthetic", "ids": [str(source)]}
+            for name, source in zip(names, (first, second), strict=True)
+        },
+        patch={"changes": [], "unchanged": []},
+    )
+    seed = load_seed(root)
+    owned_reward = {"IsGet.Obj_Rupee_Red": True}
+    found = checks(build_state(seed, parse(bools=owned_reward, keys=(first,))))
+    assert found[names[0]]["collected"] is True
+    assert found[names[1]]["collected"] is None
+    assert found[names[1]]["reason"]
+    after_second = checks(build_state(seed, parse(bools=owned_reward, keys=(first, second))))
+    assert all(after_second[name]["collected"] is True for name in names)

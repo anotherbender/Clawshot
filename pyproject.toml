@@ -4,7 +4,12 @@ version = "0.3.0"
 description = "Item randomizer for The Legend of Zelda: Ocarina of Time on Nintendo Switch 2"
 readme = "README.md"
 license = "MIT AND Apache-2.0"
-license-files = ["LICENSE", "NOTICE", "src/clawshot/patch/_goggles/LICENSE.txt"]
+license-files = [
+    "LICENSE",
+    "NOTICE",
+    "src/clawshot/patch/_goggles/LICENSE.txt",
+    "src/clawshot/patch/_goggles/THIRD_PARTY.md",
+]
 requires-python = ">=3.12"
 dependencies = [
     "zstandard>=0.23",
