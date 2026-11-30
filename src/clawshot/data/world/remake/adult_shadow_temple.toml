@@ -88,6 +88,21 @@ rule = "False"
 was = "True"
 source = "N64 route past a Song of Time block from the far scarecrow ledge, unsupported: the remake's Shadow Temple places no Obj_SongOfTimeBlock_A_01 (Spirit Temple has three), and no remake source routes to the boss other than across the fallen statue. Until checked in game the boss approach is only the statue bridge."
 
+[exits."Shadow Temple Before Boss"."Shadow Temple Beyond Boat SoT Block"]
+rule = "False"
+was = "can_play(Song_of_Time)"
+source = "Round25 T5, Claude approved 2026-11-30 (plans/rounds/r25-audit.md): ShadowTemple Static/Dynamic places no Obj_SongOfTimeBlock_A_01; plans/03-game-data.md:653-659. Close the retained N64 return to the nonexistent block. The forward block-to-boss bypass was already closed above; ordinary bomb-bridge access is unchanged."
+
+[locations."Shadow Temple Invisible Blades Recovery Heart 1"]
+rule = "False"
+was = "can_play(Song_of_Time)"
+source = "Round25 T6, Claude approved 2026-11-30: no Song of Time block exists in the remake's Shadow Temple (Banc/ShadowTemple Static/Dynamic, build e0f3ccfa; plans/03-game-data.md:653-659). Withdraw this unsupported inherited loose-heart access; no new pickup or census link is admitted. plans/rounds/r25-audit.md."
+
+[locations."Shadow Temple Invisible Blades Recovery Heart 2"]
+rule = "False"
+was = "can_play(Song_of_Time)"
+source = "Same absent Time Block as Invisible Blades Recovery Heart1; Round25 T6, Claude approved 2026-11-30. Native ShadowTemple Static/Dynamic, e0f3ccfa; plans/03-game-data.md:653-659; plans/rounds/r25-audit.md."
+
 # The scythe room's ledge silver rupee is taken with a hookshot target (Banc room 6 Obj_HookShotTarget_A_01 Hash
 # 18426289742579299525; IGN: 'a high ledge with a Longshot target').
 

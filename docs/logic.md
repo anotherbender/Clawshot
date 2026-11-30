@@ -61,6 +61,12 @@ upper-Lizalfos/timed-eye approaches remain. Din's is not admitted as staircase B
 startup (T3): its ignition-to-manager timing is unproved. Normal explosives and carried flowers
 remain; no Hammer startup or disabled movement trick is newly admitted.
 
+**Shadow Temple's absent Time Blocks:** the reverse Before Boss→SoT Block edge and two
+Invisible Blades recovery-heart rules are closed (R25 T5/T6). The remake places no Time Blocks
+in this dungeon. Its forward block-to-boss bypass was already closed; neither that guard,
+the ordinary bomb bridge, the fifth-key Boss Key chest nor the boss-key door is loosened.
+The unsupported heart rules gain no new physical pickup link.
+
 **DMT cavern-roof Heart Piece:** adult Link must ride the bean sprout. The rule retains
 `here(can_plant_bean and (plant_beans or has_explosives or Progressive_Strength_Upgrade))`,
 including access to the planting spot; neither damage/backflips nor Hover Boots substitutes for it.
