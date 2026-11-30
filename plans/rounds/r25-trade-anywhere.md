@@ -2,10 +2,27 @@
 
 Branch `r25/trade-anywhere`, created from current main
 `89490a72c71a2a228cdd2d5d3dcd61a9dc823338` on 2026-11-30.
-**Phase 1: plan before product code. No gate until Claude assigns a line.**
+**Pre-code plan committed `ca51feebc4407d83cedb02d5e62efa7f72803a50`; private proof approved.**
+No gate until Claude assigns a line. No Longshot-side code this round.
 Kareem's direction, relayed by Claude: attempt **adult trade items anywhere**, not the
 bounded route-order design. This supersedes the product question in [the research report](r25-trade.md#decision-boundary).
 That report's native facts remain evidence; its one-token invariant is **not** the design here.
+
+## Provisional decisions and approved work
+
+Claude, relaying Kareem's direction on 2026-11-30; Kareem may overturn these decisions:
+
+1. **YES delivery licenses:** native producers may replace remotely found timed items after
+   genuine expiry; this never awards a second shuffled reward.
+2. **Claim Check:** its first successful receipt starts the native 72-game-hour wait once,
+   with an explicit saved started Bool. Eyedrops delivery is not an additional prerequisite.
+3. **RomFS only (D14):** no Longshot-side/upstream implementation this round. An unresolved
+   full-selector or parallel-clock dependency is a blocker to full admission, not permission
+   for a private runtime patch. Any later issue #17 conversation goes through Kareem.
+4. **GO for private A1/A2 only:** two native Valley grotto chests, Saw then Broken Sword;
+   separate existing widgets; real Saw hand-in with Broken Sword retained and an independent
+   once flag. Ship the matched main control, isolated natural saves, dry-run launchers and
+   exact mod roots to Claude for boot-check. No gate.
 
 ## Proposed contract
 
@@ -99,16 +116,11 @@ No evidence yet establishes that extra `ItemArray` rows create extra live widget
 names without layout/navigation/controller bindings are not an implementation. Do not hijack
 the Mask/Bottle special-case engine paths merely because they display several actors.
 
-If RomFS cannot supply the required binding/input behavior, the selector belongs in a small
-**upstream Longshot** change, not a vendored runtime or exefs patch. Stable Longshot 3.2.0
-cannot be credited with an unmerged hook. Claude owns upstream contact/build/boot decisions.
-No package may silently require a privately patched runtime.
-
-**Product/platform decision if the data-only path fails:** is a capability-gated Longshot-only
-experimental feature acceptable? An upstream selector or parallel-timer dependency would need
-an approved runtime release/capability check and clear generator/Play validation, not a claim
-that any RomFS-capable emulator or stable 3.2.0 already supports it. Current private A1/A2
-remain a data-only Longshot 3.2.0 probe; no runtime change/build is proposed for those rows.
+**Round boundary:** if RomFS cannot supply the required binding/input behavior, stop full
+selector admission and describe the missing runtime interface for a later issue #17
+conversation through Kareem. No Longshot-side code, private runtime patch, exefs patch,
+upstream implementation, build or boot is authorized this round. Stable Longshot 3.2.0
+cannot be credited with an unmerged hook. Private A1/A2 remain a data-only 3.2.0 probe.
 
 ### Selection invariants for the full implementation
 
@@ -202,7 +214,8 @@ untimed second token, stopping the old clock, refusing an already-opened chest's
 removing another held token is **not** adult items anywhere with native timers.
 
 First trace whether there is an actual independent native timer facility; the known trade
-EVFL API has no timer-ID argument. If there is none, request an upstream runtime extension:
+EVFL API has no timer-ID argument. If no RomFS-only facility can implement the contract,
+report that blocker with the following required interface, rather than implementing runtime code:
 
 - retain per-item remaining native ticks/state for all three items and make each expire at
   its own deadline; use native pause/time advancement semantics, not wall-clock guesses;
@@ -218,10 +231,19 @@ EVFL API has no timer-ID argument. If there is none, request an upstream runtime
 
 Proposed saved state is three delivery-license Bools plus per-item state/remaining ticks and
 needed resume metadata; exact types/API follow the native trace, not an invented spare field.
-Only the controller owns these writes. No runtime implementation or build is part of this plan.
+Only the controller owns these writes. No runtime implementation or build is authorized this round.
 Saved remaining-tick fields require typed GameDataList/save-layout validation and actual
 load/save readback. Existing saved-Bool success does not by itself prove new Int/UInt fields.
 Do not use saved playtime or wall time as countdown time without proving their pause semantics.
+
+Additional RomFS lead, not a solution: native `Logic/Common_FrameTimer.module.ainb`
+(4517 bytes, SHA256 `8c8058fe1869c88a28d3549ab04fe73b2258eecde095c97737239106805a78a3`)
+matches the read-only r14 decoded cache. `HoldGeneralTimerSwitch` accepts `BootUp`,
+`ResetTimerOnShutDown`, `Frame`; the module exposes only `FinishCount`, `IsCounting`,
+`NoCount` Bools and a local `IsFinishCount` Blackboard Bool with no explicit GameData binding.
+It exposes no remaining-tick or save/load port. An instanced local frame timer is not evidence that
+three persistent trade deliveries are implemented. This also means the EVFL singleton
+alone does **not** prove a runtime change is unavoidable; the RomFS-only investigation stays open.
 
 ### Recoverability after a remote source is consumed
 
@@ -237,18 +259,17 @@ Recipient acceptance consumes the live item and records its check done; a comple
 cannot be farmed by retrying. Grant source and recovery service are both identified in private
 receipts. Reacquisition of an expired item never repeats the original chest's reward.
 
-**Product decision needed:** approve native-producer retry licenses for remotely found timed
-items? This deliberately extends the native retry unlock condition; it is required for the
-proposed conservative logic even when the first chest was reached with no adult route/tools.
+**Provisionally approved by Claude:** native-producer retry licenses for remotely found timed
+items, with no second shuffled reward. This deliberately extends the native retry unlock
+condition; the conservative logic retains the native producer route even for a remote first pickup.
 
 ## D. Claim Check and Biggoron's end
 
-**Product decision needed:** when Claim Check is found early, should the native 72-hour wait
-start on its first successful acquisition (recommended), or should Eyedrops delivery still
-be required to start the wait? Both must be explicit in game and logic; an unset/old timestamp
-must not accidentally make a chest Claim Check instantly ready.
+**Provisionally approved by Claude:** first successful Claim Check receipt starts the native
+72-hour wait. Eyedrops delivery is not required. An unset/old timestamp must not accidentally
+make a chest Claim Check instantly ready.
 
-Recommended independent-item contract: first real Claim Check receipt starts the saved wait
+Chosen independent-item contract: first real Claim Check receipt starts the saved wait
 once; later pickup/reload or Eyedrops delivery cannot reset it. Preserve the native 72-game-hour
 query, not a claimed number of Sun's Songs. Biggoron requires adult + held Claim Check + started
 and satisfied wait + final check not done. No earlier native trade stages or owned sword are
@@ -260,8 +281,8 @@ Record an explicit saved `ClaimWaitStarted` Bool with the timestamp; testing tim
 is not a reliable initialized-state contract. None of the independent exchange-completion bits
 is inferred from this timestamp or from possessing the Claim Check.
 
-If maintainers choose EyeDrops-gated waiting instead, that **additional prerequisite** remains
-in the world and tracker. Do not call early Claim Check sufficient in that policy.
+If Kareem later overturns this decision, an Eyedrops prerequisite must be restored explicitly
+in world and tracker. It is not part of the approved policy.
 
 ## E. Pool, logic, tracker and settings
 
@@ -373,14 +394,14 @@ must never be reported as the timed implementation passing.
 
 ## G. Implementation order and integration boundary
 
-1. Post this plan and settle recovery/wait policy. Investigate native binding/layout capacity;
-   confirm the two real chest flags. No public setting/pool relaxation.
+1. Pre-code plan posted and committed; Claude approved retry/wait policies and the private
+   proof. Native binding capacity and the two real chest flags were inspected. No public relaxation.
 2. Implement **only the approved private two-item proof**; native readback/allocation and
    inverse controls first, production-recipe registration where a writer is added, then
    launcher dry-runs → Claude boot-check → A1/A2. Stop if actual selection does not work.
-3. On success, choose full selector architecture preserving every native slot, then independent
-   per-check dispatch/presence/once state and all acquisition/hatch paths. Upstream runtime
-   work is a separate prerequisite if required; never vendor it into Clawshot.
+3. On success, investigate a RomFS-only full selector preserving every native slot, independent
+   per-check dispatch/presence/once state and all acquisition/hatch paths. If runtime code is
+   truly required, document the exact blocker for later issue #17 through Kareem; stop admission.
 4. Prove arbitrary timed receipt, overlapping deadlines, expiry/retry/load/age and chosen
    Claim Check wait, then wire the complete pool/logic/tracker/settings contract.
 5. Only after full scope is implemented: relevant focused synthetic/native-registration checks,
@@ -395,10 +416,135 @@ Post exact shared-file lines before editing. Existing scene, rupee, hints and Qo
 untouched unless an explicit integration request is approved. No new normal-get scene while
 control is held by another event. Update docs/version only through maintainer release policy.
 
+## H. Conditional runtime blocker report, not authorized implementation
+
+Full admission remains blocked by **unproved capabilities**, not a proved impossibility of
+RomFS implementation. A1/A2 deliberately do not exercise eleven slots or any delivery clock.
+If subsequent native binding/graph work shows RomFS cannot supply them, a later issue #17
+conversation through Kareem needs these exact interfaces:
+
+- **Selection:** bind all eleven owned adult identities to real focusable/clickable controls,
+  preserving every native item/mask slot; commit the chosen actor to assignment/show/use.
+  Expose stock/age usability and selection persistence rather than substituting the highest
+  owned actor. Rendering extra icons without a selected-actor input path is insufficient.
+- **Receipt:** observe a successful, committed native pouch grant with exact actor, quantity,
+  old/new stock and source context, irrespective of chest/gift/shop source. Run receipt-only
+  Egg/timer/Claim initialization once after success, never on failed grants or reload.
+- **Clock domain:** expose native simulation advance/pause and interruption/cancellation
+  events, plus independent remaining ticks/state for three deliveries. Start/cancel/expire one
+  actor without touching another delivery or a minigame clock; preserve native warp clamp,
+  age, scene, menu/demo and interruption rules. Local wall time is not this interface.
+- **Persistence and safe expiry:** atomically snapshot/resume those remaining states with
+  the game's natural save/load lifecycle; remove only the expired actor through the native
+  pouch path, defer any notice until safe, and present the native countdown without mutating
+  another clock. Stop only the accepted input's clock on a committed hand-in.
+
+Use existing native GameData fields/queries wherever they suffice; new exported hooks are
+not presumed necessary merely because the current writer lacks a convenience function.
+Record the actual failed data-only mechanism and missing native port before claiming a
+Longshot dependency. No runtime code, upstream submission, build, boot or compatibility
+claim follows from this interface list.
+
+## I. Approved private proof staged — boot-check and play pending
+
+All scripts, resource diagnostics, saves and logs stay outside the repository under
+`E:/OOTRemake/work/r25-trade-anywhere/`. No product file or public shuffle rule was changed.
+This is a fixed two-source resource diagnostic, **not a generated or beatable seed**.
+
+### Exact packet and boot handoff
+
+`P = E:/OOTRemake/work/r25-trade-anywhere/root/ingame`
+
+- Candidate `HOS_MODS`: `E:/OOTRemake/work/r25-trade-anywhere/root/ingame/mods/A-candidate`
+  (one mod, `A-candidate/romfs`, six files).
+- Main control `HOS_MODS`: `E:/OOTRemake/work/r25-trade-anywhere/root/ingame/mods/A-main`
+  (one mod, `A-main/romfs`, four files).
+- Claude's launchers: `P/BOOTCHECK-candidate.bat --live` and `P/BOOTCHECK-main.bat --live`;
+  headless, audio off, with separate `P/profiles/A-candidate-bootcheck` and
+  `P/profiles/A-main-bootcheck`. **Never boot the human profiles.**
+- Human launchers: `P/A1-candidate.bat --live`, then `P/A2-candidate.bat --live`.
+  Both continue `P/profiles/A-candidate-human`; A2 never recopies/reset the baseline.
+  Paired main launchers/profiles also ship. Candidate is required; main play is optional
+  after a candidate failure, with its minutes recorded separately.
+- Full checklist `P/PLAY.md`; paths/environment/provenance `P/launch-plan.json`;
+  launcher proof `P/dry-runs.json`. Every real launcher is dry without exact first
+  argument `--live`; `--live --dry-run` and inherited dry=1 stay dry.
+- Pinned **Longshot 3.2.0**, source `1f0bf123`, executable SHA256
+  `c3dadd6ccf6f06a82bcfc020438b31c81b468e611834458fcef34f2212500a26`.
+  Launchers verify this pin, clear overlay/control pipe, require one RomFS-only mod,
+  use their own profile as working directory and write a fresh numbered log.
+
+**A1 Load Game selector:** `11/26/2026 1:30 a.m. — Hyrule Castle Town — manual save
+(no Autosave label) — 10 heart containers, all full`. The sole copied save's thumbnail
+is `P/natural-thumbnail.jpg`: adult red-tunic Link and Navi in a dim stone corridor,
+facing the bright arch with three colored lights. Parent viewed that image.
+Natural source SHA remains `bfd968992a3f69008e0efa386af509019d5ea37f071b0ba4b058df1e29449572`;
+no inventory, era, story, position or source-flag edit. All used tools/quest prerequisites
+were read from the staged copy; both exact chest-open flags false, adult trade stock zero,
+Amiibo absent, carpenter guard cleared. The new done flag is absent before first play;
+the added GameData definition defaults false.
+
+The natural library has no `option.sav`. The isolated copy uses the settings-only file
+already used for this same source in r24-pr43's played staging, from
+`E:/OOTRemake/work/r21-pr40/saves/pre-gohma-newgame/5a3c9e1f0b7d24680000000000000001/option.sav`,
+SHA256 `e4386c5a0ecfd0114e6d2ef7060ef0e6def3ecc399507a4ae0cd2f06ed95bd42`.
+Account/caption/progress bytes remain natural; copied files are writable, originals unchanged.
+
+**14 candidate minutes:** A1 7, A2 7. Stop after A1 if real Saw selection fails.
+The checklist does not assume a physical position for the reused cell. After A1,
+Claude relays the actual latest saved entry using this readback command; A2 loads that
+entry, not the old natural save:
+
+```bat
+"E:\OOTRemake\clawshot-r25\trade\.venv\Scripts\python.exe" -B "E:\OOTRemake\work\r25-trade-anywhere\stage_profiles.py" readback candidate
+```
+
+The command was exercised before play: only the expected natural entry, exact source hash,
+all eleven trade stocks zero, no pending journal, row markers or game logs. It reads `save/`,
+not `save-work/`; derived selector thumbnails are written outside the save profile.
+
+### Resource and caller readbacks
+
+Private reproducible artifacts: `build_proof.py`, `r25-trade-inputs.json`,
+`mod-receipt.json`, `verify_proof.py`, `caller-verification.json`, `stage_profiles.py`.
+The private input declaration does not claim production pack/recipe registration.
+No product writer/input list was added; those gates remain prerequisites for later admission.
+
+- Both arms change only the approved source rewards and common Saw reward: green Hash in
+  both age census copies, adult red Hash only, all other actor fields unchanged. Main retains
+  the native shared UI and Step07/Step06_03 writes. Event51's Saw take is unchanged.
+- Candidate uses native actor rows in the two existing cells, replaces Event54 with its
+  independent saved done write, redirects Event52 past Event163, and guards done/current
+  Saw stock before native setup. Nine unrelated entrypoint roots and actor membership stay native.
+- PouchTable `14412 → 13472` bytes, native allocation **46824 retained** through the existing
+  shrink-only `BuiltFile` path; no unsupported `.bgyml` formula was invented.
+- Saved Bool adds exactly one key/value pair: all four applicable save-layout metadata fields
+  grow by 8. GameDataList `1462888 → 1462932` bytes, allocation `1463176 → 1463224`.
+  Output RSTB entries only rise; all touched resources were read back with exact edit-scope checks.
+- Unchanged native Saw/Broken packs have their own model refs and native Large-get
+  configuration (`1746592023 == murmur3("Large")`, Saw via MaterialDefault). Both native
+  `PouchActorInfo.Product.111` rows explicitly say `PouchGetType="Large"` and bundle1.
+  No generated item pack, RSDB alias or runtime resource was needed.
+- Independent serialized caller walks cover No→Yes while co-owned, missing Saw, completed
+  with no Saw, and completed with a later duplicate. Only accepted Yes reaches one canonical
+  `TBox_Rupee_Blue` grant and one Saw take, retains Broken Sword and sets done; no native
+  trade-stage write is reached. Native subflow bodies are **opaque**, not mocked execution
+  or evidence that in-game grant/selection/persistence works.
+- Launcher dry proof: **30 real-launcher dry runs**, plus 36 echo-only sentinel control-flow
+  probes. `DRY_RUN_PASS`, no failures, profiles byte-identical, no new game process.
+  Real launchers never received plain `--live`. Sentinel copies could not start a program
+  and their scratch packet was deleted. No synthetic/dump test suite or gate ran.
+
+Still unverified: boot, actual native item-get/callee behavior, two-cell rendering and input,
+ordinary item use, actual hand-in, saved done-state and Continue. Claude boot-checks both
+arms first; Kareem then plays A1/A2. Load evidence must include the runtime's
+`mods: <file> <- <path>` lines plus the observed results. Full selector, all other hand-ins,
+parallel timed deliveries and Claim Check policy remain outside this private proof.
+
 ## Status
 
-**Plan only; no product code, prototype, seed, gate, game build, boot or play in this phase.**
-Private read-only probes may inspect native data; they do not establish in-game behavior.
+**READY (play-held), private A1/A2 only; Claude boot-check pending. No public/product admission.**
+Resource readbacks and dry-runs do not establish in-game behavior: **built, not played**.
 No gate lock requested or taken. The initial proof is deliberately not release-ready items-anywhere.
 
 ## What was checked while planning
@@ -421,7 +567,6 @@ No gate lock requested or taken. The initial proof is deliberately not release-r
   native facility exists. Foreground-only/dormant timed inventory is deliberately **not**
   proposed as an implementation of the requested native-timer contract.
 
-No tests, gates, sweeps, seed generation, prototype write, game build, boot or game launch.
-Next action after plan review is the approved private A1/A2 implementation, not a full shuffle
-or release claim. Recovery-license, Claim Check wait and possible runtime-platform decisions
-are posted to the round thread before product work.
+The planning checks above preceded Claude's approval. The private construction/readbacks are
+recorded in section I. No synthetic/dump suites, gates, sweeps, seed generation, runtime
+code/build, boot or game launch were run by cs25h. Claude owns the next boot-check.
