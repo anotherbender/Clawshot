@@ -215,3 +215,13 @@ On Claude's MAIN MOVED direction, merged current local main **`be731122b0dae1cd4
 Receipt-only child is posted as the updated FROZEN head on cs-r25. **Gate line3, behind cs25c**: **paired350 vs current main + one full gate on the frozen head**, only after Kareem's HINT-01 passes and Claude says **GO** (or explicitly posts CHANGE). No lock acquired; no paired sweep or full gate started. The earlier possible reduced-gate wording is superseded by this assigned scope.
 
 **HINT-01 packet unchanged**, still built from `374cfcd8` vs `14fe56dc`; its dry-runs and Claude's boot receipt apply to that packet. No new reading result reported. Its earlier placement/sphere identity and 1304-input resolution are not presented as fresh proof for the merged baseline; the assigned comparison/full gate remain pending.
+
+## Audit-main integration — re-FROZEN, one constrained focus only
+
+Read Claude's **17:44 cs-r25** MAIN MOVED post and merged main **`fdf0307995685a53e2b42316bf244594204c5376`** with **`--no-ff`** at the frozen point: clean merge head **`78b158bb6f8671f7c15adc40f3364284f6b6a8db`**, no conflict resolutions or additional product changes. Still targets **0.3.2**.
+
+Grep over the complete `tests/` tree (including fixture references) covered Dodongo/DC routes and checks, Din's Fire/actor spellings, Shadow Temple/Invisible Blades, Phantom Ganon/Forest Temple/blue warp, SFM/Sacred Forest Meadow and Kokiri Forest. **355 matching lines** retained in private `audit-main-test-references.log`; the nine-file hint focus has only two hits: diary's seed-region text assertion (`test_giver_hints_dump.py:86`, Kokiri Forest) and existing fairy prerequisite wording (`test_static_hints_dump.py:202`, Din's Fire). Neither asserts the withdrawn routes or broadened non-Chest receipt; no fixture edits.
+
+Ran **one** unchanged nine-file focused set on that merge: **44 PASS / 29.92s**, `-n 2`, `CLAWSHOT_WORKERS=1`, canonical `OOT_ROMFS`, `OOT_NUP/OOT_DUMP` unset. Windowless subprocess launch and actual pytest-process state observed: **priority `0x4000` (BelowNormal), console window `None`**. Output: **`E:/OOTRemake/work/r25-hints/focused-merge-fdf03079.log`**. No rerun or additional QA stage.
+
+Receipt-only child is the new FROZEN head posted on cs-r25. **Future paired350 baseline is `fdf03079`, not pre-audit main**: Claude reports audit placements moved in 294/300 seeds. No comparison result is inferred from the focused tests. **All staged HINT-01 packet files and original build-head labels remain unchanged** (`374cfcd8` candidate / `14fe56dc` control); no rebuild or relabel. Still no human reading result reported, no lock, generation batch, sweep, boot or full gate. Hold for Kareem's HINT-01 PASS and Claude's GO.
