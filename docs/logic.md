@@ -67,11 +67,13 @@ in this dungeon. Its forward block-to-boss bypass was already closed; neither th
 the ordinary bomb bridge, the fifth-key Boss Key chest nor the boss-key door is loosened.
 The unsupported heart rules gain no new physical pickup link.
 
-**Sacred Forest Meadow's upper hole:** `is_adult and Bombs` uses Kareem's R8-SFM-TOPHOLE
-ordinary-bomb play (2026-11-09), corroborated by the native bomb-cover actor. Storms opens the
-separate Wolfos hole, not this one. The upper chest and Gossip Stone use the same ordinary-bomb
-entry and still require adult Song of Time for the blocks inside. Child, Hammer and Bombchu
-entry remain held pending an explicit ruling; the existing `Bombs` bag/lift requirement is unchanged.
+**Sacred Forest Meadow's upper hole:** `can_blast_or_smash` matches Zora's Domain's cover
+predicate, as Kareem accepted via Claude on2026-11-30 for the same native bomb-cover class.
+Adult ordinary bombs are PLAYED (R8-SFM-TOPHOLE,2026-11-09); Hammer and child bombs are accepted
+by analogy, not site play. The helper retains its existing Bombchu branch without a separate
+site receipt. The chest and Gossip Stone use this cover gate but retain their **adult + Song
+of Time** clearing gates; child entry alone does not admit those checks. Storms still opens
+only the separate Wolfos hole. The ordinary bag/lift and adult-only Hammer capability are unchanged.
 
 **DMT cavern-roof Heart Piece:** adult Link must ride the bean sprout. The rule retains
 `here(can_plant_bean and (plant_beans or has_explosives or Progressive_Strength_Upgrade))`,
