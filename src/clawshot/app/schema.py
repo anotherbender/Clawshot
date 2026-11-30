@@ -38,7 +38,7 @@ def _location_metadata() -> dict[str, dict]:
     spec = load_spec()
     world = build_world(spec)
     all_settings = Settings(
-        shuffle=("Chest", "Shop", *gifts.GIFT_TYPES, "Scrub", "BossHeart", "Freestanding", "Token"),
+        shuffle=("Chest", "Shop", *gifts.GIFT_TYPES, "Scrub", "BossHeart", "Freestanding", "Token", "Rupee"),
         dungeon_items="all_anywhere",
         dungeon_rewards=True,
         shuffle_hideout_keys=True,

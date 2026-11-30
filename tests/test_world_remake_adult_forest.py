@@ -76,3 +76,21 @@ def test_basement_ice_eye_cannot_be_opened_without_the_bow():
     search.collect("Bow")
     search.update()
     assert search.can_reach("Phantom Ganon Boss Room", ADULT)
+
+
+def test_forest_blue_warp_lands_in_kokiri_without_bypassing_mido():
+    world = forest_world("Phantom Ganon Blue Warp")
+    search = Search(world)
+    search.update()
+    assert search.can_reach("Kokiri Forest", ADULT)
+    assert not search.can_reach("Sacred Forest Meadow", ADULT)
+
+
+def test_forest_blue_warp_still_requires_defeating_the_boss():
+    world = forest_world("Phantom Ganon Boss Room")
+    search = Search(world)
+    search.update()
+    assert not search.can_reach("Kokiri Forest", ADULT)
+    search.collect("Bow")
+    search.update()
+    assert search.can_reach("Kokiri Forest", ADULT)

@@ -39,3 +39,14 @@ source = "https://www.nintendolife.com/guides/zelda-ocarina-of-time-forest-templ
 rule = "can_use(Bow)"
 was = "True"
 source = "https://www.nintendolife.com/guides/zelda-ocarina-of-time-forest-temple-walkthrough-switch-2 (Rotating basement): rotate the torch into line with the iced eye, then shoot through it to melt and activate the boss-room route."
+
+# R25 BW1: the native first-clear and repeat blue warps finish in Kokiri, not the Meadow.
+[exits."Phantom Ganon Blue Warp"."Sacred Forest Meadow"]
+rule = "False"
+was = "at_day"
+source = "DUMP e0f3ccfa, cs25c independently verified 2026-11-30 after cs25f's finding (r25/dungeon-entrances 3402f342, plans/rounds/r25-entrances.md Graph/fill section). ForestTemple_Static EventRequestActor 673842516961034075 requests ForestTemple_SageOfForest_EscapeFromTemple; RSDB EventSetting resolves Dm_SY_BancChange_EscapeDungeon. Event209 (repeat) and Event212 (after first-clear SageRoom) both reserve KokiriForest_Adult/WarpFromForestTemple, never SacredForestMeadow. Flow SHA256 eb9a0881658949de794719f2296e8588a68ff37f02d4eff6e1d261443ba7171b. plans/rounds/r25-audit.md BW1."
+
+[exits."Phantom Ganon Blue Warp"."Kokiri Forest"]
+rule = "at_day"
+new = true
+source = "DUMP e0f3ccfa, cs25c 2026-11-30: Dm_SY_BancChange_EscapeDungeon Event209 repeat -> KokiriForest_Adult, boot Dm_Kokiri_0175; first-clear Event210 -> SageRoom, boot ForestTemple_SageOfForest_SageRoom -> Event212 -> KokiriForest_Adult, boot ForestTemple_SageOfForest_EscapeFromTempleOutSide. Both name WarpFromForestTemple. Destination-only correction: defeat gate, inherited at_day/provides_time and native game resources unchanged; no claim about unplayed StartPos/NextPosition precedence. plans/rounds/r25-audit.md BW1."

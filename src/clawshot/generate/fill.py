@@ -53,8 +53,9 @@ RELEASED_DUNGEON_ITEM_TYPES: dict[str, frozenset[str]] = {
     "all_anywhere": frozenset({SMALL_KEY, "BossKey", "GanonBossKey", "Map", "Compass"}),
 }
 """The dungeon item types each ``dungeon_items`` mode lets out of their dungeon, into chests only: a chest's
-source-bound grant credits their dungeon from elsewhere (``clawshot.patch.key_targets``). ``all_anywhere`` is
-experimental (built, not played). Key rings and silver rupees never leave."""
+source-bound grant credits their dungeon from elsewhere (``clawshot.patch.key_targets``). ``all_anywhere`` remains
+experimental: remote boss-key/map/compass grants have played receipts, not every pairing or a full playthrough.
+Key rings and silver rupees never leave."""
 DUNGEON_ITEM_CHOICES = tuple(RELEASED_DUNGEON_ITEM_TYPES)
 SHOP_ONLY_PREFIX = "Buy "
 """Bought goods (``Buy ...``: refills, ammo, Bombchus, bottle contents, hearts, magic jars) go only to shop shelves, in

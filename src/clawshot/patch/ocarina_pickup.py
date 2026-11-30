@@ -48,7 +48,7 @@ ACTOR_INFO = getitem.ACTOR_INFO
 GAME_ACTOR_INFO = "RSDB/GameActorInfo.Product.111.rstbl.byml.zs"
 POUCH_ACTOR_INFO = "RSDB/PouchActorInfo.Product.111.rstbl.byml.zs"
 POUCH_ROW_DROPPED = "OcarinaTypeValue"
-FLOOR_KINDS = ("BossHeart", "Freestanding")
+FLOOR_KINDS = ("BossHeart", "Freestanding", "Rupee")
 # Kareem, d′2026-11-27: Fairy Token PASS; BossHeart keeps Gohma PASS. Empty child roof holds Freestanding.
 KINDS = {FAIRY: ("Token", "BossHeart"), TIME: ("Token", *FLOOR_KINDS)}
 DROPPED = PICKUP_DROPPED
@@ -220,7 +220,7 @@ def pickups_for(shuffle: Iterable[str]) -> list[str]:
     """Native ocarina identities whose world actors the settings can need, in stable policy order.
 
     Keep PR #41's settings-selected rule: a Gift kind plus an admitted destination, not actual placements.
-    A Freestanding-only recipe builds Time, while BossHeart can still build Fairy.
+    Freestanding and Rupee recipes build Time, while BossHeart can still build Fairy.
     """
     shuffle = set(shuffle)
     if not getitem.gift_kinds(shuffle):

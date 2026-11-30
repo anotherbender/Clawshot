@@ -441,6 +441,7 @@ RECIPES: dict[str, tuple[int, Settings, dict]] = {
     # Generator defaults: chests in their dungeons, closed Door of Time without dungeon rewards, Gossip Stone hints
     # without the Mask of Truth, the closed forest, the intro skip.
     "defaults": (1, Settings(), {}),
+    "rupees": (1, Settings(shuffle=("Chest", "Gift", "Rupee"), songs="anywhere"), {}),
     "starting": (
         1,
         Settings(
@@ -523,6 +524,7 @@ WRITERS = {
     "song_door": _EVERY_RECIPE | _modules("door", "gifts", "ocarina_pickup"),
     "broad": _EVERY_RECIPE | _OPT_IN | _modules("ocarina_pickup"),
     "starting": _EVERY_RECIPE | _modules("text", "start_items"),
+    "rupees": _EVERY_RECIPE | _modules("gifts", "ocarina_pickup"),
 }
 FLOW_WRITERS = frozenset().union(*WRITERS.values())
 

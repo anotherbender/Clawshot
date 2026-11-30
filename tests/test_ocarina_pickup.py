@@ -420,6 +420,8 @@ def test_a_table_already_holding_a_glow_user_is_refused():
         (("Chest", "Gift", "Token"), [FAIRY, TIME]),
         (("Gift", "BossHeart"), [FAIRY, TIME]),
         (("NPC", "Freestanding"), [TIME]),  # an expanded Gift kind still supplies the native get model
+        (("Gift", "Rupee"), [TIME]),
+        (("Chest", "Rupee"), []),
         (("Chest", "Token", "BossHeart", "Freestanding"), []),  # no Gift kind
         (("Chest", "Gift", "Scrub"), []),  # no world-pickup kind
     ],

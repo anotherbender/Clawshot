@@ -91,7 +91,7 @@ them in game. The maintainers' in-game check of in-logic and marks is still pend
   Counts 1 and 2 passed on Longshot 3.0.0 (2026-11-23): count 1 end to end, from a new game and then a castle save
   adjusted to one remaining trial; count 2 for its first trial. Counts 3–5 are built, not played
   ([trials play record](plans/rounds/r20-trials.md), [count 1 and 2 checks](plans/rounds/r21-checks.md)).
-- **Not shuffled yet:** cows, pots, crates and loose rupees.
+- **Not shuffled yet:** cows, pots and crates.
 - **Excluded locations:** pick checks by area/search in Settings, or use `--exclude-locations` with exact
   world check names. They never hold progression; impossible lists are refused. [Reference](docs/settings.md#excluded-locations).
 
@@ -111,6 +111,7 @@ that proves the model, not that every route has been verified in the game.
 | NPC gifts and songs | Gift swaps and Great Fairy once-only rewards work in game, as does the Kokiri shopkeeper's extended gift window. All seven frog checks have passed their in-game experiment. The adult Rolling Goron's and King Zora's tunic gifts are shuffled too; each gave its shuffled item once in game. Not every gift or item combination has been played. |
 | One-time Business Scrubs | Four kinds of one-time Deku Scrub sale are enabled; repeat vendors stay unchanged. The adult Mirror Shield purchase that previously froze now finishes. Not every shuffled sale or item/age combination has been played. |
 | Boss hearts and floor Heart Pieces | Optional, off by default. The five native floor pickups, Ocarina of Time and, with songs anywhere, the twelve songs are admitted. Fairy Ocarina stays at BossHeart (Gohma PASS) but is excluded from Freestanding after the empty child-roof failure. Other source/reward pairs remain subject to the [integration play record](plans/rounds/r22-pr42-integration.md). |
+| Freestanding rupees | Experimental `--shuffle ... Rupee`, off in every preset. All 109 sources / 167 copies have individual remake route bindings; no partial subset. Routes combine played observations and cited native data; the Crater ridge is explicitly evaluated + data under a stricter Longshot/song rule. Every source admits the full floor palette on every surface (native hearts, both shields, rupee colours, generated Ocarina of Time and, with songs anywhere, songs; never Fairy Ocarina), authorized after Kareem's five body-family sessions; not every source/reward pair was played. [Qualification and limits](plans/rounds/r24-rupees.md#selected-admission--all-109). |
 | Gold Skulltulas | Optional, off in both presets; requires Chest shuffle. All 100 native sources are admitted, each with its structural check. Generated donors add Fairy Ocarina and songs with songs anywhere; ten songs are accepted by analogy, not individually played. All non-token rewards spin. Other [destination restrictions](docs/settings.md#what-enters-the-shuffle) remain. |
 | 100-token House reward | Separate experimental, default-off option; requires Gift shuffle. Allows progression at the first reward without changing the native repeating payout. [Settings and played evidence](docs/settings.md#what-enters-the-shuffle). |
 | Hints and convenience options | Gossip Stones speak hints without the Mask of Truth by default; this, fast start, the forest option that opens only the exit bridge (`--forest closed_deku`) and 10-rupee Kokiri prices have in-game evidence. |
@@ -162,7 +163,7 @@ Kareem reports the Hyrule Field day/night clock working as expected in his seeds
 first-arrival lighting repair has no separate staged v5 check. For new seeds; no save-repair or older-seed compatibility guarantee.
 
 Cows remain **research only; nothing shipped** ([cow research](plans/rounds/r19-cows.md)).
-Cows, pots, crates and loose rupees are not shuffled. Dungeon reward shuffle is a separate experimental option, off by default; it does not move rewards outside their nine slots.
+Cows, pots and crates are not shuffled. Dungeon reward shuffle is a separate experimental option, off by default; it does not move rewards outside their nine slots.
 With reward shuffle on, the closed Door opened with all three Stones owned while Dodongo and Jabu were
 unfinished, stayed open, and triggered no escape/moat scene. With only Emerald and Ruby owned, the Door
 stayed closed and no opening scene played.
@@ -423,9 +424,10 @@ its linked planning records describe each track's scope and observations.
 
 ## Credits and licence
 
-Clawshot's original code is [MIT licensed](LICENSE); the Lake Hylia Longshot-vine adaptation from
-[Goggles of Truth by AbyssDragonModding](https://github.com/AbyssDragonModding/Goggles-of-Truth)
-is Apache-2.0, with its [full licence](src/clawshot/patch/_goggles/LICENSE.txt) included in distributions.
+Clawshot's original code is [MIT licensed](LICENSE); the Lake Hylia Longshot-vine and freestanding-rupee
+adaptations from [Goggles of Truth by AbyssDragonModding](https://github.com/AbyssDragonModding/Goggles-of-Truth)
+are Apache-2.0, with the [full licence](src/clawshot/patch/_goggles/LICENSE.txt) and
+[attribution note](src/clawshot/patch/_goggles/THIRD_PARTY.md) included in distributions.
 [NOTICE](NOTICE) lists the pinned sources and licences: OoT Randomizer's world, rule language, search and fill;
 Archipelago's safe fill swap; a55uka's NUP reader; and fab918's NX format specification, from which the NX reader
 was written. Their work is credited without implying endorsement. Nintendo owns the game and its

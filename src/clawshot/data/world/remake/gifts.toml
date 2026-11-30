@@ -130,17 +130,17 @@ source = "cs8d MiniGame_FrogTenors Event223 -> TeachNewMusic, TimeSong saved Boo
 [locations."GC Medigoron"]
 rule = "is_adult and can_blast_or_smash"
 was = "is_adult and Progressive_Wallet and (can_blast_or_smash or Progressive_Strength_Upgrade)"
-source = "cs22d active play candidate: room WallCrack barriers take Bomb/Hammer, not an unproved strength-only flower route; native price200 fits default200 wallet. Default-wallet purchase remains play-held for release. cs8d Event11 private success grant and independent saved Bool retained."
+source = "PLAYED: Kareem, Longshot3.2.0,2026-11-27: shuffled merchant purchases, saved returns and native repeat sales passed (README.md:145-152; plans/rounds/r23-overview.md). Native price200 fits default200 wallet. Room WallCrack barriers take Bomb/Hammer, not an unproved strength-only flower route. cs8d Event11 private success grant and independent saved Bool are unchanged; no new approach or purchase method is admitted."
 
 [locations."Wasteland Bombchu Salesman"]
 rule = "is_adult and can_jumpslash"
 was = "Progressive_Wallet and can_jumpslash and (shuffle_expensive_merchants or not free_bombchu_drops or has_bombchus)"
-source = "Kareem, 2026-11-28 via Claude, plans/rounds/r24-goron.md: the carpet merchant is adult-only; age tightening. cs8d supported dump: Npc_Hylia_044_Adult/Event3 price90 fits native default200 wallet; native choice, funds and capacity remain. Approach/jumpslash remains OoTR Overworld.json:1113; saved success Bool is normalized for identity assignments too. cs22d active play candidate, release held."
+source = "Kareem,2026-11-28 via Claude, plans/rounds/r24-goron.md: carpet merchant adult-only. Supported dump Npc_Hylia_044_Adult/Event3 price90 fits default200 wallet; native choice, funds and capacity remain. Shuffled purchases, saved returns and native repeat sales passed on Longshot3.2.0,2026-11-27 (README.md:145-152; r23-overview.md). Approach/jumpslash remains inherited Overworld.json:1113, not new play; identity assignments retain the normalized saved success Bool."
 
 [locations."Kak Granny Buy Blue Potion"]
 rule = "is_adult and has_bottle and ('Odd Potion Access' or ((selected_adult_trade_item == 'Odd Potion' or selected_adult_trade_item == 'Poachers Saw' or selected_adult_trade_item == 'Broken Sword' or selected_adult_trade_item == 'Prescription' or selected_adult_trade_item == 'Eyeball Frog' or selected_adult_trade_item == 'Eyedrops' or selected_adult_trade_item == 'Claim Check') and not adult_trade_shuffle))"
 was = "Progressive_Wallet and ('Odd Potion Access' or ((selected_adult_trade_item == 'Odd Potion' or selected_adult_trade_item == 'Poachers Saw' or selected_adult_trade_item == 'Broken Sword' or selected_adult_trade_item == 'Prescription' or selected_adult_trade_item == 'Eyeball Frog' or selected_adult_trade_item == 'Eyedrops' or selected_adult_trade_item == 'Claim Check') and not adult_trade_shuffle))"
-source = "cs22d active play candidate: native100 price fits default200 wallet; default-wallet Blue Potion grant must pass before release. cs8d Npc_Hylia_053_Adult/Event12 retains native unlock, empty-bottle check and Odd Mushroom trade. Saved success-only purchase also applies to identity assignments."
+source = "PLAYED: Kareem, Longshot3.2.0,2026-11-27: shuffled merchant purchases, saved returns and native repeat sales passed (README.md:145-152; plans/rounds/r23-overview.md). Native price100 fits default200 wallet. cs8d Npc_Hylia_053_Adult/Event12 still retains the native unlock, empty-bottle check and Odd Mushroom trade. Saved success-only purchase applies to identity assignments; this wording correction changes no rule or stock behavior."
 
 [locations."Market Potion Shop Bottle"]
 new = true
