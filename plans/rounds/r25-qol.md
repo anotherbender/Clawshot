@@ -411,6 +411,27 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
 - Still assigned gate line4: no lock acquisition, rule-2 sweep or full gate. Both human passes and
   Claude's explicit GO remain prerequisites, even though the gate lock is free.
 
+### Audit-main integration; refrozen for0.3.2
+
+- Merged main`fdf0307995685a53e2b42316bf244594204c5376` with`--no-ff`.
+  Verified product head:`8c1e065d8fd99a1aa31d567c9321552aa9211e91`.
+  The sole conflict was Big Poe gift-rule explanatory metadata: retained the configurable bottle
+  threshold together with audit's native default400-before-fifth-sale and non-Complete quest semantics.
+- Read Claude's17:44 delta. A literal scan of tests and their inline fixtures used all23 approved
+  route/check/metadata patterns, including dependent checks. It matched33 repository test files,
+  **zero in the QOL focused files**. No separate repository fixture directory was found.
+  Receipts:`E:/OOTRemake/work/r25-qol/main-audit-reference-{hits,files}.txt`.
+  This is reference coverage, not a claim to have rerun those33 files.
+- Ran the same focused set **once**, sequentially, windowless/BelowNormal,
+  `-n2`/`CLAWSHOT_WORKERS=1`:14-file format/lint PASS,1055 synthetic PASS/176.30s,
+  18 native PASS/31.68s, changed broad registration1 PASS/257.77s. Logs:
+  `audit-main-focus-{format,lint}.log`, `audit-main-synthetic-focus.log`,
+  `audit-main-native-focus.log`, `audit-main-broad-registration-focus.log` in the same work folder.
+- Staged play packets and original build-head labels remain unchanged. No rebuild, relabel,
+  generation batch, sweep, boot, gate or lock acquisition. Human passes and Claude GO remain required.
+  Future paired comparisons must use`fdf03079` as baseline; earlier placement comparisons cannot
+  stand in for it, because the merged audit moves placements in294/300 reported seeds.
+
 ## Decisions and later candidates
 
 **Resolved provisionally by Claude:** Big Poe1–9/default5/0 and10 refused; fast residual policy above;
