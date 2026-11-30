@@ -166,7 +166,7 @@ Read 89 baseline checkpoint files (Bender's walk library plus original main back
 
 Packet staging/paired-main build, actual private-save readback, dry-run, commit head and FROZEN remain pending. These implementation results supersede the historical census-wait status above; this is **built, not played**.
 
-## Staged receipt — READY (play-held), boot-check and ordered gate pending
+## Staged receipt — READY (play-held), candidate boot PASS, ordered gate pending
 
 Rebased onto current local main **`14fe56dcdb315d74920c376a1d2b917f52152ae6`** before final preparation; the incoming shops/entrances merges are docs-only. Rebased product head **`374cfcd8cb8d5acbf4aaa72b186676c0e7545de7`** replaces pre-rebase `aeb5b2540a`; source behavior unchanged by that rebase.
 
@@ -198,4 +198,10 @@ Private seed **25050001**, Chest+Gift, songs on song spots, standalone open Door
 
 Machine receipt: `E:/OOTRemake/work/r25-hints/READING-READY.json`; arm builds `reading-{candidate,main}-build.json`; source/build/proof scripts and logs remain beside them for reproduction. No receipt or log is in a game folder.
 
-This receipt-only child changes no tested product line or staged mod. **READY (play-held)**: reading staged/dry-run, not played or boot-checked by this agent. **FROZEN head is posted on cs-r25 after committing this receipt; no gate lock taken.** Await Claude's gate-order line; run no full gate or sweep before explicit ordered acquisition. No merge/push/version bump.
+This receipt-only child changes no tested product line or staged mod. **READY (play-held)**: reading staged/dry-run, not played. Claude's candidate boot result below does not establish in-game reading. **FROZEN head is posted on cs-r25 after committing this receipt; no gate lock taken.** Await Claude's GO and gate-order line; run no full gate or sweep before explicit ordered acquisition. No merge/push/version bump.
+
+### Claude boot receipt and freeze direction
+
+Claude reported **candidate boot-check PASS** on Longshot 3.2.0, headless with a tagged scratch user: crash0, fatal0, save mounted, 1 mod, **243 RomFS entries**. Receipt **`E:/OOTRemake/work/rounds/r25/bootcheck-hints.txt`** also contains the runtime's actual `Mals/USen.Product.110.sarc.zs <- ...hints-reading-candidate...` load line. This is Claude's boot evidence, not cs25e launching a game, and not Kareem reading any hint. No control boot result reported.
+
+Claude put **HINT-01 on Kareem's page** and directed immediate freeze. Gate follows cs24d's once that reading result is in; Claude may choose a reduced text-only gate. **Wait for Claude's GO; do not choose a reduced scope or acquire from lock disappearance.** Gate-order file still had placeholder lines2–4 at receipt time. Packet files/profile payloads and product source remain unchanged.
