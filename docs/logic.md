@@ -471,6 +471,33 @@ N64/remake mismatch; player answers remain essential. Sources: `AGENTS.md` rule 
 `plans/04-world-format.md`, Generating a seed; [early mini-seed result](../plans/rounds/r3-overview.md);
 `plans/playtest/answers.md`, DT01/DT02.
 
+## Paired dungeon topology (experimental)
+
+**Built, not played; off by default.** `generate/entrances.py` compiles the physical definitions in
+`data/dungeon_entrances.toml` before fill and tracker search. Canonical `World.entrances` pairs bind
+outer mouth IDs to inner dungeon IDs; their inverse binds front returns. Every age copy shares
+that permutation. Forest/Fire and Shadow/Spirit are separate entry/clear-age classes; Deku/Dodongo
+remain fixed. No physical age blocker, boss door, blue warp or warp song is changed.
+
+Source access rules remain at the outer mouth; dungeon traversal, locations and key ownership remain
+inside. Native Spirit hand routes remain separate. The on-mode graph uses native blue-warp final
+landings, not inverse shuffled returns. In particular Forest ends in Kokiri Forest; MAIN's inherited
+Sacred Forest Meadow discrepancy is cs25c's separate audit item, not an off-mode change here.
+Existing first-clear clock metadata is retained; it is not a claim that repeat warps reset the clock.
+
+On mode enables actual time-access predicates without enabling inherited OoTR entrance shortcuts.
+First-pull and return-kit searches see the moved graph; Forest behind Fire also stages the Bomb Bag
+and Goron Tunic approach families, never assumes they are already held. The no-save-warp certificate
+adds admitted front-arrival/return components to the native scope; it does not certify every unmodeled
+ordinary room. Arrival rewards still cannot supply their own first escape.
+
+The writer validates native actor Hash/type/routes, destination starts and era layers, then transplants
+whole compatible arrival bundles in both directions. It changes front prefetch resource pointers while
+preserving source bounds/radii/gates and native boss/side preloads. Resource-size support for loose
+GameBancParam files was checked against all 80 native allocations; shapes, not guessed padding, determine
+their size. Pack inputs include the destination/start registries and those parameter files.
+[Contracts, evidence and pending play](../plans/rounds/r25-entrances.md).
+
 ## Spoiler contract
 
 The JSON is local generated output: **do not upload or distribute it**. The producer is
@@ -493,6 +520,7 @@ The JSON is local generated output: **do not upload or distribute it**. The prod
 | `hints` | Stone, where, message label, kind, rendered text, area, location and item; some target fields can be null. |
 | `item_names` | Logic item → the name the player sees, for placed items (and the tiers of placed progressive families) whose name differs. A progressive family always keeps its own label. |
 | `progressive_grants` | `note` (the route disclaimer) and `locations`: world key → `family`, `possible_tiers` (in order), `canonical_sphere`, `given_in_canonical_sphere_replay` and `leftover_in_canonical_replay` (that tier was already owned); the last three are null where the search never collects it. |
+| `entrances` | Paired mode only: schema `version` and canonical `connections` (mouth/dungeon IDs and names, entry/clear ages, fixed reasons and native blue-warp landings). Front returns are the map's inverse. Missing or mismatched metadata disables tracker in-logic. |
 
 Age-usability source: `src/clawshot/generate/itembar.py`, `plans/03-game-data.md`, Item-bar assignment.
 Older-save child Bow failure/recovery: `plans/playtest/answers.md`, R8-SEED8-BOWLOCK/R9-LICHII.

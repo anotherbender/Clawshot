@@ -9,6 +9,8 @@ files = [
     "RSDB/PouchActorInfo.Product.111.rstbl.byml.zs",
     "RSDB/ActorInfo.Product.111.rstbl.byml.zs", # custom items: rows copied from Zelda's Letter
     "RSDB/GameActorInfo.Product.111.rstbl.byml.zs",
+    "RSDB/GameBancInfo.Product.111.rstbl.byml.zs", # paired mouths: native destination registry
+    "Banc/BancBasedResource/StartPos.byml.zs", # paired mouths reuse native baked starts
     "Pack/Actor/Item_ZeldaLetter.pack.zs", # the custom items' donor pack
     "Pack/Actor/Weapon_Sword_Master.pack.zs", # R19: shuffled canonical sword, chest display/name input
     "Pack/Actor/Item_Bomb.pack.zs", # R22: opt-in bag-bomb lift requirement
@@ -25,6 +27,7 @@ files = [
 ]
 patterns = [
     "Banc/*/*.bcett.byml.zs", # census reads all placements
+    "Banc/GameBancParam/*.bgyml", # paired mouths: age-layer front preloads; boss/side units stay native
     "Event/EventFlow/*.bfevfl.zs", # gift census, scene handoff donors/callers and patched flows
     "Mals/*.Product.110.sarc.zs", # every language is patched
     "Pack/Actor/Shop_Board_Bundle_*.pack.zs",

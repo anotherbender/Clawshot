@@ -1,5 +1,9 @@
 # Round 25 — entrance shuffle research (cs25f)
 
+**Current phase: product implementation on `r25/dungeon-entrances`, built not played.**
+Focused proof is recorded below; full gates/sweeps await Claude's assigned line, and all entrance play
+remains held behind unchanged WALK-01. The research-only READY below is the earlier, merged docs phase.
+
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
 `0203456e40af39dbce0b59cefd177145ce978a0d`. No product, setting, world, fill or location changes;
 no gates, sweeps, seed generation, game starts or runtime builds. Entrance shuffle remains unsupported.
@@ -400,8 +404,8 @@ Keep the research merge independent of optional play; do not advertise entrance 
 Claude relayed Kareem's GO after the research merge: dungeon entrances first; experimental/off by
 default; paired generic-departure mouths only; boss doors, blue warps, grottos, interiors, songs and
 owls stay native. New branch starts at current main **89490a72c71a2a228cdd2d5d3dcd61a9dc823338**.
-The earlier READY applies to the research commit, **not this implementation**. No product code or
-gate has been run for this phase. WALK-01 remains unplayed, immutable, and the first routing proof.
+The earlier READY applies to the research commit, **not this implementation**. At plan posting no product
+code or gate had run for this phase. WALK-01 remains unplayed, immutable, and the first routing proof.
 
 ### Setting and connection contract
 
@@ -453,10 +457,10 @@ The constraint is **no newly introduced era switch or unverified age participati
   The research Deku↔Dodongo pilot proves a child route only; adult Dodongo→Deku exposes the Gohma
   forced-child risk. Its pairing is not automatically eligible for a production shared-age map.
 
-**Product decision requested from Claude/Kareem before code: accept one shared-age permutation with
-incompatible pairs forbidden (possibly leaving Deku fixed), or explicitly authorize a different age
-policy? Recommendation: shared-age map and conservative compatibility; no per-age destinations or
-new age gates.** This is a real admission limit, not a proposed automatic blue-warp repair. WALK-01
+**Accepted provisionally by Claude, Kareem may overturn (2026-11-30): one shared-age permutation;
+forbid unverified entry/clear ages and forced-era returns, leave incompatible slots fixed; no per-age
+destinations or new gates this round.** Native blue-warp landings are modeled on-mode only. The MAIN
+Forest SFM/Kokiri discrepancy belongs to cs25c's separate audit; no off-mode/native-data fix here. WALK-01
 still runs first as the already-qualified foundational transport proof, even if its diagnostic pair
 is not admitted by the final production matrix. Report the exact resulting active pool, including
 fixed singletons, before implementing it; do not call a reduced pool “all dungeon entrances.”
@@ -559,5 +563,92 @@ new packet before offering it; this track never boots the game.
 Before a paired value is merge-ready, require WALK-01 plus the admitted feature's decisive routing,
 persistence/age and native-clear rows and automated proof. Settings/help remain experimental and
 off by default. A passed title boot or theory-only compatibility matrix is not permission to claim
-the paired setting works. The compatibility-policy decision above is the next input needed before
-product code; work done so far is branch setup, read-only integration/graph inspection and this plan.
+the paired setting works. Claude accepted the conservative policy above and authorized implementation;
+full gates still wait for his assigned line. WALK-01 remains unchanged and first.
+
+## Implementation receipt — focused proof, not merge readiness
+
+### Accepted matrix and native transport
+
+Implemented the conservative policy Claude accepted provisionally (Kareem may overturn):
+
+| Class | Mouths | Supported entry / clear ages | Result |
+|---|---|---|---|
+| Adult | Forest, Fire | adult / adult | One paired permutation within the class |
+| Both-entry, adult-clear | Shadow, Spirit | child+adult lobby / adult | One paired permutation within the class |
+| Child | Deku | child / child | Fixed singleton; no Gohma forced-child return introduced |
+| Both-clear | Dodongo | child+adult / child+adult | Fixed singleton; no completion-age class mixing |
+
+All other mouths/transitions remain native. Native child/adult request actors exist for all four active
+mouths. Read-only maximal-inventory **child-only** search reaches Shadow/Spirit lobbies but neither
+before-boss; it reaches neither Forest nor Fire lobby. Shadow's onward entry needs usable Hookshot/Hovers;
+Spirit completion needs usable Mirror Shield/adult sword. These are static/model bounds, not played ages.
+
+Whole destination bundles avoid dependence on the still-opaque Init/Add/Next selection order:
+`ShadowTemple_Arrive` uses player-relative camera/quest checks; `FromColossus_ArriveSpiritTemple` is a
+quest/age check; `Goto_SpritTemple` has Spirit-local staging and travels with the Spirit destination;
+`FromSpiritTemple_ArriveColossus` uses relative camera offsets and travels with the Colossus return.
+No shared arrival-flow edit was needed. No native blue-warp event, song or owl was patched.
+The on-mode Forest graph uses Kokiri Forest; cs25c owns the independent MAIN SFM/Kokiri audit item.
+
+Parent native inspection confirmed front preloads are **unit-only** for these four mouths:
+outer units have their dungeon target, two identical BasePos entries and HasMQ; reverse units have
+one BasePos, IsUseFailSafe, and the correctly age-qualified outer target, without a completion hash.
+Gated boss/blue-warp units and Spirit side units are distinct. Existing preload-anchor actors here
+are completion-gated boss returns or SFM's Kokiri neighbor, not the moved front doors.
+The patch changes only BancParamName/BancResourcePath/HasMQ, retaining source positions, radii,
+priorities, fail-safes and gates. Child/adult parameter lists are handled independently, not merged
+under `$parent`. Destination era parameters are checked with inheritance; dungeons must remain neutral.
+
+### Allocation prerequisite discovered and resolved
+
+The first native build **filled successfully** but the safe writer refused raw GameBancParam.bgyml:
+its type had no allocation formula. No output was published and no padding/donor bypass was added.
+Printed native values exposed the variable-array shape. The resulting measured formula is:
+
+`align32(raw bytes) + 6424 + sum(160 + align8(12 * BasePos count)) + align8(12 * height-layer count)`
+
+plus each own array count times its cost: EnemyAutoPlacement/Farore Bool/Farore Int **8**,
+NavMeshSceneAndCondition **88**, OverwriteWaterFog **168**, WetArea **128**, NpcIgnoreFootIK **96**.
+Counts are the file's own, not inherited arrays. **80/80 native files exactly match their native RSTB
+entries, zero mismatches.** `rstb.game_banc_param_size` and the existing writer's `_entry_for` now
+handle this schema; unmeasured arrays are refused. The writer retains the maximum of native/measured
+size. This does not qualify arbitrary bgyml types or new schema arrays.
+
+Private oracle receipts: `work/r25-entrances/gamebanc-sizing-oracle.json` and
+`gamebanc-sizing-proof.json`. Only formulas/tests and identifiers enter the repository.
+
+### Observed focused proof
+
+- Python LSP is unavailable (only marksman configured); current callers were inspected directly.
+- Targeted Ruff format/check passed for the changed Python files. No repo-wide gate ran.
+- Initial focused run: **137 passed, one fixture-name failure** (`Forest Temple First Chest`).
+  Printed actual lobby records showed `Forest Temple First Room Chest`; corrected only that identifier.
+  The failed case then passed in its targeted rerun. The other 137 were not rerun unchanged.
+- Allocation/writer/readback focus: **61/61 passed** (`test_rstb.py`, `test_patch.py`,
+  `test_dungeon_entrances_patch.py`).
+- Focused native allocation case: **1/1 passed**, reporting **80/80 exact GameBancParam allocations**.
+  This is not the full dump/pack gate.
+- Pytest-xdist is not installed in this worktree (`-n` was refused); focused tests then ran serially,
+  `CLAWSHOT_WORKERS=1`, below the round's caps. No environment/dependency change was made.
+- Native **paired seed 6**, Defaults: both active pairs nonidentity; **1,333 placements, 23 spheres**;
+  complete normal pipeline wrote **138 resources**, including **12 Static Bancs +12 front-prefetch
+  parameter files**. Native decode/readback, inverse route/prefetch-only equality and all 24 changed
+  entrance-resource allocations passed; the produced spoiler rebuilt the identical tracker graph.
+  Receipt: `work/r25-entrances/implementation-smoke-proof.json`; output
+  `work/r25-entrances/implementation-smoke-r799pygv/`. This is an **offline artifact, not a new human
+  play packet**, and no game/runtime was started.
+- Actual isolated local UI, headless Chromium: setting/help rendered, paired selection worked, both
+  Defaults and Recommended completed with off; real seed 6 loaded, connections hidden by default,
+  explicit confirmed reveal showed all six reciprocal rows and native warp landings on Checks,
+  turning it off hid them again. Actual OBS page had **zero entrance sections**; both pages reported
+  no browser-reported errors. No page-state/DOM injection, mocked API or user preferences were used.
+  Private captures: `work/r25-entrances/ui-entrance-settings.webp` and `ui-entrance-connections.webp`.
+- Pack cache declarations and two nonidentity paired-mode matrix rows were added; the full cache-only
+  dump matrix has **not** run. Full synthetic/dump gates and the 200+50+50 sweep remain unrun pending
+  Claude's line. No public version bump.
+
+**Play boundary:** WALK-01's files, natural save, launchers and offer are unchanged and remain first.
+No routing result has been received. No new packet was offered or game started by this track.
+The production routing/persistence/age/native-clear rows in the plan remain play-held; build/readback,
+tracker visibility and a native size oracle are not gameplay qualification or merge readiness.

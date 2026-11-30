@@ -39,6 +39,8 @@ def resource_modes():
     yield "token-bridge", replace(all_kinds, bridge="tokens", bridge_count=3)
     yield "zero-trials", replace(all_kinds, trials_count=0)
     yield "partial-trials", replace(all_kinds, trials_count=3)
+    yield "paired-dungeon-entrances", Settings(dungeon_entrances="paired")
+    yield "mixed-paired-dungeon-entrances", replace(all_kinds, dungeon_entrances="paired")
     yield "saria-farewell", replace(all_kinds, skip_saria_farewell=True)
     yield "hundred-token-reward", replace(all_kinds, shuffle_100_token_reward=True)
     yield (
@@ -155,6 +157,14 @@ def test_cache_only_generates_and_writes_every_resource_mode(romfs, cached_romfs
     # The cache run is passed ONLY the cache directory. The independent full-dump run
     # is the oracle, catching even silent missing glob members (e.g. a language archive).
     seed = 7
+    if settings.dungeon_entrances == "paired":
+        from clawshot.generate.entrances import connections
+
+        seed = next(
+            number
+            for number in range(64)
+            if dict(connections(number))["forest"] == "fire" and dict(connections(number))["shadow"] == "spirit"
+        )
     actual = generate_and_write(cached_romfs, tmp_path / "cached", settings, capsys, seed)
     if mode == "gift":
         # Prove that this real cache-only CLI build exercises both newly released patches,

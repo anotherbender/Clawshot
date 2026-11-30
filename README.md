@@ -192,7 +192,8 @@ name/text and grant follow the selected tier, while the rising model stays the b
 On Longshot rc.2 (2026-11-13), Kareem passed Mido's Hookshot→Longshot and Silver→Golden Scale chests, then a
 separate-chest retest of every remaining top tier ([progressive-chest record](plans/rounds/r14-progressive.md));
 not every collection order or pickup combination has been played.
-Entrance shuffle and Archipelago are not supported.
+Experimental [paired dungeon mouths](docs/settings.md#dungeon-entrances-experimental) are built, not played,
+and off by default; they are not gameplay-qualified yet. Other entrance shuffle and Archipelago are unsupported.
 See [settings and restrictions](https://github.com/hiKareeem/Clawshot/blob/main/docs/settings.md) for the detailed reference.
 Evidence: [the roadmap index](https://github.com/hiKareeem/Clawshot/blob/main/plans/00-roadmap.md)
 plus the linked play records, and [playtest answers](https://github.com/hiKareeem/Clawshot/blob/main/plans/playtest/answers.md).

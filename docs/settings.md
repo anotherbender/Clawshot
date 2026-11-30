@@ -65,6 +65,37 @@ location the spoiler names exists in this version's world, since one version lab
 data. Otherwise in-logic is off with the reason shown and item tracking continues
 ([logic reference](logic.md#tracker-in-logic-contract)).
 
+## Dungeon entrances (experimental)
+
+`--dungeon-entrances off|paired` (app: **Dungeon entrances (experimental)**) defaults to `off`
+in both presets. **Built, not played; not yet gameplay-qualified.** The first routing proof remains
+the separately staged WALK-01, not a title boot or a successful seed build.
+
+`paired` selects one deterministic, reciprocal front-mouth map shared by both ages:
+
+- Forest/Fire mouths permute together: supported adult entry and clear.
+- Shadow/Spirit mouths permute together: supported child/adult lobby entry, adult clear.
+- Deku and Dodongo stay fixed because their entry/clear age contracts differ from those groups.
+  Jabu, Water, Ice, Well, Training Ground, Ganon and other mouths stay native.
+
+Fixed points are possible and listed. The inside front return leads to the paired outside mouth;
+it is not an independently randomized one-way exit. Source blockers stay at the source; keys, checks
+and dungeon completion stay with their dungeon. Spirit's hand routes stay native.
+Boss doors, blue warps, songs, owls, grottos, interiors and time-travel mechanics are not shuffled.
+**A blue warp still lands at its native location, not the shuffled outside.** No new age gates,
+forced era changes, starting equipment or free time travel are added.
+
+Complete supported worlds only: playtest `--areas` recipes are refused. Real time-of-day access and
+the moved graph drive fill, first-pull/adult-return and arrival/front-return certificates.
+The legacy OoTR entrance flags are not a substitute for this setting; do not enable them or override
+its derived `ensure_tod_access`. Native/off settings strings and output metadata omit this option.
+
+On-mode spoilers and play notes include a versioned complete map, including reciprocal returns,
+supported ages and native blue-warp landings. Tracker reconstruction validates it against the seed,
+settings and generator; a missing/mismatched map disables in-logic, not ordinary item tracking.
+The Checks tab shows connections only after **Show locations and entrances (spoilers)** is confirmed.
+OBS never receives this map. [Implementation and pending play](../plans/rounds/r25-entrances.md).
+
 ## Excluded locations
 
 In the app, **Excluded locations** groups checks by area and supports search. Permanently held

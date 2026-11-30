@@ -80,6 +80,19 @@ max = 6
 group = "World"
 # Played evidence: plans/rounds/r20-trials.md (zero, 2026-11-21) and plans/rounds/r21-checks.md (one and two, 2026-11-23), Longshot 3.0.0 stable.
 help = "Six keeps vanilla. Zero clears all trials; one to five selects that many remaining trials from a dedicated seeded stream. The spoiler, play note and first barrier-view text name them. New games only. Played on Longshot 3.0.0: zero (on an adjusted save, not a fresh game) has no barrier and a working tower lift after Save/Continue; one passed end to end (a new game's beam and text, then the last trial, barrier scene, pots and lift from a castle save adjusted to one remaining trial); two passed for its first trial keeping the tower shut. Three to five are not played yet."
+[dungeon_entrances]
+label = "Dungeon entrances (experimental)"
+kind = "choice"
+choices = ["off", "paired"]
+group = "World"
+help = "Off by default; built, not played. Paired shuffles Forest/Fire mouths together and Shadow/Spirit mouths together, with one age-stable map and reciprocal front returns. Deku, Dodongo and all other entrances stay native. Boss doors, blue warps, songs and owls stay native: a blue warp does not return to the shuffled mouth. Complete worlds only; no new age gates or free time travel."
+[dungeon_entrances.labels]
+off = "Off (native entrances)"
+paired = "Paired dungeon mouths"
+[dungeon_entrances.choice_help]
+off = "Keep every native entrance and the released seed topology."
+paired = "Experimental, built not played: reciprocal Forest/Fire and Shadow/Spirit front mouths. Age-incompatible mouths stay fixed; blue warps stay native."
+
 [songs]
 label = "Song placement"
 kind = "choice"

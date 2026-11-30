@@ -230,11 +230,18 @@ this. Never use similar inventory or check counts as seed-identity proof.
 
 ## Spoilers
 
-Default mode does not return an unvisited location's reward. **Show locations (spoilers)**
-requires confirmation and then reveals the seed's location list and rewards. Turn it off to
-return to spoiler-free tracking. The spoiler log, play note and screenshots of revealed locations
-must not be shared with players avoiding spoilers. The OBS view is always location-spoiler-free,
-even while the app tab's spoiler mode is on.
+Default mode does not return an unvisited location's reward or shuffled entrance connection.
+**Show locations and entrances (spoilers)** requires confirmation and then reveals the seed's
+location list/rewards and, for a paired-entrance seed, its reciprocal front-mouth map on Checks.
+Dungeon checks keep their real dungeon names; the map separately names their current mouths and
+native blue-warp landings. It does not infer discovered routes from saves.
+Turn it off to return to spoiler-free tracking. The spoiler log, play note and screenshots of revealed
+locations/routes must not be shared with players avoiding spoilers. OBS never receives entrance
+connections and is always location-spoiler-free, even while the app tab's spoiler mode is on.
+
+A paired seed needs its actual seed number and complete versioned map to reconstruct in-logic.
+Missing, incompatible or altered map metadata disables in-logic with a reason; inventory tracking
+continues. [Experimental setting and play boundary](settings.md#dungeon-entrances-experimental).
 
 ## OBS Browser Source
 
