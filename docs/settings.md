@@ -578,6 +578,61 @@ The [Minuet play record](../plans/rounds/r19-scenes.md#minuet-v2-played-pass-and
 separates that inference from direct load evidence. Logic still conservatively requires **any**
 ocarina for lessons; general Great Fairy/Rauru/story skips and non-instrument prerequisites are unchanged.
 
+## Items shown in events
+
+`--event-item-models` (setting `event_item_models`, app: **Show shuffled items in events**) is **on** by default; `--no-event-item-models` turns
+it off. It changes only the models scenes show: the item each check gives and the texts below are the same either
+way. Gift and reward scenes that show the vanilla item show the item the seed gives there instead: Saria presents
+it at the forest bridge and hands it over, Zelda throws it into the moat and Link holds it when he takes it from the
+water, the scrub at the Lost Woods target, Biggoron and the Light Arrows scene hold it, and with dungeon reward shuffle
+the boss and sage scenes show the reward placed there, as does the stone Ruto finds in Jabu-Jabu's Belly. A song shows
+its ocarina with the song's own effect (Sun's Song's effect does not follow a moving item: see the known issues);
+Nothing and another player's item show Zelda's Letter, as Link's get pose does. The item takes the scene's native pose
+and place, so a big item can clip or sit oddly: that is intended. Link's hold at the moat is the exception: he holds
+the item by the centre of its model. It spins only where the scene spins its item (the Light Arrows scene), never
+idles, and it cannot be picked up: the grant is unchanged. The moat's water
+object stays the pickup and only changes its look. Scenes whose item never moves (Darunia's Bracelet, Zelda's Letter,
+the Claim Check) and played instruments (Saria's own ocarina, Sheik's harp, Link's ocarina in song lessons) keep
+their models. Whatever the setting, Saria's bridge farewell shows a single ocarina; the unmodified game draws a second
+one there before Gohma.
+
+Whatever the setting, these texts name the given item when a check is shuffled and gives another item: the get window
+and the Zelda's Notes target of Saria's farewell and the moat, the Deku Tree's farewell and the Key Items screen after
+it, Ruto's line in Jabu-Jabu's Belly, and the marked NPC lines that name the item as the gift or prize, such as the
+shooting galleries', bowling's and Anju's. Song lessons change only marked lines naming the song taught, among them the
+closing lines of Requiem's and Nocturne's lessons. A Great Fairy who gives a spell (Din's Fire, Farore's Wind, Nayru's
+Love) names the given item in the line explaining it; fairy lines about strengthening what Link already has (spin
+attack, magic, defence) and a fairy naming what her sisters give keep their text, as do other lines that only
+describe, remind of or re-offer an item. In each language only the marked words naming the vanilla item are replaced,
+with no grammar fix and no re-wrapping around them; a language whose line does not name the item (it uses a pronoun,
+or names it only in another box) keeps that line.
+
+Not renamed on purpose: Medigoron, Granny and the Wasteland carpet seller say the same lines for their shuffled first
+sale and their native repeat sales, so their offers keep their own words. When Talon's Cucco prize moves, his lines
+about the first prize become neutral English in every language and name no prize; his repeat prize and milk sale keep
+their lines and still give milk.
+
+Known issues:
+- Sun's Song's effect does not follow a moving item: at Saria's farewell and during Zelda's throw into the moat it
+  shows in the wrong place or not at all.
+- In the moat scene Link holds the given item and, beside it, his own equipped ocarina: his animation shows it.
+- Lines that describe an item without naming it keep their text (Darunia's line about what the bracelet lifts; his gift is never
+  shuffled today).
+- Ruto's line in Jabu-Jabu's Belly keeps its own words in Chinese, Japanese and Korean, which name the stone
+  differently from the quest log.
+- The Zelda's Notes targets are changed but cannot be checked: Longshot does not connect to the Nintendo Switch App.
+  Ruto's Notes screenshot in Jabu-Jabu's Belly keeps its own target.
+
+Played on Longshot 3.2.0 by BBender (2026-11-25/26): Saria's farewell (Biggoron Sword, Piece of Heart), the Deku Tree's
+farewell and Key Items screen (Light Medallion), the Lost Woods target (Rupees (20)), Anju's prize lines and gift
+(Hylian Shield), Ruto's stone and line in Jabu-Jabu's Belly and Ruto's thanks after Barinade (Spirit Medallion), and
+the moat (Piece of Heart: Zelda's throw, the moat object's glow and pickup, Link's hold, the get text), Rauru (Kokiri
+Emerald), Impa's and Nabooru's awakenings (Zora's Sapphire, Shadow Medallion) and the Light Arrows scene (Bolero of
+Fire: the ocarina spins with Bolero's effect); unchanged with their vanilla item: Darunia, Zelda's Letter, King Dodongo
+and Phantom Ganon's rewards. BBender's final run (2026-11-28, setting on and off) passed 29 of 30 checks, and his
+reruns passed the Great Fairy lines above. Not played: Biggoron, the Eyedrops trade, Volvagia's and Morpha's rewards
+with another item; they are checked against the written files only ([record](../plans/event-items.md)).
+
 ## Dungeon rewards and Ganon's Castle bridge
 
 `--dungeon-rewards` (app: **Dungeon reward shuffle**) is experimental and off by default.
@@ -599,8 +654,9 @@ follow the Shadow and Spirit awakening scenes, not their medallions. Logic match
 these separate ownership and completion predicates.
 Lesson logic conservatively requires either ocarina at either age; the physical zero-stock guard
 is described above. The moat item precedes its Time-song lesson, so that item check needs no instrument.
-The native animated emblem in each sage/stone scene remains its source symbol;
-the acquisition window, owned reward and Zelda Notes target follow the shuffled item.
+With **Show shuffled items in events** off, the native animated emblem in each sage/stone scene remains its source
+symbol; with it on (the default) the scene shows the shuffled reward. The acquisition window, owned reward and Zelda
+Notes target follow the shuffled item either way.
 
 `--bridge vanilla` is the default native story route. The experimental count modes
 `--bridge stones --bridge-count N`, `--bridge medallions --bridge-count N`, and

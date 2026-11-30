@@ -152,6 +152,12 @@ kind = "boolean"
 group = "World"
 # Played evidence: plans/rounds/r19-scenes.md, morning candidates (2026-11-20, Longshot 3.0.0 stable).
 help = "Off by default. Skip the bridge farewell movie and gift animation, giving that location's actual item through the normal item-get window. Source completion and story flags remain. Separate from Saria's opening scene. Played on Longshot 3.0.0: correct item text, then straight to Hyrule Field without the farewell movie."
+[event_item_models]
+label = "Show shuffled items in events"
+kind = "boolean"
+group = "World"
+# Contributor-played evidence: plans/event-items.md (2026-11-25–28, Longshot 3.2.0, BBender); R24 integration play-held.
+help = "On by default. Changes only scene models, not grants or text: gift and reward scenes show the item the seed gives there. Played instruments keep their native models. Songs show their ocarina and effect, except Sun's Song's effect does not follow the moving prop at Saria's farewell or Zelda's moat throw. Native poses can clip; Link holds the moat item by its model's centre, beside his still-visible equipped ocarina. Off keeps native scene models. In every seed Saria's farewell uses the single-ocarina fix, and get windows plus marked gift/prize words name the reward. Unmarked lines and languages stay unchanged; merchant offers keep their words, and Talon's first-prize lines stay neutral. BBender's Longshot 3.2.0 play record and remaining limits are in plans/event-items.md; the round 24 integration is built, not played."
 [shop_prices]
 label = "Shop prices"
 kind = "choice"
