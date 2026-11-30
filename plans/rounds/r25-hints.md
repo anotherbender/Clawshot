@@ -154,7 +154,7 @@ Added `patch/text.py: giver_hint_changes`, with one additive production call aft
 
 ### Focused verification
 
-- First focus (-n2, CLAWSHOT_WORKERS=1, canonical OOT_ROMFS, OOT_NUP/OOT_DUMP unset): **32 existing tests passed** (hint census, native paths/languages, formatting, Sheik, existing static writers and event-lines); 12 new cases stopped before behavior on a fixture typo. Printed Settings fields/default logic: free_time_travel is a logic override, not a Settings constructor field. Corrected fixtures to `logic={free_time_travel: true}`.
+- First focus (-n2, CLAWSHOT_WORKERS=1, canonical OOT_ROMFS, OOT_NUP/OOT_DUMP unset): **32 passed** (27 existing hint/census/Sheik/static/event-lines cases plus 5 new cases); 12 new cases stopped before behavior on a fixture typo. Printed Settings fields/default logic: free_time_travel is a logic override, not a Settings constructor field. Corrected fixtures to `logic={free_time_travel: true}`.
 - Cause-directed new-file run: **13 passed**, 4 native parameter cases exposed retained Japanese ruby on the new altar text. Printed exact native/changed label and tags: only `JPja`, `SignboardWood:TempleOfTime_000`, native initial ruby for its old title; `_altar_line` would copy it to every page. Added new-writer-only leading-tag filtering, without modifying `_altar_line` or the existing altar writer.
 - Targeted four-case rerun: **4 passed / 9.80s**, testing both Door modes × major/junk previews in all 16 archives. Every edited label is asserted, restored to native, then the entire MSBT and SARC must be byte-identical. PR43 final-game/repeat composition and existing-altar non-overwrite cases passed in the preceding 13.
 - Ruff scoped format check and lint: **PASS** after applying the formatter's printed three exact line-collapse suggestions through the edit tool.
@@ -165,3 +165,37 @@ Added `patch/text.py: giver_hint_changes`, with one additive production call aft
 Read 89 baseline checkpoint files (Bender's walk library plus original main backup collections), zero decode errors; no original changed. No natural child baseline in that set both owns all six frog songs and leaves the final frog game unfinished. A natural adult walk save does own all six with the frog game unstarted; plan to return to child **naturally at the pedestal**, not Debug age change. Malon's separate natural child ranch save has the invitation/lesson unfinished and Fairy Ocarina active. Exact inventory, stock, era and frog flags remain in private `reading_save_scan.json`; inventory preparation and time are included in the forthcoming row. Bender's library discloses an inherited debug Bow/quiver repair, irrelevant to this read-only route; no new save edit is proposed.
 
 Packet staging/paired-main build, actual private-save readback, dry-run, commit head and FROZEN remain pending. These implementation results supersede the historical census-wait status above; this is **built, not played**.
+
+## Staged receipt — READY (play-held), boot-check and ordered gate pending
+
+Rebased onto current local main **`14fe56dcdb315d74920c376a1d2b917f52152ae6`** before final preparation; the incoming shops/entrances merges are docs-only. Rebased product head **`374cfcd8cb8d5acbf4aaa72b186676c0e7545de7`** replaces pre-rebase `aeb5b2540a`; source behavior unchanged by that rebase.
+
+**Rebased focused run: 44 PASS / 38.83s**, `-n 2`, `CLAWSHOT_WORKERS=1`, canonical `OOT_ROMFS`; `OOT_NUP` and `OOT_DUMP` unset. Exact set: `test_giver_hints.py`, `test_giver_hints_dump.py`, `test_hints.py`, `test_hints_dump.py`, `test_hints_lines.py`, `test_sheik_text.py`, `test_sheik_text_dump.py`, `test_static_hints_dump.py`, `test_event_lines_dump.py`. This includes all 17 new cases together on the corrected writer, not just the earlier isolated reruns. No player process was printed by the pre-stage CIM probe.
+
+Required working-set resolution on the declared read-only `work/rounds/r24/pr43-layered-bfb8596b`: **1306 indexed, 1304 required, 0 missing** (`work/r25-hints/fixture-resolution.json`). No resource-list addition; the gate's full pack matrix remains pending with the whole dump tier.
+
+### HINT-01 — one reading row, two manual candidate launches, at most 10 minutes
+
+Private packet: **`E:/OOTRemake/work/r25-hints/ingame/PLAY.md`**. Candidate required; control ships but no control reading is requested. Longshot **3.2.0** pinned, `HOS_FS_OVERLAY` cleared, exactly one generated mod per arm. No launchers contain `hookshot.exe`. No game boot by cs25e; Claude boot-checks separate scratch copies before Kareem runs the human arms.
+
+| Part | Candidate launcher under private `ingame/` | Budget | Natural starting state / used items |
+|---|---|---|---|
+| A: Malon | `Read - MALON-candidate.bat` | 2 minutes | Bender's child ranch walk checkpoint; Fairy Ocarina stock1/active, first invitation and lesson unplayed. Read first/repeat cue, do not perform the lesson. |
+| B: altar, diary, frogs | `Read - ADULT-candidate.bat` | 8 minutes | Bender's post-Water Lake walk checkpoint; adult, Forest awakening played, Shadow/Spirit not played. Master Sword, active Time Ocarina stock1, all six frog songs owned. Read altar/diary via Teleport; return to child naturally at the pedestal; play the six already-owned songs at the frog log, read and decline its first fly-game offer. |
+
+The checklist budgets the six-song setup, two boots and dialogue; it stops at 10 minutes rather than silently extending. All six frog song flags and first-game win are initially false; count0. `FlogMinigame_Check` Event43/58/59/60/61/62 really checks **six** song flags, Storms included, before Event63 sets SongClear. No Debug age change, item hunting, combat, map/minimap inspection, race or fly-game win requested. Every distinct new sentence is read; identical Malon random-binding variants are statically covered, not falsely claimed individually played.
+
+Human and bootcheck profiles: **8 copies from 2 natural progress payloads**, reopened at their actual destination paths. **0 new save edits**; all progress hashes equal their original baselines, originals unchanged. Source options copied from a read-only original backup; Bender's inherited adult Bow/quiver repair is disclosed and unused. Exact inventory/story/active-ocarina readbacks and provenance are private `reading-profiles.json`. Main controls use the identical baselines and recipe, optional for diagnosis only.
+
+### Ordinary private seed / written-output proof
+
+Private seed **25050001**, Chest+Gift, songs on song spots, standalone open Door, free-time-travel logic override, dungeon rewards off, vanilla bridge. Candidate from product head `374cfcd8`; control from immutable main export `14fe56dc`. Both ordinary production fills passed their normal generation oracle; no pins, pool modification, fabricated seed or placement adapter.
+
+- **1332 checks, 26 spheres, 199 written resources per arm**; placement and sphere digests identical. Only counts/digests, never this seed's item placements, are recorded in the public round file.
+- Delta: **16 Mals archives + the resource-size table**; exactly **128 message-label edits** (8 per language). Every changed message was restored to the control value for byte-identical whole-MSBT/archive inverse proof. All other written resources are byte-identical, including flows and scene/farewell output.
+- Actual written English readback: new NPC lines at most **38 columns / 2 rows**, door-only altar at most **34 columns / 2 rows**, two cumulative condition pages. Full private expectations are in the checklist/build receipt; no runtime legibility is inferred.
+- **8/8 real `cmd.exe` launcher dry-runs PASS** (four human and four bootcheck modes); every dry-run leaves progress bytes unchanged. Pinned executable/profile/mod-root arguments observed. **0 game launches.**
+
+Machine receipt: `E:/OOTRemake/work/r25-hints/READING-READY.json`; arm builds `reading-{candidate,main}-build.json`; source/build/proof scripts and logs remain beside them for reproduction. No receipt or log is in a game folder.
+
+This receipt-only child changes no tested product line or staged mod. **READY (play-held)**: reading staged/dry-run, not played or boot-checked by this agent. **FROZEN head is posted on cs-r25 after committing this receipt; no gate lock taken.** Await Claude's gate-order line; run no full gate or sweep before explicit ordered acquisition. No merge/push/version bump.
