@@ -5073,3 +5073,875 @@ area = ""
 name = "Kak Shooting Gallery Expert Reward"
 vanilla_item = ""
 oot_randomizer_name = ""
+
+[[location]]
+id = "2137181062354999972"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Lava Gully Green Rupee (Middle)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4077912846886775366"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Rupee Ring Green Rupee (Spire Side, Wall End)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "6794008535785537922"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Rupee Ring Green Rupee (Warp Pad Side)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9089638521355540295"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Lava Gully Green Rupee (Fire Temple End)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "11105674007629451672"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Rupee Ring Green Rupee (Spire Side, Pad End)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "12599391464019187002"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Rupee Ring Purple Rupee"
+vanilla_item = "Obj_Rupee_Purple"
+oot_randomizer_name = ""
+
+[[location]]
+id = "14962149652005504200"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Lava Gully Red Rupee"
+vanilla_item = "Obj_Rupee_Red"
+oot_randomizer_name = ""
+
+[[location]]
+id = "16794923646428529814"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Rupee Ring Green Rupee (Ridge Side, Wall End)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "17170677546946622823"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Rupee Ring Green Rupee (Ridge Side, Pad End)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "17524442172396680694"
+kind = "rupee"
+area = "DeathMountainCrater"
+name = "DMC Rupee Ring Green Rupee (Wall Side)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "991975198297951915"
+kind = "rupee"
+area = "DeathMountainTrail"
+name = "DMT Storms Grotto Red Rupee"
+vanilla_item = "Obj_Rupee_Red"
+oot_randomizer_name = ""
+
+[[location]]
+id = "5008999164523690598"
+kind = "rupee"
+area = "DeathMountainTrail"
+name = "DMT Storms Grotto Back Green Rupee"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "6307624256587354938"
+kind = "rupee"
+area = "DeathMountainTrail"
+name = "DMT Storms Grotto Left Green Rupee"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9972535766636368278"
+kind = "rupee"
+area = "DeathMountainTrail"
+name = "DMT Storms Grotto Left Blue Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "12472730518306029279"
+kind = "rupee"
+area = "DeathMountainTrail"
+name = "DMT Storms Grotto Right Blue Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "17286901874670360605"
+kind = "rupee"
+area = "DeathMountainTrail"
+name = "DMT Storms Grotto Near Green Rupee"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "1718356088455579946"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (First Corridor)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "2669035957658688527"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (Split Chamber)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "3236392495739397075"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (Start Alcove)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4184471392680640567"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (Root Corridor)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "8404733154085657768"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (East Corner)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "8987278980043647768"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (East ReDead Hall)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "12976212884789503099"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (Branch Hall)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "17177665557365847615"
+kind = "rupee"
+area = "Graveyard"
+name = "Graveyard Dampe Course Green Rupee (First-Race ReDead Bend)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "578077075299673958"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Water Temple Gate Rupee (northwest)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "629760094542173614"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (northwest)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "693126994387192480"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (center)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "1586568880795558629"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Water Temple Gate Rupee (southwest)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "2067586981487636357"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (south)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "2314514470754031061"
+kind = "rupee"
+area = "HyruleField"
+name = "HF East Grotto Puddle Rupee (east)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "3689958676603857333"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (southeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4525337806931267688"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Water Temple Gate Rupee (center)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "5355103373173124554"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (west)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "5620885265123329978"
+kind = "rupee"
+area = "HyruleField"
+name = "HF East Grotto West Puddle Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "7268667473541116466"
+kind = "rupee"
+area = "HyruleField"
+name = "HF East Grotto Puddle Rupee (west)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "8235277831792843095"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (east)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "8955407423151725378"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (north)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "8976284932613239030"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Ruto Letter Lakebed Rupee (northeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9924885918140405518"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Lab Tank Floor Rupee (southwest)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9989181491842997674"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Water Temple Gate Rupee (northeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "10016653679204206712"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Ruto Letter Lakebed Rupee (southwest)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "10848757081092766316"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Water Temple Gate Rupee (southeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "11917730692592781756"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (northeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "13785854691967032815"
+kind = "rupee"
+area = "HyruleField"
+name = "HF East Grotto Puddle Rupee (southwest)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "14062454289055492415"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Scarecrow Islet Rupee"
+vanilla_item = "Obj_Rupee_Red"
+oot_randomizer_name = ""
+
+[[location]]
+id = "14398093248612909712"
+kind = "rupee"
+area = "HyruleField"
+name = "HF East Grotto Puddle Rupee (southeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "15135356131305809944"
+kind = "rupee"
+area = "HyruleField"
+name = "HF East Grotto Puddle Rupee (northeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "16437715071442568790"
+kind = "rupee"
+area = "HyruleField"
+name = "HF East Grotto Puddle Rupee (north)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "18080167579417541655"
+kind = "rupee"
+area = "HyruleField"
+name = "HF Zora Waterfall Pool Underwater Rupee (southwest)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "18417667443552316769"
+kind = "rupee"
+area = "HyruleField"
+name = "LH Lab Tank Floor Rupee (northeast)"
+vanilla_item = "Obj_Rupee_Red"
+oot_randomizer_name = ""
+
+[[location]]
+id = "1564209214895161222"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Fado Perch Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "2056926167552020049"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Mido Gate Pool Underwater Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "2512122383157745514"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (northeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "3669266735444406174"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (southwest)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4462556192312188043"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (south)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4490005694725260163"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Village Pool Northwest Underwater Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4576019929976975366"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (northwest)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "6079532033038180376"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Village Pool West Stepping Stone Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "6618764049130440222"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Training Enclosure Northeast Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "8686048425858269244"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (southeast)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9667799371071602538"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (north)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "10327775662812412709"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (east)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "11219803099333988363"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Village Pool Southwest Stones Rupee"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "12079876816721924835"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (west)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "14381003020707329822"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Kokiri Shop Back Corner Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "16647730239269178270"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Training Enclosure Southwest Rupee"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "17212015369679208115"
+kind = "rupee"
+area = "KokiriForest"
+name = "KF Waterfall Ledge Rupee (center)"
+vanilla_item = "Obj_Rupee_Purple"
+oot_randomizer_name = ""
+
+[[location]]
+id = "6454478348589065391"
+kind = "rupee"
+area = "ZoraDomain"
+name = "ZD Grotto Blue Rupee (6454478348589065391)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "10666689264325218801"
+kind = "rupee"
+area = "ZoraDomain"
+name = "ZD Grotto Blue Rupee (10666689264325218801)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "12326682905628388229"
+kind = "rupee"
+area = "ZoraDomain"
+name = "ZD Grotto Blue Rupee (12326682905628388229)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "13117411709061323811"
+kind = "rupee"
+area = "ZoraDomain"
+name = "ZD Grotto Blue Rupee (13117411709061323811)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "16664642180278451461"
+kind = "rupee"
+area = "ZoraDomain"
+name = "ZD Grotto Blue Rupee (16664642180278451461)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "17151259896404091033"
+kind = "rupee"
+area = "ZoraDomain"
+name = "ZD Grotto Blue Rupee (17151259896404091033)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "2207729956021615024"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF South-East Ledge Green Rupee (2207729956021615024)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4077060633972129211"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF West Ledge Green Rupee (4077060633972129211)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4175716627569108253"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed West Slope Green Rupee (4175716627569108253)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "5568633841506517325"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed South-East Slope Green Rupee (5568633841506517325)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "5767588505352617062"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (5767588505352617062)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "6511717208019100686"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed South-East Slope Green Rupee (6511717208019100686)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "7369210492575735847"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (7369210492575735847)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "7430539662759067881"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (7430539662759067881)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9058546130605800023"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (9058546130605800023)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "10247339190834717086"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (10247339190834717086)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "10518148330968147601"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (10518148330968147601)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "11672626208313429634"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF North Ledge Green Rupee (11672626208313429634)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "11712600857155855626"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (11712600857155855626)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "11743429110701869711"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed West Slope Green Rupee (11743429110701869711)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "15066348262714298279"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF Lakebed Ring Green Rupee (15066348262714298279)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "16981113694024920682"
+kind = "rupee"
+area = "ZoraFountain"
+name = "ZF South-East Ledge Green Rupee (16981113694024920682)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "1308828964686406569"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Green Rupee (1308828964686406569)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "1391937830947703725"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Green Rupee (1391937830947703725)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "1482691670641189285"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Upper Channel Green Rupee (1482691670641189285)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "2298283628328435720"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Top Pool Green Rupee (2298283628328435720)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "3328888660444152381"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Top Pool Green Rupee (3328888660444152381)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "3661284024861567877"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Lower Bend Green Rupee (3661284024861567877)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "3922348358728399997"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle North Channel Green Rupee (3922348358728399997)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4582064739131737845"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Top Pool Green Rupee (4582064739131737845)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "4690834361593581821"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle North Channel Green Rupee (4690834361593581821)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "5230435736251084516"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Green Rupee (5230435736251084516)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "6048109687318133293"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Top Pool Green Rupee (6048109687318133293)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9119591811446675392"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Green Rupee (9119591811446675392)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9631182645511745726"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Upper Channel Green Rupee (9631182645511745726)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "9871945473853767030"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle North Channel Green Rupee (9871945473853767030)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "11633715633323756970"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Blue Rupee (11633715633323756970)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "12818104578529512147"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Lower Bend Green Rupee (12818104578529512147)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "13410543774724933525"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Blue Rupee (13410543774724933525)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "15482102146451554097"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Top Pool Green Rupee (15482102146451554097)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
+
+[[location]]
+id = "17324353931517538893"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Blue Rupee (17324353931517538893)"
+vanilla_item = "Obj_Rupee_Blue"
+oot_randomizer_name = ""
+
+[[location]]
+id = "18049114647202169539"
+kind = "rupee"
+area = "ZoraRiver"
+name = "ZR Middle South Channel Green Rupee (18049114647202169539)"
+vanilla_item = "Obj_Rupee_Green"
+oot_randomizer_name = ""
