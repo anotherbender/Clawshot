@@ -394,3 +394,170 @@ Open research limits are explicit rather than feature promises: native Init/Add/
 start-table lookup/position precedence for novel starts, opaque warp permission, saved clock field,
 stale-prefetch behavior, boss-rush overrides and actual moved-door restart/era/story behavior.
 Keep the research merge independent of optional play; do not advertise entrance shuffle from this record.
+
+## Implementation plan — `r25/dungeon-entrances` (plan before code)
+
+Claude relayed Kareem's GO after the research merge: dungeon entrances first; experimental/off by
+default; paired generic-departure mouths only; boss doors, blue warps, grottos, interiors, songs and
+owls stay native. New branch starts at current main **89490a72c71a2a228cdd2d5d3dcd61a9dc823338**.
+The earlier READY applies to the research commit, **not this implementation**. No product code or
+gate has been run for this phase. WALK-01 remains unplayed, immutable, and the first routing proof.
+
+### Setting and connection contract
+
+- Proposed public setting: `dungeon_entrances = "off" | "paired"`; CLI
+  `--dungeon-entrances off|paired`, app label **Dungeon entrances (experimental)**. Default and both
+  presets stay `off`; old settings strings decode as off, and off is omitted from canonical strings
+  as existing optional defaults are. Help names the admitted mouths and warns that blue warps are
+  native, not the return half of the shuffle. No extra starting-age, boss, one-way or mixed-age mode.
+- Refuse unknown values, missing/partial supported entrance data and incompatible area-limited recipes
+  before generation/output. Do not enable free time travel, change starting age, grant songs/tools,
+  or weaken native entry requirements to make a topology fill.
+- Hand-authored `data/dungeon_entrances.toml`: stable mouth ID, every source Banc/Hash copy, corresponding
+  world boundary, interior return, expected native route bundle, age/clear contract, destination
+  GameBancInfo/StartPos/starter and prefetch ownership. No coordinates/resources extracted into the
+  repo. Use existing starts, not new anchors or actor identities.
+- One **age-stable** permutation of outer mouths to inner lobbies. For permutation p, outer i enters
+  inner p(i); inner j returns to outer inverse-p(j). Every supported child/adult/alternative copy uses
+  the same physical pairing. No independently drawn reverse, per-age reshuffle, duplicate destination,
+  missing reverse or extra vanilla front-door edge. Fixed points are allowed and displayed; never use
+  identity as an undocumented fallback after failure.
+- Select from canonical compatible assignments using a dedicated stream, following
+  `generate/trials.py`'s `random.Random("clawshot.<feature>.v1:<seed>")` convention. Compile once before
+  fill; retries do not redraw topology. Keep one immutable connection record on the prepared world;
+  fill, output, spoiler and tracker consume that record rather than rolling their own mapping.
+
+### Admission and age: a decision before enabling the pool
+
+Generic departure is necessary, not sufficient. Candidate audit list is the **front mouths** of
+Deku, Dodongo, Forest, Fire, Shadow and Spirit. Jabu (fish-flow + specialized departure), Water
+(underwater/air contract), Ice (second mouth/air), Well (special Kakariko departure), Training Ground
+and Ganon (special departures/story) stay native in this proposed first implementation. Spirit's
+hands remain native side exits/ingresses and must remain in graph/return proofs; they are not extra
+shuffled slots. A mouth cannot be admitted until every native ingress/egress path is accounted for.
+
+Before product code, pin the compatibility matrix from native actor/logic gates, start/era parameters,
+first/repeat arrival and boss-completion paths; distinguish **entry ages** from **ages that can clear**.
+Do not classify a dungeon as adult-only just from its name: the current Shadow threshold rule lacks
+an adult predicate, Spirit serves both ages, and Dodongo is explicitly playable as adult.
+
+The constraint is **no newly introduced era switch or unverified age participation**:
+
+- Dungeon Bancs generally retain incoming age; outer `_Child`/`_Adult` Bancs force their named era.
+  Both routes back must select the correct native era variant for the age that used them.
+- Native Gohma/Jabu escapes force child; adult sage escapes force adult; Dodongo selects by age.
+  Boss doors/blue-warps stay untouched. A child-capable source cannot acquire an adult-only destination
+  merely because its lobby has a valid StartPos; an adult-capable source cannot acquire a child-only
+  completion chain. No proof may treat the resulting forced-era load as ordinary time travel.
+- New age-dependent destinations or native trigger/age-blocker patches are **not** silently included.
+  The research Deku↔Dodongo pilot proves a child route only; adult Dodongo→Deku exposes the Gohma
+  forced-child risk. Its pairing is not automatically eligible for a production shared-age map.
+
+**Product decision requested from Claude/Kareem before code: accept one shared-age permutation with
+incompatible pairs forbidden (possibly leaving Deku fixed), or explicitly authorize a different age
+policy? Recommendation: shared-age map and conservative compatibility; no per-age destinations or
+new age gates.** This is a real admission limit, not a proposed automatic blue-warp repair. WALK-01
+still runs first as the already-qualified foundational transport proof, even if its diagnostic pair
+is not admitted by the final production matrix. Report the exact resulting active pool, including
+fixed singletons, before implementing it; do not call a reduced pool “all dungeon entrances.”
+
+### Graph, fill and writer changes
+
+Inspection of main found the needed integration points and one important model mismatch:
+`generate.prepare.prepare(..., seed=...)` precedes fill/first-pull checks; tracker rebuilds through
+`patch.logic_world.logic_world(..., seed=...)`. `World.Exit` currently has parent/target/rule/source
+but no physical identity. Current `Phantom Ganon Blue Warp -> Sacred Forest Meadow` is the inherited
+graph, whereas the native escape ends in Kokiri Forest. That approximation cannot be retained in a
+shuffled graph. It needs the native final landing represented without changing the game's blue warp.
+
+1. Add a small pure topology compiler plus physical definitions, not edits to translated world TOMLs.
+   Split boundary connector regions where one region currently conflates the exterior threshold and
+   interior restrictions. Source-local obstacles/age/access rules stay at the outer mouth; dungeon
+   keys, actors, locations, IDs, items and completion events stay with the dungeon. Resolve the inverse
+   connection at the actual front return; retain native side exits as separate edges.
+2. Apply the selected map in shared preparation before any pool/fill/return-kit/sphere search. External
+   placements and tracker use the same compiler. On mode requires a valid seed number and full mapping;
+   fail closed on reconstruction mismatch, not a seed-zero or vanilla-world fallback.
+3. Model each **native** blue-warp final landing and first/repeat age/time effects; never redirect it to
+   inverse-p. Fix Forest's on-mode landing approximation from the native chain. Audit `provides_time`
+   and `at_day` warp exits against first/repeat clock writes before claiming temporal correctness.
+   Do not grant day/night access globally because a native blue warp exists somewhere.
+4. Enable real time-of-day access for the shuffled graph, and audit all reads of inherited
+   `entrance_shuffle`/`shuffle_dungeon_entrances` before deriving their values. Main's Fire approach,
+   Well approach and Deku threshold contain latent OoTR shuffle branches; blindly setting those flags
+   would loosen physical routes this feature did not patch. Keep those routes native unless evidence
+   supports a specific hand-authored rule. No N64 entrance assumptions are imported by toggling a flag.
+5. Recompute first-pull minima, adult return-kit reachability and final age-return proof on the moved
+   graph. Preserve child-prefix inventory; no assumed optional child pickup/warp/Forest completion.
+   Expand no-save-warp return checks to every admitted arrival/return component, not only today's
+   verified-trap list. A destination's item cannot supply the tool needed to escape its own arrival.
+   Partial worlds that cannot support these certificates are refused for paired mode.
+6. Writer consumes the prepared connection record: validate expected actor/type/route fields, copy
+   target-compatible arrival/first-visit bundles, patch both directions/all age copies, preserve source
+   triggers/locks/transforms/Hashes and all unrelated groups. No new StarterPos assumption at song pads.
+   Trace and update the corresponding GameBancParam optimization units/exit-linked preloads; keep
+   boss-clear preloads and blue-warp resources unchanged. Reuse existing table/actor start names.
+7. Compose through existing guarded output/resource-size writers and declare every added input in the
+   pack resource list. Native decoded output proof must invert to the original trees except the
+   explicitly enumerated routes/prefetch fields and size allocations. Do not rewrite shared
+   `Dm_SY_BancChangeArrive` to solve this feature: cs25d owns active arrival additions; any necessity
+   for a shared edit goes to the thread first.
+
+Proposed additive owners: `generate/entrances.py`, `patch/entrances.py`, the new definition TOML and
+focused tests; integration lines in settings, `generate/prepare.py`, world connection metadata,
+`generate/__init__.py`, patch output/input declarations and tracker consumers. Inspect current callers
+before exported changes (Python LSP unavailable: only marksman configured). Shared-additive settings,
+help/world/documentation changes follow the round's ownership rules; no edits to the overview/roadmap.
+
+### Spoiler, play note and tracker
+
+- Add versioned canonical `entrances` metadata to an on-mode spoiler: outer mouth, inner dungeon,
+  reciprocal return, supported ages and native blue-warp landing warning. Render it once in the
+  spoiler play note. Keep off-mode output shape/bytes and item placement streams unchanged.
+- Seed loading validates a complete bijection and compares the stored map with deterministic
+  reconstruction from this generator version, seed and settings. Mismatch disables **in-logic**
+  with an explicit reason; ordinary inventory tracking remains usable. No silently reconstructed
+  vanilla graph for a shuffled seed.
+- Tracker in-logic checks use the moved graph regardless of whether spoilers are shown. Dungeon
+  checks remain grouped/named by their real dungeon and retain native completion IDs; show the
+  current mouth/return association in a clearly labelled **entrance-spoiler** section only after
+  the user's explicit reveal control. No automatic entrance/item reveal, no false “discovered”
+  status inferred from saves, and no default OBS spoilers.
+- Native song prompts and warp destinations remain truthful because they are unshuffled. Existing
+  item hints may retain their dungeon/check names, but no route prose may continue claiming a
+  shuffled dungeon is behind its vanilla mouth.
+
+### Proof and play sequence
+
+No full gate or sweep until Claude assigns an order line. Implementation focus is limited and
+consumer-visible: incompatible-age rejection; complete inverse pairing with no residual vanilla
+front edge; key ownership staying with the dungeon; native blue-warp returns staying native;
+first-pull/escape proofs binding the moved graph; malformed spoiler mapping disabling tracker logic;
+settings/CLI/app/CS1 replay; off-mode identity; all affected native layer/input/prefetch contracts.
+Run the setting's shared settings/app/UI contracts and actual headless UI surfaces, not wiring tests.
+Resource additions require pack fixture resolution and the eventual full pack dump matrix.
+
+At FROZEN, after current-main integration and focused proof, request the ordered full gate and
+**200 broad +50 Defaults +50 Recommended paired-mode seeds, zero exhausted**. Report placement/sphere
+digests against off/main as counts only, plus forced nonidentity/age-bound cohorts so a run of identity
+maps cannot masquerade as topology coverage. No public version bump by this track.
+
+| Order | Decisive row, candidate required / control optional | Estimated gameplay minutes and boundary |
+|---|---|---|
+| 1 | **Existing WALK-01 unchanged:** natural child Deku lobby → Trail mouth → Deku lobby; movable Link and both Banc load lines | 3, already qualified/offered, **unplayed**. Do not replace mods/profiles/steps with a production seed or infer the other half/adult from it. Negative/blocked means stop and diagnose before another routing packet. |
+| 2 | First admitted **production nonidentity pair**, both outward/inverse routes and both required source variants, ordinary threshold entry and pause/minimap after walking in | 3–5 per natural start; pick the matrix/nearby qualified saves first. Do not sell an unqualified adult/child pair as one short row. |
+| 3 | Save/Continue and cold reload **inside the moved destination**, then exit back to its mapped outer mouth | 3–5, independent profile copy at the same route; compare saved CurrentBanc/safe position plus actual movement, not only title boot. |
+| 4 | Destination-local void/death restart and return; natural age variants/first-visit state, day/night/music/prefetch | At most 5 per split natural-hazard checkpoint. Inventory and trigger state read before staging; no debug age, teleport, noclip, missing-tool detour or fabricated quest state. |
+| 5 | One admitted moved dungeon's native first-clear reward/completion/blue-warp landing, then repeat return; early adult return when free travel is off | Budget after selecting natural pre-boss/post-clear saves; split at the real checkpoints, aim ≤10 per launch, never promise the fight/cinematics inside WALK-01. Blue warp must land at its native destination/era, not the shuffled outside. |
+
+Every row ships the same packet built from current main as control, plus matching private natural
+save copies and separate bootcheck users, Longshot **3.2.0** only. Read every item used by the actual
+steps from its copied save; supply a timed acquisition step or request one documented paired edit
+only if genuinely unavoidable. No existing played seed/save is written. Claude boot-checks each
+new packet before offering it; this track never boots the game.
+
+Before a paired value is merge-ready, require WALK-01 plus the admitted feature's decisive routing,
+persistence/age and native-clear rows and automated proof. Settings/help remain experimental and
+off by default. A passed title boot or theory-only compatibility matrix is not permission to claim
+the paired setting works. The compatibility-policy decision above is the next input needed before
+product code; work done so far is branch setup, read-only integration/graph inspection and this plan.
