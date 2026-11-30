@@ -15,7 +15,9 @@ by name, any other by CRC32.
 
 import struct
 import zlib
+from collections.abc import Mapping
 from dataclasses import dataclass, field
+from typing import Any
 
 TABLE_PATH = "System/Resource/ResourceSizeTable.Product.111.Nin_Ounce_NVN2.rsizetable.zs"
 MAGIC = b"RESTBL"
@@ -55,6 +57,21 @@ ACTOR_PARAM_PER_COMPONENT = 48
 ANIMATION_PARAM = ".engine__component__AnimationParam.bgyml"
 ANIMATION_PARAM_OVERHEAD = 5096
 ANIMATION_PARAM_PER_RESOURCE = 88
+
+# Round 25: all 80 loose native GameBancParam files exactly match this shape formula
+# (build e0f3ccfa; plans/rounds/r25-entrances.md). Counts are this file's OWN arrays,
+# not inherited arrays. The modified front preloads retain their array shapes.
+BANC_PARAM = ".game__banc__GameBancParam.bgyml"
+BANC_PARAM_OVERHEAD = 6424
+BANC_PARAM_ARRAY_COST = {
+    "EnemyAutoPlacementParams": 8,
+    "FaroreWindExtraGameDataBool": 8,
+    "FaroreWindExtraGameDataInt": 8,
+    "NavMeshSceneAndConditionUnits": 88,
+    "OverwriteWaterFogParam": 168,
+    "WetAreaParam": 128,
+    "NpcIgnoreFootIKAreaInfoArray": 96,
+}
 
 # Files with a formula of their own: resource path -> (alignment, overhead). GameDataList is one file: its entry
 # (1,463,176) is its size (1,462,888, a multiple of 8) + 288, which rounding to 32 would overshoot.
@@ -170,6 +187,44 @@ def write(table: ResourceSizeTable) -> bytes:
             raise RstbError(f"name {name!r} does not fit the {table.name_size}-byte name field with its NUL")
         out += name_entry.pack(encoded, table.names[name])
     return bytes(out)
+
+
+def game_banc_param_size(size: int, tree: Mapping[str, Any]) -> int:
+    """Own GameBancParam arrays plus its raw bytes, checked against every native file.
+
+    A preload unit costs 160 bytes plus its Vector3 array (12 bytes/point, aligned
+    to 8). Height-map layers use the same vector allocation. String references
+    and the other variable schema arrays have the measured per-element costs above.
+    """
+    if not isinstance(tree, Mapping):
+        raise RstbError("GameBancParam must be a map")
+    known = set(BANC_PARAM_ARRAY_COST) | {"OptimizeChangeBancUnits"}
+    if unknown := sorted(key for key, value in tree.items() if isinstance(value, list) and key not in known):
+        raise RstbError(f"unmeasured GameBancParam arrays: {unknown}")
+
+    def listed(node: Mapping[str, Any], key: str) -> list:
+        value = node.get(key, [])
+        if not isinstance(value, list):
+            raise RstbError(f"GameBancParam {key} must be an array")
+        return value
+
+    def vectors(count: int) -> int:
+        return (12 * count + 7) // 8 * 8
+
+    units = listed(tree, "OptimizeChangeBancUnits")
+    if any(not isinstance(unit, Mapping) for unit in units):
+        raise RstbError("GameBancParam preload units must be maps")
+    heights = tree.get("HeightMapParam", {})
+    if not isinstance(heights, Mapping):
+        raise RstbError("GameBancParam HeightMapParam must be a map")
+    raw = (size + ALIGNMENT - 1) // ALIGNMENT * ALIGNMENT
+    return (
+        raw
+        + BANC_PARAM_OVERHEAD
+        + sum(160 + vectors(len(listed(unit, "BasePos"))) for unit in units)
+        + vectors(len(listed(heights, "MultiLayeredMapHeight")))
+        + sum(cost * len(listed(tree, key)) for key, cost in BANC_PARAM_ARRAY_COST.items())
+    )
 
 
 def required_size(path: str, size: int, components: int | None = None, *, resources: int | None = None) -> int:

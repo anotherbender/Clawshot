@@ -149,8 +149,7 @@ def _absent(romfs: Path, table: rstb.ResourceSizeTable, path: str, what: str) ->
 
 
 def _entry_for(path: str, data: bytes) -> int:
-    """The measured size entry of a resource new to the game (an actor parameter counts its own components, an
-    animation parameter its own AnimationResources entries)."""
+    """The measured size entry, using a parameter resource's own variable-array counts."""
     components = resources = None
     if path.endswith(rstb.ACTOR_PARAM):
         node = byml.read(data)
@@ -165,6 +164,8 @@ def _entry_for(path: str, data: bytes) -> int:
             raise PatchError(f"{path}: an animation parameter file without an AnimationResources list")
         resources = len(listed)
     try:
+        if path.endswith(rstb.BANC_PARAM):
+            return rstb.game_banc_param_size(len(data), byml.read(data))
         return rstb.required_size(path, len(data), components, resources=resources)
     except RstbError as error:
         raise PatchError(f"{path}: {error}") from error
@@ -325,7 +326,7 @@ def write(
         entry = table.get(path)
         if entry is None:
             raise PatchError(f"{path}: the resource size table has no entry for it")
-        new_entry = max(entry, rstb.required_size(path, len(new_data)))
+        new_entry = max(entry, _entry_for(path, new_data))
         table.set(path, new_entry)
         info = WrittenFile(path, len(data), len(new_data), len(compressed), len(new_compressed), entry, new_entry)
         built.append((info, new_compressed))

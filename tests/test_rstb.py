@@ -141,3 +141,26 @@ def test_a_name_too_long_for_its_field_is_rejected():
     table = ResourceSizeTable(names={"x" * 160: 1})
     with pytest.raises(RstbError, match="does not fit"):
         rstb.write(table)
+
+
+def test_game_banc_parameter_counts_own_arrays_and_vector_alignment():
+    tree = {
+        "$parent": "Work/Banc/GameBancParam/SyntheticParent.gyml",
+        "OptimizeChangeBancUnits": [{"BasePos": [{}, {}]}],
+        "HeightMapParam": {"MultiLayeredMapHeight": [{}, {}]},
+        "FaroreWindExtraGameDataBool": ["SyntheticFlag"],
+        "OverwriteWaterFogParam": [{}, {}],
+    }
+    # 100 raw bytes -> 128; preload 160+24, two heights 24, one string ref 8,
+    # two fog records 336. Parent arrays must not be counted again.
+    assert rstb.game_banc_param_size(100, tree) == 128 + 6424 + 184 + 24 + 8 + 336
+    tree["OptimizeChangeBancUnits"][0]["BasePos"].append({})
+    # Three Vector3s need 40, not 36: eight-byte alignment, not raw vector bytes.
+    assert rstb.game_banc_param_size(100, tree) == 128 + 6424 + 200 + 24 + 8 + 336
+
+
+def test_game_banc_parameter_refuses_unmeasured_arrays_instead_of_underallocating():
+    with pytest.raises(RstbError, match="unmeasured"):
+        rstb.game_banc_param_size(100, {"UnmeasuredArray": [{}]})
+    with pytest.raises(RstbError, match="must be an array"):
+        rstb.game_banc_param_size(100, {"OptimizeChangeBancUnits": None})
