@@ -15,6 +15,8 @@ moves the event gifts that can be changed (``clawshot.patch.gifts``); the others
 ``--shuffle Freestanding`` adds the fourteen saved heart-piece floor checks (native palette only; off).
 ``--shuffle Token`` (off) shuffles all 100 native Gold Skulltulas across explicitly played reward families
 (``clawshot.generate.tokens``); tokens may also go to chests. Token without Chest is refused.
+``--shuffle Rupee`` (experimental, off; built, not played) shuffles admitted ordinary native floor rupees.
+Each keeps its saved Hash on every age copy and takes only rewards already proven as floor pickups.
 ``--shuffle-master-sword`` (experimental, off) makes the Temple of Time pedestal's first pull a check and the Master
 Sword a shuffled chest item; the pedestal still moves Link between ages. It needs Chest, and generation refuses it
 without ``--logic free_time_travel=true``.
@@ -66,11 +68,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--shuffle",
         nargs="+",
-        choices=("Chest", "Shop", gifts.SHUFFLE, "Scrub", "BossHeart", "Freestanding", "Token"),
+        choices=("Chest", "Shop", gifts.SHUFFLE, "Scrub", "BossHeart", "Freestanding", "Token", "Rupee"),
         default=None,
         help=(
             "types; Shop: native displays; Gift: supported; Scrub: once sales; "
-            "BossHeart/Freestanding: native pickups; Token: Gold Skulltulas, with Chest"
+            "BossHeart/Freestanding: native pickups; Token: Gold Skulltulas, with Chest; "
+            "Rupee: experimental, built not played: admitted native floor rupees, proven floor rewards only"
         ),
     )
     parser.add_argument(

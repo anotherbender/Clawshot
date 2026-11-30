@@ -10,7 +10,10 @@ Left out by decision (``plans/decisions.md``): trap chests (D10), cows (D11), ``
 pedestals, which hold nothing. Event gifts need event flows and come later.
 """
 
+import hashlib
 import math
+import struct
+import tomllib
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -29,6 +32,7 @@ FREESTANDING = "freestanding"
 HEART_CONTAINER = "heart_container"
 SCRUB = "scrub"
 SHOP_SLOT = "shop_slot"
+RUPEE = "rupee"
 KINDS = (
     CHEST,
     TREASURE_GAME_BOX,
@@ -38,6 +42,7 @@ KINDS = (
     HEART_CONTAINER,
     SCRUB,
     SHOP_SLOT,
+    RUPEE,
 )
 
 # The Treasure Chest Game (Market): ten boxes in five rooms (``_A_01``), then two reward boxes at one spot
@@ -54,6 +59,22 @@ DEFAULT_CHEST_DROP = "Obj_Rupee_Green"
 GOLD_SKULLTULA_TOKEN = "Obj_Token_Gold"
 FREESTANDING_ACTORS = frozenset({"Obj_Heart_Piece", "Obj_GerudoValley_Heart_Piece", "Obj_Dungeon_SmallKey"})
 SMALL_KEY_PREFIX = "Obj_Dungeon_SmallKey_"  # Gerudo Fortress keys: Obj_Dungeon_SmallKey_GerudoFortress_01..04
+RUPEE_ACTORS = frozenset({"Obj_Rupee_Green", "Obj_Rupee_Blue", "Obj_Rupee_Red", "Obj_Rupee_Purple"})
+_RUPEE_EXCLUDED_AREAS = frozenset({"BancBasedResource", "DreamWorld", "SageRoom"})
+_SCRUB_RUPEE_FLAG = "Enemy_Scrub_Deku_ItemDrop"
+
+# Native build e0f3ccfa: every catalogued identity must retain its exact source
+# copies; eight intentionally different positions also have float32 checksums.
+# These are freshness contracts, not identity by coordinates or route admission.
+_RUPEE_COPY_DATA = tomllib.loads(
+    (Path(__file__).resolve().parents[1] / "data" / "rupee_copies.toml").read_text(encoding="utf-8")
+)
+_RUPEE_COPY_FILES = {int(actor_hash): tuple(files) for actor_hash, files in _RUPEE_COPY_DATA["files"].items()}
+_RUPEE_POSITION_CONTRACTS = {
+    int(actor_hash): (_RUPEE_COPY_FILES[int(actor_hash)], checksum)
+    for actor_hash, checksum in _RUPEE_COPY_DATA["positions_sha256"].items()
+}
+del _RUPEE_COPY_DATA
 
 CHILD = "child"
 ADULT = "adult"
@@ -93,6 +114,8 @@ def kind_of(gyaml: str) -> str | None:
         return GOLD_SKULLTULA
     if gyaml in FREESTANDING_ACTORS or gyaml.startswith(SMALL_KEY_PREFIX):
         return FREESTANDING
+    if gyaml in RUPEE_ACTORS:
+        return RUPEE
     if gyaml == "Obj_Heart_Container":
         return HEART_CONTAINER
     if gyaml == "Enemy_Scrub_Business":
@@ -141,6 +164,35 @@ def _close(a: tuple[float, ...], b: tuple[float, ...]) -> bool:
     return all(math.isclose(x, y, abs_tol=POSITION_TOLERANCE) for x, y in zip(a, b, strict=True))
 
 
+def _excluded_rupee(path: str, actor: Mapping) -> bool:
+    return (
+        _area(path) in _RUPEE_EXCLUDED_AREAS
+        or PurePosixPath(path).name.startswith("Demo_")
+        or str((actor.get("Presence") or {}).get("FlagName", "")).startswith(_SCRUB_RUPEE_FLAG)
+    )
+
+
+def _checked_rupee_positions(actor_hash: int, placed: list[tuple[str, Mapping]]) -> bool:
+    contract = _RUPEE_POSITION_CONTRACTS.get(actor_hash)
+    expected_files = contract[0] if contract is not None else _RUPEE_COPY_FILES.get(actor_hash)
+    files = tuple(path for path, _ in placed)
+    if expected_files is not None and files != expected_files:
+        raise CensusError(f"Hash {actor_hash} rupee copy files changed: {files!r}; expected {expected_files!r}")
+    if contract is None:
+        return False
+    expected_digest = contract[1]
+    digest = hashlib.sha256()
+    for path, actor in placed:
+        digest.update(path.encode("utf-8") + b"\0")
+        digest.update(struct.pack(">fff", *actor["Translate"]))
+    observed = digest.hexdigest()
+    if observed != expected_digest:
+        raise CensusError(
+            f"Hash {actor_hash} rupee copy positions changed: SHA256 {observed}; expected {expected_digest}"
+        )
+    return True
+
+
 def scan_trees(banc: Mapping[str, object], flags: Iterable[int]) -> list[Location]:
     """The census over parsed placement files (romfs path -> BYML tree) and the ``Bool64bitKey`` flag keys.
 
@@ -161,6 +213,15 @@ def scan_trees(banc: Mapping[str, object], flags: Iterable[int]) -> list[Locatio
     for actor_hash, placed in copies.items():
         path, first = placed[0]
         kind = kind_of(first["Gyaml"])
+        if kind == RUPEE:
+            excluded = [_excluded_rupee(copy_path, actor) for copy_path, actor in placed]
+            if any(excluded):
+                if not all(excluded):
+                    raise CensusError(f"Hash {actor_hash} mixes ordinary and excluded rupee copies")
+                continue
+            if len({copy_path for copy_path, _ in placed}) != len(placed):
+                raise CensusError(f"Hash {actor_hash} has duplicate rupee copies: {[p for p, _ in placed]!r}")
+        checked_positions = kind == RUPEE and _checked_rupee_positions(actor_hash, placed)
         position = tuple(float(x) for x in first["Translate"])
         dynamic = first.get("Dynamic") or {}
         for other_path, other in placed[1:]:
@@ -171,7 +232,7 @@ def scan_trees(banc: Mapping[str, object], flags: Iterable[int]) -> list[Locatio
                     f"Hash {actor_hash} differs between {path} and {other_path}: "
                     f"{first['Gyaml']} {dict(dynamic)} vs {other['Gyaml']} {dict(other.get('Dynamic') or {})}"
                 )
-            if not _close(position, tuple(float(x) for x in other["Translate"])):
+            if not checked_positions and not _close(position, tuple(float(x) for x in other["Translate"])):
                 raise CensusError(f"Hash {actor_hash} moves between {path} and {other_path}")
         files = tuple(p for p, _ in placed)
         room = dynamic.get("DefaultDungeonRoomIndex")

@@ -24,14 +24,15 @@ COVERED = {
     "MaskShop": {"shop_slot"},
     "GS Token": {"gold_skulltula"},
     "Collectable": {"freestanding"},  # heart pieces and small keys
+    "Rupee": {"rupee"},  # native freestanding rupees, separate from the untranslated N64 Freestanding checks
     # Event gifts (clawshot.census.gifts): a gift's kind follows its flow, not OoT Randomizer's type.
     "NPC": {"npc_gift", "event_gift"},
     "Song": {"song"},
     "Cutscene": {"event_gift"},
     "Boss": {"event_gift"},  # spiritual stones and medallions
 }
-# Not in the census: freestanding rupees and hearts, pots, crates, beehives, wonder items, rupee towers, silver
-# rupees (N64 shuffles the census has no kind for).
+# Not in the census: untranslated N64 freestanding pickups, pots, crates, beehives, wonder items, rupee towers,
+# silver rupees (N64 shuffles the census has no kind for).
 SKIPPED = {
     "Freestanding",
     "Pot",

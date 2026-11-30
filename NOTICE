@@ -62,7 +62,14 @@ src/generator/longshot_vines.zig at 523487f37adf5637c28786c752d5124e5865d06e, Ap
   composed by Clawshot's common writer. WaterTemple_Room07_00 is not changed.
 - Full upstream Apache License 2.0: src/clawshot/patch/_goggles/LICENSE.txt, included in source packs,
   UI releases and Python distribution notices. No upstream NOTICE or copyright line is present in
-  the selected source. No unrelated code or transitive third-party portions are ported.
+  the selected source.
+- src/clawshot/patch/rupees.py: adapted the ordinary-rupee predicate, scrub-drop exclusion and
+  Hash-preserving native-pickup replacement from src/game/world.zig (stageKind, scrub_drop_flag,
+  scanStages) and src/generator/patches.zig (patchActor), at the same commit. Changed to Python
+  with strict saved-source, per-copy and script validation and Clawshot's checked output writer.
+- Scope and upstream third-party attribution: src/clawshot/patch/_goggles/THIRD_PARTY.md,
+  included in source packs, UI releases and Python distribution notices. This native-only
+  adapter ports no unrelated code or OotrR-derived clone, token or shop routines.
 
 The Legend of Zelda and Ocarina of Time are trademarks of Nintendo. Clawshot is an unofficial fan project, not
 affiliated with or endorsed by Nintendo, and contains no part of the game.

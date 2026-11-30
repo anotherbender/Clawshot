@@ -3222,3 +3222,875 @@ where = "Beyond the Door of Time: the first sword pull, before the first adult a
 oot_randomizer_name = "Master Sword Pedestal"
 source = "DoorOfTime/Event115; plans/rounds/r18-master-sword-design.md section 4; r19-sword.md"
 ids = ["DoorOfTime/Event115"]
+
+[[location]]
+location = "DMC Lava Gully Green Rupee (Middle)"
+name = "DMC Lava Gully Green Rupee (Middle)"
+where = "Death Mountain Crater: lower lava-side gully toward the Fire Temple."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 2137181062354999972; Obj_Rupee_Green"
+ids = ["2137181062354999972"]
+
+[[location]]
+location = "DMC Rupee Ring Green Rupee (Spire Side, Wall End)"
+name = "DMC Rupee Ring Green Rupee (Spire Side, Wall End)"
+where = "Death Mountain Crater: cliff-top rupee ring above the Bolero warp pad."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 4077912846886775366; Obj_Rupee_Green"
+ids = ["4077912846886775366"]
+
+[[location]]
+location = "DMC Rupee Ring Green Rupee (Warp Pad Side)"
+name = "DMC Rupee Ring Green Rupee (Warp Pad Side)"
+where = "Death Mountain Crater: cliff-top rupee ring above the Bolero warp pad."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 6794008535785537922; Obj_Rupee_Green"
+ids = ["6794008535785537922"]
+
+[[location]]
+location = "DMC Lava Gully Green Rupee (Fire Temple End)"
+name = "DMC Lava Gully Green Rupee (Fire Temple End)"
+where = "Death Mountain Crater: lower lava-side gully toward the Fire Temple."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 9089638521355540295; Obj_Rupee_Green"
+ids = ["9089638521355540295"]
+
+[[location]]
+location = "DMC Rupee Ring Green Rupee (Spire Side, Pad End)"
+name = "DMC Rupee Ring Green Rupee (Spire Side, Pad End)"
+where = "Death Mountain Crater: cliff-top rupee ring above the Bolero warp pad."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 11105674007629451672; Obj_Rupee_Green"
+ids = ["11105674007629451672"]
+
+[[location]]
+location = "DMC Rupee Ring Purple Rupee"
+name = "DMC Rupee Ring Purple Rupee"
+where = "Death Mountain Crater: cliff-top rupee ring above the Bolero warp pad."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 12599391464019187002; Obj_Rupee_Purple"
+ids = ["12599391464019187002"]
+
+[[location]]
+location = "DMC Lava Gully Red Rupee"
+name = "DMC Lava Gully Red Rupee"
+where = "Death Mountain Crater: lower lava-side gully toward the Fire Temple."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 14962149652005504200; Obj_Rupee_Red"
+ids = ["14962149652005504200"]
+
+[[location]]
+location = "DMC Rupee Ring Green Rupee (Ridge Side, Wall End)"
+name = "DMC Rupee Ring Green Rupee (Ridge Side, Wall End)"
+where = "Death Mountain Crater: cliff-top rupee ring above the Bolero warp pad."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 16794923646428529814; Obj_Rupee_Green"
+ids = ["16794923646428529814"]
+
+[[location]]
+location = "DMC Rupee Ring Green Rupee (Ridge Side, Pad End)"
+name = "DMC Rupee Ring Green Rupee (Ridge Side, Pad End)"
+where = "Death Mountain Crater: cliff-top rupee ring above the Bolero warp pad."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 17170677546946622823; Obj_Rupee_Green"
+ids = ["17170677546946622823"]
+
+[[location]]
+location = "DMC Rupee Ring Green Rupee (Wall Side)"
+name = "DMC Rupee Ring Green Rupee (Wall Side)"
+where = "Death Mountain Crater: cliff-top rupee ring above the Bolero warp pad."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs; Hash 17524442172396680694; Obj_Rupee_Green"
+ids = ["17524442172396680694"]
+
+[[location]]
+location = "DMT Storms Grotto Red Rupee"
+name = "DMT Storms Grotto Red Rupee"
+where = "Death Mountain Trail: floor of the Song of Storms grotto by the Goron City approach."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainTrail/DeathMountainTrail_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainTrail/DeathMountainTrail_Child_Dynamic.bcett.byml.zs; Hash 991975198297951915; Obj_Rupee_Red"
+ids = ["991975198297951915"]
+
+[[location]]
+location = "DMT Storms Grotto Back Green Rupee"
+name = "DMT Storms Grotto Back Green Rupee"
+where = "Death Mountain Trail: floor of the Song of Storms grotto by the Goron City approach."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainTrail/DeathMountainTrail_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainTrail/DeathMountainTrail_Child_Dynamic.bcett.byml.zs; Hash 5008999164523690598; Obj_Rupee_Green"
+ids = ["5008999164523690598"]
+
+[[location]]
+location = "DMT Storms Grotto Left Green Rupee"
+name = "DMT Storms Grotto Left Green Rupee"
+where = "Death Mountain Trail: floor of the Song of Storms grotto by the Goron City approach."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainTrail/DeathMountainTrail_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainTrail/DeathMountainTrail_Child_Dynamic.bcett.byml.zs; Hash 6307624256587354938; Obj_Rupee_Green"
+ids = ["6307624256587354938"]
+
+[[location]]
+location = "DMT Storms Grotto Left Blue Rupee"
+name = "DMT Storms Grotto Left Blue Rupee"
+where = "Death Mountain Trail: floor of the Song of Storms grotto by the Goron City approach."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainTrail/DeathMountainTrail_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainTrail/DeathMountainTrail_Child_Dynamic.bcett.byml.zs; Hash 9972535766636368278; Obj_Rupee_Blue"
+ids = ["9972535766636368278"]
+
+[[location]]
+location = "DMT Storms Grotto Right Blue Rupee"
+name = "DMT Storms Grotto Right Blue Rupee"
+where = "Death Mountain Trail: floor of the Song of Storms grotto by the Goron City approach."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainTrail/DeathMountainTrail_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainTrail/DeathMountainTrail_Child_Dynamic.bcett.byml.zs; Hash 12472730518306029279; Obj_Rupee_Blue"
+ids = ["12472730518306029279"]
+
+[[location]]
+location = "DMT Storms Grotto Near Green Rupee"
+name = "DMT Storms Grotto Near Green Rupee"
+where = "Death Mountain Trail: floor of the Song of Storms grotto by the Goron City approach."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/DeathMountainTrail/DeathMountainTrail_Adult_Dynamic.bcett.byml.zs, Banc/DeathMountainTrail/DeathMountainTrail_Child_Dynamic.bcett.byml.zs; Hash 17286901874670360605; Obj_Rupee_Green"
+ids = ["17286901874670360605"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (First Corridor)"
+name = "Graveyard Dampe Course Green Rupee (First Corridor)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 1718356088455579946; Obj_Rupee_Green"
+ids = ["1718356088455579946"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (Split Chamber)"
+name = "Graveyard Dampe Course Green Rupee (Split Chamber)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 2669035957658688527; Obj_Rupee_Green"
+ids = ["2669035957658688527"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (Start Alcove)"
+name = "Graveyard Dampe Course Green Rupee (Start Alcove)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 3236392495739397075; Obj_Rupee_Green"
+ids = ["3236392495739397075"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (Root Corridor)"
+name = "Graveyard Dampe Course Green Rupee (Root Corridor)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 4184471392680640567; Obj_Rupee_Green"
+ids = ["4184471392680640567"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (East Corner)"
+name = "Graveyard Dampe Course Green Rupee (East Corner)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 8404733154085657768; Obj_Rupee_Green"
+ids = ["8404733154085657768"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (East ReDead Hall)"
+name = "Graveyard Dampe Course Green Rupee (East ReDead Hall)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 8987278980043647768; Obj_Rupee_Green"
+ids = ["8987278980043647768"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (Branch Hall)"
+name = "Graveyard Dampe Course Green Rupee (Branch Hall)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 12976212884789503099; Obj_Rupee_Green"
+ids = ["12976212884789503099"]
+
+[[location]]
+location = "Graveyard Dampe Course Green Rupee (First-Race ReDead Bend)"
+name = "Graveyard Dampe Course Green Rupee (First-Race ReDead Bend)"
+where = "Dampé race course beyond the start shutter; the named branch or corridor identifies the spot."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 17177665557365847615; Obj_Rupee_Green"
+ids = ["17177665557365847615"]
+
+[[location]]
+location = "LH Water Temple Gate Rupee (northwest)"
+name = "LH Water Temple Gate Rupee (northwest)"
+where = "Lake Hylia: lakebed ring beside the Water Temple gate."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 578077075299673958; Obj_Rupee_Green"
+ids = ["578077075299673958"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (northwest)"
+name = "HF Zora Waterfall Pool Underwater Rupee (northwest)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 629760094542173614; Obj_Rupee_Green"
+ids = ["629760094542173614"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (center)"
+name = "HF Zora Waterfall Pool Underwater Rupee (center)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 693126994387192480; Obj_Rupee_Blue"
+ids = ["693126994387192480"]
+
+[[location]]
+location = "LH Water Temple Gate Rupee (southwest)"
+name = "LH Water Temple Gate Rupee (southwest)"
+where = "Lake Hylia: lakebed ring beside the Water Temple gate."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 1586568880795558629; Obj_Rupee_Green"
+ids = ["1586568880795558629"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (south)"
+name = "HF Zora Waterfall Pool Underwater Rupee (south)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 2067586981487636357; Obj_Rupee_Green"
+ids = ["2067586981487636357"]
+
+[[location]]
+location = "HF East Grotto Puddle Rupee (east)"
+name = "HF East Grotto Puddle Rupee (east)"
+where = "East Hyrule Field: puddles inside the bomb grotto under the stone circle by the Zora waterfall."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 2314514470754031061; Obj_Rupee_Blue"
+ids = ["2314514470754031061"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (southeast)"
+name = "HF Zora Waterfall Pool Underwater Rupee (southeast)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 3689958676603857333; Obj_Rupee_Green"
+ids = ["3689958676603857333"]
+
+[[location]]
+location = "LH Water Temple Gate Rupee (center)"
+name = "LH Water Temple Gate Rupee (center)"
+where = "Lake Hylia: lakebed ring beside the Water Temple gate."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 4525337806931267688; Obj_Rupee_Blue"
+ids = ["4525337806931267688"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (west)"
+name = "HF Zora Waterfall Pool Underwater Rupee (west)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 5355103373173124554; Obj_Rupee_Green"
+ids = ["5355103373173124554"]
+
+[[location]]
+location = "HF East Grotto West Puddle Rupee"
+name = "HF East Grotto West Puddle Rupee"
+where = "East Hyrule Field: puddles inside the bomb grotto under the stone circle by the Zora waterfall."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 5620885265123329978; Obj_Rupee_Blue"
+ids = ["5620885265123329978"]
+
+[[location]]
+location = "HF East Grotto Puddle Rupee (west)"
+name = "HF East Grotto Puddle Rupee (west)"
+where = "East Hyrule Field: puddles inside the bomb grotto under the stone circle by the Zora waterfall."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 7268667473541116466; Obj_Rupee_Green"
+ids = ["7268667473541116466"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (east)"
+name = "HF Zora Waterfall Pool Underwater Rupee (east)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 8235277831792843095; Obj_Rupee_Green"
+ids = ["8235277831792843095"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (north)"
+name = "HF Zora Waterfall Pool Underwater Rupee (north)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 8955407423151725378; Obj_Rupee_Green"
+ids = ["8955407423151725378"]
+
+[[location]]
+location = "LH Ruto Letter Lakebed Rupee (northeast)"
+name = "LH Ruto Letter Lakebed Rupee (northeast)"
+where = "Lake Hylia: lakebed beside Ruto's letter bottle, near the underwater Domain exit."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs; Hash 8976284932613239030; Obj_Rupee_Green"
+ids = ["8976284932613239030"]
+
+[[location]]
+location = "LH Lab Tank Floor Rupee (southwest)"
+name = "LH Lab Tank Floor Rupee (southwest)"
+where = "Lakeside Laboratory: floor of the indoor diving tank."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 9924885918140405518; Obj_Rupee_Blue"
+ids = ["9924885918140405518"]
+
+[[location]]
+location = "LH Water Temple Gate Rupee (northeast)"
+name = "LH Water Temple Gate Rupee (northeast)"
+where = "Lake Hylia: lakebed ring beside the Water Temple gate."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 9989181491842997674; Obj_Rupee_Green"
+ids = ["9989181491842997674"]
+
+[[location]]
+location = "LH Ruto Letter Lakebed Rupee (southwest)"
+name = "LH Ruto Letter Lakebed Rupee (southwest)"
+where = "Lake Hylia: lakebed beside Ruto's letter bottle, near the underwater Domain exit."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs; Hash 10016653679204206712; Obj_Rupee_Green"
+ids = ["10016653679204206712"]
+
+[[location]]
+location = "LH Water Temple Gate Rupee (southeast)"
+name = "LH Water Temple Gate Rupee (southeast)"
+where = "Lake Hylia: lakebed ring beside the Water Temple gate."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 10848757081092766316; Obj_Rupee_Green"
+ids = ["10848757081092766316"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (northeast)"
+name = "HF Zora Waterfall Pool Underwater Rupee (northeast)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 11917730692592781756; Obj_Rupee_Green"
+ids = ["11917730692592781756"]
+
+[[location]]
+location = "HF East Grotto Puddle Rupee (southwest)"
+name = "HF East Grotto Puddle Rupee (southwest)"
+where = "East Hyrule Field: puddles inside the bomb grotto under the stone circle by the Zora waterfall."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 13785854691967032815; Obj_Rupee_Blue"
+ids = ["13785854691967032815"]
+
+[[location]]
+location = "LH Scarecrow Islet Rupee"
+name = "LH Scarecrow Islet Rupee"
+where = "Lake Hylia: small scarecrow islet west of the large tree."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 14062454289055492415; Obj_Rupee_Red"
+ids = ["14062454289055492415"]
+
+[[location]]
+location = "HF East Grotto Puddle Rupee (southeast)"
+name = "HF East Grotto Puddle Rupee (southeast)"
+where = "East Hyrule Field: puddles inside the bomb grotto under the stone circle by the Zora waterfall."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 14398093248612909712; Obj_Rupee_Green"
+ids = ["14398093248612909712"]
+
+[[location]]
+location = "HF East Grotto Puddle Rupee (northeast)"
+name = "HF East Grotto Puddle Rupee (northeast)"
+where = "East Hyrule Field: puddles inside the bomb grotto under the stone circle by the Zora waterfall."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 15135356131305809944; Obj_Rupee_Green"
+ids = ["15135356131305809944"]
+
+[[location]]
+location = "HF East Grotto Puddle Rupee (north)"
+name = "HF East Grotto Puddle Rupee (north)"
+where = "East Hyrule Field: puddles inside the bomb grotto under the stone circle by the Zora waterfall."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 16437715071442568790; Obj_Rupee_Blue"
+ids = ["16437715071442568790"]
+
+[[location]]
+location = "HF Zora Waterfall Pool Underwater Rupee (southwest)"
+name = "HF Zora Waterfall Pool Underwater Rupee (southwest)"
+where = "East Hyrule Field: underwater ring in the waterfall pool, outside and above the bomb grotto."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 18080167579417541655; Obj_Rupee_Green"
+ids = ["18080167579417541655"]
+
+[[location]]
+location = "LH Lab Tank Floor Rupee (northeast)"
+name = "LH Lab Tank Floor Rupee (northeast)"
+where = "Lakeside Laboratory: floor of the indoor diving tank."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 18417667443552316769; Obj_Rupee_Red"
+ids = ["18417667443552316769"]
+
+[[location]]
+location = "KF Fado Perch Rupee"
+name = "KF Fado Perch Rupee"
+where = "Kokiri Forest: elevated perch beside Fado."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 1564209214895161222; Obj_Rupee_Blue"
+ids = ["1564209214895161222"]
+
+[[location]]
+location = "KF Mido Gate Pool Underwater Rupee"
+name = "KF Mido Gate Pool Underwater Rupee"
+where = "Kokiri Forest: underwater in the pool by the Mido gate."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 2056926167552020049; Obj_Rupee_Blue"
+ids = ["2056926167552020049"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (northeast)"
+name = "KF Waterfall Ledge Rupee (northeast)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 2512122383157745514; Obj_Rupee_Green"
+ids = ["2512122383157745514"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (southwest)"
+name = "KF Waterfall Ledge Rupee (southwest)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 3669266735444406174; Obj_Rupee_Green"
+ids = ["3669266735444406174"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (south)"
+name = "KF Waterfall Ledge Rupee (south)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 4462556192312188043; Obj_Rupee_Green"
+ids = ["4462556192312188043"]
+
+[[location]]
+location = "KF Village Pool Northwest Underwater Rupee"
+name = "KF Village Pool Northwest Underwater Rupee"
+where = "Kokiri Forest: northwest underwater spot in the village pool."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 4490005694725260163; Obj_Rupee_Blue"
+ids = ["4490005694725260163"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (northwest)"
+name = "KF Waterfall Ledge Rupee (northwest)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 4576019929976975366; Obj_Rupee_Green"
+ids = ["4576019929976975366"]
+
+[[location]]
+location = "KF Village Pool West Stepping Stone Rupee"
+name = "KF Village Pool West Stepping Stone Rupee"
+where = "Kokiri Forest: village-pool stepping stones, at the side named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 6079532033038180376; Obj_Rupee_Blue"
+ids = ["6079532033038180376"]
+
+[[location]]
+location = "KF Training Enclosure Northeast Rupee"
+name = "KF Training Enclosure Northeast Rupee"
+where = "Kokiri Forest: crawl tunnel into the rolling-boulder training enclosure."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs, Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 6618764049130440222; Obj_Rupee_Blue"
+ids = ["6618764049130440222"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (southeast)"
+name = "KF Waterfall Ledge Rupee (southeast)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 8686048425858269244; Obj_Rupee_Green"
+ids = ["8686048425858269244"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (north)"
+name = "KF Waterfall Ledge Rupee (north)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 9667799371071602538; Obj_Rupee_Green"
+ids = ["9667799371071602538"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (east)"
+name = "KF Waterfall Ledge Rupee (east)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 10327775662812412709; Obj_Rupee_Green"
+ids = ["10327775662812412709"]
+
+[[location]]
+location = "KF Village Pool Southwest Stones Rupee"
+name = "KF Village Pool Southwest Stones Rupee"
+where = "Kokiri Forest: village-pool stepping stones, at the side named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 11219803099333988363; Obj_Rupee_Green"
+ids = ["11219803099333988363"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (west)"
+name = "KF Waterfall Ledge Rupee (west)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 12079876816721924835; Obj_Rupee_Green"
+ids = ["12079876816721924835"]
+
+[[location]]
+location = "KF Kokiri Shop Back Corner Rupee"
+name = "KF Kokiri Shop Back Corner Rupee"
+where = "Kokiri Shop: back corner of the room."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 14381003020707329822; Obj_Rupee_Blue"
+ids = ["14381003020707329822"]
+
+[[location]]
+location = "KF Training Enclosure Southwest Rupee"
+name = "KF Training Enclosure Southwest Rupee"
+where = "Kokiri Forest: crawl tunnel into the rolling-boulder training enclosure."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 16647730239269178270; Obj_Rupee_Blue"
+ids = ["16647730239269178270"]
+
+[[location]]
+location = "KF Waterfall Ledge Rupee (center)"
+name = "KF Waterfall Ledge Rupee (center)"
+where = "Kokiri Forest: stream ledge at the top of the waterfall, beside the bean-platform route."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 17212015369679208115; Obj_Rupee_Purple"
+ids = ["17212015369679208115"]
+
+[[location]]
+location = "ZD Grotto Blue Rupee (6454478348589065391)"
+name = "ZD Grotto Blue Rupee (6454478348589065391)"
+where = "Zora's Domain: dry room under the cracked cover beside the diving-game Zora; six shared-age blue rupees."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraDomain/ZoraDomain_Adult_Alternative_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Adult_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Child_Dynamic.bcett.byml.zs; Hash 6454478348589065391; Obj_Rupee_Blue"
+ids = ["6454478348589065391"]
+
+[[location]]
+location = "ZD Grotto Blue Rupee (10666689264325218801)"
+name = "ZD Grotto Blue Rupee (10666689264325218801)"
+where = "Zora's Domain: dry room under the cracked cover beside the diving-game Zora; six shared-age blue rupees."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraDomain/ZoraDomain_Adult_Alternative_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Adult_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Child_Dynamic.bcett.byml.zs; Hash 10666689264325218801; Obj_Rupee_Blue"
+ids = ["10666689264325218801"]
+
+[[location]]
+location = "ZD Grotto Blue Rupee (12326682905628388229)"
+name = "ZD Grotto Blue Rupee (12326682905628388229)"
+where = "Zora's Domain: dry room under the cracked cover beside the diving-game Zora; six shared-age blue rupees."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraDomain/ZoraDomain_Adult_Alternative_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Adult_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Child_Dynamic.bcett.byml.zs; Hash 12326682905628388229; Obj_Rupee_Blue"
+ids = ["12326682905628388229"]
+
+[[location]]
+location = "ZD Grotto Blue Rupee (13117411709061323811)"
+name = "ZD Grotto Blue Rupee (13117411709061323811)"
+where = "Zora's Domain: dry room under the cracked cover beside the diving-game Zora; six shared-age blue rupees."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraDomain/ZoraDomain_Adult_Alternative_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Adult_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Child_Dynamic.bcett.byml.zs; Hash 13117411709061323811; Obj_Rupee_Blue"
+ids = ["13117411709061323811"]
+
+[[location]]
+location = "ZD Grotto Blue Rupee (16664642180278451461)"
+name = "ZD Grotto Blue Rupee (16664642180278451461)"
+where = "Zora's Domain: dry room under the cracked cover beside the diving-game Zora; six shared-age blue rupees."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraDomain/ZoraDomain_Adult_Alternative_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Adult_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Child_Dynamic.bcett.byml.zs; Hash 16664642180278451461; Obj_Rupee_Blue"
+ids = ["16664642180278451461"]
+
+[[location]]
+location = "ZD Grotto Blue Rupee (17151259896404091033)"
+name = "ZD Grotto Blue Rupee (17151259896404091033)"
+where = "Zora's Domain: dry room under the cracked cover beside the diving-game Zora; six shared-age blue rupees."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraDomain/ZoraDomain_Adult_Alternative_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Adult_Dynamic.bcett.byml.zs, Banc/ZoraDomain/ZoraDomain_Child_Dynamic.bcett.byml.zs; Hash 17151259896404091033; Obj_Rupee_Blue"
+ids = ["17151259896404091033"]
+
+[[location]]
+location = "ZF South-East Ledge Green Rupee (2207729956021615024)"
+name = "ZF South-East Ledge Green Rupee (2207729956021615024)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 2207729956021615024; Obj_Rupee_Green"
+ids = ["2207729956021615024"]
+
+[[location]]
+location = "ZF West Ledge Green Rupee (4077060633972129211)"
+name = "ZF West Ledge Green Rupee (4077060633972129211)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 4077060633972129211; Obj_Rupee_Green"
+ids = ["4077060633972129211"]
+
+[[location]]
+location = "ZF Lakebed West Slope Green Rupee (4175716627569108253)"
+name = "ZF Lakebed West Slope Green Rupee (4175716627569108253)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 4175716627569108253; Obj_Rupee_Green"
+ids = ["4175716627569108253"]
+
+[[location]]
+location = "ZF Lakebed South-East Slope Green Rupee (5568633841506517325)"
+name = "ZF Lakebed South-East Slope Green Rupee (5568633841506517325)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 5568633841506517325; Obj_Rupee_Green"
+ids = ["5568633841506517325"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (5767588505352617062)"
+name = "ZF Lakebed Ring Green Rupee (5767588505352617062)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 5767588505352617062; Obj_Rupee_Green"
+ids = ["5767588505352617062"]
+
+[[location]]
+location = "ZF Lakebed South-East Slope Green Rupee (6511717208019100686)"
+name = "ZF Lakebed South-East Slope Green Rupee (6511717208019100686)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 6511717208019100686; Obj_Rupee_Green"
+ids = ["6511717208019100686"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (7369210492575735847)"
+name = "ZF Lakebed Ring Green Rupee (7369210492575735847)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 7369210492575735847; Obj_Rupee_Green"
+ids = ["7369210492575735847"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (7430539662759067881)"
+name = "ZF Lakebed Ring Green Rupee (7430539662759067881)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 7430539662759067881; Obj_Rupee_Green"
+ids = ["7430539662759067881"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (9058546130605800023)"
+name = "ZF Lakebed Ring Green Rupee (9058546130605800023)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 9058546130605800023; Obj_Rupee_Green"
+ids = ["9058546130605800023"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (10247339190834717086)"
+name = "ZF Lakebed Ring Green Rupee (10247339190834717086)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 10247339190834717086; Obj_Rupee_Green"
+ids = ["10247339190834717086"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (10518148330968147601)"
+name = "ZF Lakebed Ring Green Rupee (10518148330968147601)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 10518148330968147601; Obj_Rupee_Green"
+ids = ["10518148330968147601"]
+
+[[location]]
+location = "ZF North Ledge Green Rupee (11672626208313429634)"
+name = "ZF North Ledge Green Rupee (11672626208313429634)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 11672626208313429634; Obj_Rupee_Green"
+ids = ["11672626208313429634"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (11712600857155855626)"
+name = "ZF Lakebed Ring Green Rupee (11712600857155855626)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 11712600857155855626; Obj_Rupee_Green"
+ids = ["11712600857155855626"]
+
+[[location]]
+location = "ZF Lakebed West Slope Green Rupee (11743429110701869711)"
+name = "ZF Lakebed West Slope Green Rupee (11743429110701869711)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 11743429110701869711; Obj_Rupee_Green"
+ids = ["11743429110701869711"]
+
+[[location]]
+location = "ZF Lakebed Ring Green Rupee (15066348262714298279)"
+name = "ZF Lakebed Ring Green Rupee (15066348262714298279)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 15066348262714298279; Obj_Rupee_Green"
+ids = ["15066348262714298279"]
+
+[[location]]
+location = "ZF South-East Ledge Green Rupee (16981113694024920682)"
+name = "ZF South-East Ledge Green Rupee (16981113694024920682)"
+where = "Zora's Fountain: underwater lakebed or ledge named in the check label; adult-only source."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 16981113694024920682; Obj_Rupee_Green"
+ids = ["16981113694024920682"]
+
+[[location]]
+location = "ZR Middle South Channel Green Rupee (1308828964686406569)"
+name = "ZR Middle South Channel Green Rupee (1308828964686406569)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1308828964686406569; Obj_Rupee_Green"
+ids = ["1308828964686406569"]
+
+[[location]]
+location = "ZR Middle South Channel Green Rupee (1391937830947703725)"
+name = "ZR Middle South Channel Green Rupee (1391937830947703725)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1391937830947703725; Obj_Rupee_Green"
+ids = ["1391937830947703725"]
+
+[[location]]
+location = "ZR Upper Channel Green Rupee (1482691670641189285)"
+name = "ZR Upper Channel Green Rupee (1482691670641189285)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1482691670641189285; Obj_Rupee_Green"
+ids = ["1482691670641189285"]
+
+[[location]]
+location = "ZR Top Pool Green Rupee (2298283628328435720)"
+name = "ZR Top Pool Green Rupee (2298283628328435720)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 2298283628328435720; Obj_Rupee_Green"
+ids = ["2298283628328435720"]
+
+[[location]]
+location = "ZR Top Pool Green Rupee (3328888660444152381)"
+name = "ZR Top Pool Green Rupee (3328888660444152381)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3328888660444152381; Obj_Rupee_Green"
+ids = ["3328888660444152381"]
+
+[[location]]
+location = "ZR Lower Bend Green Rupee (3661284024861567877)"
+name = "ZR Lower Bend Green Rupee (3661284024861567877)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3661284024861567877; Obj_Rupee_Green"
+ids = ["3661284024861567877"]
+
+[[location]]
+location = "ZR Middle North Channel Green Rupee (3922348358728399997)"
+name = "ZR Middle North Channel Green Rupee (3922348358728399997)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3922348358728399997; Obj_Rupee_Green"
+ids = ["3922348358728399997"]
+
+[[location]]
+location = "ZR Top Pool Green Rupee (4582064739131737845)"
+name = "ZR Top Pool Green Rupee (4582064739131737845)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 4582064739131737845; Obj_Rupee_Green"
+ids = ["4582064739131737845"]
+
+[[location]]
+location = "ZR Middle North Channel Green Rupee (4690834361593581821)"
+name = "ZR Middle North Channel Green Rupee (4690834361593581821)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 4690834361593581821; Obj_Rupee_Green"
+ids = ["4690834361593581821"]
+
+[[location]]
+location = "ZR Middle South Channel Green Rupee (5230435736251084516)"
+name = "ZR Middle South Channel Green Rupee (5230435736251084516)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 5230435736251084516; Obj_Rupee_Green"
+ids = ["5230435736251084516"]
+
+[[location]]
+location = "ZR Top Pool Green Rupee (6048109687318133293)"
+name = "ZR Top Pool Green Rupee (6048109687318133293)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 6048109687318133293; Obj_Rupee_Green"
+ids = ["6048109687318133293"]
+
+[[location]]
+location = "ZR Middle South Channel Green Rupee (9119591811446675392)"
+name = "ZR Middle South Channel Green Rupee (9119591811446675392)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9119591811446675392; Obj_Rupee_Green"
+ids = ["9119591811446675392"]
+
+[[location]]
+location = "ZR Upper Channel Green Rupee (9631182645511745726)"
+name = "ZR Upper Channel Green Rupee (9631182645511745726)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9631182645511745726; Obj_Rupee_Green"
+ids = ["9631182645511745726"]
+
+[[location]]
+location = "ZR Middle North Channel Green Rupee (9871945473853767030)"
+name = "ZR Middle North Channel Green Rupee (9871945473853767030)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9871945473853767030; Obj_Rupee_Green"
+ids = ["9871945473853767030"]
+
+[[location]]
+location = "ZR Middle South Channel Blue Rupee (11633715633323756970)"
+name = "ZR Middle South Channel Blue Rupee (11633715633323756970)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 11633715633323756970; Obj_Rupee_Blue"
+ids = ["11633715633323756970"]
+
+[[location]]
+location = "ZR Lower Bend Green Rupee (12818104578529512147)"
+name = "ZR Lower Bend Green Rupee (12818104578529512147)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 12818104578529512147; Obj_Rupee_Green"
+ids = ["12818104578529512147"]
+
+[[location]]
+location = "ZR Middle South Channel Blue Rupee (13410543774724933525)"
+name = "ZR Middle South Channel Blue Rupee (13410543774724933525)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 13410543774724933525; Obj_Rupee_Blue"
+ids = ["13410543774724933525"]
+
+[[location]]
+location = "ZR Top Pool Green Rupee (15482102146451554097)"
+name = "ZR Top Pool Green Rupee (15482102146451554097)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 15482102146451554097; Obj_Rupee_Green"
+ids = ["15482102146451554097"]
+
+[[location]]
+location = "ZR Middle South Channel Blue Rupee (17324353931517538893)"
+name = "ZR Middle South Channel Blue Rupee (17324353931517538893)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 17324353931517538893; Obj_Rupee_Blue"
+ids = ["17324353931517538893"]
+
+[[location]]
+location = "ZR Middle South Channel Green Rupee (18049114647202169539)"
+name = "ZR Middle South Channel Green Rupee (18049114647202169539)"
+where = "Zora's River: riverbed upstream of the Field entrance rocks, in the channel named in the check label."
+oot_randomizer_name = ""
+source = "Native build e0f3ccfa, r24 S0/S2; Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 18049114647202169539; Obj_Rupee_Green"
+ids = ["18049114647202169539"]

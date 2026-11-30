@@ -24,7 +24,7 @@ pytestmark = pytest.mark.dump
 # Each supported kind gets its own row with Chest (native fixed dungeon-key layouts are not shuffled otherwise, and
 # Token without Chest is refused). Token reads the native Skulltula/token contracts, the actor registries and each
 # admitted reward's pack (clawshot.patch.tokens.native_inputs), which the working set must hold.
-SHUFFLES = ("Chest", "Shop", "Gift", "Scrub", "BossHeart", "Freestanding", "Token")
+SHUFFLES = ("Chest", "Shop", "Gift", "Scrub", "BossHeart", "Freestanding", "Token", "Rupee")
 
 
 def resource_modes():

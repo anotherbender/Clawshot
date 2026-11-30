@@ -98,6 +98,14 @@ in chests only; see [Progressive items](#progressive-items).
 | `BossHeart` | Eight boss-heart checks, off by default. Limited to the floor palette below (five native pickups, both ocarinas, songs with `--songs anywhere`). King Dodongo's Hylian Shield grant/no-respawn was observed; not every combination. |
 | `Freestanding` | Fourteen anchored floor Heart Pieces, off by default; the native five, Ocarina of Time and songs with `--songs anywhere`. Fairy Ocarina is excluded after the empty original-child roof failure; BossHeart/chest/NPC delivery stays admitted. Ranch tower Hylian Shield collected/equipped with its saved Hash set; other surfaces, underwater pickup and complete reload coverage are not all verified. |
 | `Token` | All 100 native Gold Skulltulas, off in both presets; needs `Chest` (Token alone is refused). Admitted rewards: native tokens, fixed Boomerang/Hammer, shields/swords/boots/tunics, new empty/Milk bottles, all rupee colours, Heart Pieces/Containers, fixed Nut/Stick capacity, ordinary arrow/bomb/nut/stick bundles, Bombchus, magic jars/spells/arrows, Lens, Echo Gem, Double Defense, Scrub Business Seed, both ocarinas and (with `--songs anywhere`) the twelve songs. Core, packets 1–3 and the separate first-Time-ocarina part passed on rc.3; each catalogue member still needs its own native structural check, not every member/boundary was played. See `src/clawshot/data/token_rewards.toml`. Tokens spill only into shuffled chests; non-token grants add no token. The Field tree works by day, the ranch tower needs night/retrieval, and wetlands needs the child wall kill before the adult crate. |
+| `Rupee` | **Freestanding rupees (experimental)**: off by default and in both presets. All 109 ordinary green/blue/red/purple sources keep their saved `Hash` across all 167 child/adult/Alternative copies; completion is the source, never `IsGet.<reward>`. Pots, crates, enemy/scrub drops and silver rupees stay unchanged. The full delivery palette is native hearts, both shields and rupee colours, generated Ocarina of Time and (with `--songs anywhere`) song pickups; **not Fairy Ocarina or raw major items such as Hookshot**. Every source admits that whole palette on every surface class (dry, shallow and deep water, river current, Dampé's race, the scripted Lake letter pair) by Claude/Kareem's authorization after Kareem's five body-family sessions; this is not a played pass of every source/reward pair. “Native rupee colours only” means rupee rewards only, not a rupee model secretly granting another item. Missing/held/uncatalogued sources block global admission before native I/O; area slices may contain fewer checks only after global admission. [Evidence and session limits](../plans/rounds/r24-rupees.md). |
+
+**Dampé's race:** rupees you take stay gone, so you can rerun the race to collect the rest.
+
+**Zora's River current:** in Kareem's session, rewards lying in the current stayed where they were
+instead of drifting. Counter the current, then press the pick-up button (A with Switch-style
+layout; on an Xbox-style controller that's the B position by default). These are controller
+defaults; use your configured pick-up action if you changed the bindings.
 
 The windmill floor check is in logic only through its adult approach from Dampé's grave, not
 child Boomerang retrieval. The cow-shed roof pickup remains a separate native check, not the
@@ -143,9 +151,9 @@ Played on **Longshot 3.0.0 stable, 2026-11-20**: the first reward gave Hammer at
 then the native repeating 200-rupee gold payout. This does not certify every possible replacement
 ([100-token reward checks](../plans/rounds/r19-tokens.md)).
 
-Cows, pots, crates, loose rupees, recovery hearts, Treasure Chest Game keys and
-silver-rupee puzzles stay unchanged. Dungeon rewards have their own default-off
-option below. Pot and ground-rupee
+Cows, pots, crates, recovery hearts, Treasure Chest Game keys and
+silver-rupee puzzles stay unchanged; loose rupees change only with `Rupee` above. Dungeon rewards have
+their own default-off option below. Round 10's pot and ground-rupee
 experiments are not seed options: grants were observed, but a thrown pot stranded and lost its
 reward. Completion and recovery are not solved by a destruction flag.
 Cow work remains research only: no cow locations, option or production patch shipped

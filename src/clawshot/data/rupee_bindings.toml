@@ -1,0 +1,12 @@
+# Native e0f3ccfa letter-prefab freshness, r24 S0/R9.
+# SHA256 of byml.write({"bindings": refs}) using patch.rupees._references:
+# complete incoming AiGroups, SimultaneousGroups, FarDeleteGroups and source-labelled incoming Links.
+# Checksums/identifiers only, never decoded game data. Both sources share the same three groups.
+# The prefab creates both unconditionally; the letter flag deletes only the bottle.
+# Kareem played native collection on Longshot3.2.0; replacement rewards keep these exact groups.
+
+["8976284932613239030"]
+"Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs" = "214628a8008bc4ae3cfdebefac35e44b7fc4e8ce7565badfda520a047c9abbfe"
+
+["10016653679204206712"]
+"Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs" = "214628a8008bc4ae3cfdebefac35e44b7fc4e8ce7565badfda520a047c9abbfe"
