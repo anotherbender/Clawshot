@@ -2,8 +2,8 @@
 
 Branch `r25/audit`; source snapshot `0203456e40af39dbce0b59cefd177145ce978a0d`.
 Model `openai-codex/gpt-6.1-sol`. Research root: `E:/OOTRemake/work/r25-audit/`.
-**Status: focused-verified FROZEN after main `be731122` integration; release target0.3.2. Assigned gate line2, waiting for Claude's GO after Kareem's game closes.**
-The original REPORT was read-only. No sweep/full gate or agent game launch has run; GC-HS1 human play is pending.
+**Status: READY (merge) for approved fixes; gated head `800be1461c3130180eea8545d37ca7f7f7b0a52e`; gate LOCK RELEASED. Release target0.3.2.**
+The original REPORT was read-only; authorized sweep/gate evidence follows below. GC-HS1 human play remains pending; no agent game launch.
 The inventory/proposal sections retain the original snapshot; the approved implementation record below supersedes their pending status.
 No player seed placements were inspected or disclosed. Nothing writes to a game, player save or seed folder.
 
@@ -96,7 +96,7 @@ unverified route from a contradicted but currently non-progression-bearing edge.
 |---|---|---|---|
 | P1 placement / Recommended | Both ocarinas at unplayed show-item wrappers, `src/clawshot/data/settings.toml:123-125`, `patch/gifts.py:1326-1335` | ASSUMED outside exact played sources. Empty hand-over exclusions release many NPC/minigame wrappers and adult/DMC/HF scrub paths; PR40 packs are mandatory but do not certify every wrapper. Reaches Recommended, unlike opt-in song-anywhere debt. | PT1: select a per-check played-source guard or conservative global hold. Coordinate cs25a's already-staged rows; no duplicate packet. |
 | P1 opt-in placement | Song siblings at Token/floor/boss-heart pickups, `data/token_rewards.toml:256-309`, `patch/drops.py:75-78` | ASSUMED for unplayed songs. Prelude/Lullaby played at these kinds; Bolero additionally at Freestanding. Acceptance by analogy is maintainer policy, not individual play. Saria's incidental receipt was a farewell Gift, not a Token drop. | Optional PT3 song-specific limits, explicitly trading fewer destinations for evidence; no automatic reversal of maintainer policy. |
-| P1 | DC Lobby → Torch Room, `dodongos_cavern.toml:33` | INHERITED `is_adult`; r22-logic explicitly leaves the roughly 3 m ledge shortcut unplayed. It bypasses the lower-Lizalfos approach and can lend Torch Room access to the staircase's `at(...)` rule. Adult age alone is not remake movement evidence. | T1: close this shortcut only; retain the normal lower-right/Lizalfos route. |
+| P1, now answered | DC Lobby → Torch Room, `dodongos_cavern.toml:33` | PLAYED observation: Kareem confirmed the east-lobby archway to the elevated floor-switch passage cannot be jumped or climbed by adult Link and has no Hookshot target (2026-11-30, his own playthrough, relayed by Claude; build not stated). The original inherited `is_adult` credited an unsupported lower-Lizalfos bypass. | T1 remains closed; normal lower-right/Lizalfos route remains. See post-gate evidence note; no new rule change. |
 | P1 | DC Climb → Bomb Bag Ledge, `remake/child_dodongos_cavern.toml:83` | ASSUMED/INHERITED Hover Boots or Longshot climb; source explicitly says neither reaches this ledge in a checked remake route. Can credit the bag and onward bridge without the upper fight/timed-eye approach. | T2: close this shortcut only, not the normal upper-Lizalfos/eye route. |
 | P1 | DC Staircase Room → Climb, `remake/adult_dodongos_cavern.toml:41` | DUMP for local carried flowers/manager, INHERITED for retained Din's Fire startup. R22 records four explosions within three frames but explicitly does not close ignition-to-manager startup. R24's failed Bow ignition shows why a fruit damage rate is not enough; it does **not** prove Din fails here. | T3: remove the unsupported Din alternative; retain explosives and the audited carried-flower capability. Disabled Bow trick remains disabled. |
 | P1 evidence debt | Mechanism-specific inherited routes: Spirit high/grated Bombchu/projectile switches, Fire elevator switch, Water Torches Chest and Spirit Boss Key Hookshot range | INHERITED/ASSUMED. Family contracts do not settle site-specific acceptance, timer, range or trigger identity. Jabu's failed bomb method is not a blanket explosive-switch ban. | Held for later selection: no global helper rewrite or guessed range. Implementation cross-check found Shadow's forward block-to-boss continuation already closed by its remake override. |
@@ -145,7 +145,7 @@ by the ordinary-bomb result.
 
 | ID | Exact scope | Candidate expression / guard | Reason |
 |---|---|---|---|
-| T1 | Add a sourced remake override of `Dodongos Cavern Lobby` → `Dodongos Cavern Torch Room`; do not edit the generated area file | `rule = "False"`, `was = "is_adult"` | Withdraw unplayed adult ledge bypass; normal Lizalfos approach remains. |
+| T1 | Add a sourced remake override of `Dodongos Cavern Lobby` → `Dodongos Cavern Torch Room`; do not edit the generated area file | `rule = "False"`, `was = "is_adult"` | Originally withdrew an unplayed bypass; now supported by Kareem's PLAYED archway observation (2026-11-30, own playthrough, build not stated, relayed by Claude). Normal Lizalfos approach remains. |
 | T2 | Existing `remake/child_dodongos_cavern.toml` Climb → Bomb Bag Ledge entry | `False`; retain the existing original/new-entry contract | Withdraw unverified Hover/Longshot ledge traversal; normal eye passage remains. |
 | T3 | Existing `remake/adult_dodongos_cavern.toml` Staircase → Climb entry | Remove only `or can_use(Dins_Fire)` | No closed remake ignition/manager chain for that alternative. Do not infer that R24 proved fire immunity. |
 | T4 | Existing `remake/child_sacred_forest_meadow.toml` SFM → Storms Grotto entry | `False`; keep `was = "can_open_storm_grotto"` | Storms is contradicted for the actual upper cover. Correct bomb/Hammer replacement is reviewed separately as L2. |
@@ -207,7 +207,7 @@ triage missed that override. T5/T6 close only the stale return and hearts, not a
 | L1 | GC grotto entrance with the proven short/long tool and return requirements | GC-HS1 staged on Claude's explicit request, candidate-only ≤6min, natural adult both hooks + red tunic, no edits. Hookshot-first, Longshot fallback, no-warp return. Await play; no guessed damage or range terms. |
 | L2 | Replace upper SFM's false Storms association with a bounded route | Already played **adult ordinary bombs** in R8-SFM-TOPHOLE, corroborated by current native cover. Narrow candidate `is_adult and Bombs` needs no repeated play; broader Hammer/child/Bombchu admission requires Claude to accept the exact native chain or select a row. Do not loosen the admitted chest/stone's Time/adult gates. |
 | L3 | Narrow ordinary adult-Fairy song capability | Adult Sun's Song has a played counterexample to the old UI-derived exclusion. A broad `can_play` relaxation would admit every song/Scarecrow route, which that check does not prove. Choose native per-song trace or a specific short row before any change. |
-| L4 | Other earlier held alternatives (DC Hammer staircase startup, DC ledge movements, GTG Hookshot eyes, Water short-Hookshot range, Shadow torch/fire-arrow variants) | Reuse the earlier native questions and stage only Claude's picks. A default-off N64 trick is not an already approved remake route. No new packets from this report alone. |
+| L4 | Other earlier held alternatives (DC Hammer staircase startup, remaining DC ledge movements, GTG Hookshot eyes, Water short-Hookshot range, Shadow torch/fire-arrow variants) | DC lobby archway jump/climb and Hookshot-on-archway are answered: PLAYED observation by Kareem, own playthrough, build not stated, relayed by Claude on2026-11-30. Retire `r22-ledge-*.bat`, seed22040004, as answered including its Hookshot step. Other unplayed ledge routes remain held; no route is admitted by analogy. Reuse remaining native questions only on Claude's selection; no new packet here. |
 
 ### Placement loosenings / evidence retirement (PL1–PL10)
 
@@ -357,7 +357,7 @@ the actor-specific crash reason. Old valid receipts and the dead Missable guard 
 
 - **PT1:** unchanged, decide after cs25a's ocarina rows are played; no global hand-over hold applied.
 - **PT3, PT4, PT5, PT6, PT8:** unchanged, later candidates only; no palette rollback or latent-path refactor.
-- **L3, L4 and selection-only families:** unchanged. No adult-Fairy global helper or other dungeon route relaxed.
+- **L3, L4 and selection-only families:** rules unchanged. L4's lobby archway is now answered by PLAYED observation and the old ledge packet is retired; other unplayed ledge routes remain held. No adult-Fairy global helper or other dungeon route relaxed.
 - **GC-HS1:** Claude boot PASS already on Kareem's page; natural profile/mod/launcher untouched by these fixes.
   Human result pending. GC inbound remains `False`; no guessed short/long-hook or damage-tolerance term.
 - **Fairy Freestanding, Shadow floor key, trade/merchant stock holds and other source limits:** unchanged.
@@ -459,3 +459,186 @@ baseline; restore only its old Forest landing on the common integrated graph for
 Claude assigned **line2**, start **only on his GO**, with no sweep while Kareem's game runs.
 The free lock does not authorize acquisition. No sweep, full gate or lock acquisition occurred.
 The commit containing this record is the new FROZEN head; post it on `cs-r25` and continue waiting.
+
+## Authorized line2 sweep and stored-map analysis — 2026-11-30
+
+Claude's explicit **GO/acquire-now**,14:38, authorized this exact frozen head against current main
+`b5cbce15` (same product source as `be731122`). Atomic lock acquired and LOCK HELD posted.
+Only this evidence journal changes during the gate; product code and Git HEAD remain frozen.
+Sweeps are windowless BelowNormal,6 workers; every stage checks exact player runtime names afresh.
+Claude's reported brief viewer run14:52–14:54 sets **no sticky cap** and caused no restart/rerun.
+
+### Paired results: full records, not digests alone
+
+Main and head each completed Broad200 + Defaults50 + Recommended50, **zero exhausted**.
+Private receipts retain every placement map, shuffled-location list, full sphere membership and
+per-sphere location counts in `gate-2d6dd54a/sweep-{main,head}/rows.jsonl`.
+Full map/membership equality agrees with digest comparisons. Seed IDs25003800 onward are private
+audit-generated seeds, not Kareem's player seeds. No placement contents are disclosed here.
+
+| Preset | Seeds | Placement maps changed | Sphere memberships changed | Median signed Δ#spheres | Max signed Δ#spheres | Median absolute Δ#spheres | Max absolute Δ#spheres |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Broad | 200 | 197 | 200 | 0 | 14 | 2 | 14 |
+| Defaults | 50 | 47 | 50 | 0 | 3 | 0 | 5 |
+| Recommended | 50 | 50 | 50 | 1 | 18 | 2.5 | 18 |
+
+Δ#spheres means **number of head spheres minus number of main spheres**, not the number of
+locations in them. Signed minima: Broad−14, Defaults−5, Recommended−8. Separately, the difference
+in total collected locations (sum of the saved per-sphere counts) is **exactly−2 for every pair**
+in all three presets. The JSON receipt retains both measures explicitly.
+Broad placement movement means the conditional DC-binding cohort was not required and was not run.
+
+### (a) Main-ever / head-never location sets and closing rules
+
+For **each preset independently** (Broad200, Defaults50, Recommended50), the entire set is exactly:
+
+- **Shadow Temple Invisible Blades Recovery Heart 1** —
+  `src/clawshot/data/world/remake/adult_shadow_temple.toml:96-99`, `rule = "False"` at97;
+  previous rule `can_play(Song_of_Time)`. Deliberate approved T6: no native Time Block.
+- **Shadow Temple Invisible Blades Recovery Heart 2** —
+  the same file`:101-104`, `rule = "False"` at102; same previous rule and deliberate T6 reason.
+
+**No other location** is in a main sphere in any seed while absent from every head sphere of
+its preset. Union sizes main→head: Broad1430→1428, Defaults1431→1429, Recommended1430→1428.
+These are unions of actual saved sphere memberships, not guesses from the placement map.
+
+### (b) Head-ever / main-never location sets
+
+**Empty for all three presets.** No newly reachable location in these unions.
+BW1 corrects a region exit to Kokiri Forest; that region is not a location name in sphere membership.
+This location-set result does not purport to test an in-game arrival or to leave BW1's target unchanged.
+
+### (c) Sphere-count analysis provenance / (d) BW1 isolation boundary
+
+Analysis is read-only over the two stored300-row arms; it generates **no new seeds**.
+Private count/list receipts: `gate-2d6dd54a/audit-main-comparison.json` and
+`gate-2d6dd54a/reachability-analysis.json`. Claimed unions and signed/absolute statistics are per preset.
+The BW1-only300-row arm remains a separate comparison, not attribution of the combined audit delta.
+Its first private-harness attempt stopped **before seed generation**: actual parsed exits are
+`{rule, source}` records, not strings. The printed payload was retained; only the private harness
+was corrected to edit the `rule` field. Main/head arms are not rerun. Corrected BW1 evidence uses
+`sweep-no-bw1-attempt2.{log,json}`; the original failed receipt is preserved. No frozen product edit.
+
+### (d) Completed BW1-only comparison
+
+Corrected control completed all300 seeds, **zero exhausted**, without rerunning either accepted arm.
+The candidate and control share all other fixes and the same production setup, settings and seed IDs.
+The only logical difference is restored Meadow access and removed Kokiri access at the Forest blue warp.
+
+| Preset | Seeds | BW1-only placement maps changed | BW1-only sphere memberships changed | BW1-only sphere-count vectors changed |
+|---|---:|---:|---:|---:|
+| Broad | 200 | 0 | 0 | 0 |
+| Defaults | 50 | 0 | 0 | 0 |
+| Recommended | 50 | 0 | 0 | 0 |
+
+Placement/sphere digests independently agree with those full-record comparisons.
+All three arms total **900 successful fills, zero exhausted**; ordinary deterministic fill retries
+remain recorded per arm/preset rather than hidden. Main extra attempts: Broad0/Defaults1/Recommended4;
+head:0/1/2; no-BW1 control:0/1/2.
+`gate-2d6dd54a/comparison.json` retains the paired and BW1-only counts and source/recipe identities.
+This is zero observed BW1 seed impact in these unshuffled-entrance presets, **not** an in-game warp
+qualification or permission to retain the wrong landing in the graph. Full gate proceeds on the frozen head.
+
+## Immutable gate results and authorized test-only recovery
+
+On original frozen `2d6dd54a5e340f955745bf5ccd7fe07cc3af9b22`:
+
+- Format: **677 files already formatted**; lint: **all checks passed**.
+- Full synthetic at`-n8`/workers4: **5494 passed,974 skipped,2 failed** in718.47s.
+- Full dump at`-n8`/workers3: **970 passed,1 skipped** in5907.69s. No product/test edits
+  occurred before that immutable dump completed. The one skip and existing24 warnings remain in its log.
+
+The two synthetic failures were stale **tracker test expectations**, not a reason to reopen T1:
+
+1. `test_an_adult_bracelet_without_a_bag_uses_the_cavern_flowers[bracelet]`:
+   the copied inventory has `Progressive Strength=1`, no sword/Bow/Bombs. Adult Lobby and
+   Lower Right Side are reachable, but Torch Room is not. `remake/adult_dodongos_cavern.toml:31`
+   closes Lobby→Torch with `False` (T1). The surviving Lower Right Side→Torch rule at`:56` is
+   `adult_weapon or can_use(Bow) or (is_child and (Sticks or Slingshot or Kokiri_Sword)) or Bombs`;
+   all adult alternatives are false. The Side Room scrub is in **Torch Room**
+   (`dodongos_cavern.toml:63-69`); its local flower wall rule is satisfied, not its approach.
+2. `test_child_cavern_lift_comes_from_darunias_gift_not_a_bracelet_copy`:
+   the copied-Bracelet branch additionally records the Kakariko gate, but still lacks adult fight gear;
+   the same T1 closure and false normal-fight rule close adult access to the scrub. Native Darunia-gift
+   child access remains true and must stay asserted. The lower-side hidden heart remains adult-open.
+
+The **Bow case passes**: `Progressive Quiver=1` enables `can_use(Bow)`, reaches adult Torch Room
+and the scrub through the normal route. No non-T1 cause was found. The post-dump diagnostics retain
+all four exact states in `gate-2d6dd54a/tracker-case-causes.json`; no unchanged pytest rerun was used
+to re-confirm the failures.
+
+Claude explicitly approved **one test-only correction commit**, then an expanded focus and a new
+all-green full synthetic run under the same lock. `800be1461c3130180eea8545d37ca7f7f7b0a52e`
+changes only `tests/test_r22_tracker_reports.py`: the one Torch Room scrub moves into a fight group,
+the hidden heart stays flower-only, native child-gift access stays checked, and the generator-versus-tracker
+agreement loop is unchanged. No assertion was dropped to hide the changed adult approach.
+
+### Why the237-test focused set missed this file
+
+It was a handpicked **12-file** CLI list: world/flower, sword, pickup, settings and hint coverage,
+plus Forest and ZD/SFM cases. `test_r22_tracker_reports.py` was outside that list; the focus did not
+exercise its `SeedLogic` annotation/report grouping. I omitted an endpoint/location-reference scan:
+**my focus-selection gap**, not a timing issue or a production regression.
+
+Recovery uses literal`rg` over **all15 approved exit/location names**, with dependent checks and
+metadata names included (**23 patterns**). It found **33 test files**, including the missed tracker file.
+Manifest and complete pattern coverage: `gate-2d6dd54a/reference-pattern-proof.json`,
+`reference-test-files.{txt,json}`, `approved-rule-names.txt`.
+The33-file replay was **skipped by Claude** as redundant with the completed original full synthetic
+and the required full rerun. Its running owned process tree was stopped; no completed focus pass is claimed.
+The rg receipt remains intact (`reference-focus-scope.json` records Claude's decision and termination).
+
+Requested proof `git diff --quiet 2d6dd54a HEAD -- src pyproject.toml uv.lock` returned **exit0**
+on test-only head`800be1461c3130180eea8545d37ca7f7f7b0a52e` (`equality-proof.json`).
+That corrected head was posted **FROZEN before rerun** under the same lock hold.
+Its format and lint stages pass; the explicitly authorized **full synthetic** rerun follows, then
+only the one changed tracker file with the dump environment. No additional stages or sweeps are added.
+
+## Completed recovery gate — LOCK RELEASED
+
+**Tested/FROZEN code head:** `800be1461c3130180eea8545d37ca7f7f7b0a52e`.
+Same line2 lock hold as the original gate; fresh runtime checks found no player runtime at the recovery stages.
+Windowless BelowNormal execution throughout. No extra stages after Claude canceled reference-focus.
+
+| Required stage | Observed result |
+|---|---|
+| Format on corrected head | PASS,677 files already formatted |
+| Lint on corrected head | PASS, all checks passed |
+| Full synthetic on corrected head, `-n8`/workers4 | **5496 passed,974 skipped,24 warnings**,691.56s |
+| Changed tracker file with dump environment, `-n2`/workers1 | **20 passed**,21.48s |
+| Carried full dump on original head | **970 passed,1 skipped**; authorized after src/pyproject/uv equality exit0 |
+| Carried sweep | **900 successful fills,zero exhausted**; placements/sphere comparisons retained above |
+
+Logs and machine receipts: `gate-2d6dd54a/{format-attempt2,lint-attempt2,synthetic-attempt2,changed-with-dump}.{log,json}`.
+The existing24 pytest deprecation warnings were not modified. The test-only correction has its own
+all-green full synthetic run; no original failure is relabeled as a pass.
+
+**LOCK RELEASED** was posted to `cs-r25` after the changed-file stage passed; this agent's owner file
+and gate-lock directory were removed. Kareem's PC gate hold is over.
+Approved implemented fixes are **READY (merge)**. GC-HS1 remains **READY (play-held)** only, with its
+existing Hookshot-first/Longshot-fallback/no-warp-return row and candidate launcher at
+`E:/OOTRemake/work/r25-audit/GC-HS1/GC-HS1-candidate.bat`; human result remains pending, inbound logic stays False.
+
+## Post-gate T1/L4 evidence — Kareem's confirmed archway observation
+
+Recorded **after gate completion and lock release**, on Claude's explicit request; docs only.
+**PLAYED observation, not ASSUMED:** Kareem, his own playthrough,2026-11-30, relayed by Claude.
+**Build not stated by Kareem.** No diagnostic session or new packet was staged for this observation.
+
+- Initial observation: “If it's the middle passage on the east of F1, it's no longer jumpable by adult Link.”
+- Identity confirmation: “Yeah that's the archway, no Hookshot target either.”
+- Claude matched this to r22's lobby east-side archway to the elevated floor-switch passage south of
+  the Gossip Stone alcove: room9 ledge to the reverse side of the room8 door. The checklist's ledge
+  top y103/floor y100 and adult climb parameter2.81m are prior native geography, not a build identification
+  or measurements newly reported by Kareem.
+
+The confirmed observation answers T1: adult Link cannot jump or climb that archway; there is no
+Hookshot target on it. **T1 remains False**, with the normal Lizalfos approach unchanged.
+The Hookshot-on-archway alternative stays out of logic, now answered rather than waiting for another play.
+
+**Retired as answered:** `r22-ledge-*.bat`, seed **22040004**, including its Hookshot-on-archway step.
+This is documentation retirement, not a claim that those launchers were run; no packet files were edited
+or deleted. Other unplayed DC ledge routes remain held, including T2's Hover/Longshot bag-ledge alternative.
+
+No TOML source string, `src` file, rule or test changed for this evidence update; **no rerun**.
+As Claude directed, the TOML citation can pick up the confirmed observation in the next src-changing commit.
