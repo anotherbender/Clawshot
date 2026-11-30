@@ -205,3 +205,13 @@ This receipt-only child changes no tested product line or staged mod. **READY (p
 Claude reported **candidate boot-check PASS** on Longshot 3.2.0, headless with a tagged scratch user: crash0, fatal0, save mounted, 1 mod, **243 RomFS entries**. Receipt **`E:/OOTRemake/work/rounds/r25/bootcheck-hints.txt`** also contains the runtime's actual `Mals/USen.Product.110.sarc.zs <- ...hints-reading-candidate...` load line. This is Claude's boot evidence, not cs25e launching a game, and not Kareem reading any hint. No control boot result reported.
 
 Claude put **HINT-01 on Kareem's page** and directed immediate freeze. Gate follows cs24d's once that reading result is in; Claude may choose a reduced text-only gate. **Wait for Claude's GO; do not choose a reduced scope or acquire from lock disappearance.** Gate-order file still had placeholder lines2–4 at receipt time. Packet files/profile payloads and product source remain unchanged.
+
+## Main 0.3.1 integration — target 0.3.2, re-FROZEN
+
+On Claude's MAIN MOVED direction, merged current local main **`be731122b0dae1cd4c3057fb0426a0b2d7b4aa28`** with **`--no-ff`**, merge head **`6e236881b9d115a19d7ddc9d2e83b31be88a3dc6`**. Clean automatic merge, including `docs/settings.md` and `patch/__init__.py`; no conflict resolutions or extra product edits. This incorporates the published **0.3.1 / v0.3.1**, r24's 109-source Rupee work and the other intervening main changes. This track now targets **0.3.2**; no independent version bump.
+
+**Same nine-file focused set: 44 PASS / 26.67s** on that merge head, `-n 2`, `CLAWSHOT_WORKERS=1`, canonical `OOT_ROMFS=E:/Games/Hookshot/romfs`; `OOT_NUP` and `OOT_DUMP` unset. Pre-run player-process probe printed no non-bootcheck Longshot/Hookshot. Private output: **`E:/OOTRemake/work/r25-hints/focused-merge-be731122.log`**. This was the permitted focused run outside the lock, not the full gate.
+
+Receipt-only child is posted as the updated FROZEN head on cs-r25. **Gate line3, behind cs25c**: **paired350 vs current main + one full gate on the frozen head**, only after Kareem's HINT-01 passes and Claude says **GO** (or explicitly posts CHANGE). No lock acquired; no paired sweep or full gate started. The earlier possible reduced-gate wording is superseded by this assigned scope.
+
+**HINT-01 packet unchanged**, still built from `374cfcd8` vs `14fe56dc`; its dry-runs and Claude's boot receipt apply to that packet. No new reading result reported. Its earlier placement/sphere identity and 1304-input resolution are not presented as fresh proof for the merged baseline; the assigned comparison/full gate remain pending.
