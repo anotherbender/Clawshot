@@ -103,7 +103,9 @@ in chests only; see [Progressive items](#progressive-items).
 **Dampé's race:** rupees you take stay gone, so you can rerun the race to collect the rest.
 
 **Zora's River current:** in Kareem's session, rewards lying in the current stayed where they were
-instead of drifting. His observed controls: A to fight the current, B to pick the item up.
+instead of drifting. Counter the current, then press the pick-up button (A with Switch-style
+layout; on an Xbox-style controller that's the B position by default). These are controller
+defaults; use your configured pick-up action if you changed the bindings.
 
 The windmill floor check is in logic only through its adult approach from Dampé's grave, not
 child Boomerang retrieval. The cow-shed roof pickup remains a separate native check, not the

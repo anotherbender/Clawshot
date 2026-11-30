@@ -13,14 +13,14 @@ owned-shield observations remain bounded as recorded below. Kareem finished R1�
 Claude accepted all109 individual routes, with the ridge explicitly **EVALUATED + data**
 under Longshot/song and the Lake Silver rule accepted from native depth margin.
 
-**Current implementation:** all109 sourced world additions and full floor/Time/song delivery
-are built. Dry-floor family evidence is accepted; unplayed body/surface combinations stay
-excluded pending five new family-proof sessions authorized by Claude. This supersedes the
-earlier proposal to ship almost exclusively rupee rewards; no full-palette/all-surface play
-PASS or release readiness is claimed. Main59892fda remains integrated as ce0df765.
-**Next integration:** PR43/cs24c gates and merges first, then this track merges main --no-ff,
-reruns shared focus and prepares exact-head FROZEN for line5. No sweep/full gate, lock or
-cs24d game launch has occurred.
+**Current implementation:** all109 sourced world additions and the full existing floor/
+Time/song palette are admitted on every surface by Claude/Kareem's authorization after
+B1–B5. Fairy remains excluded; body/control evidence limits below are retained rather
+than promoted to every-pair play proof. PR43 main a5b0cc97 was merged --no-ff as09105dae.
+**Acceptance:** FROZEN a0489ad7496f passed the paired300-seed-per-arm sweep and one full
+format/lint/synthetic/dump gate under round25 line1. The gate lock is released; this
+track is ready for maintainer review/merge with the bounded B2/B4/B5 observations below.
+Post-gate changes are the authorized receipts and controller-help wording, not logic.
 
 ## Authority and evidence boundary
 
@@ -1416,9 +1416,9 @@ excluded; songs retain the existing settings rule. No raw-major family was added
 | Session | Human-reported observation | Not inferred |
 |---|---|---|
 | B1 SHALLOW | All showed; a dive was needed to grab; correct item-get text/model; gone after reload. | No no-dive catch claim. |
-| B2 DEEP | **Thinks** all were grabbed: HC, PoH, Epona and both shields; all needed Iron Boots, all correct, gone after reload. | Do not turn “thinks” into exact five-source confirmation. |
+| B2 DEEP | **Thinks** all were grabbed: HC, PoH, Epona and both shields; all needed Iron Boots, all correct, gone after reload. Later clarified he did not see Deku Shield on the floor; it may have blended in. | Four saved sources, not exact five-source confirmation. Claude says no return needed: Deku Shield is not progression. |
 | B3 CURRENT | All grabbable, but hard against current; A fights it and B picks up; items do not drift; working well. | No measured30-second interval or unreported reload/Continue result. |
-| B4 RACE | All grabbable; most/all in one go; stayed gone after reset. | No exact five-source count, timer measurements, specified fail/retry sequence or Save/Continue claim. |
+| B4 RACE | All grabbable; most/all in one go. Collected bodies stayed gone on area exit and race reset. | Could not save during the race; no Continue check or saved-body proof. Persistence accepted by analogy with R2's saved race rupees, per Claude. |
 | B5 LETTER | Both stayed after taking bottle; grabbable, correct item-get, gone after reload. | Arm extras require native/per-Hash reconciliation, not a blanket clean label. |
 
 Verbatim arm wording: **“A had two items, B had a lot more, C had OoT, Deku Nuts
@@ -1508,3 +1508,105 @@ completes focused verification. **Not the full gate or sweep.** Commit this admi
 and post its exact head FROZEN on both coordination threads; acquire round25 line1
 only on Claude's GO with Kareem's game closed. Keep this head unchanged through the
 one locked sweep/full gate unless a printed failure requires a cause-directed fix.
+
+##### Post-gate maintainer receipts and acceptance — 2026-11-30
+
+Claude relayed these clarifications before GO; they were deliberately recorded only
+after the unchanged-head gate:
+
+- **B4:** area-exit and race-reset persistence were observed. Kareem could not save
+  during the race, so **no Continue check occurred**. Claude accepts persistence by
+  analogy with R2's saved race rupees, not by inventing a saved-body result for B4.
+  The earlier0/5 persisted flags remain a separate, faithfully reported observation.
+- **B2:** Kareem did not see the Deku Shield on the Fountain floor; it may have
+  blended in. He offered to return; Claude says it is unnecessary for the gate
+  because Deku Shield is not progression. The source's unset Hash and4/5 saved
+  result remain explicit, not converted into a missed-or-failed pickup conclusion.
+- **B3 player tip:** counter the current and **press the pick-up button (A with
+  Switch-style layout; on an Xbox-style controller that's the B position by
+  default)**. These are controller defaults, not universal letter bindings; use
+  the configured pick-up action. Updated player docs and the same Rupee UI help.
+- **Later idea only:** underwater reward bodies could get a glow or bubble effect
+  like Ruto's Letter and the moat ocarina to improve visibility. Not implemented
+  in this head, not an admission condition, and not a new requested play session.
+
+###### Locked paired sweep
+
+Baseline main a5b0cc978fcbcd6812664d7c8a732ee661d7cdf8 versus FROZEN
+a0489ad7496fc404fd6ef3a844be8fcb7e27a61e; matching seeds24043500 onward.
+Only candidate Broad adds Rupee; both shipped preset recipes remain unchanged/OFF.
+
+| Cohort | Seeds per arm | Main second attempts | Head second attempts | Exhausted, each arm | Equal raw placement digests | Equal raw sphere digests |
+|---|---:|---:|---:|---:|---:|---:|
+| Broad, candidate Rupee ON | 200 | 1 | 4 | 0 | 0 | 0 |
+| Defaults, Rupee OFF | 50 | 0 | 0 | 0 | 0 | 0 |
+| Recommended, Rupee OFF | 50 | 1 | 1 | 0 | 0 | 0 |
+
+Maximum attempts2 in each arm. All200 candidate Broad seeds bind all109 Rupee
+sources: **21800 assignments**, covering all21 admitted rewards, Fairy excluded.
+OFF cohorts have **0 shuffled Rupee assignments** and **100/100 beatable accepted
+seeds per arm**, with no exhaustion. Digests include complete placement/sphere lists;
+they are not normalized comparisons of only the old locations.
+
+**OFF explanation: Claude's code-delta argument, not an empirical map comparison.**
+His review of a5b0cc97..a0489ad7's world/graph delta identifies
+`census/scan.py`'s Rupee classification and the added `rupee_routes.toml`, which
+contains only `[locations.*]`: no exits, events or regions, hence no new graph edge
+with the option off. Those109 sources retain vanilla rupees. Extra rows in placement/
+sphere lists and changed fill location order/RNG draws explain digest drift, not a
+default-logic change. Same-number default seeds may change across generator versions.
+The accepted counts above agree with beatability in both arms; **sphere-count
+equivalence and actual moved-item counts were not measured**.
+
+The original private recorder retained only SHA256 digests, not placement maps or
+sphere counts; removing109 rows cannot be reconstructed from them. Claude accepted
+the attributed code argument and explicitly ordered **no rerun**. The private
+recorder for future sweeps now retains placement maps, the Rupee location-name set,
+full sphere membership and per-sphere counts alongside the original digests.
+Completed sweep receipts are unchanged:
+`work/r24-rupees/gate-a0489ad7/{sweep-main,sweep-head,sweep-comparison.json}`.
+
+###### One exact-head full gate
+
+All stages exited0 on the unchanged FROZEN head, BelowNormal/windowless.
+Synthetic used -n8/CLAWSHOT_WORKERS4 with OOT variables unset. Dump used
+-n8/CLAWSHOT_WORKERS3 with the read-only real RomFS/NUP and
+`work/rounds/r24/pr43-layered-bfb8596b` layered fixture; event-registration and
+pack/NUP coverage are included in the full selected suite.
+
+| Stage | Result | Skipped | Warnings | Pytest seconds |
+|---|---|---:|---:|---:|
+| Ruff format --check | 671 files already formatted | — | — | — |
+| Ruff check | PASS | — | — | — |
+| Synthetic | 5478 passed | 974 | 24 | 797.67 |
+| Dump | 970 passed | 1 | 24 | 6112.43 |
+
+Durable gate logs and `full-gate-summary.json` are under
+`work/r24-rupees/gate-a0489ad7/`. **No automatic or isolated failure rerun.**
+Round25 line1 lock was released after the pass, before receipt edits.
+
+The monitor's12:50–12:51 runtime detection was **Claude's tagged headless bootcheck,
+not Kareem playing**, per Claude and his
+`work/rounds/r25/bootcheck-entrances-product.txt` receipt. The summary's sticky flag
+records that false positive; the already-running final dump remained -n8/workers3.
+Claude lifted the cap for subsequent work, subject to any genuine player start.
+The private monitor already had a direct-tag filter; future invocations also exclude
+tagged ancestors and log command lines/parent PIDs. Synthetic PowerShell classification
+passed for direct/ancestor tags, ordinary/unknown runtimes and an ancestry cycle.
+The running gate was not hotpatched or restarted; its original PID/name-only record
+does not establish the exact false-positive mechanism.
+
+Post-gate copy-only proof: opened the actual local settings UI in an owned headless
+Chromium tab and visually read the complete pick-up-action/Switch/Xbox default
+wording in the Rupee help panel. Native open/play actions were disabled and preferences
+were in memory; no seed/game action occurred. Screenshot:
+`work/r24-rupees/BODY/controller-defaults-ui.webp`; owned tab/server closed afterward.
+The future recorder's synthetic JSON round-trip also passed: full maps/membership/
+counts survive serialization and native Rupee rows can be removed for comparison,
+while the original digest fields remain compatible. No real seed was regenerated.
+
+**Handoff:** ready for Claude's review/merge. No further mandatory play session is
+requested by the accepted dispositions. B2's unseen Deku Shield, B4's absence of a
+Continue test, B5 C's unconfirmed green control and the evaluated ridge remain
+bounded evidence, not newly claimed in-game passes.
+
