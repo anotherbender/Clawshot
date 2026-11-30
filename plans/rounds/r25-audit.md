@@ -2,7 +2,7 @@
 
 Branch `r25/audit`; source snapshot `0203456e40af39dbce0b59cefd177145ce978a0d`.
 Model `openai-codex/gpt-6.1-sol`. Research root: `E:/OOTRemake/work/r25-audit/`.
-**Status: approved fixes implemented and focused-verified; FROZEN for ordered sweep/full gate.**
+**Status: focused-verified FROZEN after main `be731122` integration; release target0.3.2. Assigned gate line2, waiting for Claude's GO after Kareem's game closes.**
 The original REPORT was read-only. No sweep/full gate or agent game launch has run; GC-HS1 human play is pending.
 The inventory/proposal sections retain the original snapshot; the approved implementation record below supersedes their pending status.
 No player seed placements were inspected or disclosed. Nothing writes to a game, player save or seed folder.
@@ -365,12 +365,12 @@ the actor-specific crash reason. Old valid receipts and the dead Missable guard 
 ### FROZEN / next authorized gate
 
 Initial approved freeze: `91f6cf804139106c9a89843676e5d16c68f72de0`. The sourced BW1 addendum below
-supersedes that freeze; its commit SHA is posted on `cs-r25`. **Not READY (merge). No gate-order line or lock taken.**
+supersedes that freeze; the main-integration record below supersedes BW1's head. **Not READY (merge). Line2 assigned; no GO or lock acquisition.**
 No sweep/full gate, native tier, full synthetic tier or seed-output build has run for these fixes.
 
-Await Claude's explicit queue/main-integration instruction before acquiring
+Claude assigned gate line2 and requested current-main integration; that merge and focused proof are recorded below.
+Still wait for Claude's explicit GO after Kareem's game closes before acquiring
 `E:/OOTRemake/work/rounds/r25/gate.lock`, on the assigned line and after the predecessor's release/acquire-now.
-Any required main integration gets focused proof/refreeze before lock use; there is no automatic process-exit retry.
 
 Under that authorization only: Broad200 (`work/r18-fill/settings.txt`) + Defaults50 + Recommended50,
 zero exhausted seeds; compare placement **and sphere digest counts only** with current main.
@@ -436,3 +436,26 @@ These counts are **not measured yet**: no gate-order authorization was supplied 
 Do not substitute the combined audit's delta for BW1's isolated delta or infer zero impact from a
 reachable final goal. The DC-binding cohort requirement remains independent and unchanged.
 The commit containing BW1 is the new focused-verified FROZEN candidate, awaiting Claude's ordered sweep/full gate.
+
+## Main integration / release target0.3.2 — 2026-11-30
+
+Claude reported main `89490a72 → be731122`, published **0.3.1 / v0.3.1**, and directed this work to
+**0.3.2**. This track was already FROZEN at `9fe7c9880fee097c05ff9c0f3cb75271d29cd9a9`;
+it therefore merged current local `main` **`--no-ff` before its gate**, not during implementation.
+The merge completed without conflicts; Git auto-merged logic/settings documentation and app metadata.
+No version bump or unrelated product change was added by the audit track.
+
+Reran the full audit-focused set, including Forest BW1 and the ZD/SFM cover consumers:
+**237 passed in50.08s**, xdist`-n2`, `CLAWSHOT_WORKERS=1`, BelowNormal, all dump variables unset.
+Receipt: `E:/OOTRemake/work/r25-audit/focused-main-be731122.log`.
+No fixture or production changes were needed. This is focused proof, not the one full gate.
+
+The published main adds all109 Rupee sources and their route data. The original inventory remains
+an explicitly labelled pre-integration snapshot; this merge is not falsely presented as a fresh census/audit.
+For BW1's eventual isolated comparison, candidate and no-BW1 control must **both include this main**
+and identical other approved fixes. Historical pre-BW1 `91f6cf8041` alone is no longer a matching
+baseline; restore only its old Forest landing on the common integrated graph for that comparison.
+
+Claude assigned **line2**, start **only on his GO**, with no sweep while Kareem's game runs.
+The free lock does not authorize acquisition. No sweep, full gate or lock acquisition occurred.
+The commit containing this record is the new FROZEN head; post it on `cs-r25` and continue waiting.
