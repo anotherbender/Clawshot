@@ -111,6 +111,9 @@ to one-time scrub sales. Fixed Deku Stick and Nut capacity upgrades may be found
 scrub sales and, with Token on, at Skulltulas. On Longshot 3.2.0 (2026-11-25) Kareem checked each of these chest
 rewards (right model and text, and the item works) and the Stick upgrade from a Skulltula; the Nut upgrade's
 Skulltula pickup passed earlier on rc.3 ([evidence](../plans/rounds/r22-lifts.md)).
+Din's Fire's older chest receipt is also explicitly Chest-only: it does not release the spell
+at a one-time scrub, grotto scrub or Master Sword pedestal. Its native NPC gift and independently
+played Token grant remain admitted (R25 PT2).
 Token placement retains the existing seeded random ordering; there is no target percentage or weighting.
 Reachability, container requirements, pool composition and earlier fill stages still limit the result.
 

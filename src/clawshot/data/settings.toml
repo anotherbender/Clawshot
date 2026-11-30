@@ -74,6 +74,7 @@ source = "Kareem, 2026-11-08, chest-ocarina-storms: Song of Storms learned from 
 source = "Kareem via Claude, 2026-11-08, chest-ocarina-minuet: learned from Mido chest, warped child Link to Sacred Forest Meadow; plans/03-game-data.md section 21"
 
 [chest_verified.Item_DinFire]
+destinations = ["Chest"]
 source = "Kareem via Claude, 2026-11-08, chest-gift-models: Din's Fire from Mido chest gave the magic meter and the spell worked; plans/03-game-data.md section 26"
 
 [chest_verified.Item_Wallet_Medium]

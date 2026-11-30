@@ -282,6 +282,11 @@ A spell, the Lens or magic arrows open the native meter; at run time that makes 
 double meter, never an extra copy. A port must model these as counted chain items, not as their
 first tier's fixed item.
 
+**Destination-scoped grant evidence:** Din's Fire's played chest receipt releases only `Chest`
+(R25 PT2). It does not certify a scrub sale or Master Sword pedestal grant. The spell's ordinary
+NPC gift and its independently played Token destination retain their existing admission; the
+receipt restriction changes placement, not the spell's native magic-meter behavior.
+
 Fixed strength levels **MAX-combine**, never add: Bracelet plus Silver is strength 2, not 3.
 **Played evidence (Kareem, 2026-11-12, 21:15):** switching ages with Silver/Golden Gauntlets
 does not replace child Link's Goron Bracelet; the child keeps it. The Bracelet is separate
