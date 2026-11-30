@@ -374,3 +374,62 @@ Implemented by cs25a after Claude's approval; no public admission:
 
 Private mod builds and launcher dry-runs follow these focused checks. No full gate, sweep,
 native launch, gameplay PASS, public admission or Fairy repair is claimed here.
+
+### Private recipe correction (cs25a)
+
+Both first constrained exchanges failed the full goal oracle **before candidate writing**.
+They used the default closed forest; main's one Boomerang was at Mido's Top Right Chest,
+sphere0. Moving it outside the forest stopped both searches at51 collected checks/2 spheres:
+neither source was reached (main controls reached LLR at sphere1 and roof at sphere5).
+The printed settings, placements and frontier are retained in `delivery-build.log` and the
+two original numbered attempt directories; this was an invalid private constraint, not a
+pickup/engine result and not waived. The source rule itself is child-only at LLR Tower;
+the upstream forest escape rule retains its Gohma/equipment condition when closed.
+
+Fixture correction proposed by cs25a and **approved by Claude**: use the existing
+`forest=open` setting in **both** arms, with unchanged seed numbers9252101/9252102.
+This is a private fixture choice, not a product/default change. No rule, goal/age/tier/
+admission oracle or natural save is edited. New attempts use `<seed>-forest-open`; old
+failed attempts/controls are retained and never selected for play.
+`delivery-build-forest-open.log` records the **single** rebuild after this printed cause.
+Claude's boundary: if this corrected rebuild fails, stop and post the cause; do not repair
+again or reroll. **Both corrected rows passed**, with no additional rebuild or seed change.
+
+## 10. READY for Claude boot-check — private, play-held
+
+Built code head `a16763a176`; optional native-PoH controls from main `89490a72`.
+The single approved forest-open correction passed all four arms' full beatability/tier/
+pool/admission checks. Each pair differs only by the source/Boomerang-chest exchange,
+with identical fixed placements and pool; effective palettes differ intentionally.
+
+| Row / seed | Boomerang donor chest | Candidate spheres | Control spheres | Target sphere (both) |
+|---|---|---:|---:|---:|
+| WP-L9252101 | KF Midos Top Left Chest | 27 | 27 | 0 |
+| WP-K9252102 | Jabu Jabus Belly Boomerang Chest | 27 | 26 | 4 |
+
+All four written-artifact checks passed: source actor trees match native values
+except the candidate Gyaml/0.3m lift on every copy; stable Hash/Placement/Presence preserved;
+canonical Large component/registry/pack rows present only in candidates; pool and manifest
+checks passed; original saves, staged human profiles and native inputs unchanged.
+All **38** real cmd.exe launcher safety dry-runs passed; no game process started.
+Four human profiles and four isolated bootcheck copies retain one untouched natural save each.
+
+Candidate mod roots for Claude:
+
+- WP-L: `E:/OOTRemake/work/r25-world-pickups/delivery/builds/WP-L/9252101-forest-open/candidate/mods`
+- WP-K: `E:/OOTRemake/work/r25-world-pickups/delivery/builds/WP-K/9252102-forest-open/candidate/mods`
+
+Each root holds one mod. Candidate bootcheck copies:
+`E:/OOTRemake/work/r25-world-pickups/delivery/rows/WP-L/candidate/bootcheck-profile` and
+`E:/OOTRemake/work/r25-world-pickups/delivery/rows/WP-K/candidate/bootcheck-profile`.
+Optional control roots/copies substitute `control` for `candidate`. Never boot human profiles.
+
+Packet `E:/OOTRemake/work/r25-world-pickups/PLAY.md`; written receipts
+`delivery/written-proof.json`, `delivery/dry-runs.json`, `native-contract-proof.json`;
+selected builds under `delivery/builds/<ROW>/selected.json`. Caps unchanged:5min ranch +
+10min original-child roof,15 candidate minutes total; optional controls ship separately.
+Independent `WP-Session.bat` defaults to a dry plan and never advances automatically.
+
+**Boot-check pending, not played.** No full gate or sweep run; no public admission,
+Fairy exclusion lift, Bender contact, or in-game success claim. Await Claude's boot receipts
+before offering these rows to Kareem. Any public admission needs separate approval/play evidence.
