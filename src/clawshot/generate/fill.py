@@ -128,7 +128,11 @@ class Settings:
     freestanding pick-up shows only a native floor pick-up).
 
     ``hints``: ``always`` (Gossip Stones speak without the Mask of Truth, the flow patched) or ``mask`` (vanilla:
-    child Link wearing it); ``hint_distribution`` names a distribution of ``data/hints.toml``."""
+    child Link wearing it); ``hint_distribution`` names a distribution of ``data/hints.toml``.
+
+    ``gerudo_fortress`` (``normal`` or experimental ``fast``: one actual Fortress rescue) and ``big_poe_count`` (Big
+    Poe sales before the collector's bottle, 1..9, native 5) are physical settings that own the world's logic keys of
+    the same names (``clawshot.generate.prepare``); a raw logic override may only repeat them."""
 
     shuffle: tuple[str, ...] = tuple(DEFAULTS["shuffle"])
     dungeon_items: str = DEFAULTS["dungeon_items"]
@@ -159,6 +163,8 @@ class Settings:
     cheap_deku_shield: bool = DEFAULTS["cheap_deku_shield"]
     forest: str = DEFAULTS["forest"]
     door_of_time: str = DEFAULTS["door_of_time"]
+    gerudo_fortress: str = DEFAULTS["gerudo_fortress"]
+    big_poe_count: int = DEFAULTS["big_poe_count"]
     hints: str = DEFAULTS["hints"]
     hint_distribution: str = DEFAULTS["hint_distribution"]
     starting_items: tuple[str, ...] = tuple(DEFAULTS["starting_items"])
@@ -265,6 +271,13 @@ class Settings:
             raise ValueError("forest must be 'closed', 'closed_deku' or 'open'")
         if self.door_of_time not in ("closed", "song_only", "open"):
             raise ValueError("door_of_time must be 'closed', 'song_only' or 'open'")
+        if self.gerudo_fortress not in ("normal", "fast"):
+            raise ValueError(f"gerudo_fortress must be 'normal' or 'fast', not {self.gerudo_fortress!r}")
+        if type(self.big_poe_count) is not int or not 1 <= self.big_poe_count <= 9:
+            raise ValueError(
+                f"big_poe_count must be an integer from 1 to 9 (native 5), not {self.big_poe_count!r}: 0 would need "
+                "a free reward and 10 would collide with the collector's native 1000-point reward"
+            )
         if self.hints not in hint_choices.MODES:
             raise ValueError(f"hints must be one of {hint_choices.MODES}")
         if self.hint_distribution not in hint_choices.distributions():
@@ -320,6 +333,10 @@ class Settings:
             out["starting_full_wallet"] = True
         if self.trials_count != 6:
             out["trials_count"] = self.trials_count
+        if self.gerudo_fortress != "normal":
+            out["gerudo_fortress"] = self.gerudo_fortress  # absent at native defaults: existing strings keep bytes
+        if self.big_poe_count != 5:
+            out["big_poe_count"] = self.big_poe_count
         if self.item_location_types:
             out["item_location_types"] = {
                 k: list(self.item_location_types[k]) for k in sorted(self.item_location_types)

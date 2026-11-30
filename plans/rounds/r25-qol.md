@@ -3,9 +3,20 @@
 Branch `r25/qol`; round-start main `0203456e40af39dbce0b59cefd177145ce978a0d`.
 Agent/model: `cs25d`, `openai-codex/gpt-6.1-sol`.
 
-**Research only: no product edits, settings added, logic loosened, seed generation, save edits,
-staged packets, boot checks, gates or sweeps. Coding waits for Claude's selection.**
-All proposed behavior below is unplayed. Historical played claims are explicitly attributed.
+**Selections, provisional (Claude, 2026-11-30; Kareem may overturn):**
+- **GO Big Poe count:** native5 default, integer1–9 selectable;0/10 refused. Ten is a later
+  option because its bottle threshold collides with the native tenth-sale milestone; no combined-event
+  chaining is implemented. Preserve that milestone untouched.
+- **GO fast carpenters:** residual policy below approved as written by Claude after the initial proposal.
+  One bottom-left/one-torch rescue remains actual, three coherently pre-rescued; remove their checks/keys
+  together, captain's card native on the actual final rescue, no starting card.
+- Build both with paired logic/app/CLI/tests. **Claude's subsequent staging approval:** two separate
+  natural rows, Poe≤8 minutes (hunt/bottle/sell one; closest ranch-road Poe and route specified), Fortress≤7
+  minutes (natural0/4, final rescue/card/Continue plus skipped cells). **Zero save edits.**
+- Then **FROZEN**, ask Claude for a gate line. No full gate/sweep before assigned order/lock.
+  Built, not played until Kareem's check; current-main controls ship, control play optional.
+- **HOLD later candidates:** Jabu mouth/arrival/shared-Water(J), Epona race/owned-horse/source(E),
+  courtyard-only security/no-Zelda-skip(C). No product edits for these candidates.
 External research: `E:/OOTRemake/work/r25-qol/`; canonical dump and natural backups read-only.
 
 ## Existing coverage, checked first
@@ -35,7 +46,7 @@ Native logic policy currently refuses enabled unpaired `gerudo_fortress=fast`, `
 `skip_epona_race`, `open_jabu` and a non-default `big_poe_count`. These probe keys do not establish
 future setting names. `data/world/settings.toml` is translated logic data, not a product feature list.
 
-## Feasibility table — selection requested
+## Initial feasibility table — before selections above
 
 Eight requested settings, no duplicate implementation. Citations D/S/J/F/C/E/P refer to the evidence
 ledger below; native paths and event/node IDs are citations, not copied game data.
@@ -153,6 +164,36 @@ Fresh `SageOfSpirit_RescueCarpenter` flow SHA256
   Keep all four native key checks versus remove/replace three is a maintainer policy choice, not
   an automatic maps-style junk replacement. Both ordinary and shuffled-jail-key combinations need review.
 
+#### Residual rescue/key policy — proposed cs25d, approved provisionally by Claude
+
+Public-doc fact only: OoTR's historical [Setting Information, Gerudo Fortress / Rescue One Carpenter](
+https://github.com/OoTRandomizer/OoT-Randomizer/wiki/Setting-Information#rescue-one-carpenter)
+says only the bottom-left carpenter must be rescued and only one Fortress Small Key exists.
+Its separate “Start with Gerudo Card” mode pre-rescues all four; fast must not become that mode.
+This is a public 2018 description, not a claim about current implementation; no OoTR code/diffs read.
+
+**Approved remake policy (Claude, provisional):** retain the native one-torch cell's rescue
+(its N64 correspondence is the existing translated fast rule; verify native identity before coding).
+Coherently pre-rescue the other three: their cell doors open, carpenters no longer captive, and their
+guard/key encounter no longer produces a collectible check. Do not leave three optional jail-key
+sources that can still hold seed items. Remove those three checks and their three key copies from
+the active seed/pool/hints/tracker together; preserve their stable definitions for normal mode.
+With shuffled hideout keys, exactly one key/source remains, using today's supported destinations.
+No unrelated pots, crates, exterior guards or optional items disappear.
+
+Initialize the three skipped rescues' native rescued/defeated/shutter state and helped3/remaining1
+coherently, never just a fake helped3 counter. Their fights, key drops/spends, conversations and
+walk-outs are intentionally skipped. Preserve the last actual guard fight/key spend/rescue and
+the captain's native once-only card grant, Step02, patrol transition and rebuilt bridge; no starting
+card, no new card shuffle, no premature quest Complete. If the remake's flags cannot realize that
+without broader changes, return to Claude rather than silently retain phantom cells/checks.
+
+Play needed: one≤10-minute qualified adult natural pre-rescue copy, candidate required/control optional:
+one-torch guard/key and cell, captain card once, passive patrols, bridge/GTG, Continue; inspect skipped
+cells for no captive/key check/repeated captain and verify saved counts4/0. If inspecting all cells
+cannot fit, split a second short row rather than promise an unwalkable ten-minute route. Ordinary and
+shuffled-key modes both need consumer proof plus the logic sweep. **Approved provisionally by Claude.**
+
 ### C — child courtyard security, not child-Zelda skip
 
 Fresh `HyruleCastle_Static` decoded in `probe_boundaries.py`; `boundaries.txt` lists the exact actors.
@@ -216,17 +257,54 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
 - **Separate later milestone:** the900-point branch70 leads through another +100 at95 and the
   native200-rupee payout330, then Event48 completes`SubEvent_GhostShop` and autosaves12.
   The five-Poe bottle path does **not** complete that quest. Existing descriptive
-  `patch/gift_rules.toml:304-306` says its gate is quest Complete; that annotation disagrees with
-  the native bottle once-boundary. Posted on the thread; no product file changed to pick a side silently.
+  `patch/gift_rules.toml:304-306` originally said quest Complete. This track corrects that
+  descriptive annotation to the native accepted-sale threshold; no sale or quest action is bypassed.
 - Initializing coupons or quest Complete would manufacture sales and skip these effects. Prefer a
   guarded flow threshold plus honest explanatory text, preserving the later native milestone unless
   maintainers explicitly choose otherwise. Zero needs a different free-reward path; propose refusal,
   not a bogus negative threshold or silently accepting an unimplemented mode.
-- Logic currently hardcodes5 in the remake override. The translated`big_poe_count=10` is unused by
-  that override and not a game patch. Count changes must update the paired sourced override; adult,
-  bottle and the repeatable Epona/Bow hunting event stay. Many ordinary seed placements may be
+- Before this track, logic hardcoded5 in the remake override; translated`big_poe_count=10` did not
+  patch the game. The approved top-level setting now pairs the variable sourced rule with the physical
+  collector threshold; native default5 replaces the unused translated default10. Adult, bottle and
+  the repeatable Epona/Bow hunting event stay. Many ordinary placements may be
   identical because`Big Poe` already represents repeatable hunting (`world/hyrule_field.toml:15`);
   compare placement/sphere digests and add a binding bottled-Poe cohort, not just the usual sweep.
+
+## Implementation — built, not played
+
+- `Settings.big_poe_count`1–9/default5 and`gerudo_fortress=normal|fast`/defaultnormal share the
+  existing dataclass/CS1/CLI/app contract. `prepare._physical_settings` pairs each physical choice
+  into the world and refuses a differing value or JSON type in raw logic. Default CS1 stays`CS1`.
+- `patch/big_poes.py`: guarded seven-comparison rewrite to`100*(N-1)` and four localized point
+  literals. Native count5 writes nothing. Count1's bottle scene would omit the normal first-sale
+  transient`Npc_Hylia_048_BottleShop_SellTalk` write(Event97; reset1/save-1); an explicit guarded
+  clone inherits that actual-sale state before the native +100. No extra credit, grant or quest step.
+  Sale/decline/overflow/once/tenth-milestone replay and exact inverse are covered by the new dump nodes.
+- `patch/fortress.py`: append-only local arrival helper in the three adult Fortress arrival entries,
+  plus`Dm_Gerudo_0000/EntryPoint0` for native first visit. Helped0 only: pre-rescue013/014/015 with
+  native saved fields, found3/remaining1/helped3(last). Any prior rescue1–4 is untouched.
+  The actual016/key04 rescue/card/Step02/patrol/bridge continuation stays native; no starting card.
+- **Review caught and fixed a missing physical consumer before QA:** `IsAfterHelpCarpenter` is an
+  outcome, not the cell lock's open input. Six extra native saved Bools are required:
+  `IsChainLockDoorOpen.<shutter Hash>` and`IsDoorKeepOpen.<shutter Hash>`, for
+  013=`3863558049542520938`,014=`12201947902126135747`,015=`13654920463841843247`.
+  The kept016's`13796324535605592497` is untouched. Fresh GDL confirms false/reset24/save0;
+  Banc`Dynamic.OpenChainEvent` pins each controller/carpenter pairing. Played r20 saves show both
+  fields false before rescue and true afterward, including an isolated013 rescue.
+  External proof:`played-door-state.json`, `fortress-door-fields.txt`; no save edits.
+- Native consumer chain: global`AI/DoorChainLock.root.ainb` reads the controller's
+  `IsChainLockDoorOpen`(nodes0–2/25), then removes the lock; `Obj_SwitchShutter_A_01.root.ainb`
+  reads`IsDoorKeepOpen`(96–102) into its kept state. Fresh canonical member SHA256s match decoded
+  cache:`9574ffadf91ed15a4d8fea7d0ee3e643d9a2fc6872ee160c9000a4e188709c45` and
+  `015f60a27a8ad6669cf0efe14f81ed823d4a65fabe0c2a2c0ad7992fb8e72166`.
+  Live first-arrival/re-entry/Continue consumption remains a required play check, not a build claim.
+- `key_families.prepare_spec` removes skipped key01–03 before world compilation. One source/copy
+  remains under shuffled jail keys; absent checks also cannot appear in spheres/spoiler/hints/tracker.
+  Normal-mode conservative rules and stable location definitions remain.
+- Working inputs: the two flows/GDL/Fortress Banc are declared through`fortress.native_inputs`;
+  existing resource patterns already cover all of them and the Poe/Mals inputs. Production broad
+  registration recipe enables both settings; Fortress composes last after all earlier arrival writers.
+  String-presence and implementation-only new tests were removed, not used as behavioral proof.
 
 ## Observed checks and limits
 
@@ -249,25 +327,39 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   dedicated Jabu flags exist, strict after-Step08 is not equality, capture has non-Challenge writes,
   and race WinCount has a native EVFL writer. Cached Fountain/Valley graph hashes were independently
   matched to canonical bytes before citing them. No preliminary claim is treated as a played fact.
-- Read-only natural adult backup inspection for the proposed Poe row:2026-11-09_1347-main-after-forest,
-  manual01, adult/Bow1/coupons0/GhostShop Ready,148 rupees, BottleA Bug and B Empty; C–E invalid.
-  **It has no bottled Big Poe.** A hunt cannot be promised within a six-minute row. First seek a
-  naturally bottled baseline; fallback proposal is one documented B Empty→BigPoe Enum edit on private
-  copies in both arms. No edit, copy, launcher or packet exists yet; inventory is only a feasibility check.
+- The first sampled adult after-Forest save had no bottled Big Poe. The retained trade census had
+  not read typed bottle contents; a scout's initial blanket absence/horse/route claims were rejected.
+  Main's `scan_bottled_poes.py` then read BottleA–E and GhostShop on **818 distinct payloads**:
+  **0 parse errors,0 valid Big Poe bottles**. All13 Epona-Complete payloads also had Fortress4/0.
+  Thus no combined natural bottled-Poe/pre-rescue baseline was qualified. Receipt:`bottled-poe-scan.json`.
+- Claude approved two separate natural rows, **8+7 minutes**, no edits. `stage_profiles.py`
+  created8 byte-preserving human/bootcheck copies,2 baselines×2 arms×2 kinds; every copied progress
+  SHA256 equals its original. `profiles.json`, `poe-before.json`, `fortress-before.json` retain actual
+  inventory/era/credit/rescue readbacks. Originals/runtime folders untouched.
+- POE: r17 main-save-1/slot03, adult Ganon's Castle; Epona Complete, learned song/active Time ocarina,
+  Bow1/arrows40, Empty A/Fairy B, credit0, GhostShop Ready and Poe02 uncleared.
+  FAST: r18 fortress-cand-b-3/slot04, adult Fortress, helped0/remaining4/card0; all rescued/Saved/
+  defeated false, Master Sword1/Hookshot1/Bow1/arrows27. These are private baseline facts, not play passes.
+- Actual headless Chromium form proof: Fast and Poe1 selected and validated; entering0 left the value
+  unapplied and generation blocked after async validation. No seed/game launched from the UI.
+  Own screenshots viewed: `E:/OOTRemake/work/r25-qol/ui-big-poe.webp` and`ui-fortress-help.webp`.
+- **Shared-arrival composition requirement (Claude):** main already edits`Dm_SY_BancChangeArrive`
+  via Door story, Master Sword, scene handoff and fast start. Fortress must append additively after them;
+  one focused private seed enables open Door+all four skips+shuffled Master Sword+fast mode and verifies
+  every prior node survives in the written flow. `tests/*_dump.py` grep found no old inverse that enables
+  fast; the new fast inverse must explicitly assert/remove its additions before native equality.
 
-## Decisions held for Claude
+## Decisions and later candidates
 
-**Which missing settings should be implemented this round, and which values?** Preserve existing three
-features rather than duplicate them. Proposals are technical options, not maintainer decisions.
+**Resolved provisionally by Claude:** Big Poe1–9/default5/0 and10 refused; fast residual policy above;
+two natural8+7-minute rows/no save edits. Kareem may overturn these product choices.
 
 **Does “full wallets” mean the already-shipped New Game balance, or refill on every wallet upgrade?**
 Only the first is verified existing coverage; do not imply it implements the second.
 
-**For fast carpenters, should the other three rescues/keys remain optional, be pre-rescued coherently,
-or disappear?** This affects native remaining/rescued state, repeated captain dispatch and shuffled keys.
-
-**May the guards-only child-stealth option edit the five courtyard Banc/security consumers?**
-That is the identified narrow RomFS lever, but is not literally a saved-default or EVFL-only change.
+**Later, not implemented this round:** Jabu requires a mouth/consumer/arrival contract without shared
+Water advancement; Epona requires native horse/source/winner/escape state, not quest Complete alone;
+courtyard security disable needs a separate Banc-scope approval and must not skip Zelda/Impa.
 
 For every selected option: default-off/today's behavior; unsupported values explicitly refused;
 paired logic/app label/help/CS1/CLI; settings/app/UI contracts and scoped regression proof; docs row;

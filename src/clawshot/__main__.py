@@ -19,6 +19,8 @@ moves the event gifts that can be changed (``clawshot.patch.gifts``); the others
 Sword a shuffled chest item; the pedestal still moves Link between ages. It needs Chest, and generation refuses it
 without ``--logic free_time_travel=true``.
 ``--shuffle-100-token-reward`` (off; needs Gift) lets the first 100-token House reward hold progression.
+``--gerudo-fortress fast`` (experimental) leaves one actual Fortress rescue; ``--big-poe-count`` (experimental, 1..9,
+default 5) sets how many Big Poe sales the adult Poe Collector needs before the bottle.
 """
 
 import argparse
@@ -136,6 +138,22 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--gerudo-fortress",
+        choices=("normal", "fast"),
+        help=(
+            "normal: rescue all four carpenters (default); fast (experimental, built not played): rescue only the "
+            "yard-level cell's carpenter; the other three cells open empty on arrival, their jail keys leave the seed"
+        ),
+    )
+    parser.add_argument(
+        "--big-poe-count",
+        type=int,
+        help=(
+            "experimental, built not played: Big Poe sales before the adult Poe Collector's bottle, 1..9 "
+            "(default 5, native); 0 and 10 are refused"
+        ),
+    )
+    parser.add_argument(
         "--songs", choices=("song", "anywhere"), help="song locations only (default), or all songs anywhere"
     )
     parser.add_argument(
@@ -236,6 +254,8 @@ def main(argv: list[str] | None = None) -> int:
             ("cheap_deku_shield", "cheap_deku_shield"),
             ("forest", "forest"),
             ("door_of_time", "door_of_time"),
+            ("gerudo_fortress", "gerudo_fortress"),
+            ("big_poe_count", "big_poe_count"),
             ("hints", "hints"),
             ("hint_distribution", "hint_distribution"),
         ):

@@ -24,10 +24,12 @@ from clawshot.generate import tokens as token_policy
 from clawshot.generate.fill import SWORD_PEDESTAL_SOURCE, shuffled_locations
 from clawshot.patch import (
     bags,
+    big_poes,
     bombs,
     custom_items,
     darunia,
     drops,
+    fortress,
     freestanding,
     gamedata,
     gifts,
@@ -284,6 +286,7 @@ def make_seed(
         scene_gifts.changes(out.placements, table),
     )
     changes += (reward_bridge.changes(mode=settings.bridge, count=settings.bridge_count),)
+    changes += (big_poes.changes(romfs, count=settings.big_poe_count),)
     scrub_previews = {name: out.placements[name] for name in out.shuffled if name in scrubs.SALES}
     changes += (text.scrub_hint_changes(romfs, scrub_previews, table, scrubs.sale_prices(settings)),)
     changes += (text.static_hint_changes(romfs, out, table),)
@@ -394,6 +397,8 @@ def make_seed(
             raise PatchError(f"another step and the ocarina pickups both create {overlap}")
         new_files.update(delivery.new_files)
         steps.append(OCARINA_PICKUPS)
+    # Last on both Fortress arrival flows: preserve Door, Sword, fast-start and scene-handoff edits.
+    changes += (fortress.changes(romfs, mode=settings.gerudo_fortress),)
     return SeedOutput(out, links, plan, changes, fast_files, item_names, new_files, token_rows, tuple(steps))
 
 

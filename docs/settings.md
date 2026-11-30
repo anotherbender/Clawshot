@@ -719,6 +719,42 @@ elevator and the lift carried him up. Count two passed for its first trial: that
 beam and the tower barrier stayed. Counts 3–5 are **built, not played**.
 Evidence: [trials play record](../plans/rounds/r20-trials.md), [count 1 and 2 checks](../plans/rounds/r21-checks.md#played).
 
+## Gerudo Fortress carpenters
+
+| Option | Effect |
+|---|---|
+| `--gerudo-fortress normal` | Default and native: rescue all four jailed carpenters, each behind its guard's jail key; the Gerudo Membership Card scene follows the last rescue. Existing settings strings keep their bytes. |
+| `--gerudo-fortress fast` | Experimental, **built, not played**. Only the carpenter in the yard-level cell is rescued in play: the first door on the left after dropping from the prison window (OoT Randomizer's one-torch, bottom-left jail; native guard 04, check **Gerudo Fortress Jail Key 04**). On arrival into the Fortress (from the Valley, Wasteland or Training Ground, and the first-visit intro) the other three cells are open with no carpenter, guard or key. Their three jail-key checks and keys are not in the seed, including pool, hints and tracker, so [Fortress jail keys](#what-enters-the-shuffle) (`--shuffle-hideout-keys`) moves one source and one key. The card, captain step, patrols and Valley bridge still come from the native captain scene after that one rescue; the card is never a starting item. |
+
+A New Game converts on its first Fortress arrival. An existing save converts on its next arrival only while no
+carpenter has been rescued; a save with one to four rescues done stays a normal four-rescue save.
+
+App: **Gerudo Fortress carpenters**, under World. The translated logic already models both modes: fast needs
+one jail key and that one rescue. `prepare()` sets the world's `gerudo_fortress` logic value from this
+setting. A raw `--logic gerudo_fortress=fast` stays refused, so only the top-level setting selects fast. A raw
+`normal` that contradicts `--gerudo-fortress fast` is refused by app validation and generation; like other
+conflicts, `--print-settings` only encodes it.
+`open` is not offered. A play row is held for Kareem ([round 25 qol record](../plans/rounds/r25-qol.md)).
+
+## Big Poe count (experimental)
+
+`--big-poe-count N` (app: **Big Poe count (experimental)**, under World) accepts 1–9. **Five is the native
+count** and the default; at five the collector is unchanged and existing settings strings keep their bytes.
+The adult Poe Collector gives his bottle reward on the Nth sale. The location keeps its N64 name,
+**Market 10 Big Poes**, and holds the shuffled item there when gifts are shuffled. Every sale keeps its native
+effects: the sold bottle is emptied and he pays the usual rupees and adds his usual 100 points. His lines that
+name the reward's point total follow the count. There is no free reward; the reward still comes from his native gift.
+His separate 1000-point reward (the tenth sale) stays native.
+
+Zero is refused because it would need a separate free-reward design. Ten is refused because it would collide
+with that 1000-point reward. Booleans, fractions and text are refused as well, in settings strings, on the command
+line and in the app. Logic: the remake's collector rule reads `big_poe_count`, which `prepare()` sets from this
+setting; adult Link and Big Poe hunting stay required. A raw `--logic big_poe_count=N` override never selects
+the count: only the native value 5 passes the logic policy, and app validation and generation refuse even that
+unless it agrees with `--big-poe-count`.
+Status: **built, not played**; a short count-1 row is held for Kareem
+([round 25 qol record](../plans/rounds/r25-qol.md)).
+
 
 ## Master Sword shuffle
 

@@ -303,7 +303,7 @@ gate = "hand-in takes Item_OddPowder"
 
 [check."Market 10 Big Poes"]
 class = "swap"
-gate = "quest SubEvent_GhostShop Complete"
+gate = "accepted Big Poe sale crosses the configured bottle threshold; GhostShop_CouponNum, not quest Complete (native fifth sale by default)"
 
 [check."Market Bombchu Bowling Bombchus"]
 class = "more"
