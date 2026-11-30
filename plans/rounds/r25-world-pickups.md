@@ -483,3 +483,40 @@ not relabel them. Optional controls have no new boot claim.
 Both rows are on Kareem's page as WP-L/WP-K (`WP-Session.bat --live <ROW>`); caps remain5+10
 candidate minutes. Main integration and focused rerun are complete; **FROZEN, targeting0.3.2,
 idle until Kareem's results**. No public admission, Fairy lift, delivery rebuild, gate or sweep.
+
+## 13. Viewer donor-safety follow-up — facts only, no code
+
+Source: **BBender's effects notes, 2026-11-30, Actors from outside: create, scale, delete**,
+and the associated viewer bad-actor catalogue at
+`E:/OOTRemake/ext/longshot-viewer/tools/viewer/models_bad.json`.
+Only that catalogue and the named notes section were inspected. No Longshot source was
+read, nothing under `ext` was written, and no source text/code/catalogue was copied.
+
+Independent check: Kareem's `E:/Games/Hookshot/romfs`, using Clawshot's own BYML/SARC
+readers on ActorInfo.Product.111 and the relevant native actor packs, with bytecode writes
+disabled and no output file. This confirms the identities/inheritance below, **not the
+reported runtime failures**.
+
+| Planned family | Dump-confirmed distinction | Follow-up, not an admission change |
+|---|---|---|
+| Hookshot / Longshot | The reported `Shootable_Hook`/`Shootable_HookLong` candidates have registry rows and packs, but are different actors from `Item_Hookshot`/`Item_Longshot`. Their model project matches while their animation graphs differ; the inventory actors inherit the event-item base. | Do not choose a body by model-name equality. Keep shootable/weapon-side actors distinct from inventory/get representations; qualify the required animation and pre-grant tier contracts before any later donor work. The dump does not establish their failing creation context or a safe direct-spawn alternative. |
+| Swords / weapon-based equipment | Packs exist for the reported generic weapon/sword bases despite missing ActorInfo rows. Master Sword's native parameter ancestry includes `Weapon_Base`, `Weapon_Sword_Base` and `Weapon_Sword_Metal_Base`. The Kokiri/Biggoron inventory actors instead inherit the event-item base. | A base resource is not a ready-to-spawn pickup. Keep the existing Master Sword pedestal hold; assess concrete canonical display/grant actors rather than transplanting generic weapon bases. This is not a claim that every derived sword crashes. |
+| Large-object body candidates / ocarinas | The two reported generic large-object base names have native packs but no ActorInfo rows. Both `Obj_Arrow_Fire` and `Obj_Ocarina_Time` instead resolve through `Obj_Item_Base`. | Do not infer instantiation safety from pack existence, or confuse a large rigid-body shape with that base-name family. This provides no cause for Fairy's empty roof case and changes no donor or exclusion. |
+
+The current Arrow donor and canonical Boomerang are not named in the supplied bad-actor
+catalogue; both have native registry rows/packs. Neither omission nor registry presence is
+a runtime safety proof: the shootable hook candidates also have rows/packs.
+The inspected Bow/Slingshot, Hammer, boots and bottle inventory representations use the
+event-item base; that ancestry does not qualify them for world pickup admission.
+
+The notes also distinguish an externally requested actor's activation from its visible/
+running lifetime, and describe context-sensitive failures during external manipulation.
+**Unconfirmed here:** those runtime handle/activation, scaling, pause/gravity, deletion and
+crash observations cannot be established from the inspected dump metadata. Treat them as
+future investigation caveats, not explanations for an invisible placed pickup or grounds
+to change the private recipe. No runtime manipulation, actor spawning or binary analysis
+was attempted.
+
+Current state unchanged: no product/test code, mod rebuild, new family/kind admission or
+Fairy fix. WP-L/WP-K remain title-booted only; idle until Kareem's results. Any later use of
+these reported runtime behaviors needs its own authorized confirmation before reliance.
