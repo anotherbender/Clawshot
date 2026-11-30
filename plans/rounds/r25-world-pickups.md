@@ -1,7 +1,8 @@
 # Round 25 — world pickups (cs25a): private Boomerang slice
 
 Branch `r25/world-pickups`, separate worktree `E:/OOTRemake/clawshot-r25/world-pickups`,
-from current main `89490a72c71a2a228cdd2d5d3dcd61a9dc823338`.
+created from main `89490a72c71a2a228cdd2d5d3dcd61a9dc823338`; now targets **0.3.2**
+after the FROZEN main/v0.3.1 merge recorded in section11.
 Model: `openai-codex/gpt-6.1-sol`. Requested by Claude,2026-11-30, relaying BBender.
 This new instruction supersedes the generic-pickup deferral in `r25-overview.md:31-33`;
 it does not authorize pot shuffle, runtime changes, a gate, or contacting BBender.
@@ -430,6 +431,55 @@ selected builds under `delivery/builds/<ROW>/selected.json`. Caps unchanged:5min
 10min original-child roof,15 candidate minutes total; optional controls ship separately.
 Independent `WP-Session.bat` defaults to a dry plan and never advances automatically.
 
-**Boot-check pending, not played.** No full gate or sweep run; no public admission,
-Fairy exclusion lift, Bender contact, or in-game success claim. Await Claude's boot receipts
-before offering these rows to Kareem. Any public admission needs separate approval/play evidence.
+**Claude boot-check PASS, title-only; not played.** See section12. No full gate or sweep run;
+no public admission, Fairy exclusion lift, Bender contact or in-game success claim.
+Any public admission needs separate approval/play evidence.
+
+## 11. FROZEN integration after main/v0.3.1 — target0.3.2
+
+Claude announced `MAIN MOVED89490a72 -> be731122`, published tag `v0.3.1`, and directed
+agents to merge main only at FROZEN/before their assigned gate line. This branch was already
+FROZEN/READY for private boot-check, so cs25a merged once with `git merge --no-ff main`.
+Merge **`dd61aacb5e9bd8d2e769279c6c7e688e4dda6239`**, parents `12274ad003` and `b5cbce159`.
+Between notice and merge, main advanced from `be731122` to `b5cbce159` with only the rupee
+release-map comparison receipt; the merged main includes the published v0.3.1 code.
+
+- Merge completed cleanly; no manual production conflict edits. Inherited all109 Rupee
+  sources, their catalogue/routes/bindings/tracker wiring and main's0.3.1 package version.
+  Release target is0.3.2; the maintainer owns the later release-version bump.
+- Main's Time/song Rupee admission is retained. `rupees.PICKUPS` still unions only the public
+  `drops.PICKUPS`, **not** `drops.LIFTED`; the private Boomerang body remains rejected at
+  Rupee/BossHeart and on default/public Freestanding paths. No new public item admission.
+- Extended existing Rupee semantic contracts: raw writer refuses both `Item_Boomerang`
+  and `Obj_Clawshot_Item_Boomerang`; its effective palette also excludes logical Boomerang.
+- Changed/shared Python Ruff format/check:12 files passed. Post-merge focused rerun:
+  **498 passed in133.71s** across the previous nine-file set plus the merged Rupee writer
+  and song-selector tests, `-n2`, one generator worker, native dump enabled,
+  BelowNormal/windowless. Log:
+  `E:/OOTRemake/work/r25-world-pickups/focused-tests-post-main-031.log`.
+- **No delivery recut:** existing staged candidate mods are still from `a16763a176`, controls
+  from `89490a72`. Their receipts/roots/profiles are unchanged and are not relabelled as
+  post-merge or0.3.2 builds. The single approved forest-open fixture rebuild already passed;
+  no further staging rebuild or save reset is run here.
+- No gate acquisition/sweep, public admission, native game launch, Bender contact or play claim.
+  Gate lock being free is not an assigned gate line.
+
+## 12. Claude title-only boot receipts
+
+Claude reported both candidate boots PASS on Longshot3.2.0 headless, in his tagged scratch
+users (`work/bootcheck/userwp-l` and `userwp-k`), **not this packet's human profiles**.
+Receipt: `E:/OOTRemake/work/rounds/r25/bootcheck-world-pickups.txt`.
+
+| Candidate | Crashes | Fatals | Save mounted | Mods | Runtime RomFS entries |
+|---|---:|---:|---|---:|---:|
+| WP-L | 0 | 0 | yes | 1 | 171 |
+| WP-K | 0 | 0 | yes | 1 | 173 |
+
+PLAY.md now says **boot-checked, title-only**. This proves startup/mounting, not a loaded
+natural start, visible pickup, Large receipt, immediate tool use or persistence.
+The checked artifacts remain the original `a16763a176` candidate builds; merging main does
+not relabel them. Optional controls have no new boot claim.
+
+Both rows are on Kareem's page as WP-L/WP-K (`WP-Session.bat --live <ROW>`); caps remain5+10
+candidate minutes. Main integration and focused rerun are complete; **FROZEN, targeting0.3.2,
+idle until Kareem's results**. No public admission, Fairy lift, delivery rebuild, gate or sweep.
