@@ -340,9 +340,11 @@ FLOWER_CHECKS = (
     "Dodongos Cavern Map Chest",
     "Dodongo Cavern Room 1 Chest (TBox_Rupee_Blue)",
     "Dodongos Cavern Deku Scrub Lobby",
-    "Dodongos Cavern Deku Scrub Side Room Near Dodongos",
     "Dodongos Cavern Lower Lizalfos Hidden Recovery Heart",
 )
+# Round 25 T1 closes the adult Lobby -> Torch Room ledge. This scrub needs the normal fight approach,
+# unlike the lower-side hidden heart; Darunia's native child-gift access is still checked below.
+FIGHT_CHECKS = ("Dodongos Cavern Deku Scrub Side Room Near Dodongos",)
 # Past the torch-lit staircase and the Lizalfos and eye switches: plain arrows, then flowers again.
 BOW_CHECKS = (
     "Dodongos Cavern Compass Chest",
@@ -353,14 +355,20 @@ BOW_CHECKS = (
 )
 # Walls no flower reaches: explosives or the Hammer only.
 BLAST_CHECKS = ("Dodongo Cavern Room 10 Chest (Item_ScrubBusinessSeed)", "Dodongos Cavern End of Bridge Chest")
-DC_AREAS = {"Dodongos Cavern": [*FLOWER_CHECKS, *BOW_CHECKS, *BLAST_CHECKS]}
+DC_AREAS = {
+    "Dodongos Cavern": [*FLOWER_CHECKS, *FIGHT_CHECKS, *BOW_CHECKS, *BLAST_CHECKS],
+}
 
 
 @pytest.mark.parametrize(
     ("weapons", "opened"),
     [
         pytest.param({}, FLOWER_CHECKS, id="bracelet"),
-        pytest.param(stock("Weapon_Range_Bow"), FLOWER_CHECKS + BOW_CHECKS, id="bracelet-and-bow"),
+        pytest.param(
+            stock("Weapon_Range_Bow"),
+            FLOWER_CHECKS + FIGHT_CHECKS + BOW_CHECKS,
+            id="bracelet-and-bow",
+        ),
     ],
 )
 def test_an_adult_bracelet_without_a_bag_uses_the_cavern_flowers(two_age_world, weapons, opened):
@@ -397,3 +405,7 @@ def test_child_cavern_lift_comes_from_darunias_gift_not_a_bracelet_copy(two_age_
     for name in FLOWER_CHECKS:
         assert copied[name]["in_logic"] == ADULT_ONLY, name
         assert gift[name]["in_logic"]["child"] is True, name
+    for name in FIGHT_CHECKS:
+        assert copied[name]["in_logic"] == CLOSED, name
+        assert gift[name]["in_logic"]["child"] is True, name
+        assert gift[name]["in_logic"]["adult"] is False, name

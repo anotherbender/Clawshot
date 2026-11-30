@@ -402,6 +402,11 @@ compare actual Token-consumed drop-pack, registry, component closure and receipt
 packet. Byte identity permits no replay; any relevant difference means exactly one same-contract replay row.
 Do not “fix” a difference by restoring the ineffective normalization or by editing saves/flags.
 
+**R25 wording correction:** that final-head requirement is closed by TOKENFINAL PLAYED PASS on shipping
+`f9afead`, Longshot3.2.0,2026-11-27 (`work/r22-pr42/final-token-proof/PLAY.md:3,7,9`): Market Fairy spinning,
+itemget, playable and Dpad updated. No additional numeric stock/Continue receipt is implied by the quote.
+Fairy Freestanding remains excluded; this is not a new normalization change or a request to replay unchanged.
+
 Actual game-process preflight was empty. Before semantic inspection, all274 files of the played tokenprime2
 packet/profiles/logs were copied to `work/r22-pr42/final-token-proof/played-dprime-20261127-145302`;
 source/copy hashes all match and source size/mtime are unchanged (`played-capture.json`).
