@@ -392,6 +392,25 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   Claude's latest instruction: the gate line comes **after Kareem's result**; no gate request or
   gate run before it. Product changes after freeze require reopening the affected proof.
 
+### Main0.3.1 integration; refrozen for0.3.2
+
+- Per Claude's MAIN MOVED instruction, merged released main
+  `be731122b0dae1cd4c3057fb0426a0b2d7b4aa28` with **`--no-ff`**, no conflicts or rebase.
+  New frozen product head:`a54ffafda6fcf8712f778faf118c3d75b2d35213`.
+  This supersedes the earlier branch freeze; incoming r24/Rupee support is retained.
+  Target release is **0.3.2**; inherited package version remains0.3.1 pending the maintainer's release bump.
+- Repeated the same focused set on that merged product: **14-file Ruff format/check PASS**;
+  **1055 synthetic passed/199.01s**, **18 native passed/39.40s**, and the changed broad production
+  registration node **1 passed/392.49s**, including the incoming Rupee writer.
+  Stages were sequential, windowless/BelowNormal,`-n2`/`CLAWSHOT_WORKERS=1`.
+  Logs:`main031-synthetic-focus.log`, `main031-native-focus.log`,
+  `main031-broad-registration-focus.log`, under`E:/OOTRemake/work/r25-qol`.
+- The already boot-checked human packet, controls and private saves remain **unchanged** at their
+  recorded build heads. No silent rebuild; the earlier boot receipt does **not** assert a boot of
+  this merged product. Kareem's two row results remain pending report.
+- Still assigned gate line4: no lock acquisition, rule-2 sweep or full gate. Both human passes and
+  Claude's explicit GO remain prerequisites, even though the gate lock is free.
+
 ## Decisions and later candidates
 
 **Resolved provisionally by Claude:** Big Poe1–9/default5/0 and10 refused; fast residual policy above;
