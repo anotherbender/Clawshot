@@ -1,8 +1,8 @@
 # Round 25 — entrance shuffle research (cs25f)
 
-**Current phase: FROZEN / PLAY-HELD after audit MAIN integration; focused run failed, guard repair directly verified.**
+**Current phase: FROZEN / PLAY-HELD; repaired head `3ba9ebb8b1` passed its authorized 196-case focused run.**
 EN-01 still awaits Kareem on its immutable boot-qualified product `9a6ae1b054` artifact.
-Target remains 0.3.2. No second pytest run, generation, sweep, boot or gate; full focus is not claimed green.
+Target remains 0.3.2. Full gates/sweeps remain unauthorized; no staged packet or build label changed.
 
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
 `0203456e40af39dbce0b59cefd177145ce978a0d`. No product, setting, world, fill or location changes;
@@ -800,4 +800,34 @@ not seed fill/generation or a game boot. No post-repair full-focus or Ruff pass 
 **Re-FROZEN / PLAY-HELD, not an all-green handoff.** Keep the failed-run receipt; verification
 after repair is the bounded probe above. EN-01 remains its original boot-qualified packet.
 No generation batch, sweep, boot, gate lock or full gate; await Kareem and Claude's next instruction.
+
+
+## Authorized repaired-head rerun — focused GREEN
+
+Claude explicitly authorized **one more run of the same focused set** on `3ba9ebb8b1`,
+stopping on any further failure rather than repairing again. No code/test changes were made.
+
+- Scoped20-file Ruff format/check **PASS** on the repaired code.
+- Same196-item pytest invocation, including the selected native GameBancParam oracle:
+  **196 passed,0 failed,0 errors,50.20s**.
+- Exact caps: **`-n 2`, `CLAWSHOT_WORKERS=1`, BelowNormal, windowless**; frozen ephemeral
+  pytest-xdist3.8.0 as before. One authorized invocation, no dependency/lockfile change.
+- Full command/output receipt: `work/r25-entrances/audit-main-3ba9ebb8b1-focus.log`.
+  The earlier failing receipt is retained; it is not relabeled as a pass.
+
+**Code-confirmed behavior:** the repair cannot change EN-01's behavior because its launcher loads
+the already-generated `9a6ae1b054` mod without running the generator, while a fresh paired product
+build on the repaired head still leaves Phantom Ganon's native blue warp landing in **Kokiri Forest**
+even when the Forest and Fire front mouths are paired.
+
+Evidence: `generate/entrances.py:137-149` preserves the one live rule and selects each dungeon's
+own `blue_warp_target`, independent of the mouth permutation; the Forest definition names
+`KF Outside Deku Tree` and cites native escape Event209/Event212 → `KokiriForest_Adult`.
+`patch/entrances.py:167-194` edits front request actors and their prefetch units, not the boss
+warp/escape flow. The packet launcher sets the old static HOS_MODS root and starts Longshot only.
+This is code/native-data confirmation, **not a new played blue-warp result**.
+
+**Re-FROZEN / PLAY-HELD.** No generation, sweep, boot, gate, packet rebuild or relabel.
+Only this evidence record changes after the tested head; EN-01/Kareem and future gate authorization
+remain pending.
 
