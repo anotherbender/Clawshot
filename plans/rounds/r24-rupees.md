@@ -1366,3 +1366,43 @@ No catch, grant, drift, race, scripted-group survival or persistence result is i
 All unplayed surface/body combinations remain held. Routes and full-palette delivery
 are already implemented as documented above; apply later played results per surface,
 not from boot success. **No gate until PR43 merges**, per Claude's renewed instruction.
+
+#### PR43 main integration and round25 gate contract
+
+Claude authorized integration of main `a5b0cc978fcbcd6812664d7c8a732ee661d7cdf8`.
+Merged **`--no-ff`**, preserving contributor ancestry, as
+`09105daeb30972b383dd255efc12177f5805cc45`; Git's ort merge reported no conflicts.
+The merged production step list retains Rupee qualification/setup and its full-palette
+pickup policy alongside PR43's moved prize lines, event containers and Saria farewell.
+Shared song/getitem/writer changes remain on both paths; no played builder was replaced
+with a rupee-specific variant.
+
+**Current acceptance contract supersedes round24's gate paths/order:** use
+`work/rounds/r25/gate.lock` and `work/rounds/r25/gate-order.txt`, line1.
+Private sweep tooling now reads that lock. Post READY/FROZEN/lock messages on both
+`cs-r24` and `cs-r25`. **Do not FROZEN/acquire until Kareem's B1–B5 results are
+folded in.** Boot success has not widened surface admission.
+
+Successor dump fixture: `work/rounds/r24/pr43-layered-bfb8596b`. Read-only check
+after the merge: **1306 indexed files /1304 required working-set files; none missing**.
+All18 native all109 proof inputs match SHA256 and size. No additional working-set
+file or fixture successor is needed for this merged port's current resource list.
+No seed generated, fixture written or full gate run by this coverage check.
+
+Post-merge shared focus (49 files, OOT variables unset, -n2/workers1, BelowNormal)
+returned exit1; the detached child's output was not captured, so no pass/failure
+counts are inferred. Reported the missing output to the tool harness. A direct
+diagnostic printed the stale census contract's unclassified types as `['Rupee']`,
+with109 world locations and109 linked census definitions of kind `rupee`.
+Updated `test_world_census.COVERED` to classify that supported kind (not skip it);
+its existing kind/area/link checks now cover those definitions too. No production
+rule, body admission or native I/O guard was loosened.
+
+Cause-directed shared-focus rerun used explicit stdout/stderr piping and a durable
+private log, `work/r24-rupees/focus-after-pr43-census-fix.log`: **1652 passed in
+2030.80s**, exit0,49 files, -n2/workers1, BelowNormal; no player runtime at start.
+No unchanged retry was used to diagnose the failure. cs24d's correction classifies
+the already-supported native kind; production admission is unchanged.
+
+Shared integration focus is complete. Pre-FROZEN native event-registration coverage,
+the locked sweep and full gate remain pending; B1–B5 must be folded in before freezing.
