@@ -68,6 +68,7 @@ source = "Kareem, 2026-11-08, chest-ocarina-storms: Fairy Ocarina acquired from 
 [chest_verified.Item_Ocarina_Time]
 source = "Kareem via Claude, 2026-11-09, R8-GETITEM: Ocarina of Time from Deku lobby map chest works and plays songs; plans/playtest/answers.md"
 
+# Historical song chest receipts; song admission follows songs_anywhere, not these receipt rows.
 [chest_verified.Item_Melody_StormSong]
 source = "Kareem, 2026-11-08, chest-ocarina-storms: Song of Storms learned from chest and played with chest Fairy Ocarina; plans/03-game-data.md section 19"
 
@@ -75,8 +76,10 @@ source = "Kareem, 2026-11-08, chest-ocarina-storms: Song of Storms learned from 
 source = "Kareem via Claude, 2026-11-08, chest-ocarina-minuet: learned from Mido chest, warped child Link to Sacred Forest Meadow; plans/03-game-data.md section 21"
 
 [chest_verified.Item_DinFire]
+destinations = ["Chest"]
 source = "Kareem via Claude, 2026-11-08, chest-gift-models: Din's Fire from Mido chest gave the magic meter and the spell worked; plans/03-game-data.md section 26"
 
+# Historical fixed-tier wallet receipt; generated wallet copies retain their chest-only progressive policy.
 [chest_verified.Item_Wallet_Medium]
 source = "Kareem via Claude, 2026-11-08, chest-gift-models: Adult's Wallet from Mido chest held 500 rupees; plans/03-game-data.md section 26"
 
@@ -119,7 +122,7 @@ source = "Kareem via Claude, Longshot 3.2.0, 2026-11-25 R22 packet04b: Stick che
 source = "Kareem via Claude, Longshot 3.2.0, 2026-11-25 R22 packet04b: Nut chest grants native30 capacity/refill and usable Nuts; saved adult/child ownership, DekuSeed cap40 unchanged; plans/rounds/r22-lifts.md"
 
 [songs_anywhere]
-source = "Claude, Round 6 review, 2026-11-08: all twelve Item_Melody_* share the pouch/IsGet grant path. Storms played and Minuet warped from a chest; the other ten are inferred, not individually verified. Opt-in only."
+source = "Claude, Round6 review, 2026-11-08: opt-in policy based on the shared Item_Melody_* pouch/IsGet path. Later individual chest, NPC, Token and floor-kind receipts are recorded in plans/song-get-effects.md, plans/playtest/answers.md and plans/rounds/r22-pr42-integration.md. Unplayed song/destination pairs remain accepted by analogy; a played song at one kind does not certify every kind."
 
 [hand_over]
 excluded_items = []

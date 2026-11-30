@@ -149,7 +149,10 @@ forbidden. Removing the exclusions without that requirement is not approved. Arm
 
 ## Fairy Ocarina at Skulltulas after PR #40
 
-**Hold still justified for today's production path; no lift and no played Fairy Token result.**
+**Historical pre-PR42 hold; superseded, not a current exclusion.** Generated donors later admitted Fairy
+at Token+BossHeart. The reverted shipping head`f9afead` passed the final Market Fairy Token replay on
+2026-11-27 (`work/r22-pr42/final-token-proof/PLAY.md:3,7,9`). Freestanding Fairy stays held.
+The following records the former native-only composer, not a current request for another Token replay.
 The old blanket phrase “Item_ ocarinas lack AnimationRef” is stale for PR40-generated packs, but remains
 true of the unmodified dump packs actually read by the Token composer. There is still no native
 `Obj_Ocarina_Fairy` world donor. Main composes Tokens at `patch/__init__.py:172-180` from `tokens.Romfs`

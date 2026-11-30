@@ -252,6 +252,7 @@ def test_unplayed_gift_grant_does_not_gain_token_destinations():
     "item",
     [
         "Light Arrows",
+        "Dins Fire",
         "Nayrus Love",
         "Farores Wind",
         "Stone of Agony",
@@ -262,8 +263,15 @@ def test_unplayed_gift_grant_does_not_gain_token_destinations():
     ],
 )
 @pytest.mark.parametrize("token_shuffle", [False, True])
-def test_played_chest_lifts_refuse_unplayed_scrub_destinations(item, token_shuffle):
-    kinds = {"Gift": "NPC", "Chest": "Chest", "Scrub": "Scrub", "Skulltula": "Token"}
+def test_played_chest_lifts_refuse_unplayed_scrub_and_pedestal_destinations(item, token_shuffle):
+    kinds = {
+        "Gift": "NPC",
+        "Chest": "Chest",
+        "Scrub": "Scrub",
+        "Grotto": "GrottoScrub",
+        "Pedestal": "SwordPedestal",
+        "Skulltula": "Token",
+    }
     world = build_world(
         {
             "start": "Root",
@@ -276,9 +284,11 @@ def test_played_chest_lifts_refuse_unplayed_scrub_destinations(item, token_shuff
     )
     held = gifts.held_items(world, [item], items.load(), set(), token_shuffle=token_shuffle)
     shuffle = ("Chest", "NPC", "Scrub") + (("Token",) if token_shuffle else ())
-    settings = Settings(shuffle=shuffle, item_location_types=held)
+    settings = Settings(shuffle=shuffle, item_location_types=held, shuffle_master_sword=True)
     assert allowed(world, settings, "Chest", item)
     assert not allowed(world, settings, "Scrub", item)
+    assert not allowed(world, settings, "Grotto", item)
+    assert not allowed(world, settings, "Pedestal", item)
     assert allowed(world, settings, "Gift", item)
     assert allowed(world, settings, "Skulltula", item) is token_shuffle
 

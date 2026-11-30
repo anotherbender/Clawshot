@@ -71,14 +71,14 @@ def test_cow_shed_pickup_keeps_its_separate_rooftop_route():
 )
 def test_dodongo_torch_exit_needs_fire_or_played_plain_adult_arrows(age, items, reachable):
     world = starting_at("Dodongos Cavern Lobby", age)
-    search = Search(world, items)
+    search = Search(world, [*items, "Goron Bracelet"])
     assert search.can_reach("Dodongos Cavern Torch Room", age)
     assert search.can_reach("Dodongos Cavern Staircase Room", age) is reachable
 
 
 def test_dodongo_plain_arrows_light_the_candles_without_a_shuffled_sword():
     world = starting_at("Dodongos Cavern Lobby", ADULT, shuffle_master_sword=True)
-    search = Search(world, ["Bow"])
+    search = Search(world, ["Goron Bracelet", "Bow"])
     assert search.can_reach("Dodongos Cavern Torch Room", ADULT)
     assert search.can_reach("Dodongos Cavern Staircase Room", ADULT)
 
