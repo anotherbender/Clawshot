@@ -26,8 +26,8 @@ source = "03-game-data.md section 22: no Obj_GossipStone_A_01 in the DMT storms 
 new = true
 region = "Sacred Forest Meadow"
 type = "HintStone"
-rule = "is_adult and has_explosives and can_play(Song_of_Time)"
-source = "GOSSIP_KOKIRI_FOREST_02 (SacredForestMeadow): behind the Song of Time blocks with the Business Scrub Seed chest (Zelda Central remake gossip stones guide, https://zeldacentral.com/games/ocarina-of-time-remake/gossip-stones/); the rule is that chest's (remake/extra_sacred_forest_meadow.toml, cs5c)"
+rule = "is_adult and can_blast_or_smash and can_play(Song_of_Time)"
+source = "GOSSIP_KOKIRI_FOREST_02 beside the upper-hole chest, behind Time blocks: same cover predicate as remake/extra_sacred_forest_meadow.toml. R8-SFM-TOPHOLE adult ordinary bombs/Time PLAYED,2026-11-09; Kareem via Claude accepts Hammer/child-bomb cover entry by analogy with ZD's same class,2026-11-30, and Claude selects can_blast_or_smash. Its existing Bombchu branch is not separately played. Preserve adult/Time clearing gates. Native cover15024208487326008169 and stone3160651735793949664, e0f3ccfa; plans/rounds/r25-audit.md."
 
 [locations."Kak Bomb Grotto Gossip Stone"]
 new = true

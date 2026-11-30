@@ -103,6 +103,12 @@ With defaults (`songs=song`), Song lessons take only songs and songs go nowhere 
 
 `fill.py` lines are at `aeba6df`.
 
+**R25 historical-table clarification:** this table records the r21 snapshot, not today's admission list.
+Rows2/4/6/7/12/14 were subsequently superseded by R22 scoped chest receipts, mandatory PR40 hand-over packs,
+capacity lifts and PR42 generated Token/floor donors. Family acceptance is not per-member play; Fairy
+Freestanding stays excluded. D27's recorded Fire Arrow actor crash was not a blanket major-item floor result.
+Current boundaries and evidence are in `r25-audit.md` and the live destination catalogs.
+
 | # | Limit | Code | Class | Evidence | Still holds? |
 |---|---|---|---|---|---|
 | 1 | Songs only at song lessons by default (`songs=song`). Lessons take only songs. | `data/settings.toml:32`; `patch/gifts.py:1229,1237,1270-1272`; `fill.py:415-419` | Policy (D23, D24) + INHERITED (OoTR's default `shuffle_song_items='song'`) | D23: Storms from a chest, played on chest Fairy Ocarina (Kareem 2026-11-08). D24 keeps "songs on song spots" as the vanilla-like default. | The safety reason is **STALE**; it stands as a product default. Songs seen working off the lessons: chest (Storms, Minuet; Kareem 2026-11-08), Bombchu Bowling (Storms, Epona's) and the Kakariko gallery (Epona's) (R10-MINIGAMES, Kareem 2026-11-10), a one-time scrub (Storms; Kareem, Longshot rc.3, 2026-11-14, `r15-scrub-tokens.md:86`), chests and the Kokiri gift with PR #41 visuals (Sun's, Bolero, Lullaby, Minuet, Prelude; BBender, Longshot v3.1.1, 2026-11-23). Never seen outside a lesson: Serenade, Requiem, Nocturne, Song of Time. They rest on the shared `Item_Melody_*` grant (`data/settings.toml:81-82`, ASSUMED). |

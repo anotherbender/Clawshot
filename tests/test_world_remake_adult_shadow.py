@@ -94,3 +94,23 @@ def test_falling_spikes_token_has_a_normal_cube_and_ceiling_route():
     assert not search.can_access(token, ADULT)
     search.collect("Goron Bracelet")
     assert search.can_access(token, ADULT)
+
+
+def test_song_of_time_does_not_create_a_return_block_after_the_bridge():
+    world = shadow_world("Shadow Temple Before Boss")
+    search = Search(world, ["Ocarina of Time", "Song of Time"])
+    assert not search.can_reach("Shadow Temple Beyond Boat SoT Block", ADULT)
+    assert not search.can_access(world.locations["Shadow Temple After Boat Lower Recovery Heart"], ADULT)
+    search.collect("Boss Key (Shadow Temple)")
+    assert search.can_reach("Bongo Bongo Boss Room", ADULT)
+
+
+def test_song_of_time_does_not_admit_the_invisible_blades_block_hearts():
+    world = shadow_world("Shadow Temple Huge Pit")
+    search = Search(world, ["Ocarina of Time", "Song of Time"])
+    assert search.can_access(world.locations["Shadow Temple Invisible Blades Visible Chest"], ADULT)
+    for name in (
+        "Shadow Temple Invisible Blades Recovery Heart 1",
+        "Shadow Temple Invisible Blades Recovery Heart 2",
+    ):
+        assert not search.can_access(world.locations[name], ADULT), name
