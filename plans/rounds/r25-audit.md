@@ -2,9 +2,9 @@
 
 Branch `r25/audit`; source snapshot `0203456e40af39dbce0b59cefd177145ce978a0d`.
 Model `openai-codex/gpt-6.1-sol`. Research root: `E:/OOTRemake/work/r25-audit/`.
-**Status: REPORT — awaiting individual fix approval. GC-HS1 alone is separately READY (play-held).**
-**No product edits, pytest, gates, sweeps, filled seeds or agent game launch. Claude boot-checked GC-HS1 below.**
-The inventory and proposed changes below are for Claude's review, not permission to change logic.
+**Status: approved fixes implemented and focused-verified; FROZEN for ordered sweep/full gate.**
+The original REPORT was read-only. No sweep/full gate or agent game launch has run; GC-HS1 human play is pending.
+The inventory/proposal sections retain the original snapshot; the approved implementation record below supersedes their pending status.
 No player seed placements were inspected or disclosed. Nothing writes to a game, player save or seed folder.
 
 ## Method and evidence boundary
@@ -99,11 +99,11 @@ unverified route from a contradicted but currently non-progression-bearing edge.
 | P1 | DC Lobby → Torch Room, `dodongos_cavern.toml:33` | INHERITED `is_adult`; r22-logic explicitly leaves the roughly 3 m ledge shortcut unplayed. It bypasses the lower-Lizalfos approach and can lend Torch Room access to the staircase's `at(...)` rule. Adult age alone is not remake movement evidence. | T1: close this shortcut only; retain the normal lower-right/Lizalfos route. |
 | P1 | DC Climb → Bomb Bag Ledge, `remake/child_dodongos_cavern.toml:83` | ASSUMED/INHERITED Hover Boots or Longshot climb; source explicitly says neither reaches this ledge in a checked remake route. Can credit the bag and onward bridge without the upper fight/timed-eye approach. | T2: close this shortcut only, not the normal upper-Lizalfos/eye route. |
 | P1 | DC Staircase Room → Climb, `remake/adult_dodongos_cavern.toml:41` | DUMP for local carried flowers/manager, INHERITED for retained Din's Fire startup. R22 records four explosions within three frames but explicitly does not close ignition-to-manager startup. R24's failed Bow ignition shows why a fruit damage rate is not enough; it does **not** prove Din fails here. | T3: remove the unsupported Din alternative; retain explosives and the audited carried-flower capability. Disabled Bow trick remains disabled. |
-| P1 evidence debt | Mechanism-specific inherited routes: Spirit high/grated Bombchu/projectile switches, Fire elevator switch, Water Torches Chest, Spirit Boss Key Hookshot range, and Shadow Beyond Boat → Scarecrow `shadow_temple.toml:191` | INHERITED/ASSUMED. Family contracts do not settle site-specific acceptance, timer, range or trigger identity. Shadow's forward Pierre route can bypass the normal bomb bridge; a marker is not a standable-route proof. Jabu's failed bomb method is not a blanket explosive-switch ban. | Native-chain work or selective conservative removal first. No global helper rewrite, guessed range or direct-SoT bridge claim. |
+| P1 evidence debt | Mechanism-specific inherited routes: Spirit high/grated Bombchu/projectile switches, Fire elevator switch, Water Torches Chest and Spirit Boss Key Hookshot range | INHERITED/ASSUMED. Family contracts do not settle site-specific acceptance, timer, range or trigger identity. Jabu's failed bomb method is not a blanket explosive-switch ban. | Held for later selection: no global helper rewrite or guessed range. Implementation cross-check found Shadow's forward block-to-boss continuation already closed by its remake override. |
 | P1 evidence debt | Required Scarecrow/Hover/Time traversal in `remake/adult_ganons_castle.toml:15`, `adult_spirit_temple.toml:17,42`, `adult_forest_temple.toml:29`, `extra_fire_temple.toml:11,19` | Mostly guide-dependent routes. Native markers/Time Blocks corroborate mechanisms, not standable approach, short/long hook range or complete traversal. A sole required tool that cannot execute its route is as serious as an over-loose alternative. | Retain evidence debt individually; no wholesale closure of required dungeon routes without Claude's selection. |
 | P2 confirmed stale edge | SFM → historical Storms Grotto, `remake/child_sacred_forest_meadow.toml:35` | STALE: current native cover is bomb/Hammer, and R8-SFM-TOPHOLE already played adult bombs, not Storms. Current admitted chest/hint use a separate root-meadow rule, so no seed break is claimed from this edge alone. | T4 withdraws Storms; L2 can reuse exact old adult-bomb play rather than spending new minutes. |
 | P2 conservative hold | GC → GC Grotto Platform, `remake/adult_goron_city.toml:18` | DUMP/PLAYED absence of Time Block; entrance remains unproved. Kareem does not remember Hookshot versus Longshot and requested a single natural-save row with both plus red tunic. | L1 / GC-HS1 is staged, candidate-only ≤6min. No logic change until the result and complete return are known. |
-| P2 contradicted reference/return edge | Shadow Before Boss → Beyond Boat SoT Block, `shadow_temple.toml:248`, and loose hearts `:75,76` | STALE: no Time Blocks exist in current Shadow. **Graph direction matters:** this edge starts after reaching the boss side, so it does not itself bypass the bomb bridge. Its optional heart consumers have no admitted census link. | T5/T6 are bounded cleanup, not proof of an active seed break. The forward Scarecrow bypass `:191` is separate unplayed movement debt. |
+| P2 contradicted reference/return edge | Shadow Before Boss → Beyond Boat SoT Block, `shadow_temple.toml:248`, and loose hearts `:75,76` | STALE: no Time Blocks exist in current Shadow. This edge starts after reaching the boss side; optional heart consumers have no admitted census link. | Approved T5/T6 cleanup, not a newly proved seed break. The forward block-to-boss continuation was already closed by `remake/adult_shadow_temple.toml`; the bomb bridge is unchanged. |
 | P2/P3 placement evidence debt | Generated songs/ocarinas and family palettes | A played family representative does not certify every song/source/age. Fairy Ocarina on Freestanding remains excluded after the cow-shed-roof failure; DMT's later absence report was closed, not fixed. PR43 scene play does not certify floor pickup lifecycle. | Keep existing holds; cs25a owns the decisive Fairy row and delivery re-cut. No duplicate packet or palette lift here. |
 | P2 experimental placement | Master Sword pedestal palette, `generate/swords.py:117-134` | ASSUMED for50/51 members: only Rupees(20) has pedestal play. The optional setting admits progression payloads far beyond that receipt. | Optional PT4 bounded palette; selection and per-family rows, not an assertion the current grant fails. |
 | P2 admission-scope mismatch | Din's Fire legacy chest receipt, `data/settings.toml:76-77`, `patch/gifts.py:1478-1481` | Chest play is being used as an **unscoped** release, admitting scrub/pedestal destinations with no corresponding play. | PT2 scopes the receipt to Chest; no new content or trigger inference. |
@@ -137,7 +137,7 @@ association; keep any replacement no broader than the accepted method unless Cla
 native chain. The existing chest's `has_explosives` still includes an unplayed Bombchu alternative, not certified
 by the ordinary-bomb result.
 
-## Approval list — no implementation yet
+## Original REPORT approval list (snapshot; decisions below)
 
 **Claude: approve individual IDs, not the entire risk inventory.** Proposed by cs25c, 2026-11-30.
 
@@ -195,10 +195,10 @@ Hover/Pierre/fire routes pending evidence rather than silently dropping whole ch
 Time Block to its trial (`ganons_castle.toml:113`) and a real flame to Water Torches Chest (`water_temple.toml:72`)
 before diagnosing those as contradicted. The R24 Bow/flower failure does not invalidate arrows through a lit flame.
 
-The Shadow graph was checked beyond its keyword hit: `:248` is a **reverse** edge from Before Boss, while the
-unplayed forward shortcut is `:191` → Scarecrow region → SoT-named region → Before Boss (`:222,235`).
-The absent Time Block makes `:248` stale, but does not establish that it is the shortcut granting progression.
-That direction check overrides the inherited risk heuristic; do not present the stale return as a new seed break.
+**Implementation cross-check correction:** `:248` is a reverse edge from Before Boss. The imported
+`:191`→Scarecrow→SoT-region→Before Boss chain does **not** supply a live bridge bypass: its final
+continuation was already `False` in `remake/adult_shadow_temple.toml:86-89`. The initial inherited-chain
+triage missed that override. T5/T6 close only the stale return and hearts, not a new forward shortcut.
 
 ### Loosenings: native end-to-end chain accepted by Claude or a played row
 
@@ -277,7 +277,7 @@ GC-HS1 is staged at `E:/OOTRemake/work/r25-audit/GC-HS1/PLAY.md`, Claude boot PA
   If short Hookshot cannot be selected separately, stop rather than claim a short-tool result.
 - **No logic edit or READY (merge)**. Inbound stays False; the return rule is still part of the unanswered play.
 
-## Read-only verification and limitations
+## Original read-only REPORT verification and limitations
 
 - Parsed every remake table and compared identities/line anchors: 620 expected, 620 inventoried, missing0,
   extra0, duplicate IDs0, rule-line errors0. Header assignments are retained separately rather than treated as
@@ -287,11 +287,94 @@ GC-HS1 is staged at `E:/OOTRemake/work/r25-audit/GC-HS1/PLAY.md`, Claude boot PA
 - Initial AiGroup matching used the printed `U64(N)` string against numeric JSON references. Printed the actual
   Banc keys/reference values; corrected matching to the integer value. Corrected survey finds138 bindings.
   No zero-group/absent-trigger claim from the first attempt is retained.
-- No finding here was newly played. No tests/gates or many-seed job ran. Only the separately approved GC-HS1
-  diagnostic is READY (play-held); no product READY (merge), FROZEN or LOCK claim is made.
+- At REPORT time no new finding was played and no tests/gates or many-seed job had run. The separately
+  approved GC-HS1 diagnostic was boot-qualified, human-play-held. Subsequent focused proof is recorded below.
 - Historical safety decisions are not silently deleted: child native-Bracelet source policy, chest-only copies
   and dungeon items, held Shadow floor key, Fairy Freestanding exclusion and existing merchant/trade holds stand.
 - No bare `is_adult` → weapon rewrite is proposed for the DMC Hammer grotto: its region entrance already requires
   a usable Hammer. Reviewing only the chest's local predicate would have produced a false positive.
 
-**Logic-fix approval and GC-HS1's played result are pending. REPORT precedes any product change.**
+**Only the selected fixes below are implemented. Remaining candidates and GC-HS1 human play stay held.**
+
+## Approved implementation and freeze — 2026-11-30
+
+Proposed by cs25c; Claude provisionally approved T1/T2/T3/T5/T6, combined T4/L2, PT2 and PT7.
+Kareem may overturn provisional calls. He subsequently accepted the SFM cover analogy via Claude:
+**“if it's the same as the Zora's Domain hole, then bombs and hammer.”**
+Claude's revised instruction selects exactly `can_blast_or_smash`, matching ZD.
+
+### Topic commits
+
+| Topic | Commit | Applied scope |
+|---|---|---|
+| DC T1/T2/T3 | `a0143dc00539692aae82cbb7b0a7f00ee6427e1c` | Close adult lobby ledge and Climb→Bag shortcut; remove Din staircase startup. Normal Lizalfos/candle/eye/local-flower routes remain. |
+| Shadow T5/T6 | `fd79544c66405d19034405bbe313602fc20bbb07` | Close reverse absent-block access and both Invisible Blades recovery-heart rules. Forward bypass was already closed; bridge/keys unchanged. |
+| Initial bounded SFM T4/L2 | `291d3c7e0d769ecd113ebf0631dd74a369ce3c4d` | Adult ordinary bombs, including the separately rooted chest/stone callers; superseded by Kareem's revised approval below. |
+| Din receipt PT2 | `805fb79eeab70f77d62bc25d59f24d7e1823c76c` | Chest-only catalog receipt. Scrub/grotto/pedestal refused; existing NPC and independently played Token admission preserved. |
+| Stale wording PT7 | `4a87e2572885dc4934fcb9c595f589e7e1020375` | Evidence/help/comments only, including historical round annotations and Big Poe gate metadata. **Missable guard unchanged.** |
+| Revised SFM analogy | `3ad4aebfb43e2e4988038fa559b1595b3c5fd1ae` | Upper entrance exactly `can_blast_or_smash`; chest/stone use it with their existing adult + Time gates. No child clearing or N64 scrub admitted. |
+
+The SFM source distinguishes **adult ordinary bombs PLAYED** (R8-SFM-TOPHOLE) from
+**Hammer/child-bomb entry accepted by Kareem's native-cover analogy**, not new site play.
+The explicitly selected helper also contains the existing **unplayed Bombchu branch**; it has no separate
+site receipt and is not relabelled as played or included in the Hammer/child-bomb play evidence.
+The bag/lift predicate and adult-only Hammer capability are unchanged. No helper was broadened globally.
+
+`E:/OOTRemake/work/r25-audit/approved-changes.json` records the ten affected rule/limit entries,
+their final expressions/anchors, scoped evidence and topic heads as a delta over the original
+`audit-index.json` snapshot. The original machine inventory is not falsely presented as a fresh post-fix sweep.
+
+### Focused verification (no gate lock)
+
+All pytest uses: dump variables unset, `CLAWSHOT_WORKERS=1`, xdist `-n 2`, BelowNormal priority.
+The first launcher failed **before pytest**: ctypes' default32-bit handle signature rejected the priority call.
+Printed pointer width/default return, declared HANDLE/DWORD/BOOL signatures, then observed
+handle`0xffffffffffffffff`, SetPriorityClass1, last_error0. No unchanged launcher retry.
+
+| Run | Passed | Failed | Seconds | Evidence under research root |
+|---|---:|---:|---:|---|
+| Initial focused10-file set | 209 | 7 | 43.49 | `focused-approved-typed.log` |
+| Cause-directed failed-case rerun | 7 | 0 | 4.73 | `focused-approved-corrected.log` |
+| Revised SFM + ZD consumer cases | 19 | 0 | 3.91 | `focused-sfm-analogy.log` |
+
+The seven failures were fixture causes: three omitted required `free_time_travel` with sword shuffle;
+four began at Torch Room even though the tested staircase transition belongs to the inaccessible Lobby.
+Printed the actual nodes and reachability (Lobby=false, Torch=true), then used the normal Lobby approach
+with Bracelet and the existing paired sword-shuffle setting. **No production rule was relaxed to pass a test.**
+The rerun selected only the seven failed cases. Revised SFM cases then passed on the new approved contract,
+including child entry without child clearing, adult Hammer, the helper's Bombchu branch and no-Storms entry.
+Five changed test files passed a targeted formatting diff check; no full format/lint/test gate is claimed.
+
+PT7's real UI was opened in managed Chromium with a real local server and in-memory preferences:
+the corrected BossHeart help was visibly rendered; screenshots and limits are in `ui-wording-proof.json`.
+The Song select exposes generic field help, not per-choice text (empty rendered option titles), so no
+per-choice visual proof or out-of-scope UI wiring repair is claimed. Browser errors were empty.
+The owned tab/server were stopped and the throwaway UI launcher deleted. No persistent user config changed.
+Historical D27 decisions remain untouched; current format documentation and round annotations delimit
+the actor-specific crash reason. Old valid receipts and the dead Missable guard were not deleted.
+
+### Held / later candidates
+
+- **PT1:** unchanged, decide after cs25a's ocarina rows are played; no global hand-over hold applied.
+- **PT3, PT4, PT5, PT6, PT8:** unchanged, later candidates only; no palette rollback or latent-path refactor.
+- **L3, L4 and selection-only families:** unchanged. No adult-Fairy global helper or other dungeon route relaxed.
+- **GC-HS1:** Claude boot PASS already on Kareem's page; natural profile/mod/launcher untouched by these fixes.
+  Human result pending. GC inbound remains `False`; no guessed short/long-hook or damage-tolerance term.
+- **Fairy Freestanding, Shadow floor key, trade/merchant stock holds and other source limits:** unchanged.
+
+### FROZEN / next authorized gate
+
+The commit containing this implementation record freezes the topic heads above; its full SHA is posted
+on `cs-r25`. **Not READY (merge). No gate-order line or gate lock has been taken.**
+No sweep/full gate, native tier, full synthetic tier or seed-output build has run for these fixes.
+
+Await Claude's explicit queue/main-integration instruction before acquiring
+`E:/OOTRemake/work/rounds/r25/gate.lock`, on the assigned line and after the predecessor's release/acquire-now.
+Any required main integration gets focused proof/refreeze before lock use; there is no automatic process-exit retry.
+
+Under that authorization only: Broad200 (`work/r18-fill/settings.txt`) + Defaults50 + Recommended50,
+zero exhausted seeds; compare placement **and sphere digest counts only** with current main.
+If Broad shows no movement, add a supported cohort that actually binds the DC shortcut removals and
+show its frontier/digest effect rather than claiming unchanged seeds prove the restriction.
+Then one full gate at the round's caps. No sweep while Kareem's game runs, no unqueued heavy stage,
+no player placements disclosed, and no READY claim until the ordered results exist.
