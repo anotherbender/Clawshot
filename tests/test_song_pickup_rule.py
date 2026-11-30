@@ -18,6 +18,9 @@ SONG = next(iter(getitem.SONG_MODELS))
         (("Chest", "Gift", "Token"), "anywhere", True),
         (("Gift", "BossHeart"), "anywhere", True),
         (("Gift", "Freestanding"), "anywhere", True),
+        (("Gift", "Rupee"), "anywhere", True),
+        (("Gift", "Rupee"), "song", False),
+        (("Chest", "Rupee"), "anywhere", False),
         (("Chest", "Gift"), "anywhere", False),  # no Skulltula or floor kind: Kareem's song seed writes none
         (("Chest", "Gift", "Token"), "song", False),  # songs stay at song locations
         (("Chest", "Token", "Freestanding"), "anywhere", False),  # no Gift kind: the song step does not run
@@ -34,8 +37,9 @@ def test_placed_pickups_lists_songs_at_skulltula_and_floor_kinds_only():
             "Heart": SimpleNamespace(type="BossHeart", vanilla="Heart Container"),
             "Chest": SimpleNamespace(type="Chest", vanilla="Rupees (5)"),
             "Floor": SimpleNamespace(type="Freestanding", vanilla="Piece of Heart"),
+            "Rupee": SimpleNamespace(type="Rupee", vanilla="Rupee (1)"),
         }
     )
     actors = SimpleNamespace(actors={"Song": SONG, "Rupees (5)": "Obj_Rupee_Blue"})
-    placements = {"GS": "Song", "Heart": "Song", "Chest": "Song", "Floor": "Rupees (5)"}
-    assert songs.placed_pickups(placements, world, actors) == ["GS", "Heart"]
+    placements = {"GS": "Song", "Heart": "Song", "Chest": "Song", "Floor": "Rupees (5)", "Rupee": "Song"}
+    assert songs.placed_pickups(placements, world, actors) == ["GS", "Heart", "Rupee"]

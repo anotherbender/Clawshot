@@ -203,8 +203,8 @@ Kareem reported bomb/Hammer entry on Longshot3.2.0; native cover
 `Land_Zora_HidingHoleCover_A_01` Hash13590128656727522529 inherits the bomb-breakable
 WallCrack class, with Bomb/Hammer rates100 and no ocarina sensor. Edit the existing
 `remake/child_zoras_domain.toml` exit only; the tracker rebuilds that same shared world.
-The grotto has six native blue rupees but no currently admitted checks or fairy source on
-the0.3.0 base. This does not admit the pending Rupee sources.
+Its six dry-room blue sources now share that existing exit when experimental Rupee shuffle is
+selected; there is no added local item requirement and no rupee-only entrance workaround.
 [Native evidence and audit](../plans/rounds/r24-goron.md#031-zoras-domain-hidden-hole).
 
 
@@ -212,6 +212,34 @@ the0.3.0 base. This does not admit the pending Rupee sources.
 requires the Boomerang. On Longshot 3.2.0 (2026-11-26), on a test seed, the room-12 chest opened both with Ruto
 left in the entryway and with her carried into the room. That is one played purple-rupee reward, not every
 reward or save state.
+
+## Freestanding rupee routes (experimental)
+
+All109 identities have remake file/Hash bindings, not imported N64 rupee ordinals. Native-route
+observations were reported by Kareem on Longshot3.2.0; Claude accepted the conservative rules
+in the [round24 evidence](../plans/rounds/r24-rupees.md#final-native-route-observations-and-implementation-authorization--2026-11-30).
+
+- Field's waterfall pool keeps child + Silver Scale: its origins are about3.10m down, beyond
+  the nominal3m no-Scale limit. Kokiri's six singles, including its two shallower pools, need
+  only child access. The adult Kokiri ring uses child-planted bean history, no Forest-clear term.
+- The Lake letter pair uses child + Silver Scale: native depths5.397888/5.807098m leave
+  0.602112/0.192902m inside Silver's6m limit. The played fixture owned Gold; Silver is a
+  data-backed decision, not a claimed Silver-only play. The adult islet requires the existing
+  lake-refill event; its unplayed low-water Scarecrow alternative is not admitted.
+- Fountain's sixteen sources require adult + Iron Boots + Zora Tunic. Tunic was worn throughout,
+  so its necessity remains untested and conservatively retained. River sources need no local
+  equipment at either age; the region's existing wall/entrance gates remain.
+- Crater gully uses adult + Goron Tunic + Longshot: ordinary post entry and return were played.
+  The ridge additionally requires Scarecrow's Song (`Distant_Scarecrow`), accepted as
+  **evaluated + data**, not played; Longshot deliberately replaces the evaluated Hookshot tier.
+  No child, bean or summit-drop alternative is inferred.
+- All eight Dampé course sources retain the existing Hookshot entry/windmill-return envelope.
+  The two questioned branches were collected in a later race, so none is first-race-only.
+  Collected rupees stay gone; rerun the timed race to get the rest.
+
+Route acceptance does not prove a replacement pickup body on that surface. The full native
+floor/Time/song delivery is separate from body-family admission; unplayed shallow/deep water,
+current, timed-race and letter-group combinations remain excluded until their rows pass.
 
 ## Rule language
 

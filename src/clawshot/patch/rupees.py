@@ -1,10 +1,10 @@
 """Ordinary placed rupees: retain native pickup identity and each source's saved Hash.
 
-A qualified source takes a native rupee colour or one of the existing native floor five
-(``drops.NATIVE_ITEMS``: hearts, shields, red rupee), by Gyaml alone. It does not infer that a
-saved source can deliver a generated or major-item actor, that a script-bound source is safe,
-or that a source's untraced instance parameters (Zora River's ``IsInZoraRiver``) survive a
-non-rupee actor. :func:`seed_setup` admits only the world's selected ``Rupee`` locations.
+A qualified source can use the native floor palette, generated Time and anywhere songs.
+World exclusions gate each unplayed body/surface combination; capability is not admission.
+Native Hash, placement ID, parameters and every copy are retained. Scripted sources need
+their exact fingerprinted wiring, and generated pickups reuse the existing floor lift.
+Fairy Ocarina and raw major-item actors never enter this writer's palette.
 """
 
 # SPDX-License-Identifier: Apache-2.0
@@ -15,10 +15,12 @@ non-rupee actor. :func:`seed_setup` admits only the world's selected ``Rupee`` l
 # writer. See _goggles/LICENSE.txt, _goggles/THIRD_PARTY.md and root NOTICE.
 
 import copy
+import hashlib
+import tomllib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from functools import partial
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from clawshot.census.definitions import Definition
@@ -27,20 +29,31 @@ from clawshot.formats import byml
 from clawshot.generate import Settings
 from clawshot.generate.fill import shuffled_locations
 from clawshot.generate.tokens import REWARDS
-from clawshot.patch.drops import NATIVE_ITEMS
+from clawshot.patch import drops, ocarina_pickup
+from clawshot.patch import items as item_actors
+from clawshot.patch.drops import NATIVE_ITEMS, floor_items
 from clawshot.patch.plan import PatchError
 from clawshot.patch.write import FileChanges
 from clawshot.world.model import World
 
 SHUFFLE = "Rupee"
-PICKUPS = RUPEE_ACTORS | frozenset(NATIVE_ITEMS.values())
-"""Every actor the writer may put on a qualified source: native colours and the existing native floor five.
-Generated ocarina/song actors and raw major items keep their own policy."""
+PICKUPS = RUPEE_ACTORS | (drops.PICKUPS - {ocarina_pickup.PICKUPS[ocarina_pickup.FAIRY]})
+"""Full native floor palette, generated Time and songs; Fairy and raw major items are excluded.
+Production source/surface admission is enforced by world exclusions and the seed's item palette."""
 ITEMS = {**{item: actor for item, (actor, _) in REWARDS.items() if actor in RUPEE_ACTORS}, **NATIVE_ITEMS}
 """Logic item -> the native actor a rupee source shows: each colour's PouchActorInfo-cited item
 (``token_rewards.toml``) and the shared native floor palette."""
 SCRUB_DROP_FLAG = "Enemy_Scrub_Deku_ItemDrop"
 EXCLUDED_AREAS = frozenset({"BancBasedResource", "DreamWorld", "SageRoom"})
+
+# Only fingerprints of the two native letter-prefab bindings; no decoded game data.
+# Every replacement retains the original group wiring; world exclusions hold unplayed body/surface combinations.
+_BINDING_CONTRACTS = {
+    int(actor_hash): files
+    for actor_hash, files in tomllib.loads(
+        (Path(__file__).resolve().parents[1] / "data" / "rupee_bindings.toml").read_text(encoding="utf-8")
+    ).items()
+}
 
 
 @dataclass(frozen=True)
@@ -50,24 +63,19 @@ class Source:
     location: Location
     copies: tuple[tuple[str, dict[str, Any]], ...]
 
-    @property
-    def parameters(self) -> list[Any]:
-        """Instance parameters on its copies. Their reader is untraced (Zora River's ``IsInZoraRiver``), so the
-        source keeps a native rupee colour, never a floor actor that would leave them meaningless."""
-        return [actor["Dynamic"] for _, actor in self.copies if actor.get("Dynamic")]
-
 
 def _references(tree: Mapping, actor_id: int) -> list[Any]:
     refs = [
-        ref
+        {"AiGroups": group}
         for group in tree.get("AiGroups", [])
-        for ref in group.get("References", [])
-        if ref.get("Reference") == actor_id
+        if any(ref.get("Reference") == actor_id for ref in group.get("References", []))
     ]
     for key in ("SimultaneousGroups", "FarDeleteGroups"):
         refs.extend({key: group} for group in tree.get(key, []) if actor_id in group)
     for actor in tree.get("Actors", []):
-        refs.extend(link for link in actor.get("Links", []) if link.get("Dst") == actor_id)
+        refs.extend(
+            {"Hash": actor.get("Hash"), "Links": link} for link in actor.get("Links", []) if link.get("Dst") == actor_id
+        )
     return refs
 
 
@@ -84,8 +92,18 @@ def _check_actor(path: str, actor: Mapping, location: Location, tree: Mapping) -
     if not byml.same(dynamic, expected):
         raise PatchError(f"{path}: rupee {location.id} has unexpected instance parameters: {dynamic!r}")
     refs = _references(tree, location.id)
-    if actor.get("Links") or actor.get("Rails") or refs:
-        raise PatchError(f"{path}: rupee {location.id} has unaudited script/group/link bindings: {refs!r}")
+    expected_binding = _BINDING_CONTRACTS.get(location.id, {}).get(path)
+    fingerprint = hashlib.sha256(byml.write({"bindings": refs})).hexdigest() if refs else None
+    if (
+        actor.get("Links")
+        or actor.get("Rails")
+        or (location.id in _BINDING_CONTRACTS and expected_binding is None)
+        or fingerprint != expected_binding
+    ):
+        raise PatchError(
+            f"{path}: rupee {location.id} has unaudited script/group/link bindings: "
+            f"expected {expected_binding!r}, found {fingerprint!r}: {refs!r}"
+        )
 
 
 def qualify(location: Location, banc: Mapping[str, Any], game_data: Mapping[str, Any]) -> Source:
@@ -152,7 +170,7 @@ def _transform(data: bytes, *, path: str, targets: Sequence[tuple[Source, dict, 
         _check_actor(path, found[0], location, tree)
         edits.append((found[0], pickup))
     for actor, pickup in edits:
-        actor["Gyaml"] = pickup
+        drops.place(path, actor, pickup)
     result = byml.dump(document)
     if (difference := byml.difference(tree, byml.read(result))) is not None:
         raise PatchError(f"{path}: changed rupees do not read back: {difference}")
@@ -160,11 +178,11 @@ def _transform(data: bytes, *, path: str, targets: Sequence[tuple[Source, dict, 
 
 
 def changes(placements: Mapping[int, str], sources: Sequence[Source]) -> FileChanges:
-    """Swap the Gyaml to a native colour or native floor pickup; unchanged sources need no file delta.
+    """Replace a qualified source by its actual pickup actor; generated actors use the existing floor lift.
 
     Source completion stays independent of the reward actor. A different Hash
     giving the same reward remains an independent check, including across ages.
-    A source with instance parameters (:attr:`Source.parameters`) takes native colours only.
+    Instance parameters and audited script groups are preserved, never dropped to make a replacement fit.
     """
     by_id = {source.location.id: source for source in sources}
     if len(by_id) != len(sources):
@@ -176,11 +194,6 @@ def changes(placements: Mapping[int, str], sources: Sequence[Source]) -> FileCha
             raise PatchError(f"{actor_id}: no qualified rupee source")
         if pickup not in PICKUPS:
             raise PatchError(f"{actor_id}: {pickup!r} is not a qualified native rupee replacement")
-        if pickup not in RUPEE_ACTORS and source.parameters:
-            raise PatchError(
-                f"{actor_id}: untraced instance parameters {source.parameters!r} hold it to native rupee colours, "
-                f"not {pickup!r}"
-            )
         if pickup == source.location.actor:
             continue
         for path, original in source.copies:
@@ -198,16 +211,15 @@ def seed_setup(
     banc: Mapping[str, Any],
     game_data: Mapping[str, Any],
 ):
-    """Qualify the exact source of every selected ``Rupee`` world location; hold the type to :data:`ITEMS`
-    (``Settings.location_type_items``) for items the world knows, intersecting a palette already given.
+    """Qualify selected ``Rupee`` sources and intersect the full floor palette with any given palette.
 
     The world's shuffled ``Rupee`` locations are the admission input: a catalogue source without one keeps its
     native rupee and is never read. Selecting the kind with none refuses, never shuffles zero spots. Each needs one
     rupee definition by name, its one census row (definition area/actor, world area) and :func:`qualify`; its remake
     item (``vanilla``, else the world's) must be the :data:`ITEMS` name of that native colour, so an unmoved reward
     writes nothing. ``banc`` holds the parsed tree of every placement file with a selected source (romfs path ->
-    tree), ``game_data`` the parsed GameDataList; neither is written. A source with instance parameters needs every
-    non-rupee palette item in its world ``excluded_items``, so fill never places one there.
+    tree), ``game_data`` the parsed GameDataList; neither is written. World ``excluded_items`` hold each
+    unplayed body/surface combination before fill, external placement validation and this patch step.
     """
     if SHUFFLE not in settings.shuffle:
         return settings, None
@@ -241,24 +253,19 @@ def seed_setup(
         raise PatchError(f"world {SHUFFLE} locations share a source: {sorted(linked)}")
     palettes = dict(settings.location_type_items)
     given = palettes.get(SHUFFLE)
-    pickups = {item: actor for item, actor in ITEMS.items() if item in world.items and (given is None or item in given)}
+    ceiling = {**ITEMS, **floor_items(world, settings, item_actors.load(), kind=SHUFFLE)}
+    pickups = {
+        item: actor for item, actor in ceiling.items() if item in world.items and (given is None or item in given)
+    }
     settings = replace(settings, location_type_items={**palettes, SHUFFLE: tuple(pickups)})
-    for name, source in linked.items():
-        excluded = world.locations[name].excluded_items
-        loose = sorted(item for item, actor in pickups.items() if actor not in RUPEE_ACTORS and item not in excluded)
-        if source.parameters and loose:
-            raise PatchError(
-                f"{name}: instance parameters {source.parameters!r} hold it to native rupee colours; "
-                f"its world excluded_items must hold {loose}"
-            )
     sources = tuple(linked.values())
 
     def step(placements: Mapping[str, str]) -> FileChanges:
         targets = {}
         for name, source in linked.items():
             item = placements.get(name)
-            if item not in pickups:
-                raise PatchError(f"{name}: {item!r} has no native pickup in this seed's {SHUFFLE} palette")
+            if item not in pickups or item in world.locations[name].excluded_items:
+                raise PatchError(f"{name}: {item!r} has no admitted pickup in this seed's {SHUFFLE} palette/surface")
             targets[source.location.id] = pickups[item]
         return changes(targets, sources)
 

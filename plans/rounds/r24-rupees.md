@@ -7,16 +7,20 @@ Target **0.3.1 or later**; no version bump by this track.
 
 **GO received from Claude.** Approved order S0–S5, with RUP-00 first; kind `Rupee`, CLI
 `--shuffle ... Rupee`, label **Freestanding rupees (experimental)**, off in every preset
-(Claude's call; Kareem may rename). S0 audit/provenance complete; S1 native adapter passes 56
-focused tests. **RUP-00/01/02 candidate PASS**, played by Kareem on Longshot 3.2.0;
-RUP-05 owned-shield presentation/grant observations recorded below, without an unreported persistence claim. S2 accounts for all
-109/167: 40 data-backed local routes, 69 play holds, plus six Domain entrance holds within the 40.
-Thus **34 route-eligible / 75 held** at the initial audit, not delivery admission.
-**Kareem selected all 109 together; no proven-only subset.** cs24a's existing-exit correction
-reached main59892fda; merged `--no-ff` into this track as ce0df765. The six Domain sources now
-have one candidate-only natural adult-Hammer room/leaf/corner packet, boot PASS, awaiting play.
-No sweep/full gate or cs24d game launch; world bindings remain unadmitted and Rupee without the
-complete catalogue refuses output. Eleven grouped sessions are staged; FROZEN awaits Kareem.
+(Claude's call; Kareem may rename). S0 provenance and exact109/167 identity accounting are
+complete. **RUP-00/01/02 candidate PASS**, played by Kareem on Longshot3.2.0; RUP-05
+owned-shield observations remain bounded as recorded below. Kareem finished R1–R11/R2b/R5b;
+Claude accepted all109 individual routes, with the ridge explicitly **EVALUATED + data**
+under Longshot/song and the Lake Silver rule accepted from native depth margin.
+
+**Current implementation:** all109 sourced world additions and full floor/Time/song delivery
+are built. Dry-floor family evidence is accepted; unplayed body/surface combinations stay
+excluded pending five new family-proof sessions authorized by Claude. This supersedes the
+earlier proposal to ship almost exclusively rupee rewards; no full-palette/all-surface play
+PASS or release readiness is claimed. Main59892fda remains integrated as ce0df765.
+**Next integration:** PR43/cs24c gates and merges first, then this track merges main --no-ff,
+reruns shared focus and prepares exact-head FROZEN for line5. No sweep/full gate, lock or
+cs24d game launch has occurred.
 
 ## Authority and evidence boundary
 
@@ -1073,3 +1077,194 @@ On Kareem's page as **R5b**. Recorded in its PLAY/READY and the AREAS index.
 This is boot evidence only: the gully's ordinary Longshot entry and safe return still await
 Kareem's result. No play PASS, source admission, world edit or boot by cs24d is implied.
 R2b/R5b and R6–R11 remain the prerequisites for the deferred batch implementation.
+
+### Final native-route observations and implementation authorization — 2026-11-30
+
+Claude relayed Kareem's completed sessions on **Longshot3.2.0** and authorized implementing
+all109 routes/admission together. Saved copies are being audited separately, read-only.
+Human method reports and saved collection flags remain distinct evidence.
+
+| Session | Kareem's report, with inference limits |
+|---|---|
+| R6 FOUNTAIN | Neither any ledge nor the bottom can be reached by diving; all need Iron Boots. He wore Zora Tunic throughout, so the Tunic's necessity is **untested**. |
+| R7 RIVER_CHILD | Two trips fighting the current; all collectible without diving. |
+| R8 RIVER_ADULT | Adult walks through the river, no swimming or diving; none drift and they stay gone. |
+| R9 LAKE_CHILD_SCALE | Gold was owned; did not use the full dive meter. **His view/inference:** Silver should suffice as in vanilla. He thinks he picked up some more rupees earlier in this session; audit all109 flags rather than invent a wallet explanation. |
+| R10 LAKE_ADULT | **PLAYED:** with the lake full, climbed out and collected the islet rupee. **His view, NOT PLAYED:** before Water Temple it needs Hookshot + Scarecrow's Song. |
+| R11 DOMAIN | Hammer opened the cover; six scattered blues, nothing else needed, no respawn. |
+| R2b GRAVE | East ReDead Hall8987278980043647768 and First-Race ReDead Bend17177665557365847615 both collected without issue in the later race: not missable. His note: “these are going to be rough checks” under the60-second timer. |
+| R5b CRATER | **PLAYED:** Longshot between the posts into the gully, then Longshot out. This supersedes the gully's earlier noclip-only evaluation, not the ridge's. |
+
+**Decision owner: Claude.** Use played routes; an evaluated route only where no played route
+exists, tightened conservatively. Fountain16: adult + Iron Boots + Zora Tunic. River20:
+child/adult as played, no local item gate. Lake letter pair: Silver only if native depths lie
+clearly inside6.0m, otherwise Gold; report the measured margin before deciding. Adult Lake
+islet: adult + existing lake-refill event, **no Scarecrow alternative**. Domain6: existing
+bomb/Hammer exit, no added local requirement. Grave8: existing race entry/escape envelope,
+all eight, no first-race-only restriction or race rewrite. Crater gully3: adult + Goron Tunic
++ Longshot (**PLAYED**); ridge7: adult + Goron Tunic + Longshot + Scarecrow's Song
+(**EVALUATED + data**, stricter). Earlier accepted Field/Kokiri/bean rules remain.
+
+Add the player-facing Dampé persistence/rerun note. Gate order now explicitly places
+**cs24c PR43 first**; after its gate/merge, merge current main into this track **--no-ff**,
+rerun shared focused contracts and post exact-head FROZEN for **line5**. No heavy jobs overlap
+the predecessor's gate, no inference that lock disappearance authorizes ours, and no game
+launch by cs24d.
+
+**Delivery clarification requested by Claude before delivery commits:** the proposed
+source-specific native-colour restriction means rupee rewards only, not rupee models that
+secretly grant major items. Posted the plain-language surface counts and the exact three
+played non-rupee source/reward exceptions on cs-r24. This narrower proposed reward policy is
+not claimed as an approved product decision; route work continues while Claude clarifies it.
+
+#### Final played-save audit — per-Hash receipt and wallet accounting
+
+Private reproducer `work/r24-rupees/audit_final_played.py`, output
+`final-played-audit.json`, run transcript `final-played-audit-run.txt`. Every save/ and
+save-work/ snapshot is parsed separately; latest persisted save is selected by mtime/path,
+never a union. **95 read inputs retain SHA256/size/mtime before and after**, no input writes
+or game launch. Parent read the report and its per-Hash yes/no rows; complete rows/snapshots,
+initial inventory, selected paths and own-mod Banc load lines remain in that private receipt.
+
+| Page | Fresh sources saved / scheduled | Wallet | New catalogue value | Unexplained wallet delta |
+|---|---|---|---:|---:|
+| R6 Fountain | 14/15; one other source already set | 119→134 | 14 | +1 |
+| R7 River child | 20/20 | 11→43 | 32 | 0 |
+| R8 River adult | 7/10; ten other sources already set | 119→126 | 7 | 0 |
+| R9 Lake child | 2/2 | 78→80 | 2 | 0 |
+| R10 Lake adult | 1/1 islet; other rows reference only | 119→139 | 20 | 0 |
+| R11 Domain | 6/6 | 20→50 | 30 | 0 |
+| R2b Grave | 6/6; two other sources already set | 148→154 | 6 | 0 |
+| R5b Crater gully | 3/3 | 119→141 | 22 | 0 |
+
+Saved-state gaps are **not a rejection of Kareem's reported methods**:
+
+- R6 North Ledge11672626208313429634 remains unset in the selected save and its work copy;
+  the other15 Fountain source flags are set. The +1 residual is unexplained; a newly set
+  Octorok flag3305620433631243129 is not proof of its origin.
+- R8 Middle South Channel blue11633715633323756970 and greens1391937830947703725/
+  18049114647202169539 remain unset; all other17 River source flags are set. The +7 wallet
+  exactly matches the seven fresh greens actually saved.
+- R9 both letter greens8976284932613239030/10016653679204206712 are newly set. All six
+  snapshots show wallet80 and the same catalogue flags; no additional catalogue source changed.
+  Eight Kokiri rupees worth36 already existed in the seed8 baseline. Kareem's “some more”
+  belief is not corroborated by this saved catalogue; unsaved or noncatalogued pickups and
+  unrelated spending cannot be reconstructed from this alone. Gold1/Silver0, DiveDepth9;
+  letter Bool false→true, nut/stick/seed/letter actor flags remain unset.
+- R10 islet14062454289055492415 is newly set; the five gate and two child-letter flags were
+  already set. Lab sources9924885918140405518/18417667443552316769 remain unset and were
+  reference rows, not this session's claim. Actual lake-refill event is true, no Scarecrow song.
+- R11 all six blues are newly set. Cover was already broken in slot00 with wallet20 and no
+  blues yet. Bombs stay4, consistent with but not proof of the reported Hammer method.
+- R2b preserves all prior R2 flags and adds **exactly**
+  East ReDead Hall8987278980043647768 and First-Race ReDead Bend17177665557365847615;
+  prior selected wallet152→154. All eight course flags are now set.
+- R5b all three gully flags9089638521355540295/2137181062354999972/14962149652005504200
+  are newly set. Longshot1, Goron Tunic equipped, no registered Scarecrow song.
+
+No other all109 source flag changed outside each packet's own list, and none cleared.
+Reported native entry/collection/return methods remain human evidence, not an inference from
+the flag audit. Every actually visited age's Banc loaded from that packet's own mod.
+
+#### R9 native Silver margin — authorized data-backed rule
+
+Private `lake_depth_final.py` / `lake-depth-final-proof.json` ran once with **1123 read inputs
+unchanged by SHA256/size/mtime**. The applicable child Lake water is
+`Obj_LakeHrl_WaterPlane_A_05` Hash11391839067664544896 in HyruleField_Child_Static,
+surface y130.78001403808594: native water physics/model are flat at local0, both source
+cells lie inside water coverage; the same-position A_06 has holes there.
+
+| Source Hash | Native origin depth, m | Margin inside Silver6.0m |
+|---|---:|---:|
+| 8976284932613239030 | 5.39788818359375 | 0.60211181640625 |
+| 10016653679204206712 | 5.807098388671875 | 0.192901611328125 |
+
+Silver's native expansion parameter is6.0, Gold9.0, default DiveDepth3.0. The existing
+letter origin is5.81170654296875m down, about4.6mm deeper than the southwest green.
+Both rupee origins and their native get sensors are inside6m, unlike R1's origins beyond
+the no-Scale clamp. The exact runtime clamp reference point is still code-side; no
+Silver-only played result is claimed. **Claude's conditional decision selects
+`is_child and can_dive` for both**, now implemented.
+
+#### Full floor palette and surface-family proof — Claude/Kareem's decision
+
+Kareem chose testing over the earlier narrow delivery proposal. **Target all109**:
+native Heart Container, Piece of Heart, Deku/Hylian Shields, ordinary rupee colours,
+generated Ocarina of Time and songs only with `--songs anywhere`. **Fairy stays excluded**;
+no raw Hookshot or generic major-item floor port. A replacement shows/grants its actual
+item, not a rupee disguise with a hidden grant.
+
+Dry floor counts as proven by RUP01 plus the fourteen shipped floor checks, per Claude.
+Other surfaces admit a body family only after its candidate rows pass. World exclusions
+hold unplayed combinations in ordinary fill, external placements and the patch step.
+The adapter is capable of the full palette for diagnostics; that is not a play PASS.
+
+| Disjoint surface class | Sources | Current non-rupee disposition |
+|---|---:|---|
+| Dry floor/perch/refilled islet | 29 | Full existing floor palette under Claude's family ruling. |
+| Shallow/dive pool/waterfall lip | 27 | Body-family proof pending; exact RUP02/05 Field Hylian Shield cases retained. Includes the9 Field dive sources, moved from the earlier “deep/Scale” accounting. |
+| Deep/boots water and lab tank | 23 | Body-family proof pending. |
+| River current | 20 | Body-family proof pending; preserve IsInZoraRiver. |
+| Dampé timed race | 8 | Body-family proof pending; no race rewrite. |
+| Scripted letter pair | 2 | Body-family proof pending; exact group fingerprints retained. |
+| **Total** | **109** | No source subset. |
+
+**Heart Container needs a separate observation.** Its rigid-body properties match the Heart
+Piece's Heart_Body, but its sphere radius/centre are0.30m versus0.20m and it uses DropItem
+RootAI plus a container-specific catch client; Piece of Heart has its own RootAI and generic
+catch. The earlier exclusion was lack of surface qualification, not inability to build HC.
+Deku/Hylian share the DropItem/auto-pickup/rigid family but differ shape sizes; include both
+as cheap additional spots. Generated Time/song uses the unchanged Obj_Arrow_Fire body and
+the existing0.3m floor lift; no modification of played heart/ocarina/song builders.
+
+Authorized staging: **one candidate-only session per unproven surface**, with Piece of Heart,
+Heart Container, Deku Shield, Hylian Shield and one generated song/Time at different exact
+rupee spots. Natural baselines, no stock/song/age/flag edits, separate scratch users. Drift
+watch30seconds in River; race timer/fail/retry plus persistence; letter before/after group
+survival and source retirement. Existing saved gaps can be folded into these body checks,
+not added as coverage-only replay sessions.
+
+The letter surface has only two rupee identities: five bodies require **three candidate arms
+inside that one session**, independent fresh copies of the same natural baseline, never a
+live-mod rewrite. Proposed budget is four roughly7-minute surface sessions plus roughly12
+minutes for the three-arm letter session, **about40 total**, estimates not measured. READY
+and individual arm receipts follow actual staging; no fixture, dry run, boot or play is
+claimed before it occurs.
+
+#### All109 implementation and bounded parent verification
+
+Added `data/world/remake/rupee_routes.toml`: all109 native definitions have one sourced
+live Rupee check with the exact colour contribution, era and accepted approach rule. Existing
+translated/N64 checks and existing entrance overrides are untouched. Surface exclusions
+encode current family holds without omitting any source; exact played Field shield cases
+remain allowed. Complete pool stays78 green/25 blue/four red/two purple.
+
+`patch/rupees.py` now supports the full21-item palette when songs are anywhere: native
+hearts/shields/four rupee colours, generated Time and12 songs. It reuses existing floor
+placement/lift and generated pickup builders, never changes those played bodies. Added
+Rupee to existing Time/song settings-selected build policy; Fairy remains excluded.
+The two letter sources have exact complete-group fingerprints in `rupee_bindings.toml`;
+changed/missing/moved bindings fail at qualification and at write. Body diagnostics can use
+the capable adapter while production fill, external assignment and patch-step exclusions
+still forbid unplayed source/surface combinations.
+
+Parent-only focused checks, OOT variables unset, CLAWSHOT_WORKERS=1, pytest -n2:
+`test_rupees.py`, `test_world_rupee_routes.py`, `test_ocarina_pickup.py`,
+`test_song_pickup_rule.py`, `test_rupee_census.py`, `test_world_remake_zoras_domain.py`,
+`test_world_chest_hunt.py`, `test_tracker_state.py`, `test_names.py`, `test_settings.py`,
+`test_event_registration.py -m 'not dump'`: **391 passed, one invalid new fixture failed**.
+The printed cause was that the fixture tried enabling an unverified, forbidden tunic trick.
+Deleted that impossible consumer path, not the world guard; ordinary no-Tunic boundary
+coverage remains. Cause-directed rerun of the changed route file: **50 passed in3.12s**.
+Scoped formatting passed; lint's one printed overlong doc line was shortened and its recheck
+passed. No test failure was hidden by loosening a production rule.
+
+Parent's sequential BelowNormal read-only native proof
+`work/r24-rupees/native-all109-delivery-proof.json`: **109 sources /167 copies qualified**,
+21-item capability, vanilla no-op, every native colour-cycle whole-tree inverse/readback and
+determinism pass. Both scripted Time replacements preserve their groups/identity and only
+add the existing0.3m generated lift. **19 read inputs unchanged** by SHA256/size/mtime.
+This generated no seed/mod and launched no game; it is not body-play or a full gate.
+
+Added a Rupee+Gift/anywhere registration recipe and Rupee to cache-only NUP/dump resource
+modes for the later locked dump gate. Their native runtime/resource matrix has not yet run.

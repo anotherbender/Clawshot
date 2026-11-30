@@ -74,7 +74,7 @@ def test_native_colour_swap_keeps_every_copy_and_all_other_tree_fields(original,
 
 
 @pytest.mark.parametrize("original", sorted(RUPEE_ACTORS))
-@pytest.mark.parametrize("pickup", sorted(rupees.PICKUPS - RUPEE_ACTORS))
+@pytest.mark.parametrize("pickup", sorted(frozenset(drops.NATIVE_ITEMS.values()) - RUPEE_ACTORS))
 def test_native_floor_pickups_keep_every_copy_without_lift_or_other_field_changes(original, pickup):
     source, banc = qualify(location(actor=original))
     changes = rupees.changes({42: pickup}, [source])
@@ -87,6 +87,19 @@ def test_native_floor_pickups_keep_every_copy_without_lift_or_other_field_change
         actor = result["Actors"][0]
         assert (actor["Gyaml"], actor["Translate"]) == (pickup, [1.0, 2.0, 3.0])
         actor["Gyaml"] = original
+        assert byml.same(result, banc[path])
+
+
+@pytest.mark.parametrize("pickup", sorted(rupees.PICKUPS & drops.LIFTED))
+def test_generated_time_and_songs_reuse_the_floor_lift_without_changing_source_identity(pickup):
+    source, banc = qualify()
+    for path, transform in rupees.changes({42: pickup}, [source]).items():
+        result = byml.read(transform(byml.write(banc[path])))
+        actor = result["Actors"][0]
+        assert actor["Gyaml"] == pickup
+        assert actor["Translate"] == pytest.approx([1.0, 2.3, 3.0])
+        actor["Gyaml"] = source.location.actor
+        actor["Translate"] = banc[path]["Actors"][0]["Translate"]
         assert byml.same(result, banc[path])
 
 
@@ -206,16 +219,24 @@ def test_river_parameter_is_preserved_for_the_same_native_rupee_mechanism():
 
 
 @pytest.mark.parametrize("pickup", sorted(rupees.PICKUPS - RUPEE_ACTORS))
-def test_river_parameter_refuses_every_non_rupee_floor_pickup(pickup):
+def test_river_body_diagnostics_preserve_the_native_instance_parameter(pickup):
     path, loc, banc = river()
     source, _ = qualify(loc, banc)
-    with pytest.raises(PatchError, match="IsInZoraRiver"):
-        rupees.changes({42: pickup}, [source])
+    result = byml.read(rupees.changes({42: pickup}, [source])[path](byml.write(banc[path])))
+    assert result["Actors"][0]["Gyaml"] == pickup
+    assert result["Actors"][0]["Dynamic"] == {"IsInZoraRiver": True}
 
 
 @pytest.mark.parametrize(
     "pickup",
-    ["Item_Hookshot", "Obj_Arrow_Fire", "Obj_GerudoValley_Heart_Piece", "Obj_Token_Gold", "", *sorted(drops.LIFTED)],
+    [
+        "Item_Hookshot",
+        "Obj_Arrow_Fire",
+        "Obj_GerudoValley_Heart_Piece",
+        "Obj_Token_Gold",
+        "",
+        "Obj_Clawshot_Ocarina_Fairy",
+    ],
 )
 def test_raw_writer_cannot_widen_the_native_rupee_palette(pickup):
     source, _ = qualify()
@@ -385,11 +406,9 @@ def test_missing_stale_duplicate_or_held_sources_refuse_seed_setup(fault):
         rupee_setup(spec, census, definitions, banc, data, Settings(shuffle=("Chest", rupees.SHUFFLE)), vanilla)
 
 
-def test_river_sources_need_world_exclusions_and_still_refuse_non_rupee_writes():
+def test_river_world_exclusions_hold_unplayed_bodies_in_fill_and_the_patch_step():
     spec, census, definitions, banc, data = seed_inputs("ZoraRiver")
     settings = Settings(shuffle=("Chest", rupees.SHUFFLE))
-    with pytest.raises(PatchError, match="excluded_items"):
-        rupee_setup(spec, census, definitions, banc, data, settings)
     colours = Settings(shuffle=settings.shuffle, location_type_items={rupees.SHUFFLE: ("Rupee (1)", "Rupees (5)")})
     effective, _ = rupee_setup(spec, census, definitions, banc, data, colours)
     assert effective.location_type_items == colours.location_type_items
@@ -401,7 +420,7 @@ def test_river_sources_need_world_exclusions_and_still_refuse_non_rupee_writes()
     for path, transform in step({"Green A": "Rupees (20)", "Blue B": "Rupees (5)"}).items():
         result = byml.read(transform(byml.write(banc[path])))
         assert all(actor["Dynamic"] == {"IsInZoraRiver": True} for actor in result["Actors"][:3])
-    with pytest.raises(PatchError, match="IsInZoraRiver"):
+    with pytest.raises(PatchError, match="palette/surface"):
         step({"Green A": "Piece of Heart", "Blue B": "Rupees (5)"})
 
 
@@ -441,3 +460,79 @@ def test_public_seed_entry_refuses_an_incomplete_global_rupee_catalog_before_nat
     prepare(spec, settings)
     with pytest.raises(PatchError):
         make_seed(tmp_path / "no-dump-needed", 0, settings, spec)
+
+
+def scripted_source(monkeypatch):
+    """Synthetic letter-shaped source: pin the complete groups, not an extracted native fixture."""
+    import hashlib
+
+    banc = {CHILD: tree()}
+    banc[CHILD]["AiGroups"][0]["References"].append({"Reference": U64(42), "Id": "Rupee"})
+    banc[CHILD]["SimultaneousGroups"] = [[U64(42), U64(900)]]
+    banc[CHILD]["FarDeleteGroups"] = [[U64(42), U64(900)]]
+    refs = rupees._references(banc[CHILD], 42)
+    checksum = hashlib.sha256(byml.write({"bindings": refs})).hexdigest()
+    monkeypatch.setattr(rupees, "_BINDING_CONTRACTS", {42: {CHILD: checksum}})
+    return location(files=(CHILD,)), banc
+
+
+def test_audited_scripted_source_preserves_complete_group_wiring_for_each_body_diagnostic(monkeypatch):
+    loc, banc = scripted_source(monkeypatch)
+    source, _ = qualify(loc, banc)
+    transformed = rupees.changes({42: "Obj_Rupee_Red"}, [source])[CHILD](byml.write(banc[CHILD]))
+    result = byml.read(transformed)
+    assert result["Actors"][0]["Gyaml"] == "Obj_Rupee_Red"
+    result["Actors"][0]["Gyaml"] = loc.actor
+    assert byml.same(result, banc[CHILD])
+    for pickup in sorted(rupees.PICKUPS - RUPEE_ACTORS):
+        output = rupees.changes({42: pickup}, [source])[CHILD](byml.write(banc[CHILD]))
+        result = byml.read(output)
+        assert result["Actors"][0]["Gyaml"] == pickup
+        result["Actors"][0]["Gyaml"] = loc.actor
+        result["Actors"][0]["Translate"] = banc[CHILD]["Actors"][0]["Translate"]
+        assert byml.same(result, banc[CHILD])
+
+
+@pytest.mark.parametrize("change", ["logic", "reference", "simultaneous", "far_delete", "removed", "moved"])
+def test_script_binding_freshness_is_checked_during_qualification_and_write(monkeypatch, change):
+    loc, banc = scripted_source(monkeypatch)
+    source, _ = qualify(loc, banc)
+    changed = copy.deepcopy(banc)
+    if change == "logic":
+        changed[CHILD]["AiGroups"][0]["Logic"] = "DifferentLogic"
+    elif change == "reference":
+        changed[CHILD]["AiGroups"][0]["References"][-1]["Id"] = "DifferentActor"
+    elif change == "simultaneous":
+        changed[CHILD]["SimultaneousGroups"][0].append(U64(901))
+    elif change == "far_delete":
+        changed[CHILD]["FarDeleteGroups"][0].remove(U64(900))
+    else:
+        for key in ("AiGroups", "SimultaneousGroups", "FarDeleteGroups"):
+            changed[CHILD][key] = []
+    if change == "moved":
+        changed = {ADULT: changed[CHILD]}
+        with pytest.raises(PatchError, match="script/group/link"):
+            qualify(replace(loc, files=(ADULT,)), changed)
+    else:
+        with pytest.raises(PatchError, match="script/group/link"):
+            qualify(loc, changed)
+        with pytest.raises(PatchError, match="script/group/link"):
+            rupees.changes({42: "Obj_Rupee_Red"}, [source])[CHILD](byml.write(changed[CHILD]))
+
+
+@pytest.mark.parametrize("song_mode", ["song", "anywhere"])
+def test_full_palette_has_time_and_only_anywhere_songs_never_fairy_or_raw_major_items(song_mode):
+    spec, census, definitions, banc, data = seed_inputs()
+    spec["items"].update({name: {} for name in ("Ocarina of Time", "Fairy Ocarina", "Song of Time")})
+    effective, _ = rupee_setup(
+        spec,
+        census,
+        definitions,
+        banc,
+        data,
+        Settings(shuffle=("Chest", rupees.SHUFFLE), songs=song_mode),
+    )
+    palette = effective.location_type_items[rupees.SHUFFLE]
+    assert "Ocarina of Time" in palette
+    assert ("Song of Time" in palette) is (song_mode == "anywhere")
+    assert "Fairy Ocarina" not in palette and "Sword" not in palette
