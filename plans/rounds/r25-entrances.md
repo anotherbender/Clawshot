@@ -1,8 +1,8 @@
 # Round 25 — entrance shuffle research (cs25f)
 
-**Current phase: PRODUCT-01 staged for Claude's boot-check; product code frozen, built not played.**
-The adult production row below is distinct from the untouched Deku/DC prototype WALK-01.
-Gates await Kareem's result and Claude's line; the earlier research-only READY is the merged docs phase.
+**Current phase: FROZEN / PLAY-HELD after MAIN v0.3.1 integration and focused proof.**
+EN-01 has Claude's boot-check PASS and awaits Kareem; its product `9a6ae1b054` artifact stays immutable.
+Current branch targets 0.3.2. Full gates/sweeps still await Kareem's result and Claude's assigned line.
 
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
 `0203456e40af39dbce0b59cefd177145ce978a0d`. No product, setting, world, fill or location changes;
@@ -710,4 +710,48 @@ Only actual movement, both destination pairs and both lobby Save/Continue result
 This does not qualify Shadow/Spirit, child ages, first visits, death/void/cold restart, native clears
 or blue warps. Product code is **FROZEN / PLAY-HELD**, not merge-ready; no gates or MAIN integration
 are authorized by staging, a dry-run, or a title boot.
+
+
+## EN-01 boot receipt and MAIN MOVED integration
+
+Claude reported **PRODUCT-01 boot-check PASS**, now offered on Kareem's page as **EN-01**:
+Longshot3.2.0, headless/tagged scratch user, crash0/fatal0, save mounted, one mod,
+**179 runtime RomFS entries**. Receipt:
+`E:/OOTRemake/work/rounds/r25/bootcheck-entrances-product.txt`. This is title/load evidence,
+not a routing or Save/Continue result. Kareem's gameplay result remains pending.
+
+On Claude's **MAIN MOVED 89490a72 → be731122** (v0.3.1 published), this already-FROZEN branch
+merged `main` **--no-ff**, merge **`7c5f3acdbd`**. All additive settings, docs, writer/tracker
+and pack-test integrations merged automatically; **no conflicts, rebase or product fix**.
+Inherited release version is0.3.1; this round targets0.3.2 without an agent-owned version bump.
+The EN-01 mod, profiles and launcher were not rebuilt or replaced.
+
+### Focused checks on integrated head
+
+Below-normal/windowless, serial pytest and `CLAWSHOT_WORKERS=1`, no gate lock:
+
+- Scoped `ruff format --check` and `ruff check` on the same **20 changed Python files**: exit0.
+- `uv run pytest tests/test_dungeon_entrances.py tests/test_dungeon_entrances_patch.py
+  tests/test_dungeon_entrances_ui.py tests/test_settings.py tests/test_app_schema.py
+  tests/test_tracker_logic_ui.py tests/test_tracker_options.py tests/test_tracker_http.py
+  tests/test_rstb.py tests/test_patch.py`: exit0.
+- `OOT_ROMFS=E:/Games/Hookshot/romfs uv run pytest -s
+  tests/test_rstb_dump.py::test_dump_game_banc_parameter_formula_fits_every_file`: exit0.
+- All four stages completed with `INTEGRATED_FOCUS_PASS`. The windowless wrapper did not retain
+  child stdout/test counts; these are **exit-status receipts, not newly measured case counts**.
+  No unchanged rerun just to recover summaries. Full commands/output:
+  `work/r25-entrances/main-integration-focus.txt`.
+
+Recovered the prior native smoke rather than redesigning it; one seed6 Defaults+paired build
+in a **new offline folder**, never the played packet. Observed **1,442 placements,23 spheres,
+138 resources**; both nonidentity pairs retained. All24 entrance-resource route/prefetch inverses,
+written readback and allocations passed; produced spoiler reconstructed the identical tracker
+topology. The original EN-01 entire mod tree remained equal to its staging hash manifest.
+Receipt: `work/r25-entrances/main-integration-smoke-proof.json`; output:
+`work/r25-entrances/main-integration-7c5f3acdbd-kmtnkvde/`. Throwaway runner removed after proof.
+No game/runtime started, new human packet, full gate, cache matrix or sweep.
+
+**FROZEN / PLAY-HELD again.** EN-01 still refers to its boot-qualified original product artifact;
+neither this offline build nor MAIN's release qualifies the integrated branch in game. Wait for
+Kareem's result and Claude's gate-order authorization; the free lock is not permission to acquire it.
 
