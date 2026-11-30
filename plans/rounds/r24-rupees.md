@@ -1558,6 +1558,14 @@ default-logic change. Same-number default seeds may change across generator vers
 The accepted counts above agree with beatability in both arms; **sphere-count
 equivalence and actual moved-item counts were not measured**.
 
+**Measured at release (Claude, 2026-11-30), superseding the RNG-draw part above:** v0.3.0
+(132a10c3) and the 0.3.1 candidate be731122 generated full maps for seeds 20200001–20200003
+and 31031 with Defaults, Recommended and the Broad recipe (Rupee off): **0 moved items** among
+1332/1333 shared locations in all 12, the same shuffled count and the same sphere count; the
+only difference is the 109 added Rupee rows holding their vanilla rupees. So the OFF digest
+drift is the added rows alone. Receipts: `work/r31-release/{compare_defaults.py,compare_broad.py,
+cmp-v030.json,cmp-v031.json,cmpb-v030.json,cmpb-v031.json}`.
+
 The original private recorder retained only SHA256 digests, not placement maps or
 sphere counts; removing109 rows cannot be reconstructed from them. Claude accepted
 the attributed code argument and explicitly ordered **no rerun**. The private
