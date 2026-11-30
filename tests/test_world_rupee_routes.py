@@ -6,7 +6,10 @@ import pytest
 
 from clawshot.census.definitions import load as load_definitions
 from clawshot.generate import Settings
-from clawshot.generate.fill import shuffled_locations
+from clawshot.generate.fill import allowed, shuffled_locations
+from clawshot.patch import items as item_actors
+from clawshot.patch import rupees
+from clawshot.patch.drops import floor_items
 from clawshot.world import ADULT, CHILD, Search, build_world, load_spec, load_world
 from clawshot.world.rules import DAY
 
@@ -170,15 +173,32 @@ def test_letter_pair_uses_the_data_cleared_silver_depth_not_a_gold_only_or_no_sc
         assert loc.rule(counts, age, DAY) is expected
 
 
-def test_unplayed_surface_bodies_are_excluded_but_dry_floor_full_palette_is_not(world):
-    from clawshot.generate.fill import allowed
+SONGS = (
+    "Zeldas Lullaby",
+    "Eponas Song",
+    "Sarias Song",
+    "Suns Song",
+    "Song of Time",
+    "Song of Storms",
+    "Minuet of Forest",
+    "Bolero of Fire",
+    "Serenade of Water",
+    "Requiem of Spirit",
+    "Nocturne of Shadow",
+    "Prelude of Light",
+)
 
-    items = ("Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Song of Time")
-    settings = Settings(shuffle=("Chest", "Rupee"), songs="anywhere", location_type_items={"Rupee": items})
-    for prefix in ("HF Zora Waterfall Pool", "ZF ", "ZR ", "Graveyard Dampe Course", "LH Ruto Letter"):
-        for loc in family(world, prefix):
-            for item in items:
-                assert not allowed(world, settings, loc.name, item), (loc.name, item)
-    for loc in family(world, "DMT Storms Grotto"):
-        for item in items:
+
+@pytest.mark.parametrize("songs", ["song", "anywhere"])
+def test_every_source_on_every_surface_admits_the_full_authorized_palette(world, songs):
+    shuffle = ("Chest", rupees.SHUFFLE)
+    floor = floor_items(world, Settings(shuffle=shuffle, songs=songs), item_actors.load(), kind=rupees.SHUFFLE)
+    palette = tuple({**rupees.ITEMS, **floor})
+    bodies = {"Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time"}
+    colours = {"Rupee (1)", "Rupees (5)", "Rupees (20)", "Rupees (50)"}
+    assert set(palette) == bodies | colours | (set(SONGS) if songs == "anywhere" else set())
+    settings = Settings(shuffle=shuffle, songs=songs, location_type_items={rupees.SHUFFLE: palette})
+    for loc in family(world, ""):
+        assert not loc.excluded_items, loc.name
+        for item in palette:
             assert allowed(world, settings, loc.name, item), (loc.name, item)

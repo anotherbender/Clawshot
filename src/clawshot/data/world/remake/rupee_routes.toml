@@ -1,9 +1,9 @@
 # Native e0f3ccfa freestanding rupees: all109 identities, never imported N64 ordinals.
 # Route decisions: Kareem Longshot3.2.0 R1-R11/R2b/R5b; Claude accepted2026-11-30.
-# Dry floors admit the existing floor palette by Claude's family ruling. Other surfaces
-# keep body-family exclusions until their candidate rows pass; no unplayed pass is implied.
-# Native rupees remain eligible everywhere. Fairy is excluded by the Rupee type palette.
-# plans/rounds/r24-rupees.md records the full evidence and remaining body-proof packets.
+# Every source admits the full authorized floor palette on every surface class: Claude/Kareem's
+# authorization after Kareem's B1-B5 body-family sessions, not a per-source PASS. No per-surface
+# production exclusions. The Rupee type palette keeps native colours and excludes Fairy Ocarina
+# and raw major items; songs only with --songs anywhere. Evidence: plans/rounds/r24-rupees.md.
 
 [locations."DMC Lava Gully Green Rupee (Middle)"]
 new = true
@@ -156,7 +156,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 1718356088455579946, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."Graveyard Dampe Course Green Rupee (Split Chamber)"]
@@ -166,7 +165,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 2669035957658688527, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."Graveyard Dampe Course Green Rupee (Start Alcove)"]
@@ -176,7 +174,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 3236392495739397075, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."Graveyard Dampe Course Green Rupee (Root Corridor)"]
@@ -186,7 +183,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 4184471392680640567, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."Graveyard Dampe Course Green Rupee (East Corner)"]
@@ -196,7 +192,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 8404733154085657768, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."Graveyard Dampe Course Green Rupee (East ReDead Hall)"]
@@ -206,7 +201,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 8987278980043647768, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."Graveyard Dampe Course Green Rupee (Branch Hall)"]
@@ -216,7 +210,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 12976212884789503099, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."Graveyard Dampe Course Green Rupee (First-Race ReDead Bend)"]
@@ -226,7 +219,6 @@ area = "Graveyard"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs; Hash 17177665557365847615, Obj_Rupee_Green. Kareem R2/R2b: all eight obtainable in later repeatable race, including both formerly questioned branches; collected sources stay gone. Existing dampe_returns.toml whole-descent Hookshot/windmill envelope is retained; no Time Block or first-race-only flag. Surface: race. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Water Temple Gate Rupee (northwest)"]
@@ -236,7 +228,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 578077075299673958, Obj_Rupee_Green. S2 native adult-only gate-floor placements, nine metres before refill and27metres after; r16 played Iron Boots floor approach. Keep adult-usable Iron Boots/Zora Tunic; no Golden Scale alternative. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (northwest)"]
@@ -246,7 +237,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 629760094542173614, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (center)"]
@@ -256,7 +246,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 693126994387192480, Obj_Rupee_Blue. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Water Temple Gate Rupee (southwest)"]
@@ -266,7 +255,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 1586568880795558629, Obj_Rupee_Green. S2 native adult-only gate-floor placements, nine metres before refill and27metres after; r16 played Iron Boots floor approach. Keep adult-usable Iron Boots/Zora Tunic; no Golden Scale alternative. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (south)"]
@@ -276,7 +264,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 2067586981487636357, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF East Grotto Puddle Rupee (east)"]
@@ -286,8 +273,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 2314514470754031061, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. RUP02/05 exact Hylian Shield cases do not clear other body/surface combinations. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 2314514470754031061, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (southeast)"]
 new = true
@@ -296,7 +282,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 3689958676603857333, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Water Temple Gate Rupee (center)"]
@@ -306,7 +291,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 4525337806931267688, Obj_Rupee_Blue. S2 native adult-only gate-floor placements, nine metres before refill and27metres after; r16 played Iron Boots floor approach. Keep adult-usable Iron Boots/Zora Tunic; no Golden Scale alternative. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (west)"]
@@ -316,7 +300,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 5355103373173124554, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF East Grotto West Puddle Rupee"]
@@ -326,8 +309,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 5620885265123329978, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. RUP02/05 exact Hylian Shield cases do not clear other body/surface combinations. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 5620885265123329978, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF East Grotto Puddle Rupee (west)"]
 new = true
@@ -336,8 +318,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 7268667473541116466, Obj_Rupee_Green. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. RUP02/05 exact Hylian Shield cases do not clear other body/surface combinations. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 7268667473541116466, Obj_Rupee_Green. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (east)"]
 new = true
@@ -346,7 +327,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 8235277831792843095, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (north)"]
@@ -356,7 +336,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 8955407423151725378, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Ruto Letter Lakebed Rupee (northeast)"]
@@ -366,8 +345,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs; Hash 8976284932613239030, Obj_Rupee_Green. Kareem R9 Gold-sufficient collection, Silver is his inference; Claude authorizes native-depth clearance: NE5.39789m and SW5.80710m below water-plane11391839067664544896, margins0.60211/0.19290m inside Silver6.0m. Prefab9e98 creates both independently; preserve exact pinned AI/simultaneous/far-delete wiring. Non-rupee body lifetime pending. Surface: scripted. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs; Hash 8976284932613239030, Obj_Rupee_Green. Kareem R9 Gold-sufficient collection, Silver is his inference; Claude authorizes native-depth clearance: NE5.39789m and SW5.80710m below water-plane11391839067664544896, margins0.60211/0.19290m inside Silver6.0m. Prefab9e98 creates both independently; preserve exact pinned AI/simultaneous/far-delete wiring. Kareem B5 replacements reported; per-Hash audit confirms all five replacement bodies with letter event set; unchanged C green control not recorded, native nut/stick/seed extras unchanged. Surface: scripted. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Lab Tank Floor Rupee (southwest)"]
 new = true
@@ -376,7 +354,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "(Progressive_Scale, 2)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 9924885918140405518, Obj_Rupee_Blue. S2 native tank floor and existing LH Lab Dive Golden Scale approach, both ages; no unplayed Iron Boots alternative. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Water Temple Gate Rupee (northeast)"]
@@ -386,7 +363,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 9989181491842997674, Obj_Rupee_Green. S2 native adult-only gate-floor placements, nine metres before refill and27metres after; r16 played Iron Boots floor approach. Keep adult-usable Iron Boots/Zora Tunic; no Golden Scale alternative. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Ruto Letter Lakebed Rupee (southwest)"]
@@ -396,8 +372,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs; Hash 10016653679204206712, Obj_Rupee_Green. Kareem R9 Gold-sufficient collection, Silver is his inference; Claude authorizes native-depth clearance: NE5.39789m and SW5.80710m below water-plane11391839067664544896, margins0.60211/0.19290m inside Silver6.0m. Prefab9e98 creates both independently; preserve exact pinned AI/simultaneous/far-delete wiring. Non-rupee body lifetime pending. Surface: scripted. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs; Hash 10016653679204206712, Obj_Rupee_Green. Kareem R9 Gold-sufficient collection, Silver is his inference; Claude authorizes native-depth clearance: NE5.39789m and SW5.80710m below water-plane11391839067664544896, margins0.60211/0.19290m inside Silver6.0m. Prefab9e98 creates both independently; preserve exact pinned AI/simultaneous/far-delete wiring. Kareem B5 replacements reported; per-Hash audit confirms all five replacement bodies with letter event set; unchanged C green control not recorded, native nut/stick/seed extras unchanged. Surface: scripted. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Water Temple Gate Rupee (southeast)"]
 new = true
@@ -406,7 +381,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs; Hash 10848757081092766316, Obj_Rupee_Green. S2 native adult-only gate-floor placements, nine metres before refill and27metres after; r16 played Iron Boots floor approach. Keep adult-usable Iron Boots/Zora Tunic; no Golden Scale alternative. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (northeast)"]
@@ -416,7 +390,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 11917730692592781756, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF East Grotto Puddle Rupee (southwest)"]
@@ -426,8 +399,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 13785854691967032815, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. RUP02/05 exact Hylian Shield cases do not clear other body/surface combinations. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 13785854691967032815, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Scarecrow Islet Rupee"]
 new = true
@@ -445,8 +417,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 14398093248612909712, Obj_Rupee_Green. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. RUP02/05 exact Hylian Shield cases do not clear other body/surface combinations. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 14398093248612909712, Obj_Rupee_Green. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF East Grotto Puddle Rupee (northeast)"]
 new = true
@@ -455,8 +426,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 15135356131305809944, Obj_Rupee_Green. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. RUP02/05 exact Hylian Shield cases do not clear other body/surface combinations. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 15135356131305809944, Obj_Rupee_Green. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF East Grotto Puddle Rupee (north)"]
 new = true
@@ -465,8 +435,7 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 16437715071442568790, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. RUP02/05 exact Hylian Shield cases do not clear other body/surface combinations. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 16437715071442568790, Obj_Rupee_Blue. S2 native cover5432128860529907978 and room floor/shallow puddles; inherit existing HF Southeast Grotto bomb/Hammer entrance. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."HF Zora Waterfall Pool Underwater Rupee (southwest)"]
 new = true
@@ -475,7 +444,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_child and can_dive"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 18080167579417541655, Obj_Rupee_Green. Kareem R1 dives with Silver Scale, not surface walk; no-Scale inference untested. Native surface14450415423111497985 and origins3.096329-3.099152m down exceed default3m. Claude retains Silver; no oxygen-meter inference. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."LH Lab Tank Floor Rupee (northeast)"]
@@ -485,7 +453,6 @@ area = "HyruleField"
 type = "Rupee"
 vanilla = "Rupees (20)"
 rule = "(Progressive_Scale, 2)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs, Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs; Hash 18417667443552316769, Obj_Rupee_Red. S2 native tank floor and existing LH Lab Dive Golden Scale approach, both ages; no unplayed Iron Boots alternative. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Fado Perch Rupee"]
@@ -504,7 +471,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "is_child"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 2056926167552020049, Obj_Rupee_Blue. Kareem R3 all six singles including both pools collected with no Scale and saved DiveDepth3.0; starting-child route, no item gate. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Waterfall Ledge Rupee (northeast)"]
@@ -514,7 +480,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 2512122383157745514, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Waterfall Ledge Rupee (southwest)"]
@@ -524,7 +489,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 3669266735444406174, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Waterfall Ledge Rupee (south)"]
@@ -534,7 +498,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 4462556192312188043, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Village Pool Northwest Underwater Rupee"]
@@ -544,7 +507,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "is_child"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs; Hash 4490005694725260163, Obj_Rupee_Blue. Kareem R3 all six singles including both pools collected with no Scale and saved DiveDepth3.0; starting-child route, no item gate. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Waterfall Ledge Rupee (northwest)"]
@@ -554,7 +516,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 4576019929976975366, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Village Pool West Stepping Stone Rupee"]
@@ -582,7 +543,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 8686048425858269244, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Waterfall Ledge Rupee (north)"]
@@ -592,7 +552,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 9667799371071602538, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Waterfall Ledge Rupee (east)"]
@@ -602,7 +561,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 10327775662812412709, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Village Pool Southwest Stones Rupee"]
@@ -621,7 +579,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 12079876816721924835, Obj_Rupee_Green. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."KF Kokiri Shop Back Corner Rupee"]
@@ -649,7 +606,6 @@ area = "KokiriForest"
 type = "Rupee"
 vanilla = "Rupees (50)"
 rule = "is_adult and here(can_plant_bean)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs; Hash 17212015369679208115, Obj_Rupee_Purple. Kareem R4 adult/child-planted bean requirement; native adult leaf9056685805267501527/rail11353259376015158714 and soil6092667454768667954 have no identified Forest-clear gate. Claude accepted data-backed pre-Forest availability, no hook/hover alternative. Surface: shallow. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZD Grotto Blue Rupee (6454478348589065391)"]
@@ -713,7 +669,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 2207729956021615024, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF West Ledge Green Rupee (4077060633972129211)"]
@@ -723,7 +678,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 4077060633972129211, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed West Slope Green Rupee (4175716627569108253)"]
@@ -733,7 +687,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 4175716627569108253, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed South-East Slope Green Rupee (5568633841506517325)"]
@@ -743,7 +696,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 5568633841506517325, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (5767588505352617062)"]
@@ -753,7 +705,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 5767588505352617062, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed South-East Slope Green Rupee (6511717208019100686)"]
@@ -763,7 +714,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 6511717208019100686, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (7369210492575735847)"]
@@ -773,7 +723,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 7369210492575735847, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (7430539662759067881)"]
@@ -783,7 +732,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 7430539662759067881, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (9058546130605800023)"]
@@ -793,7 +741,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 9058546130605800023, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (10247339190834717086)"]
@@ -803,7 +750,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 10247339190834717086, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (10518148330968147601)"]
@@ -813,7 +759,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 10518148330968147601, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF North Ledge Green Rupee (11672626208313429634)"]
@@ -823,7 +768,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 11672626208313429634, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (11712600857155855626)"]
@@ -833,7 +777,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 11712600857155855626, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed West Slope Green Rupee (11743429110701869711)"]
@@ -843,7 +786,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 11743429110701869711, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF Lakebed Ring Green Rupee (15066348262714298279)"]
@@ -853,7 +795,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 15066348262714298279, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZF South-East Ledge Green Rupee (16981113694024920682)"]
@@ -863,7 +804,6 @@ area = "ZoraFountain"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "is_adult and can_use(Iron_Boots) and can_use(Zora_Tunic)"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
 source = "Native e0f3ccfa Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs; Hash 16981113694024920682, Obj_Rupee_Green. Kareem R6: no ledge or bottom by diving, Iron Boots used throughout. Zora Tunic worn and not tested absent; Claude conservatively retains it even with the generic tunic trick. North ledge save flag remains unset; do not invent its saved collection. Surface: deep. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Green Rupee (1308828964686406569)"]
@@ -873,8 +813,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1308828964686406569, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1308828964686406569, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Green Rupee (1391937830947703725)"]
 new = true
@@ -883,8 +822,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1391937830947703725, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1391937830947703725, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Upper Channel Green Rupee (1482691670641189285)"]
 new = true
@@ -893,8 +831,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1482691670641189285, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 1482691670641189285, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Top Pool Green Rupee (2298283628328435720)"]
 new = true
@@ -903,8 +840,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 2298283628328435720, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 2298283628328435720, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Top Pool Green Rupee (3328888660444152381)"]
 new = true
@@ -913,8 +849,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3328888660444152381, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3328888660444152381, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Lower Bend Green Rupee (3661284024861567877)"]
 new = true
@@ -923,8 +858,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3661284024861567877, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3661284024861567877, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle North Channel Green Rupee (3922348358728399997)"]
 new = true
@@ -933,8 +867,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3922348358728399997, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 3922348358728399997, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Top Pool Green Rupee (4582064739131737845)"]
 new = true
@@ -943,8 +876,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 4582064739131737845, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 4582064739131737845, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle North Channel Green Rupee (4690834361593581821)"]
 new = true
@@ -953,8 +885,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 4690834361593581821, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 4690834361593581821, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Green Rupee (5230435736251084516)"]
 new = true
@@ -963,8 +894,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 5230435736251084516, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 5230435736251084516, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Top Pool Green Rupee (6048109687318133293)"]
 new = true
@@ -973,8 +903,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 6048109687318133293, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 6048109687318133293, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Green Rupee (9119591811446675392)"]
 new = true
@@ -983,8 +912,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9119591811446675392, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9119591811446675392, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Upper Channel Green Rupee (9631182645511745726)"]
 new = true
@@ -993,8 +921,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9631182645511745726, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9631182645511745726, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle North Channel Green Rupee (9871945473853767030)"]
 new = true
@@ -1003,8 +930,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9871945473853767030, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 9871945473853767030, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Blue Rupee (11633715633323756970)"]
 new = true
@@ -1013,8 +939,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 11633715633323756970, Obj_Rupee_Blue. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 11633715633323756970, Obj_Rupee_Blue. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Lower Bend Green Rupee (12818104578529512147)"]
 new = true
@@ -1023,8 +948,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 12818104578529512147, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 12818104578529512147, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Blue Rupee (13410543774724933525)"]
 new = true
@@ -1033,8 +957,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 13410543774724933525, Obj_Rupee_Blue. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 13410543774724933525, Obj_Rupee_Blue. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Top Pool Green Rupee (15482102146451554097)"]
 new = true
@@ -1043,8 +966,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 15482102146451554097, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 15482102146451554097, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Blue Rupee (17324353931517538893)"]
 new = true
@@ -1053,8 +975,7 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupees (5)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 17324353931517538893, Obj_Rupee_Blue. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 17324353931517538893, Obj_Rupee_Blue. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
 
 [locations."ZR Middle South Channel Green Rupee (18049114647202169539)"]
 new = true
@@ -1063,5 +984,4 @@ area = "ZoraRiver"
 type = "Rupee"
 vanilla = "Rupee (1)"
 rule = "True"
-excluded_items = ["Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time", "Zeldas Lullaby", "Eponas Song", "Sarias Song", "Suns Song", "Song of Time", "Song of Storms", "Minuet of Forest", "Bolero of Fire", "Serenade of Water", "Requiem of Spirit", "Nocturne of Shadow", "Prelude of Light"]
-source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 18049114647202169539, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy; body-family proof pending. Surface: current. Full evidence: plans/rounds/r24-rupees.md."
+source = "Native e0f3ccfa Banc/ZoraRiver/ZoraRiver_Adult_Dynamic.bcett.byml.zs, Banc/ZoraRiver/ZoraRiver_Child_Dynamic.bcett.byml.zs; Hash 18049114647202169539, Obj_Rupee_Green. Kareem R7 child two trips fighting current without diving; R8 adult walks without swim/dive, sources do not drift and stay gone. Existing region entrance wall remains. Preserve Dynamic.IsInZoraRiver on every copy. Surface: current. Full evidence: plans/rounds/r24-rupees.md."

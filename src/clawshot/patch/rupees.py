@@ -1,7 +1,7 @@
 """Ordinary placed rupees: retain native pickup identity and each source's saved Hash.
 
-A qualified source can use the native floor palette, generated Time and anywhere songs.
-World exclusions gate each unplayed body/surface combination; capability is not admission.
+Every qualified source admits the full authorized palette on every surface class: the native floor
+pickups, generated Time and anywhere songs. Explicit world exclusions still narrow a source.
 Native Hash, placement ID, parameters and every copy are retained. Scripted sources need
 their exact fingerprinted wiring, and generated pickups reuse the existing floor lift.
 Fairy Ocarina and raw major-item actors never enter this writer's palette.
@@ -39,7 +39,7 @@ from clawshot.world.model import World
 SHUFFLE = "Rupee"
 PICKUPS = RUPEE_ACTORS | (drops.PICKUPS - {ocarina_pickup.PICKUPS[ocarina_pickup.FAIRY]})
 """Full native floor palette, generated Time and songs; Fairy and raw major items are excluded.
-Production source/surface admission is enforced by world exclusions and the seed's item palette."""
+A seed's item palette and any explicit world exclusions narrow it per source."""
 ITEMS = {**{item: actor for item, (actor, _) in REWARDS.items() if actor in RUPEE_ACTORS}, **NATIVE_ITEMS}
 """Logic item -> the native actor a rupee source shows: each colour's PouchActorInfo-cited item
 (``token_rewards.toml``) and the shared native floor palette."""
@@ -47,7 +47,7 @@ SCRUB_DROP_FLAG = "Enemy_Scrub_Deku_ItemDrop"
 EXCLUDED_AREAS = frozenset({"BancBasedResource", "DreamWorld", "SageRoom"})
 
 # Only fingerprints of the two native letter-prefab bindings; no decoded game data.
-# Every replacement retains the original group wiring; world exclusions hold unplayed body/surface combinations.
+# Every replacement retains the original group wiring.
 _BINDING_CONTRACTS = {
     int(actor_hash): files
     for actor_hash, files in tomllib.loads(
@@ -218,8 +218,8 @@ def seed_setup(
     rupee definition by name, its one census row (definition area/actor, world area) and :func:`qualify`; its remake
     item (``vanilla``, else the world's) must be the :data:`ITEMS` name of that native colour, so an unmoved reward
     writes nothing. ``banc`` holds the parsed tree of every placement file with a selected source (romfs path ->
-    tree), ``game_data`` the parsed GameDataList; neither is written. World ``excluded_items`` hold each
-    unplayed body/surface combination before fill, external placement validation and this patch step.
+    tree), ``game_data`` the parsed GameDataList; neither is written. Explicit world ``excluded_items`` narrow a
+    source before fill, external placement validation and this patch step.
     """
     if SHUFFLE not in settings.shuffle:
         return settings, None

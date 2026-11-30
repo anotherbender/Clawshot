@@ -1406,3 +1406,105 @@ the already-supported native kind; production admission is unchanged.
 
 Shared integration focus is complete. Pre-FROZEN native event-registration coverage,
 the locked sweep and full gate remain pending; B1–B5 must be folded in before freezing.
+
+#### Kareem's B1–B5 report — full-palette authorization, audit limits retained
+
+Claude relayed Kareem's Longshot3.2.0 observations and authorized the full existing
+floor palette on every surface class after the B5 extras are explained. Fairy stays
+excluded; songs retain the existing settings rule. No raw-major family was added.
+
+| Session | Human-reported observation | Not inferred |
+|---|---|---|
+| B1 SHALLOW | All showed; a dive was needed to grab; correct item-get text/model; gone after reload. | No no-dive catch claim. |
+| B2 DEEP | **Thinks** all were grabbed: HC, PoH, Epona and both shields; all needed Iron Boots, all correct, gone after reload. | Do not turn “thinks” into exact five-source confirmation. |
+| B3 CURRENT | All grabbable, but hard against current; A fights it and B picks up; items do not drift; working well. | No measured30-second interval or unreported reload/Continue result. |
+| B4 RACE | All grabbable; most/all in one go; stayed gone after reset. | No exact five-source count, timer measurements, specified fail/retry sequence or Save/Continue claim. |
+| B5 LETTER | Both stayed after taking bottle; grabbable, correct item-get, gone after reload. | Arm extras require native/per-Hash reconciliation, not a blanket clean label. |
+
+Verbatim arm wording: **“A had two items, B had a lot more, C had OoT, Deku Nuts
+and Seeds. All grabbed.”**
+
+Parent's private `body-played-audit.json` reads all seven natural baselines and played
+profiles, keeps `save/` and `save-work/` snapshots separate and never unions flags.
+**62 read inputs unchanged** by SHA256/size/mtime; no game launch or save write.
+Latest persisted per-Hash results:
+
+| Copy | Newly retired staged sources | Exact limit |
+|---|---:|---|
+| B1 | 5/5 | All five intended bodies recorded. |
+| B2 | 4/5 | Deku Shield Hash10518148330968147601 remains unset; other four, including Epona, set. |
+| B3 | 5/5 | All five intended bodies recorded. |
+| B4 | 0/5 | Current persisted and working files do not record target pickups; keep the human reset observation separate. |
+| B5 A | 2/2 | HC8976284932613239030 and PoH10016653679204206712 set. |
+| B5 B | 2/2 | Both shield source Hashes set; native nut/stick/seed Hashes also set. |
+| B5 C | 1/2 | Generated Time8976284932613239030 set; unchanged green control10016653679204206712 unset; nut/seed set, stick unset. |
+
+B4's actual private log mounts the expected user and serves the changed Graveyard Banc
+and Epona pickup pack from its candidate mod (lines226/2606/4408). It does not supply
+missing saved flags. B5's bare bottle actor Hash is not assumed to be its event receipt
+flag. Native extra-actor/group investigation follows before a B5 disposition.
+
+##### B5 extras reconciled against native data and the actual letter event flag
+
+Scout research identified the native six-member lakebed prefab; parent independently
+read and pinned the native and three played mod Bancs plus every letter snapshot in
+`body-letter-integrity.json`: **26 inputs unchanged** by SHA256/size/mtime. Each tree
+has1948 actors. Restoring only the two target Gyaml/positions makes each arm's
+**whole tree equal to native**; C changes only NE Time and its existing0.3m lift.
+No actor was added, removed or duplicated. Played logs explicitly serve each arm's
+changed Child_Static Banc (A1674/B1342/C1599).
+
+The native group contains the two rupees, letter, nut Hash9807262312429560898,
+stick8980892284071798868 and seed9602474208541439570, together in AiGroups[45],
+SimultaneousGroups[20] and FarDeleteGroups[20]. Those extras and all group wiring
+are unchanged. **B's “a lot more” matches both replacement shields plus native
+nut/stick/seed**, all five source flags newly set. **C's nuts/seeds are those native
+actors**, both newly set alongside Time; stick remains unset. A's extras remain
+unset. This explains the different counts without attributing extra spawns to the mod.
+
+Parent closed the letter-flag audit gap: `Get_StoneOfWater_GetRutoLetter` is false
+in every natural baseline and **true in every final persisted arm**. The bare letter
+actor Hash is not its saved receipt. All five *replacement* bodies (A HC/PoH,
+B Hylian/Deku, C Time) have their own retirement Hashes set alongside the letter event.
+
+**C's unchanged native green control is not a confirmed pickup**: its Hash stays
+false and wallet stays78 in all snapshots. No persisted grant is recorded; saves do
+not say whether it was attempted. Do not turn “All grabbed” into a six-of-six saved
+claim or infer a failed pickup. Both replacements at this same SW Hash retire in A/B.
+Disposition: native extras explained and replacement-body evidence reconciled; **not
+a blanket clean control/count PASS**. No extra session or replay is requested.
+
+##### Authorized admission and unchanged bodies
+
+Per Claude/Kareem's explicit instruction, removed all80 per-surface production hold
+lines, retaining all109 identities,167 copies, route/age requirements and colour
+contributions. Every surface now admits the existing palette: **9 items with songs at
+song checks,21 with songs anywhere**. Fairy and raw-major families remain excluded;
+explicit user/world exclusions still narrow a source. This is family-level maintainer
+authorization with the B2/B4/C-control evidence limits above, not every-pair play proof.
+No custom physics/attention/height adaptation was needed or selected; native heart/
+shield bodies and the existing generated0.3m lift/shared builders remain unchanged.
+
+Added the B3 current-control tip to player docs and Rupee UI help. Parent opened the
+real local settings UI in an owned headless Chromium tab and visually confirmed the
+full-palette help and A-to-fight/B-to-pickup wording; no seed/game/native action was
+started, preferences stayed in memory. Screenshot:
+`work/r24-rupees/BODY/full-palette-ui.webp`; owned browser tab/server closed after proof.
+
+##### Pre-FROZEN verification on the full-palette admission
+
+Parent-only, BelowNormal, -n2/CLAWSHOT_WORKERS1:
+
+- Scoped Ruff format and lint: three changed Python files pass.
+- Admission/settings/app-schema/route/census/tracker focus: **382 passed in44.61s**.
+- Real-dump `tests/test_event_registration.py -m dump`: **6 passed in355.49s**,
+  including the Rupee production recipe; no new writer gap or coverage re-pin.
+- Player runtime count was0 at both test-stage boundaries. OOT variables were unset
+  for synthetic focus; native registration used the read-only real RomFS and PR43
+  successor fixture contract. Durable log: `work/r24-rupees/full-palette-focused.log`.
+
+Together with the earlier1652 shared integration passes and actual UI proof, this
+completes focused verification. **Not the full gate or sweep.** Commit this admission
+and post its exact head FROZEN on both coordination threads; acquire round25 line1
+only on Claude's GO with Kareem's game closed. Keep this head unchanged through the
+one locked sweep/full gate unless a printed failure requires a cause-directed fix.

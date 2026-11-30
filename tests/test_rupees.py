@@ -219,7 +219,7 @@ def test_river_parameter_is_preserved_for_the_same_native_rupee_mechanism():
 
 
 @pytest.mark.parametrize("pickup", sorted(rupees.PICKUPS - RUPEE_ACTORS))
-def test_river_body_diagnostics_preserve_the_native_instance_parameter(pickup):
+def test_every_river_pickup_preserves_the_native_instance_parameter(pickup):
     path, loc, banc = river()
     source, _ = qualify(loc, banc)
     result = byml.read(rupees.changes({42: pickup}, [source])[path](byml.write(banc[path])))
@@ -406,12 +406,17 @@ def test_missing_stale_duplicate_or_held_sources_refuse_seed_setup(fault):
         rupee_setup(spec, census, definitions, banc, data, Settings(shuffle=("Chest", rupees.SHUFFLE)), vanilla)
 
 
-def test_river_world_exclusions_hold_unplayed_bodies_in_fill_and_the_patch_step():
+def test_river_sources_admit_the_full_palette_unless_an_explicit_world_exclusion_narrows_it():
     spec, census, definitions, banc, data = seed_inputs("ZoraRiver")
     settings = Settings(shuffle=("Chest", rupees.SHUFFLE))
     colours = Settings(shuffle=settings.shuffle, location_type_items={rupees.SHUFFLE: ("Rupee (1)", "Rupees (5)")})
     effective, _ = rupee_setup(spec, census, definitions, banc, data, colours)
     assert effective.location_type_items == colours.location_type_items
+    _, step = rupee_setup(spec, census, definitions, banc, data, settings)
+    for path, transform in step({"Green A": "Piece of Heart", "Blue B": "Hylian Shield"}).items():
+        result = byml.read(transform(byml.write(banc[path])))
+        assert [a["Gyaml"] for a in result["Actors"][:2]] == ["Obj_Heart_Piece", "Obj_Shield_Hylian"]
+        assert all(actor["Dynamic"] == {"IsInZoraRiver": True} for actor in result["Actors"][:3])
     for name in RUPEE_SPOTS:
         spec["locations"][name]["excluded_items"] = ["Hylian Shield", "Piece of Heart"]
     effective, step = rupee_setup(spec, census, definitions, banc, data, settings)
@@ -476,7 +481,7 @@ def scripted_source(monkeypatch):
     return location(files=(CHILD,)), banc
 
 
-def test_audited_scripted_source_preserves_complete_group_wiring_for_each_body_diagnostic(monkeypatch):
+def test_audited_scripted_source_preserves_complete_group_wiring_for_every_pickup(monkeypatch):
     loc, banc = scripted_source(monkeypatch)
     source, _ = qualify(loc, banc)
     transformed = rupees.changes({42: "Obj_Rupee_Red"}, [source])[CHILD](byml.write(banc[CHILD]))

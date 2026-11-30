@@ -237,9 +237,10 @@ in the [round24 evidence](../plans/rounds/r24-rupees.md#final-native-route-obser
   The two questioned branches were collected in a later race, so none is first-race-only.
   Collected rupees stay gone; rerun the timed race to get the rest.
 
-Route acceptance does not prove a replacement pickup body on that surface. The full native
-floor/Time/song delivery is separate from body-family admission; unplayed shallow/deep water,
-current, timed-race and letter-group combinations remain excluded until their rows pass.
+Reward choice does not change these routes. Every source admits the full floor/Time/song palette
+(songs only with `--songs anywhere`; never Fairy Ocarina) on every surface class, including shallow
+and deep water, the river current, Dampé's race and the Lake letter pair. Claude/Kareem authorized
+this after Kareem's five body-family sessions; it is not a played pass of every source/reward pair.
 
 ## Rule language
 
