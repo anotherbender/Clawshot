@@ -543,7 +543,7 @@ parallel timed deliveries and Claim Check policy remain outside this private pro
 
 ## Status
 
-**READY (play-held), private A1/A2 only; Claude boot-check pending. No public/product admission.**
+**READY (play-held), private TR-A1/A2; Claude candidate boot PASS. No public/product admission.**
 Resource readbacks and dry-runs do not establish in-game behavior: **built, not played**.
 No gate lock requested or taken. The initial proof is deliberately not release-ready items-anywhere.
 
@@ -567,6 +567,50 @@ No gate lock requested or taken. The initial proof is deliberately not release-r
   native facility exists. Foreground-only/dormant timed inventory is deliberately **not**
   proposed as an implementation of the requested native-timer contract.
 
-The planning checks above preceded Claude's approval. The private construction/readbacks are
-recorded in section I. No synthetic/dump suites, gates, sweeps, seed generation, runtime
-code/build, boot or game launch were run by cs25h. Claude owns the next boot-check.
+The planning checks above preceded Claude's approval. At section I's staging point, no
+synthetic/dump suites, gates, sweeps, seed generation, runtime code/build, boot or game
+launch had been run by cs25h. The later integration focus and reported boot are in section J.
+
+## J. Main audit integration and re-freeze — 2026-11-30
+
+Claude's 17:44 `cs-r25` instruction: integrate main
+`fdf0307995685a53e2b42316bf244594204c5376`, preserve staged packets and run one constrained
+focused set. Clean explicit `--no-ff` merge:
+`90b11568ddeaea902cd2ccadfd90b8b3dc218c16`, no conflict edits. Target **0.3.2**;
+package version **0.3.1** is inherited from main, not independently bumped here.
+
+Read the complete audit announcement and exact approved changes. Reference scan used
+24 literal patterns: changed regions/exits/checks, their dependent Cavern scrub/heart/bag
+checks, Din actor/item/destination metadata and staircase helpers. It found 125 matching
+lines in 34 test/fixture files, **zero in the trade hold suite**. No owned trade fixture
+needed correction. The tracker-report consumer was included explicitly, not missed because
+it uses dependent check names.
+
+One synthetic focus, **174 passed in 29.07 seconds**, exit0:
+
+- `tests/test_gifts.py`
+- `tests/test_r22_dodongo_flowers.py`
+- `tests/test_r22_tracker_reports.py`
+- `tests/test_world_remake_adult_forest.py`
+- `tests/test_world_remake_adult_shadow.py`
+- `tests/test_world_remake_sfm_upper_hole.py`
+- `tests/test_settings_songs.py`
+- `tests/test_ranged_pickups.py`
+
+Exact merged source head above; `-n 2`, `CLAWSHOT_WORKERS=1`, dump inputs unset,
+`-m "not dump"`, windowless process/new process group, observed Win32 priority **0x4000
+(BelowNormal)**. Wrapper elapsed32.922s. No rerun, broad suite, gate, sweep, generation batch
+or boot. Receipts outside the repository under `E:/OOTRemake/work/r25-trade-anywhere/`:
+`main-fdf03079-focus.json`, `main-fdf03079-focus.log`, `main-fdf03079-scan.json`,
+`main-fdf03079-name-references.txt`; runner `main_fdf03079_focus.py`.
+
+**Re-FROZEN scope:** tested merge90b11568 plus this documentation-only receipt. Future
+paired placement comparisons use **fdf03079** as baseline, not old main: audit changed
+294/300 comparisons. **No staged play packet, resource, launcher, save, build-head label or
+control was rebuilt, changed or relabeled**; those remain the original pre-integration
+private proof and main89490a72 control, delivery record ed55dd1e98.
+
+Claude previously reported **candidate boot PASS**, Longshot3.2.0 headless using the dedicated
+bootcheck profile: crash0, fatal0, save mounted, one mod,15 RomFS entries. Accepted as reported,
+not rerun; receipt `E:/OOTRemake/work/rounds/r25/bootcheck-trade.txt`. TR-A1/A2 are on
+Kareem's page; Claude owns the save readback before A2. Gameplay remains **unplayed**.
