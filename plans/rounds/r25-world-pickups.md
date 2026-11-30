@@ -1,4 +1,4 @@
-# Round 25 — world pickups (cs25a): proposal, not implementation
+# Round 25 — world pickups (cs25a): private Boomerang slice
 
 Branch `r25/world-pickups`, separate worktree `E:/OOTRemake/clawshot-r25/world-pickups`,
 from current main `89490a72c71a2a228cdd2d5d3dcd61a9dc823338`.
@@ -6,10 +6,11 @@ Model: `openai-codex/gpt-6.1-sol`. Requested by Claude,2026-11-30, relaying BBen
 This new instruction supersedes the generic-pickup deferral in `r25-overview.md:31-33`;
 it does not authorize pot shuffle, runtime changes, a gate, or contacting BBender.
 
-**PLAN ONLY. Awaiting Claude's scope/admission approval.** No product/test/logic edit,
-seed generation, prototype mod, native launch or gate. Private read-only findings:
+**First slice approved by Claude,2026-11-30:** Boomerang only, saved Freestanding heart-piece
+sources, private seeds, WP-L5min + WP-K10min, optional native-PoH main controls. Build/test/stage,
+then post READY with mod roots for Claude's boot-check. **No public admission and no gate until
+Claude assigns a line.** Other families/kinds remain proposals. Private read-only findings:
 `E:/OOTRemake/work/r25-world-pickups/native-family-facts.json`.
-Lines touched in `patch/drops.py` and `patch/freestanding.py`: **none**.
 OC1–OC3 remain a separate, already boot-checked delivery batch; do not add these rows to it.
 
 ## 1. Goal and safety boundary
@@ -190,7 +191,7 @@ References in this section are to **that worktree**, not current main.
 - **Leak to prevent before adding any actor**: `rupees.PICKUPS` unions `drops.PICKUPS`
   (`rupees.py:39-45`), while the shared `drops.floor_items` supplies kind palettes. A global
   set addition could silently expand raw Rupee acceptance, even if fill appears narrower.
-  Introduce/use explicit per-kind acceptance in every consumer; keep generated-body/lift
+  Explicit per-kind acceptance must protect every consumer; keep generated-body/lift
   classification separate. No Boomerang at Rupee/BossHeart until that kind is approved.
 - Preserve same-Gyaml no-op and native colours/amounts. Do not lift or rebuild untouched native
   rupees, shields, heart pieces or containers. Generated-body lift happens only after kind
@@ -204,17 +205,19 @@ References in this section are to **that worktree**, not current main.
   (`rupee_routes.toml:584-591`). Underwater/current/race/letter/new-family approval remains
   separate from that pilot; do not casually reintroduce per-surface production holds.
 
-Before editing any owned builder, post exact proposed files/lines and resolve ownership with
-Claude/cs24d. The plan touches none. 0.3.1 still releases independently from the rupee port.
+Before editing owned builders, exact ranges are posted to cs-r25. Approved private integration
+changes only `drops.py`'s import/LIFTED classification and `freestanding.py`'s explicit private
+writer/setup options; `drops.PICKUPS` and public `floor_items` remain unchanged. No Rupee lines.
+0.3.1 still releases independently from the rupee port.
 
-## 6. Smallest implementation slice proposed for approval
+## 6. Approved smallest implementation slice
 
 **One new reward identity, Boomerang; one source kind, Freestanding.** It already has a
 native common get model, explicit Large component/registry, quantity1 and no SpecialDeal;
 it avoids progressive selection, bottle allocation and ammo/container changes. Native Token
 Boomerang has played use/persistence evidence (`token_rewards.toml:29,56-59`), not new-floor proof.
 
-Proposed code boundary after approval:
+Approved code boundary, with explicit private opt-in rather than a public palette expansion:
 
 1. Add a small checked world-representation catalogue/factory in `patch/world_pickups.py`
    and data, using existing actor-pack/provenance/table helpers. Factor the duplicated
@@ -222,17 +225,20 @@ Proposed code boundary after approval:
    both callers in the same head, with **byte-identical old packs/rows/ELink/native preservation**
    proof. Keep their specialized animations/glow/classification/admissions and receipt logic;
    no aliases, replacement of get-model policy or unrelated renderer framework.
-2. Add Boomerang's new pack/rows/glow and settings-selected build integration/native inputs.
-   Change only the explicit Freestanding destination/acceptance set on the unmerged candidate
-   branch. Test raw BossHeart/Rupee refusals as well as generator refusal to prevent leakage.
-   Main admission does not change before this candidate's played acceptance.
+2. Add Boomerang's new pack/rows/glow and selected build integration/native inputs.
+   `make_seed(..., private_world_pickups=True)` opts a private seed into the approved
+   Freestanding experiment. Default false: public palette and raw writer acceptance stay
+   unchanged; no app/CLI setting. The same opt-in flows to Freestanding setup/writer, and an
+   explicit private patch step records provenance. User palettes still intersect the private
+   ceiling. `drops.LIFTED` classifies the body without adding it to `drops.PICKUPS`, preventing
+   the pending Rupee union from widening admission. No BossHeart/Token admission changes.
 3. Reuse the current saved-heart writer/lift and source IDs. No location, route, source flag,
    save format, source count, pool, world-rule or Token catalogue change is needed for this slice.
    Proposed owned/shared files: world-pickup module/catalogue, `songs.py`, `ocarina_pickup.py`,
    `drops.py`, `freestanding.py`, `patch/__init__.py`, `pack/source.py`, focused tests and
    corresponding docs. Any rupee raw-ceiling protection is coordinated after its merge.
 
-### First play offer — future approval, not staged or added to OC1–OC3
+### Approved first play offer — stage separately from OC1–OC3
 
 Read-only preflight of the untouched original row-c natural child baseline confirms child,
 Boomerang stock0 / IsGet=false / get-history=false and **both** source Hashes unset.
@@ -300,13 +306,13 @@ progressive resolution, bottle capacity, or that Fairy's disappearance is fixed.
   palettes do not imply identical digests. Follow round25 load caps and no sweeps during play.
 - Every behavior remains built/not played until Kareem's result. Claude boot-checks isolated
   copies before play. Keep implementation/refactor evidence distinct from admission/play;
-  this proposal is neither READY nor a claim that new families already work.
+  later families remain proposals; the approved private Boomerang slice has its own evidence below.
 
 ## 8. Decisions/questions for Claude, with BBender questions relayed only through him
 
-1. **Approve the recommended first slice**: fixed Boomerang, Freestanding only, WP-L/WP-K,
-   15 candidate minutes, before more families/kinds? Existing Freestanding opt-in, no new
-   setting proposed. This is the smallest grant-safe vertical slice, not a substitute for the full goal.
+1. **Approved by Claude**: fixed Boomerang, Freestanding only, WP-L/WP-K,
+   15 candidate minutes, before more families/kinds; private opt-in only, no user setting.
+   This is the smallest grant-safe vertical slice, not a substitute for the full goal.
 2. **Meaning of normalize**: recommend stable representations for missing rewards while
    retaining correct native rupee/heart/token bodies initially. Does Bender also require existing
    native bodies to be replaced? A literal Fire Arrow body for Token would lose its mechanism;
@@ -322,3 +328,49 @@ progressive resolution, bottle capacity, or that Fairy's disappearance is fixed.
    Bender need, and is pot-break VFX separate from pickup Wait/GetDemo lifetime? What stable
    source/collection acknowledgment exists for a spawned reward? Questions go through Claude;
    no contact with Bender and no pot progression admission without that contract.
+
+## 9. Private first-slice implementation and focused proof
+
+Implemented by cs25a after Claude's approval; no public admission:
+
+- New `patch.world_pickups` builds only `Obj_Clawshot_Item_Boomerang`, canonical grant
+  `Item_Boomerang`, explicit typed Large in the pouch child and Large in the registry.
+  Native model/animation/dependency closure, canonical one-item grant, native-row preservation,
+  source-body AS compatibility and copied-member provenance fail closed.
+- The shared mechanical builder is `songs.arrow_pickup_pack`; old song/ocarina wrappers keep
+  their specialized display/classification/receipt policy. Warm-white glow reuses the ocarina
+  glow compositor. Native baseline captured before extraction proves all14 old new-pack bytes/
+  provenance and22 old file transforms byte-identical (songs12/17; ocarinas2/5).
+- New body's instance heap reserves both native budgets summed; render-info heap reserves the
+  larger. These are conservative reservations, not a measured minimum or a gameplay claim.
+- `make_seed(..., private_world_pickups=True)` is the only seed-level opt-in, requires
+  Freestanding shuffle, reaches its setup/raw writer and records `private_world_pickups` in
+  the spoiler's patch steps. Default false; no app/CLI setting and no public palette expansion.
+  Source Hash/Placement/Presence/age copies remain native; only the new Gyaml and0.3m lift change.
+- Shared builder edits pre-posted to cs-r25: `drops.py` original import19 and LIFTED50–51;
+  `freestanding.py` original import19, changes58–74 and seed_setup107–145. No Rupee lines.
+  `drops.PICKUPS` and public `floor_items` remain unchanged, so cs24d's pending union cannot
+  inherit the unplayed Boomerang. Fairy remains held, including private floors.
+- Changed-file Ruff format/check: **11 files passed**. Focused synthetic+dump checks:
+  **340 passed in167.50s**, `-n2 --dist loadfile`, `CLAWSHOT_WORKERS=1`,
+  `OOT_ROMFS=E:/Games/Hookshot/romfs`, BelowNormal/windowless. Files: world/private-world
+  pickups, floor ocarinas/songs, ocarina pickup, songs, songs composition, tokens, native
+  ocarina/song drops, and native Freestanding. Log:
+  `E:/OOTRemake/work/r25-world-pickups/focused-tests.log`.
+  The new worktree lacked pytest-xdist: initial parse printed unrecognized `-n/--dist` and
+  ran no tests; corrected with frozen ephemeral `--with pytest-xdist==3.8.0`, no dependency edit.
+- Untouched original-child preflight passed: Boomerang stock0, IsGet/get-history false, both
+  source Hashes unset, life12/pieces0. Four independent human profiles and four separate
+  bootcheck copies staged from the whole natural account/options/single-save baseline;
+  no inventory/story/era/position/source edit. Source checksums retained outside the repo.
+- Independent native smoke proof passed:51 pack members,48 copied members verified against
+  their native origins; typed Large/canonical grant; native rows and input files unchanged.
+  Heaps: instance260840, render-info29192. Receipt:
+  `E:/OOTRemake/work/r25-world-pickups/native-contract-proof.json`.
+  Its first external-dependency comparison used the raw Arrow rather than the sanitized
+  item body: it printed the inherited resident `Obj_Item_Base` GameParameterTable. Corrected
+  the proof baseline to include the byte-identical, already-qualified Time pickup's body;
+  one cause-directed rerun passed. No product fallback or dependency suppression was added.
+
+Private mod builds and launcher dry-runs follow these focused checks. No full gate, sweep,
+native launch, gameplay PASS, public admission or Fairy repair is claimed here.

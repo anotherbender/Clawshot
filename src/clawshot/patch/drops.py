@@ -16,7 +16,7 @@ from clawshot.census.scan import HEART_CONTAINER, Location
 from clawshot.formats import byml
 from clawshot.generate import Settings
 from clawshot.generate.fill import shuffled_locations
-from clawshot.patch import getitem, ocarina_pickup, songs
+from clawshot.patch import getitem, ocarina_pickup, songs, world_pickups
 from clawshot.patch import items as item_actors
 from clawshot.patch.items import ItemActors
 from clawshot.patch.plan import PatchError
@@ -47,8 +47,8 @@ PICKUPS = frozenset(
     }
 )
 """Every actor a floor writer may put on a saved heart."""
-LIFTED = PICKUPS - frozenset(NATIVE_ITEMS.values())
-"""The generated ocarina and song floor actors: their model sits on its centre, so a floor writer lifts them."""
+LIFTED = (PICKUPS | frozenset(world_pickups.PICKUPS.values())) - frozenset(NATIVE_ITEMS.values())
+"""Generated Arrow-body actors needing lift; body classification does not admit a destination."""
 FLOOR_LIFT = 0.3
 """Metres a lifted pickup floats above the heart's spot. The ocarinas sat very low, one clipping into the Kakariko
 cow-pen roof (BBender, run G1, 2026-11-24); 0.3 m is a first value for BBender to judge in game."""

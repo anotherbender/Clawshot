@@ -313,6 +313,7 @@ def working_files(source: "NupRomfs | NxRomfs | StackedRomfs | FolderRomfs", spe
         shops,
         songs,
         tokens,
+        world_pickups,
     )
 
     actors = set(items.load().actors.values())
@@ -333,6 +334,8 @@ def working_files(source: "NupRomfs | NxRomfs | StackedRomfs | FolderRomfs", spe
     # read the same tables and their own packs.
     wanted.update(songs.native_inputs(pickups=True))
     wanted.update(ocarina_pickup.native_inputs())
+    # Private world representations use the same resource-closure/cache contract, never source-dump writes.
+    wanted.update(world_pickups.native_inputs())
     # The event-items steps (plans/event-items.md), for any item a grant can give: event containers and placed
     # objects (event_item_models on) read the container donor, each item's model pack and the placed objects' packs;
     # prize lines read the given item's pack for its text key; every seed's Saria farewell reads Saria's pack and
