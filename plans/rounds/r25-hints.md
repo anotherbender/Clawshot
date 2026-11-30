@@ -141,3 +141,27 @@ The reading packet is **planned, not staged**: one private seed, private copies 
 - Checked current writers and existing inverse-test coverage by source inspection; **no pytest, Ruff, full gates, sweep or seed generation run**, because this is still the required research/selection phase.
 - No product source, resource list, settings, world logic, placements, flows, saved state, grants, windows, Saria farewell or existing writer changed.
 - Not READY/FROZEN. **Waiting for Claude's giver/content pick before coding or staging.**
+
+## Claude's provisional selection and implementation
+
+Claude's reversible call (relayed in this conversation, 2026-11-30; Kareem may overturn): **YES** diary Talk_02/03; **YES** child ranch Malon Talk_12/04/05/06, retaining the ocarina/play-along cue; **YES** frog Talk_23; **YES** standalone song_only/open Door altar gap. **NO** Saria Talk_10 this round: later seed-fact design idea only. Warp confirmations and existing static writers stay unchanged.
+
+Junk convention, exactly as main: **D29 filters location hints; source-bound reward previews name even junk, like the Skulltula House.** Malon/frog previews run only when their own source is shuffled, matching the House convention; no setting added.
+
+Added `patch/text.py: giver_hint_changes`, with one additive production call after the existing static writer in `patch/__init__.py` (cross-file touch posted first). Diary selects one sorted Hookshot/Longshot/family source and names its region, never a promised concrete progressive tier; starting tools receive a truthful starting notice, slices with no tool receive no false grave claim. Malon retains the play-along instruction in all four pre-lesson labels. Frogs edit only Talk_23. The additive altar branch runs only where the old altar writer does not: rewards off, vanilla bridge, nondefault Door. All-16 English output, missing file/label refuses. New NPC pages validate 40 columns × 2 rows; new altar pages retain atomic native-envelope rows. Japanese leading ruby for replaced words is removed in this new writer only; voice/style remains.
+
+`HINT_GIVERS` now includes both diary pages, Malon, frogs and the actual DoorOfTime altar flow with evidence comments. Existing census consumers were inspected before this exported tuple changed. `docs/settings.md` has additive built/not-played help. No old writer, PR43 marked line, flow, window, grant, save flag, item pool, logic or placement change.
+
+### Focused verification
+
+- First focus (-n2, CLAWSHOT_WORKERS=1, canonical OOT_ROMFS, OOT_NUP/OOT_DUMP unset): **32 existing tests passed** (hint census, native paths/languages, formatting, Sheik, existing static writers and event-lines); 12 new cases stopped before behavior on a fixture typo. Printed Settings fields/default logic: free_time_travel is a logic override, not a Settings constructor field. Corrected fixtures to `logic={free_time_travel: true}`.
+- Cause-directed new-file run: **13 passed**, 4 native parameter cases exposed retained Japanese ruby on the new altar text. Printed exact native/changed label and tags: only `JPja`, `SignboardWood:TempleOfTime_000`, native initial ruby for its old title; `_altar_line` would copy it to every page. Added new-writer-only leading-tag filtering, without modifying `_altar_line` or the existing altar writer.
+- Targeted four-case rerun: **4 passed / 9.80s**, testing both Door modes × major/junk previews in all 16 archives. Every edited label is asserted, restored to native, then the entire MSBT and SARC must be byte-identical. PR43 final-game/repeat composition and existing-altar non-overwrite cases passed in the preceding 13.
+- Ruff scoped format check and lint: **PASS** after applying the formatter's printed three exact line-collapse suggestions through the edit tool.
+- No full gate, sweep or runtime boot. No fill/destination/location/logic changes, so the placement sweep rule does not bind. Pack resource patterns already contain all Mals archives; no new input resource declared or needed.
+
+### Reading-row preparation
+
+Read 89 baseline checkpoint files (Bender's walk library plus original main backup collections), zero decode errors; no original changed. No natural child baseline in that set both owns all six frog songs and leaves the final frog game unfinished. A natural adult walk save does own all six with the frog game unstarted; plan to return to child **naturally at the pedestal**, not Debug age change. Malon's separate natural child ranch save has the invitation/lesson unfinished and Fairy Ocarina active. Exact inventory, stock, era and frog flags remain in private `reading_save_scan.json`; inventory preparation and time are included in the forthcoming row. Bender's library discloses an inherited debug Bow/quiver repair, irrelevant to this read-only route; no new save edit is proposed.
+
+Packet staging/paired-main build, actual private-save readback, dry-run, commit head and FROZEN remain pending. These implementation results supersede the historical census-wait status above; this is **built, not played**.

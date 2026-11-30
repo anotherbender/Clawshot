@@ -957,6 +957,16 @@ the Door of Time as one sentence and the Rainbow Bridge line. Ganondorf's subtit
 his skippable voiced line ([hints play record](../plans/rounds/r20-hints.md)). Other Door and
 bridge modes and languages are not each played.
 
+**Additional static hints (built, not played):** Dampé's adult diary points to an area
+holding a Hookshot upgrade, or says when you start with one. With the respective checks
+shuffled, child ranch Malon's invitation and pre-lesson repeats name her seed reward,
+and the frogs' first-game offer names its first prize. Like the House previews, these
+source-bound previews may name junk; D29 still filters location hints. Malon keeps the
+play-along cue and PR43's frog explanation/repeat-prize text stays with its existing writer.
+The altar also explains standalone `song_only`/`open` Door settings without requiring
+reward shuffle or a count bridge. All use English in every language archive; native
+access, choices, grants and timing stay unchanged. Saria and warp confirmations are unchanged.
+
 **Wrong-age pickups:** the note lists shuffled age-locked rewards reachable by the wrong age at their
 first search frontier, including ties. Optional later pickups can differ from that order. Progressive
 Hookshot, Quiver and Slingshot warn like their weapon, which any copy can give.

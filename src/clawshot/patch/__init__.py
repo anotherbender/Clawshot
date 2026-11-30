@@ -287,6 +287,7 @@ def make_seed(
     scrub_previews = {name: out.placements[name] for name in out.shuffled if name in scrubs.SALES}
     changes += (text.scrub_hint_changes(romfs, scrub_previews, table, scrubs.sale_prices(settings)),)
     changes += (text.static_hint_changes(romfs, out, table),)
+    changes += (text.giver_hint_changes(romfs, out, table),)
     # Prize lines name a moved gift's item (event-items 1.4), whatever event_item_models says (1.5).
     from clawshot.patch import event_lines
 
