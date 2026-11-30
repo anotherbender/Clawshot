@@ -320,7 +320,7 @@ The explicitly selected helper also contains the existing **unplayed Bombchu bra
 site receipt and is not relabelled as played or included in the Hammer/child-bomb play evidence.
 The bag/lift predicate and adult-only Hammer capability are unchanged. No helper was broadened globally.
 
-`E:/OOTRemake/work/r25-audit/approved-changes.json` records the ten affected rule/limit entries,
+`E:/OOTRemake/work/r25-audit/approved-changes.json` records the twelve affected rule/limit entries (including BW1),
 their final expressions/anchors, scoped evidence and topic heads as a delta over the original
 `audit-index.json` snapshot. The original machine inventory is not falsely presented as a fresh post-fix sweep.
 
@@ -364,8 +364,8 @@ the actor-specific crash reason. Old valid receipts and the dead Missable guard 
 
 ### FROZEN / next authorized gate
 
-The commit containing this implementation record freezes the topic heads above; its full SHA is posted
-on `cs-r25`. **Not READY (merge). No gate-order line or gate lock has been taken.**
+Initial approved freeze: `91f6cf804139106c9a89843676e5d16c68f72de0`. The sourced BW1 addendum below
+supersedes that freeze; its commit SHA is posted on `cs-r25`. **Not READY (merge). No gate-order line or lock taken.**
 No sweep/full gate, native tier, full synthetic tier or seed-output build has run for these fixes.
 
 Await Claude's explicit queue/main-integration instruction before acquiring
@@ -378,3 +378,61 @@ If Broad shows no movement, add a supported cohort that actually binds the DC sh
 show its frontier/digest effect rather than claiming unchanged seeds prove the restriction.
 Then one full gate at the round's caps. No sweep while Kareem's game runs, no unqueued heavy stage,
 no player placements disclosed, and no READY claim until the ordered results exist.
+
+## BW1 — Forest blue-warp native landing
+
+**Additional approval:** Claude,2026-11-30, conditional on independent native verification of
+cs25f's `r25/dungeon-entrances` finding (`3402f342`, `r25-entrances.md` Graph/fill section,
+lines466-483). Proposed/rechecked by cs25c. The landing is unambiguous; this addendum is its own
+code/test/source commit, not a change to the native warp or entrance-shuffle feature.
+
+### Native source (DUMP, not new play)
+
+- `Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs`: EventRequestActor
+  **673842516961034075** requests `ForestTemple_SageOfForest_EscapeFromTemple`.
+- `RSDB/EventSetting.Product.111.rstbl.byml.zs`: that exact row resolves to
+  `Dm_SY_BancChange_EscapeDungeon`, entry `ForestTemple_SageOfForest_EscapeFromTemple`.
+- Repeat: **Event209**, `EventReserveBancChange`, `NextBanc=KokiriForest_Adult`,
+  `NextStartPos=WarpFromForestTemple`, boot `Dm_Kokiri_0175`.
+- First clear: **Event210** reserves `SageRoom`, boot `ForestTemple_SageOfForest_SageRoom`;
+  that entry reaches **Event212**, `NextBanc=KokiriForest_Adult`,
+  `NextStartPos=WarpFromForestTemple`, boot `ForestTemple_SageOfForest_EscapeFromTempleOutSide`.
+  The outside entry has no further Banc-reserve action.
+- Independently read native flow SHA256:
+  `eb9a0881658949de794719f2296e8588a68ff37f02d4eff6e1d261443ba7171b`.
+  Full input hashes, request/setting rows and traversed event records remain outside the repository:
+  `E:/OOTRemake/work/r25-audit/forest-blue-warp-native.json` and `.log`.
+
+Both branches land in Kokiri, not Sacred Forest Meadow. The unplayed precedence of the named start
+versus the explicit position does not change the reserved Banc; exact landing coordinates are not
+claimed. The model's existing era/day approximation is deliberately unchanged, not newly certified.
+
+### Applied correction and focused proof
+
+In `remake/adult_forest_temple.toml`, close inherited
+`Phantom Ganon Blue Warp → Sacred Forest Meadow` (`was=at_day`) and add
+`Phantom Ganon Blue Warp → Kokiri Forest` with the same `at_day` predicate.
+Translated files remain untouched; the boss-defeat gate, native resources and all other exits stay intact.
+This no longer credits Meadow access beyond the ordinary Lost Woods/Mido approach just for clearing Forest.
+
+Focused Forest selection: **12 passed in6.64s**, `-n2`, `CLAWSHOT_WORKERS=1`, BelowNormal,
+dump variables unset. New consumer regressions prove Kokiri is reachable but adult Meadow is not
+without its approach, and the boss-room route reaches Kokiri only after the existing defeat condition.
+Targeted Ruff format/check on the changed Forest test file both pass.
+Receipt: `E:/OOTRemake/work/r25-audit/focused-forest-blue-warp.log`.
+No new human play, sweep, full gate, seed output or lock acquisition.
+
+### Seed impact required in the queued sweep
+
+Report **placements changed and spheres changed separately for each preset**:
+Broad200 (`work/r18-fill/settings.txt`), Defaults50 and Recommended50, with the same seed IDs.
+Keep the approved-set-vs-current-main comparison already required above, and isolate **BW1 alone**
+with a paired no-BW1 control: the prior approved freeze is
+`91f6cf804139106c9a89843676e5d16c68f72de0`. If main integration changes prerequisites, the control
+must share those same changes and differ only in these two landing overrides; record both identities.
+Count digest differences only; disclose no seed placements. Keep exhaustion counts per preset.
+
+These counts are **not measured yet**: no gate-order authorization was supplied with this addition.
+Do not substitute the combined audit's delta for BW1's isolated delta or infer zero impact from a
+reachable final goal. The DC-binding cohort requirement remains independent and unchanged.
+The commit containing BW1 is the new focused-verified FROZEN candidate, awaiting Claude's ordered sweep/full gate.

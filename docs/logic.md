@@ -75,6 +75,15 @@ site receipt. The chest and Gossip Stone use this cover gate but retain their **
 of Time** clearing gates; child entry alone does not admit those checks. Storms still opens
 only the separate Wolfos hole. The ordinary bag/lift and adult-only Hammer capability are unchanged.
 
+**Forest Temple's blue warp:** first-clear and repeat escapes land in **Kokiri Forest**,
+not Sacred Forest Meadow (R25 BW1). Native `Dm_SY_BancChange_EscapeDungeon` Event209 and
+Event212 both reserve `KokiriForest_Adult`, named start `WarpFromForestTemple`; first clear
+visits the Sage Room before that final hop. The inherited direct Meadow edge is closed,
+so completion no longer bypasses the ordinary Lost Woods/Mido approach. This corrects the
+graph only: boss-defeat/day predicates, native warp resources and the existing clock model
+are unchanged. Native-file provenance and the unplayed position-precedence limit are in
+[the audit record](../plans/rounds/r25-audit.md#bw1--forest-blue-warp-native-landing).
+
 **DMT cavern-roof Heart Piece:** adult Link must ride the bean sprout. The rule retains
 `here(can_plant_bean and (plant_beans or has_explosives or Progressive_Strength_Upgrade))`,
 including access to the planting spot; neither damage/backflips nor Hover Boots substitutes for it.
