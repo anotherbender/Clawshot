@@ -1,0 +1,324 @@
+# Round 25 — world pickups (cs25a): proposal, not implementation
+
+Branch `r25/world-pickups`, separate worktree `E:/OOTRemake/clawshot-r25/world-pickups`,
+from current main `89490a72c71a2a228cdd2d5d3dcd61a9dc823338`.
+Model: `openai-codex/gpt-6.1-sol`. Requested by Claude,2026-11-30, relaying BBender.
+This new instruction supersedes the generic-pickup deferral in `r25-overview.md:31-33`;
+it does not authorize pot shuffle, runtime changes, a gate, or contacting BBender.
+
+**PLAN ONLY. Awaiting Claude's scope/admission approval.** No product/test/logic edit,
+seed generation, prototype mod, native launch or gate. Private read-only findings:
+`E:/OOTRemake/work/r25-world-pickups/native-family-facts.json`.
+Lines touched in `patch/drops.py` and `patch/freestanding.py`: **none**.
+OC1–OC3 remain a separate, already boot-checked delivery batch; do not add these rows to it.
+
+## 1. Goal and safety boundary
+
+Give the existing logical item catalogue consistent world representations, based on the
+sanitized `Obj_Arrow_Fire` pickup recipe used by songs/ocarinas. The complete goal includes
+fixed equipment, Hookshot/Bow and other progressive families, bottles and contents, and
+consumables; the first slice below is deliberately not a claim to have finished that goal.
+Source kinds retain their own persistence, spawn and collection mechanisms.
+
+Three identities must stay distinct:
+
+- **Source**: existing file/actor Hash, or the existing source-specific completion contract.
+- **World representation**: a generated actor, proposed `Obj_Clawshot_Item_Boomerang` first.
+- **Grant**: the canonical native inventory actor, or a correctly resolved progressive tier.
+
+A model that looks right does not prove a usable grant, a tier resolver, or source retirement.
+Never place inventory-only `Item_*` actors or the bare `Obj_Arrow_Fire` as floor pickups.
+The latter's historical crash and its sanitized descendants' successes are separate facts
+(`drops.py:3-8`; `ocarina-song-drops-everywhere.md:43-61,314-325`).
+
+Proposed compatibility default: add representations/admissions for missing rewards, **not**
+mass-replace existing vanilla rupee/heart/token actors. Whether BBender wants those bodies
+replaced too is an explicit product question in section8, not silently decided here.
+
+## 2. Checked donor recipe and resource contracts
+
+Evidence: `patch/ocarina_pickup.py:85-182,185-208`, `patch/songs.py:493-542`,
+`patch/actor_packs.py:81-145`, `patch/getitem.py:108-146`.
+
+1. Retain the arrow's item-base/AI/physics pickup mechanism; remove arrow-specific
+   GameParameterTable/SLink/Capture references as the existing builders do. Do not import
+   a weapon's, equipped boots', or native moat ocarina's physics just to get its model.
+2. Use the item's actual ModelInfo and its dependency closure. Copy its native animation
+   resources, not `f"{actor}_Animation"`: Bow names `Weapon_Range_Bow_Animation`, boots
+   name `Armor_Adult_*_Animation`, and Longshot shares Hookshot animation and has a
+   different native AS graph. `getitem.animation_param` is ocarina-specific, not a generic API.
+   The world body needs a checked spin-compatible AS/ASInfo; the get-model actor remains
+   canonical. Native tunic names beginning `Obj_` are not by themselves proof of floor safety.
+3. Give the generated actor its own pouch child, using the item's inherited pouch contract,
+   canonical grant identity and the arrow's get offset. Preserve bundle semantics: the
+   existing `tokens.pouch_grant` deliberately returns no forced PouchActor for unnamed
+   bundles (`tokens.py:497-510`). Blindly assigning every bundle its own PouchActor is wrong.
+4. For **new generic wrappers**, propose explicit typed **Large GetType** in the generated
+   pouch component and **Large PouchGetType** in its generated registry row, read back after
+   inheritance. This is a presentation/dispatch contract, not a quantity or category change.
+   Keep canonical native rows and parents unchanged; preserve SpecialDeal, equipment targets,
+   bottle contents, BundleActor/BundleActorNum and capacity behavior. Existing native small
+   pickups and the native token are not globally reclassified by this proposal.
+5. Register ActorInfo with canonical ActorName/model/animation/ELink, GameActorInfo with the
+   item-body behavior, and PouchActorInfo with the checked grant semantics under the new row ID.
+   **Do not blindly retain arrow heap budgets**: the read-only probe found Boomerang's native
+   render-info budget greater than the arrow's. Establish/check model and body allocation
+   budgets per representation; a donor maximum is a conservative floor, not a sufficiency proof.
+   NewFile/RSTB member sizing and actor heap budgets are different contracts.
+6. Copy member provenance through `NewFile.copied`, resolve inherited/external dependencies,
+   size changed/new members with existing measured formulas, compose table transforms without
+   duplicate rows, and include native inputs in `pack/source.working_files:299-345`.
+   Missing model/animation/row/size support fails before writing; no invisible fallback.
+7. Reuse the ocarina warm-white ground-light policy: one namespaced ELink user per new
+   representation, `Wait` floor light and no get-pose light, no arrow sparks/aura. Compose
+   shared static/light clones once. Keep floor lift separate from admission:0.3m is the existing
+   body offset, not proof that every size, roof, current or underwater surface works.
+   BBender's pot-break VFX must be independent of pickup `Wait`/`GetDemo` and cleanup.
+
+### Round22 lesson, without repeating the Fairy experiment
+
+`r22-pr42-integration.md:169-198` distinguishes the component GetType from the registry
+PouchGetType; setting only one can leave a mismatched contract. Both new-wrapper values
+must be checked. **However**,179600d's generated-Fairy Large normalization failed to repair
+the observed case and was reverted (`:319-340`). It is not a fix to retry or an explanation.
+
+Fairy remains Token+BossHeart only, not Freestanding; the pending rupee port also excludes it.
+The empty original-child **Kak Impas House Freestanding PoH**, Hash17926402522258180222,
+is unresolved, not DMT and not proved an engine bug. This known item/placement-dependent risk
+motivates a roof discriminator for a new family; it does not authorize lifting Fairy's hold.
+Existing song/ocarina names, classification exceptions, receipts, policies and output bytes
+must survive a mechanical shared-composer extraction unchanged. No global Large rewrite.
+
+## 3. Item families and the work each actually needs
+
+Code policy/evidence anchors: `data/item_actors.toml:17-68,106-194`,
+`data/token_rewards.toml:1-49,56-118`, `progressive.py`, `patch/bags.py:1-23`,
+`data/world/world.toml:142-162`. Token/chest play is useful prior evidence, **not a floor PASS**.
+
+| Family / examples | World grant/display requirements | Admission proposal |
+|---|---|---|
+| Fixed single majors: Boomerang, Hammer | Canonical assignable item, Large, one grant, immediate usable tool; native get-model/animation | Boomerang first; Hammer later |
+| Fixed equipment: Iron/Hover Boots, Mirror Shield, Kokiri/Biggoron Sword, tunics | Preserve ChildEquipment/AdultEquipment, equip ownership versus currently equipped, age restrictions and native get-model quirks | After first slice; boots need adult use plus child-storage proof |
+| Hookshot/Longshot; Bow/Slingshot; strength, scale, wallet, bomb bag, magic | These enter seeds as eight progressive copy families. Resolve tier **before** text/model/add, preserve first-weapon/Bracelet rules, clamp max and mixed native bonuses | Hold current chest-only destinations until a qualified world resolver exists; no fixed-Hookshot shortcut |
+| Bow/Slingshot first acquisition; sticks/nuts that establish capacity | World receipt must establish missing quiver/bullet/stick/nut bag where the existing contract requires it, without overwriting larger capacity | Separate first-container proof, not inferred from the model or pouch row |
+| Fixed capacities: nut/stick upgrades, native minigame bag prizes | Keep explicit fixed tier distinct from progressive copies; preserve native ownership-dependent minigame selection where relevant | Own capacity slice; no alias to a progressive counter |
+| Ammo/refills: bombs, Bombchus, arrows, seeds, sticks, nuts | Preserve canonical bundle and actual count, container/capacity requirements, full-pouch outcome and one source retirement; Large wrapper must not multiply or re-add contents | After quantity and container proof on the world receipt paths |
+| New empty bottle / Bottle with Milk | New owned slot, preserve existing slots and contents; Milk content stays MaxMilk, can drink to Empty, test exhausted slots | Separate new-container slice; these two already exist in the logical pool |
+| Bottle contents, fish/bugs/potions/Blue Fire; Ruto's Letter | Distinguish new bottle from filling an owned bottle. Shop NotPushToPouch content is not a bottle. Letter retains story/source restrictions | No new pool entries or promotion of Buy items; further content members need Claude's policy choice and adapter proof |
+| Spells, magic arrows, Lens, Agony Stone, Double Defense | Preserve special deals, MPMax/magic side effects, canonical ownership, equipment usability and age; do not grant unrelated capacity | Family-specific follow-on rows; Token analogies are labelled as such |
+| Rupees, hearts, magic recovery, Scrub Business Seed | Keep denomination/bundle amounts, wallet overflow policy, quarter-heart/container processing, magic refill and seed semantics | Preserve existing native representations first; any body normalization is a separately approved family change |
+| Gold Token reward | Preserve TokenGold special deal/count; a Token check keeping Token stays native | No global token-body replacement |
+| Dungeon keys/maps/compasses, Fortress keys, stones/medallions, Master Sword | Source-bound dungeon credit, named jail credit, reward/pedestal/story holds are not carried by a model | Keep existing adapters/destinations; no generic admission without their own approved credit mechanism |
+| Trade items, masks, Gerudo card, foreign/Nothing | Existing trade/timer/equipment/multiworld/NotPushToPouch contracts and pool exclusions | Not made shuffleable merely because a renderer can be built |
+
+Quantity facts are not inferred from labels: native “Deku Nuts(5)” gives3 and “Deku Stick(1)”
+gives3; native Bombs(5) gives5 and Bombchus(20) gives20. Keep these existing semantics unless
+Claude explicitly changes the logical item definitions. See `item_actors.toml:58-68` and
+`token_rewards.toml:39-40`. Bottle refill and capacity-max refusals must not consume a source
+without the intended reward; existing native overflow/consumption policy must be specified,
+not silently changed for all families.
+
+Before admitting refill bundles at new floor kinds, extend the **existing** counterfactual
+container screen to those world receipts: today bombs/Bombchus are screened everywhere,
+other ammo at Token (`generate/fill.py:826-850`). Do not assume Large gives a quiver,
+seed bag or stick bag; do not turn a refill into a first-container grant. Keep sourced
+starting-container facts and the distinction between a capacity/weapon acquisition and ammo.
+This screen change belongs to the later ammo slice, not the fixed-Boomerang first slice.
+
+### Progressive and container blocker is grant timing, not modelling
+
+`patch/progressive.py:1-5,79-129,178-212` compiles chest-bound selection before the get window;
+`world.toml:162` holds all eight chains to Chest. A fixed actor swap does not implement that.
+World Large pickups **do** have EVFL receipts: `Dm_SY_Get` and `Dm_SY_Get_WithoutPlayer`
+use `PouchContentGuestPerformer.EventTriggerAddOwnToPouch`
+(`ocarina_pickup.py:308-328`). They are not the chest's named `GetPouchContent` add; current
+bag guards cover that flow, GetInEvent and literal grants, not automatically the guest own-add.
+
+Required later research/implementation: qualify a pre-grant dispatch that latches one selected
+canonical tier for both display and the single add, runs required first-container guards,
+and returns through the original source cleanup in normal/WithoutPlayer/remote/full/repeat
+contexts. Do not add a second generic grant after own-add: that could double ammo/bottles or
+advance two progressive tiers. The ocarina-specific extra receipt is not a generic template.
+If RomFS cannot select/suppress the own-add early enough, report the limit and propose a small
+upstream Longshot interface through Claude; never vendor a runtime or lift the Chest hold on
+an unproved substitute. Static pack support alone must not be advertised as progressive delivery.
+
+## 4. Kinds, logic and tracker contracts
+
+| Stage | Source kinds | What remains protected |
+|---|---|---|
+| First code/play slice | **Freestanding only**, saved heart-piece sources, Boomerang only | No BossHeart/Rupee/Token widening; no new source kind or locations |
+| Follow-on independent kind approvals | BossHeart, then Rupee after cs24d merges; fixed families first | Boss create/delete/warp gates; rupee catalogue/route/copy/wiring checks |
+| Token donor normalization | Feed checked generated representation into existing `tokens.GeneratedDonor`/composer | Keep native token mechanism, source pair/callback/death procedure and Rotate_Obj; no literal Fire Arrow physics substitution |
+| BBender pots, later | Consume representation names/metadata from the same catalogue | Pot break versus reward collection, repeatability, save identity and VFX need his source contract first |
+
+- One per-item/per-kind admission matrix must govern fill palettes, screened external
+  placements, raw writer acceptance, generated-donor selection and emitted dependencies.
+  Distinguish a renderable/supported actor from a production-admitted destination.
+- Preserve pool multiplicities, native fixed rewards, progressive copy-only/tier/first-item
+  rules, D25 container screens, exclusions, age/return rules and beatability. Extending the
+  floor palette is a destination change, not permission to remove a prerequisite or a hold.
+  Existing `location_type_items`/world/user restrictions intersect the new ceiling; they
+  cannot widen it. Externally supplied assignments face the same refusal.
+- Keep settings-selected construction and fail-closed placement coverage (PR41 option2).
+  A Chest+Freestanding fixed-tool recipe must not accidentally require Gift just because the
+  ocarina builder does. No new user setting proposed: Freestanding remains opt-in/off by
+  default. Existing unaffected recipes/optional-step labels must retain their behavior.
+- Preserve file/Hash/Phive placement ID, anchor links, Presence, instance parameters and every
+  age/Alternative copy. BossHeart keeps its original AiGroup, Simultaneous/FarDelete and
+  death-bound Gohma flag; neither boss defeat nor quest completion is replaced by item ownership
+  (`r7-drops.md:13-34`; `r8-freestanding.md:20-23,64-77`).
+- Tracker source completion remains the existing source key, not IsGet of the reward and not
+  a generated actor-name hash. Two sources giving the same item stay independent; unknown stays
+  unknown. Inventory uses canonical saved ownership/stock, bottle-slot structs, capacities and
+  native tiers; do not create synthetic progressive/source flags to cover a grant mismatch.
+- Pots, renewable drops, scripted keys, native moat/letter, minigames and puzzle Silver Rupees
+  are not ordinary permanent floor sources. Rendering support does not create tracker checks
+  or admit progression there. Pot break/kill alone cannot certify reward collection.
+
+## 5. cs24d rupee-port seam — merge dependency, not a replacement
+
+At research time `r24/rupees` is `a0489ad7496fc404fd6ef3a844be8fcb7e27a61e`, unmerged.
+References in this section are to **that worktree**, not current main.
+
+- Rebase onto its reviewed merge before implementing a Rupee extension. Retain its109-source
+  all-or-nothing qualification, checked copies/positions, native saved Hashes, source rules and
+  exact letter-prefab bindings. Do not fork its census/catalogue/tracker or add a new generic
+  source kind (`patch/__init__.py:124-136`; `patch/rupees.py:82-108,204-270`).
+- Its authorized existing ceiling is9 items /21 with songs-anywhere; Fairy and raw majors remain
+  excluded (`r24-rupees.md:1477-1486`). These approvals do not certify new Arrow-body majors.
+- **Leak to prevent before adding any actor**: `rupees.PICKUPS` unions `drops.PICKUPS`
+  (`rupees.py:39-45`), while the shared `drops.floor_items` supplies kind palettes. A global
+  set addition could silently expand raw Rupee acceptance, even if fill appears narrower.
+  Introduce/use explicit per-kind acceptance in every consumer; keep generated-body/lift
+  classification separate. No Boomerang at Rupee/BossHeart until that kind is approved.
+- Preserve same-Gyaml no-op and native colours/amounts. Do not lift or rebuild untouched native
+  rupees, shields, heart pieces or containers. Generated-body lift happens only after kind
+  validation (`rupees.py:180-201,254-270`).
+- Existing body-family play includes shallow/deep/current/race/letter surfaces, but not all
+  persisted results are complete: B2 has4/5 saved, B4 has0/5 saved despite the human reset report,
+  B5 C has1/2. Do not transfer blanket persistence to new bodies or suppress these limits
+  (`r24-rupees.md:1417-1444`). cs24d/Claude own the disposition.
+- A later simple Rupee pilot can use **KF Kokiri Shop Back Corner Rupee**,
+  Hash14381003020707329822, child dry floor; its existing route has played no-equipment access
+  (`rupee_routes.toml:584-591`). Underwater/current/race/letter/new-family approval remains
+  separate from that pilot; do not casually reintroduce per-surface production holds.
+
+Before editing any owned builder, post exact proposed files/lines and resolve ownership with
+Claude/cs24d. The plan touches none. 0.3.1 still releases independently from the rupee port.
+
+## 6. Smallest implementation slice proposed for approval
+
+**One new reward identity, Boomerang; one source kind, Freestanding.** It already has a
+native common get model, explicit Large component/registry, quantity1 and no SpecialDeal;
+it avoids progressive selection, bottle allocation and ammo/container changes. Native Token
+Boomerang has played use/persistence evidence (`token_rewards.toml:29,56-59`), not new-floor proof.
+
+Proposed code boundary after approval:
+
+1. Add a small checked world-representation catalogue/factory in `patch/world_pickups.py`
+   and data, using existing actor-pack/provenance/table helpers. Factor the duplicated
+   mechanical Arrow-body construction from songs/ocarinas into this shared composer, migrating
+   both callers in the same head, with **byte-identical old packs/rows/ELink/native preservation**
+   proof. Keep their specialized animations/glow/classification/admissions and receipt logic;
+   no aliases, replacement of get-model policy or unrelated renderer framework.
+2. Add Boomerang's new pack/rows/glow and settings-selected build integration/native inputs.
+   Change only the explicit Freestanding destination/acceptance set on the unmerged candidate
+   branch. Test raw BossHeart/Rupee refusals as well as generator refusal to prevent leakage.
+   Main admission does not change before this candidate's played acceptance.
+3. Reuse the current saved-heart writer/lift and source IDs. No location, route, source flag,
+   save format, source count, pool, world-rule or Token catalogue change is needed for this slice.
+   Proposed owned/shared files: world-pickup module/catalogue, `songs.py`, `ocarina_pickup.py`,
+   `drops.py`, `freestanding.py`, `patch/__init__.py`, `pack/source.py`, focused tests and
+   corresponding docs. Any rupee raw-ceiling protection is coordinated after its merge.
+
+### First play offer — future approval, not staged or added to OC1–OC3
+
+Read-only preflight of the untouched original row-c natural child baseline confirms child,
+Boomerang stock0 / IsGet=false / get-history=false and **both** source Hashes unset.
+The baseline starts in Kokiri Forest, not at either pickup. Record source hashes again when
+staging; copy it fresh into two independent profiles with account/options/one selectable save.
+No inventory/story/era/position/source edits or tool kit; travel-only teleport may approach,
+then normal entry/route with noclip off. Never reset an attempted profile.
+
+| Row | Source / purpose | Candidate / main control | Candidate cap |
+|---|---|---|---:|
+| WP-L | LLR Freestanding PoH, Hash9814903750835309225; enclosed ground-level first acquisition | Generated Boomerang / unchanged native Piece of Heart | 5min |
+| WP-K | Kak Impas House Freestanding PoH, Hash17926402522258180222; roof/body-origin discriminator | Same generated Boomerang / unchanged native Piece of Heart | 10min |
+
+Total **15 candidate minutes**, including approach, get, immediate throw/retrieve, source-once,
+leave/re-entry and one Save/title/Continue. Controls ship and are optional; stop at the cap.
+WP-L walks normally into the ranch tower/storage room. WP-K approaches the DMT summit and
+uses the owl to Impa's roof, then the cow-shed roof; no invented cucco route or DMT source mixup.
+Definitions: `data/locations.toml:1573-1579,2021-2027`; route boundary:
+`data/world/remake/child_kakariko.toml:21-28`.
+
+**Control construction when main refuses Boomerang at floors:** same private seed/base recipe
+and natural baseline, but restore native PoH at the source and reverse the pool-preserving
+Boomerang/chest exchange. Generate control from current main with its unexpanded ceiling;
+record both effective settings/palettes, not false exact-CS1 equivalence. Both arms must pass
+production pool/admission/goal/age-return/tier oracles; no permissive validator or logical
+item substitution to manufacture a control. No unsupported generated pack is needed by main.
+
+Pass needs the runtime's source-Banc and generated-pack load evidence **and** observed:
+visible pickup/no invisible grab box; correct Boomerang model/text and full Large get;
+movement restored; usable throw/retrieve **before reload**; canonical ownership/stock once;
+no heart/token/arrow/magic reward; only the intended source retires, stays gone and remains
+correct after Continue. Observe the uncollected pickup after re-entry if time allows.
+A missing actor, small-popup-only first get, wrong stock/effect, duplicate grant, lost callback,
+crash or lost persistence fails/stops. Title boot and flag existence alone are not a pass.
+These rows do not prove an adult-only item, remote retrieval, underwater collection,
+progressive resolution, bottle capacity, or that Fairy's disappearance is fixed.
+
+## 7. Follow-on slices and acceptance before any READY claim
+
+- Fixed equipment/side-effect families follow with their own canonical grant and immediate-use
+  rows. Bottles require empty/new-Milk/full-slot cases; bundles require actual-count, missing/
+  owned container and full-capacity cases. Progressive families require the qualified dispatch
+  above, two successive copies, pre-owned high tier without base weapon/Bracelet, max tier,
+  mixed native bonus, age-return and no-player/remote proof. No blanket admission by visual analogy.
+- BossHeart addition must show delayed native spawn, unchanged boss/warp/quest progression and
+  saved retirement. Rupee addition uses the merged port and authorized family/surface policy.
+  Token normalization uses `GeneratedDonor` with native token mechanism and callback intact
+  (`tokens.py:288-301,535-563`); keep uncollected recovery and non-token count unchanged.
+- Pot-facing contract: deterministic generated actor names, canonical grant/family/amount,
+  resource dependencies, VFX user and lifetime, origin/lift/physics metadata, supported kinds
+  and explicit exceptions. Bender's spawn/drop selector can consume it without reimplementing
+  inventory grants. No pot table, pot-source identity, VFX or logic work is done in this plan.
+- Focused synthetic contracts: copied closure and missing-resource refusals, inherited Large
+  in both representations, quantity/target preservation, native rows unchanged, per-kind raw/
+  external refusal, stable source copies, and unchanged old song/ocarina serialized outputs.
+  Extend existing semantic tests; no wiring/source-text snapshots or tests deleting old coverage.
+- Native dump checks: actual model/animation/pouch closure, rows, resource sizing/working-set
+  coverage, source inverse-diffs/whole-placement roundtrips and event registration where touched.
+  Planned end-to-end proof includes deterministic output and immutable dump/save sources.
+- **No gate or sweep now.** After approval/code: rebase current main, focused checks, post
+  FROZEN, wait for Claude's assigned gate line and explicit acquire permission. Full required
+  gates then Broad200 + Defaults50 + Recommended50 and an additional binding cohort proposed
+  as200 seeds with the new item actually on admitted floors. Report zero exhausted, retries,
+  all oracle results, actual binding placements and placement/sphere comparison counts; changed
+  palettes do not imply identical digests. Follow round25 load caps and no sweeps during play.
+- Every behavior remains built/not played until Kareem's result. Claude boot-checks isolated
+  copies before play. Keep implementation/refactor evidence distinct from admission/play;
+  this proposal is neither READY nor a claim that new families already work.
+
+## 8. Decisions/questions for Claude, with BBender questions relayed only through him
+
+1. **Approve the recommended first slice**: fixed Boomerang, Freestanding only, WP-L/WP-K,
+   15 candidate minutes, before more families/kinds? Existing Freestanding opt-in, no new
+   setting proposed. This is the smallest grant-safe vertical slice, not a substitute for the full goal.
+2. **Meaning of normalize**: recommend stable representations for missing rewards while
+   retaining correct native rupee/heart/token bodies initially. Does Bender also require existing
+   native bodies to be replaced? A literal Fire Arrow body for Token would lose its mechanism;
+   recommend common donor/display with the protected token wrapper instead.
+3. **Progressive contract**: confirm renderer support does not count as placement support.
+   Is Bender expecting us to supply a world pre-grant resolver, or does his future pot side
+   expose a qualified pre-add choice of canonical actor? Until that is concrete, all eight
+   progressive families keep their current Chest destination rule. No invented runtime hook.
+4. **Bottles/contents and Small consumables**: recommend only currently pooled new Bottle/Milk
+   initially, no new Buy/content pool entries; propose Large only on new generic wrappers,
+   preserving amounts/native rows. Confirm any wider new-container/refill/overflow policy.
+5. **Pot VFX interface**: which actor-name convention and spawn-origin/lift ownership does
+   Bender need, and is pot-break VFX separate from pickup Wait/GetDemo lifetime? What stable
+   source/collection acknowledgment exists for a spawned reward? Questions go through Claude;
+   no contact with Bender and no pot progression admission without that contract.
