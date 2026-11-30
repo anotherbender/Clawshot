@@ -77,12 +77,12 @@ source = "the same bombable wall (WallCrack 13202633467597206724), from the main
 [exits."Dodongos Cavern Climb"."Dodongos Cavern Far Bridge"]
 rule = "False"
 was = "is_adult and (logic_dc_jump or Hover_Boots or Longshot)"
-source = "OoT Randomizer's adult way up from the blade room (the spike trap room jump, logic_dc_jump, or Hover Boots or Longshot) lands on the Bomb Bag ledge above the blade room, which the remake walls off from the bridge (WallCrack 13202633467597206724): exit Climb -> Bomb Bag Ledge carries the rule"
+source = "The inherited Climb shortcut would land on the Bomb Bag ledge, not beyond its separating WallCrack13202633467597206724. Round25 T2 also closes that unplayed ledge climb; the normal upper-Lizalfos/eye passage still reaches the bag. plans/rounds/r25-audit.md."
 
 [exits."Dodongos Cavern Climb"."Dodongos Cavern Bomb Bag Ledge"]
-rule = "is_adult and (logic_dc_jump or Hover_Boots or Longshot)"
+rule = "False"
 new = true
-source = "OoT Randomizer's rule (Dodongos Cavern.json:111), moved to the ledge it reaches: the Bomb Bag chest (39,116,-23) stands on the blade room's upper level (room 13), and Nintendo Life has Link leap from that ledge down onto the blade room's tall platforms. Adult only; that Hover Boots or the Longshot reach the ledge in the remake is not checked (question in the findings)"
+source = "Round25 T2, Claude approved 2026-11-30 (plans/rounds/r25-audit.md): withdraw the inherited adult Hover Boots/Longshot/jump route to the blade room's upper Bomb Bag ledge (room13,39,116,-23). Its remake movement/range has not been played (R22 DC05). Keep the normal upper-Lizalfos and double-eye passage; neither an unplayed boot hover nor Longshot may supply the first Bomb Bag through this shortcut."
 
 [locations."Dodongos Cavern Blade Room Pot 1"]
 rule = "can_use(Boomerang) or at('Dodongos Cavern Bomb Bag Ledge', True)"

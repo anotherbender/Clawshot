@@ -382,7 +382,8 @@ shortcut is overridden by an unconditional eight-key requirement in the remake. 
 specific boss key, so no completion-based shortcut is substituted. Source-bound event
 graphs write exactly `DungeonInfo.<target>.IsGetMap/IsGetCompass/IsGetBossKey`, even when
 the source chest's generic actor is unchanged. The default and presets stay own-dungeon.
-This new off-area family delivery has not yet been played; see `rounds/r17-dungeon-items.md`.
+Off-area boss-key/map/compass grants have partial played evidence, not every source/target pairing or a full
+shuffled playthrough; see `rounds/r18-dungeon-items.md` and README's recent in-game checks.
 
 **No-save-warp return certificate (Rounds 16–18).** Native data names `softlock_anchors` by age
 (child Link's House or Kokiri Forest, adult Temple of Time), `softlock_virtual_regions` for nonphysical
@@ -566,9 +567,11 @@ the old extra native refill rows from the prepared world: two first-win prizes, 
 scope confirmed by Claude). `patch.freestanding.restrict_spec` copies the spec and retypes those
 census-linked `Collectable` checks; it holds original unlinked N64 floor rows vanilla rather
 than treating translated counts as remake identities. Existing access rules and exclusions stay.
-The destination palette is shared with BossHeart (D27), enforced by intersected per-item type
-holds. Keys and event/digging hearts retain their original kinds; all age/Alternative copies of
-one physical floor Hash receive the same native pickup. Section 36 records persistence limits.
+The five-native base palette follows D27, with later generated ocarina/song donors extending supported kinds;
+Fairy Ocarina is admitted at BossHeart, not Freestanding. D27's historical floor-crash reason concerns the
+specific Fire Arrow actor, not a demonstrated ban on all majors. Per-item destination intersections still apply.
+Keys and event/digging hearts retain their original kinds; all age/Alternative copies of one physical floor
+Hash receive the same native pickup. Section 36 records persistence limits.
 
 ## Porting OoT Randomizer
 

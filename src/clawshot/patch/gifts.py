@@ -1459,7 +1459,7 @@ def held_items(
 ) -> dict[str, tuple[str, ...]]:
     """Songs-on-songs by default; anywhere releases the whole song family (reviewer, Round 6).
 
-    The other eleven songs are inferred from the Song of Storms chest result, not individually verified.
+    Individual song/destination pairs have played receipts; unplayed pairs remain accepted by analogy.
     Non-song gifts still need a vanilla chest actor or a sourced ``chest_verified`` catalog entry for chests.
     Scoped records add only their named destination kinds to existing Gift/Token eligibility.
     Unscoped records retain the existing item-type hold release.

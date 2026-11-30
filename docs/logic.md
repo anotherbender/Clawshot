@@ -53,9 +53,36 @@ variants; its owl/Hookshot roof route is unchanged. The nonexistent Ice Cavern l
 is excluded. Native tokens have a different, liftable pickup contract: this is not a blanket
 Boomerang ban. [Per-rule evidence and unplayed alternatives](../plans/rounds/r20-audit.md).
 Dodongo's torch-room route accepts plain adult arrows through its permanently lit candle: Kareem
-played that method on Longshot 3.2.0 (0.2.6), without Fire Arrows. Child Sticks and Din's remain valid.
-Its three candles open the room-8 door to the room-9 floor switch, which opens the staircase door;
-they do not directly open the latter. The adult's possible 3 m lobby ledge shortcut remains unplayed.
+played that method on Longshot 3.2.0 (0.2.6), without Fire Arrows. Child Sticks and Din's remain valid
+**for those candles**. Its three candles open the room-8 door to the room-9 floor switch, which opens
+the staircase door; they do not directly open the latter. The unplayed adult lobby ledge and
+Climb→Bomb Bag ledge Hover/Longshot shortcuts are closed (R25 T1/T2); the lower-Lizalfos/candle and
+upper-Lizalfos/timed-eye approaches remain. Din's is not admitted as staircase Bomb Flower-chain
+startup (T3): its ignition-to-manager timing is unproved. Normal explosives and carried flowers
+remain; no Hammer startup or disabled movement trick is newly admitted.
+
+**Shadow Temple's absent Time Blocks:** the reverse Before Boss→SoT Block edge and two
+Invisible Blades recovery-heart rules are closed (R25 T5/T6). The remake places no Time Blocks
+in this dungeon. Its forward block-to-boss bypass was already closed; neither that guard,
+the ordinary bomb bridge, the fifth-key Boss Key chest nor the boss-key door is loosened.
+The unsupported heart rules gain no new physical pickup link.
+
+**Sacred Forest Meadow's upper hole:** `can_blast_or_smash` matches Zora's Domain's cover
+predicate, as Kareem accepted via Claude on2026-11-30 for the same native bomb-cover class.
+Adult ordinary bombs are PLAYED (R8-SFM-TOPHOLE,2026-11-09); Hammer and child bombs are accepted
+by analogy, not site play. The helper retains its existing Bombchu branch without a separate
+site receipt. The chest and Gossip Stone use this cover gate but retain their **adult + Song
+of Time** clearing gates; child entry alone does not admit those checks. Storms still opens
+only the separate Wolfos hole. The ordinary bag/lift and adult-only Hammer capability are unchanged.
+
+**Forest Temple's blue warp:** first-clear and repeat escapes land in **Kokiri Forest**,
+not Sacred Forest Meadow (R25 BW1). Native `Dm_SY_BancChange_EscapeDungeon` Event209 and
+Event212 both reserve `KokiriForest_Adult`, named start `WarpFromForestTemple`; first clear
+visits the Sage Room before that final hop. The inherited direct Meadow edge is closed,
+so completion no longer bypasses the ordinary Lost Woods/Mido approach. This corrects the
+graph only: boss-defeat/day predicates, native warp resources and the existing clock model
+are unchanged. Native-file provenance and the unplayed position-precedence limit are in
+[the audit record](../plans/rounds/r25-audit.md#bw1--forest-blue-warp-native-landing).
 
 **DMT cavern-roof Heart Piece:** adult Link must ride the bean sprout. The rule retains
 `here(can_plant_bean and (plant_beans or has_explosives or Progressive_Strength_Upgrade))`,
@@ -294,6 +321,11 @@ Progressive Quiver and Slingshot establish the weapon before any capacity; a fix
 A spell, the Lens or magic arrows open the native meter; at run time that makes the first magic copy give the
 double meter, never an extra copy. A port must model these as counted chain items, not as their
 first tier's fixed item.
+
+**Destination-scoped grant evidence:** Din's Fire's played chest receipt releases only `Chest`
+(R25 PT2). It does not certify a scrub sale or Master Sword pedestal grant. The spell's ordinary
+NPC gift and its independently played Token destination retain their existing admission; the
+receipt restriction changes placement, not the spell's native magic-meter behavior.
 
 Fixed strength levels **MAX-combine**, never add: Bracelet plus Silver is strength 2, not 3.
 **Played evidence (Kareem, 2026-11-12, 21:15):** switching ages with Silver/Golden Gauntlets

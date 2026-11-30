@@ -27,6 +27,11 @@ rule = "can_blast_or_smash or dc_bomb_flower"
 was = "has_explosives or Progressive_Strength_Upgrade"
 source = "WallCrack 4200731794857161328 (29.25,98.7,-8), room1 AiGroup Room_01_Prefab_bb1f _610d, room2's only room1 opening; flower 971877315955590573 is 15 m away: carry. WallCrack CrackStoneObject Hammer100 = Bomb100, life6; death removes collision. Kareem broke this wall class with Hammer on 0.2.5 (r21-hammer.md). R21 candidate2's premise was wrong: manager10474712916684003797 belongs to room10 staircase, not this exit. Add Hammer for this wall, and dc_bomb_flower's played adult Low lift; no Hammer-on-flower inference. r22-logic.md."
 
+[exits."Dodongos Cavern Lobby"."Dodongos Cavern Torch Room"]
+rule = "False"
+was = "is_adult"
+source = "Round25 T1, Claude approved 2026-11-30 (plans/rounds/r25-audit.md): withdraw the unplayed roughly3m adult lobby ledge shortcut. R22's played ordinary-arrow candle route requires reaching the Torch Room through the lower-right wall and Lizalfos; adult age alone does not prove this ledge movement. Keep that normal approach, not a new weapon shortcut."
+
 [locations."Dodongos Cavern Deku Scrub Side Room Near Dodongos"]
 rule = "can_blast_or_smash or dc_bomb_flower"
 was = "can_blast_or_smash or Progressive_Strength_Upgrade"
@@ -38,9 +43,9 @@ was = "can_blast_or_smash or Progressive_Strength_Upgrade"
 source = "WallCrack8412887615091849594 (-49,101.7,-14); use room10 flower1336635945291484747 about13m away: carry. Room11 flowers4486732909606887122 /10991141202112217462 are closer but on the far side, so not the route. Same WallCrack damage/death chain; dc_bomb_flower's played adult Low lift. r22-logic.md."
 
 [exits."Dodongos Cavern Staircase Room"."Dodongos Cavern Climb"]
-rule = "has_explosives or dc_bomb_flower or can_use(Dins_Fire) or (logic_dc_staircase and can_use(Bow))"
+rule = "has_explosives or dc_bomb_flower or (logic_dc_staircase and can_use(Bow))"
 was = "has_explosives or Progressive_Strength_Upgrade or can_use(Dins_Fire) or (logic_dc_staircase and can_use(Bow))"
-source = "Existing carried-flower staircase route only: room10 loose flowers3319219522422689056 /1336635945291484747; BombFruit blast matches bag bombs. Manager10474712916684003797 expects4 explosions within3frames, then EventRequest15736379894023753157 plays Dm_DodongoCave_0010 and swaps stair7755736649088098775 ->900149935771582689. Only lifting's adult fixed-Bracelet Low capability changes; Hammer in-place chain startup remains unproven and is staged, not admitted. r22-logic.md."
+source = "Existing carried-flower staircase route: room10 loose flowers3319219522422689056 /1336635945291484747; BombFruit blast matches bag bombs. Manager10474712916684003797 expects4 explosions within3frames, then EventRequest15736379894023753157 plays Dm_DodongoCave_0010 and swaps stair7755736649088098775 ->900149935771582689. R22 admits the adult fixed-Bracelet Low lift. Round25 T3, Claude approved 2026-11-30: remove the inherited Din's Fire startup alternative because ignition-to-manager timing is unproved; R24's Bow failure does not prove Din immunity. Hammer startup remains held; normal explosives/local flowers and the disabled Bow trick are unchanged. plans/rounds/r22-logic.md; plans/rounds/r25-audit.md."
 
 [exits."Dodongos Cavern Climb"."Dodongos Cavern Before Upper Lizalfos"]
 rule = "here(can_blast_or_smash or dc_bomb_flower)"
@@ -50,7 +55,7 @@ source = "WallCrack4510904998256755578 (56.8,114.8,-7.8); room13 flower267578671
 [exits."Dodongos Cavern Lower Right Side"."Dodongos Cavern Torch Room"]
 rule = "adult_weapon or can_use(Bow) or (is_child and (Sticks or Slingshot or Kokiri_Sword)) or Bombs"
 was = "Sticks or Slingshot or Bombs or Kokiri_Sword"
-source = "Room5 lower-Lizalfos counter8075926014768809555 opens shutter9415944883117694992 toward rooms6-8. Same Enemy_MiddleBoss_Lizalfos Arrow1.0 table as Kareem's played upper-pair arrow kill (Longshot3.2.0, 0.2.6). Add the adult weapon/Bow fight route, and age-guard child-only weapons (adult ownership of Sticks does not light or fight with them). Room5 Chest uses the same fight. The separate unplayed lobby ledge route is unchanged; r22-logic.md."
+source = "Room5 lower-Lizalfos counter8075926014768809555 opens shutter9415944883117694992 toward rooms6-8. Same Enemy_MiddleBoss_Lizalfos Arrow1.0 table as Kareem's played upper-pair arrow kill (Longshot3.2.0, 0.2.6). Add the adult weapon/Bow fight route, and age-guard child-only weapons (adult ownership of Sticks does not light or fight with them). Room5 Chest uses the same fight. Round25 T1 closes the separate unplayed lobby ledge shortcut; this normal approach is unchanged. r22-logic.md; r25-audit.md."
 
 [events."King Dodongo Boss Room"."Defeat King Dodongo"]
 rule = "((can_use(Megaton_Hammer) and logic_dc_hammer_floor) or has_explosives or king_dodongo_shortcuts) and (((Bombs or dc_bomb_flower) and can_jumpslash) or deadly_bonks == 'ohko')"
