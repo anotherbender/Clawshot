@@ -1268,3 +1268,68 @@ This generated no seed/mod and launched no game; it is not body-play or a full g
 
 Added a Rupee+Gift/anywhere registration recipe and Rupee to cache-only NUP/dump resource
 modes for the later locked dump gate. Their native runtime/resource matrix has not yet run.
+
+#### RUP00–12 disposition under the five-surface decision
+
+Claude's candidate-only body-family sessions replace additional coverage-only staging, not
+the evidence limits of old rows. No new control arm is requested; old controls remain intact.
+
+| Row | Current disposition |
+|---|---|
+| RUP00 | Played native red replacement/once/return/reload PASS at southwest enclosure. |
+| RUP01 | Played Piece-of-Heart replacement/once/persistence PASS; dry-floor family evidence accepted. |
+| RUP02 | Played Field Hylian Shield grant/equip/persistence PASS; exact source exception retained. |
+| RUP03 | Existing shared-age/distinct-Hash native-red packet retained, not replayed or promoted to human PASS. Native identity/copy and independent-source synthetic contracts pass; no new coverage-only session. |
+| RUP04 | Existing untouched-source recovery arm retained, human result unclaimed. Body checklists retain untouched-availability observations; do not invent an uncollected Continue pass. |
+| RUP05 | Played already-owned shield popup/equipped/no extra source rupees; original unreported reload remains unclaimed. New family rows explicitly label naturally owned shields. |
+| RUP06 | PARKED by Claude: junk-wallet overflow does not change this design; no boot or new request. |
+| RUP07 | Five surface sessions compare unchanged native heart/shield and generated arrow-donor bodies. No custom physics/body adaptation selected before a printed in-game cause. |
+| RUP08 | Same sessions record A versus walk-over/dive catch, invisible blockage and usable receipt; failed interaction is not a fallback grant or automatic admission. |
+| RUP09 | Conditional **non-admission** height/culling diagnostic, not selected: Lens/gauntlet/raw-major families remain excluded. Existing generated0.3m lift is reused, not globally retuned. |
+| RUP10 | All109 exclusions and pinned Lake binding freshness are tested; three letter arms qualify changed-body group/letter lifetime only after human results. |
+| RUP11 | R1–R11/R2b/R5b reported routes plus native/data decisions are recorded; ridge remains evaluated + data, not played. Saved gaps are explicit. |
+| RUP12 | First-unowned generated Time/song family rows are included in the new body sessions where natural inventory permits; progression-family admission on those surfaces stays held until played receipt/retirement. |
+
+If a surface row fails, print/record the actual body, transform and attention values before
+any isolated rupee-only change. Do not mutate the fourteen shipped floor sources/builders
+or a staged mod already offered to Kareem. This is a disposition record, not a claim all
+legacy row outcomes have been played or that the final S5 gate is clear.
+
+#### Five body-family sessions staged — candidate receipts
+
+All five packets are now **READY (play-held)** and posted to `cs-r24` for Claude's
+scratch boot-check. Index: `work/r24-rupees/BODY/PLAY.md`; each packet has its own
+`PLAY.md`, `READY.json`, candidate launcher, isolated user and single mod root.
+These are body diagnostics, not filled production seeds.
+
+| Surface | Private packet under `work/r24-rupees/BODY/` | Candidate arms | RomFS entries per arm |
+|---|---|---:|---|
+| Shallow/dive/lip | `SHALLOW/candidate/` | 1 | 15 |
+| Boots-deep water | `DEEP/candidate/` | 1 | 36 |
+| River current | `CURRENT/candidate/` | 1 | 16 |
+| Dampé race | `RACE/candidate/` | 1 | 36 |
+| Scripted letter | `LETTER/`, with independent `A/`, `B/`, `C/` | 3 | 8 / 8 / 15 |
+
+Each surface includes Heart Container, Piece of Heart, Deku Shield, Hylian Shield
+and generated Time or one song: **25 non-rupee body placements**, plus one ordinary
+green control in letter arm C. The three letter arms reuse the same untouched
+natural history independently; progress never transfers between arms. Target remains
+about40 minutes across five sessions, estimated29–44 minutes, not measured.
+
+Staged from code `390c90d6156e`. Each arm's native inverse/readback/RSC,
+natural-baseline equality, read-input/profile integrity and actual launcher dry-run
+passed. Time/song arms use the complete canonical generated pack, registry and
+receipt pipeline, not a donor model alone. No game launched by cs24d; **boot and
+human results remain pending**. Existing played/staged packets and game folders
+remain untouched.
+
+Natural fixture limits stay explicit: deep/race shields are already owned; the
+current fixture is child/no Scale and does not replay the prior adult route;
+letter uses Gold and is not a Silver-only play check. Deep North Ledge and the
+three River saved-gap identities are folded into these rows, not additional sessions.
+Do not infer first-unowned grant, another age, another Scale or a family PASS from
+fixture availability or dry-run output.
+
+No custom body/attention/height adaptation is selected without an observed failure.
+Production surface holds remain. Final FROZEN/gate work still waits on the necessary
+body results and the announced PR43 main merge; cs24d has not taken the gate lock.
