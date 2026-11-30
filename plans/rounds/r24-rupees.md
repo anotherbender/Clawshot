@@ -1302,7 +1302,7 @@ scratch boot-check. Index: `work/r24-rupees/BODY/PLAY.md`; each packet has its o
 `PLAY.md`, `READY.json`, candidate launcher, isolated user and single mod root.
 These are body diagnostics, not filled production seeds.
 
-| Surface | Private packet under `work/r24-rupees/BODY/` | Candidate arms | RomFS entries per arm |
+| Surface | Private packet under `work/r24-rupees/BODY/` | Candidate arms | Staged RomFS files per arm |
 |---|---|---:|---|
 | Shallow/dive/lip | `SHALLOW/candidate/` | 1 | 15 |
 | Boots-deep water | `DEEP/candidate/` | 1 | 36 |
@@ -1319,9 +1319,9 @@ about40 minutes across five sessions, estimated29–44 minutes, not measured.
 Staged from code `390c90d6156e`. Each arm's native inverse/readback/RSC,
 natural-baseline equality, read-input/profile integrity and actual launcher dry-run
 passed. Time/song arms use the complete canonical generated pack, registry and
-receipt pipeline, not a donor model alone. No game launched by cs24d; **boot and
-human results remain pending**. Existing played/staged packets and game folders
-remain untouched.
+receipt pipeline, not a donor model alone. No game launched by cs24d; Claude's
+subsequent boot PASS is recorded below. **Human results remain pending**.
+Existing played/staged packets and game folders remain untouched.
 
 Natural fixture limits stay explicit: deep/race shields are already owned; the
 current fixture is child/no Scale and does not replay the prior adult route;
@@ -1349,3 +1349,20 @@ all109 structural proof match their recorded SHA256 and sizes; zero mismatches.
 The nineteenth proof input is the private ledger, not a game resource. No fixture
 or game source was written. This is input coverage, **not** the cache-only NUP/dump
 generation matrix or the full gate; re-evaluate the working set after PR43 integration.
+
+#### Claude's seven BODY boot-checks — PASS, human results pending
+
+Claude relayed and supplied `work/rounds/r24/bootcheck-body.txt`: **SHALLOW, DEEP,
+CURRENT, RACE and LETTER A/B/C all boot PASS** on Longshot3.2.0
+(source `1f0bf123`), headless with tagged scratch users. Every arm reports crash0,
+fatal0, save mounted and exactly one mod found. The receipt records native runtime
+mod-resource loads; it does not prove approaching or collecting the changed bodies.
+Claude has put the five sessions on Kareem's page as **B1–B5**.
+
+Recorded the receipt in the private packet metadata/checklists without changing mod
+files, launchers, natural saves or production admission. Original staging metadata's
+`game_launched: false` describes cs24d's staging; Claude performed the separate boots.
+No catch, grant, drift, race, scripted-group survival or persistence result is inferred.
+All unplayed surface/body combinations remain held. Routes and full-palette delivery
+are already implemented as documented above; apply later played results per surface,
+not from boot success. **No gate until PR43 merges**, per Claude's renewed instruction.
