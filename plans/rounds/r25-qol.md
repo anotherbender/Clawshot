@@ -349,6 +349,49 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   every prior node survives in the written flow. `tests/*_dump.py` grep found no old inverse that enables
   fast; the new fast inverse must explicitly assert/remove its additions before native equality.
 
+### Frozen product and staged play-held packet (2026-11-30)
+
+- Product head`649c839e4a6b6684c65771f0b7ac77bed8f5c821`, rebased onto current main
+  `89490a72c71a2a228cdd2d5d3dcd61a9dc823338`. No product edits after these checks.
+- Scoped Ruff format/check passed. Post-rebase synthetic focus: **1055 passed/172.23s**.
+  New native dump nodes: **18 passed/43.43s**, including native all-count collector boundaries,
+  all16 localizations, typed Fortress flag/door identities and defaults, native remaining-rescue
+  finish ladder, no-reset/first-visit/arrival/registration/inverse checks and focused production composition.
+- Changed broad production registration node: **1 passed/246.45s**; all required writers exercised,
+  no new suspected registration gaps or dependencies without a runnable EventSetting entry.
+- The existing layered fixture resolves **1304 declared inputs,0 missing**. No canonical dump writes.
+- The written candidate enables open Door of Time, all four skips, shuffled Master Sword and fast
+  Fortress together. All537 earlier arrival nodes survive exactly, including Event37; the written
+  571-node flow equals the complete production transform composition. Actual direct arrival writers:
+  `master_sword`, `scene_handoff`, then`fortress`; this trace does not claim four separate direct writers.
+  Actor/prior entry roots and explicit native inverse restoration are covered by the focused nodes.
+- Both arms use private seed25040001; main lacks the new settings and retains native counts.
+
+| Written arm | Checks | Spheres |
+|---|---:|---:|
+| Main89490a72 | 1334 | 20 |
+| Candidate649c839e | 1331 | 20 |
+
+- `E:/OOTRemake/work/r25-qol/ingame/PLAY.md` has the two approved natural8+7-minute rows,
+  exact lighted ranch-road fence/Poe02 route, initial Valley-out/back bootstrap and failure/stop rules.
+  Candidate mod root:`E:/OOTRemake/work/r25-qol/ingame/mods/qol-candidate`;
+  main control root:`E:/OOTRemake/work/r25-qol/ingame/mods/qol-main`.
+- `prove_packet.py`: **8/8 actual cmd dry-runs passed,8/8 private progress hashes unchanged,
+  zero save edits,zero game boots**. Receipts:`QOL-READY.json`, `candidate-build.json`,
+  `main-build.json`, `profiles.json`, all in`E:/OOTRemake/work/r25-qol`.
+  The read-only helper additionally confirms the staged fast baseline found0/clear-event false/
+  all four saved door flags false; the human row must prove their actual bootstrap and visible consumers.
+- Posted **READY (play-held)** with both mod roots and separate`bootcheck` scratch-profile instructions.
+  This is Claude's staged/dry-run milestone, **not merge-ready, not a full-gate or game pass**.
+- **Claude boot-check PASS:** Longshot3.2.0 headless, tagged scratch user, crash0/fatal0,
+  save mounted,one mod,193 RomFS entries. Receipt:
+  `E:/OOTRemake/work/rounds/r25/bootcheck-qol.txt`. Reported by Claude; not rerun by cs25d.
+  Both natural rows are on Kareem's page. Human route/aim timing and first-arrival open-state
+  consumers remain unplayed. No complete gates or200/50/50 cohort have run in this track.
+- **Frozen product head649c839e4a6b.** Only this evidence record changes after the verified build.
+  Claude's latest instruction: the gate line comes **after Kareem's result**; no gate request or
+  gate run before it. Product changes after freeze require reopening the affected proof.
+
 ## Decisions and later candidates
 
 **Resolved provisionally by Claude:** Big Poe1–9/default5/0 and10 refused; fast residual policy above;
