@@ -1,0 +1,143 @@
+# Round 25 — static hints (cs25e)
+
+Branch `r25/hints`, base `0203456e40af39dbce0b59cefd177145ce978a0d`.
+**Census only; implementation awaits Claude's giver selection.** No game launched, no product edits, no gates or seeds generated.
+
+## Scope and evidence
+
+Read the project contribution/rules/architecture/orchestration/world-format/decisions and round 25 index/overview, round 23 overview and round 24 overview/PR43 adoption. No earlier hints-specific round 23/24 track file exists in this worktree's round-file listing. Round 20's `r20-hints.md` supplies the existing altar trace and played history, not new acceptance.
+
+Before native tracing, read sloperinaGZ's `docs/FINDINGS.md` local copy `E:/OOTRemake/work/refs/sloperina-FINDINGS.md`, section 1, especially GameData, saved/reset metadata, save files and useful name patterns. GPL facts only; no implementation copied. Used Clawshot's own version-aware EVFL, MSBT, SARC, BYML and dictionary readers. Python LSP unavailable (`lsp status`: only Markdown marksman configured).
+
+Private research root: `E:/OOTRemake/work/r25-hints/`. Raw native messages/decoded objects remain there, never in this document. No live-playthrough placements read or disclosed.
+
+All-16 below means these exact archives: `CNzh`, `EUde`, `EUen`, `EUes`, `EUfr`, `EUit`, `EUnl`, `EUpl`, `EUru`, `JPja`, `KRko`, `TWzh`, `USen`, `USes`, `USfr`, `USpt`, each at `Mals/<language>.Product.110.sarc.zs`. English generated hints in every archive follows existing D26; native dialogue otherwise retains its language.
+
+## Existing writers: do not duplicate
+
+- Skulltula House: `patch/gifts.py` reward previews, `Npc_SkullDad`, plus the freed sons' reward lines already corrected in round 20. Excluded. The census description that father lines name no reward describes native data, not generated output.
+- Adult Sheik: `patch/text.py:sheik_hint_changes` already writes `EventFlowMsg/Npc_Hylia_Sheik_Adult.msbt:Talk_01,Talk_03` in every present language. Production selects sorted Hookshot/Progressive Hookshot sources (`patch/__init__.py:330–335`). No new writer proposed. Native `Talk` checks `IsGet.Item_Hookshot` at Event5; the pre-tool repeat selector Event20 can choose the two edited lines or unedited Talk_02. These are possible repeat hints, not every-talk guarantees. The placed actor is in `Market_Adult_Static`, Hash `2669233513522124871`; its schedule has a Forest-completed conditional and native `GoneSheik_And_Meet` still controls departure. No behavior change proposed.
+- Ganondorf: existing `static_hint_changes` writes the Light Arrow area or truthful starting-item notice in all languages, bounded to two 35-character subtitle rows without pagination; excluded.
+
+### Temple of Time altar: actual readable surface confirmed
+
+The round 6 `Dm_TimeTemple_0020` lead is the Master Sword reveal, **not** the readable altar. Actual chain:
+
+1. `Obj_TimeTemple_SpiritStoneBase_A_01`, placement Name `TempleOfTime_000`, both `Banc/Market/Market_{Child,Adult}_Static.bcett.byml.zs`; hashes `15955260055312345707` child and `433111495078071306` adult. No placement Presence flag. Dynamic `IsUseEventNameInstanceParam=true`, `EventNameFromInstanceParam=Check_SpiritStoneBase`.
+2. `RSDB/EventSetting.Product.111.rstbl.byml.zs:Check_SpiritStoneBase` selects `DoorOfTime:Check_SpiritStoneBase`.
+3. `DoorOfTime/Event172` calls `SignboardWood:CommonFloorSignCamera`; Event9 tests `DoorOfTime_IsAfter_Step04_Exp`, Event19 checks `Market_Child_TimeTempleDoor_Opened`, Event41 checks the first Navi-comment history. Both Event35 and Event36 show **the same** `EventFlowMsg/SignboardWood.msbt:TempleOfTime_000`. One path adds Navi's first-read remark, then saves its existing flag. The altar itself is readable repeatedly; no one-shot hint gate.
+4. Native USen envelope: 3 rows, maximum 48 characters; no leading tags. Existing `_altar_line` uses atomic rows, at most 2/page, maximum 48. All 16 archives carry this label.
+
+Current `static_hint_changes` (`text.py:478–525`) already lists **all nine placed dungeon rewards by region**, followed by the configured Door of Time and Rainbow Bridge conditions, whenever `dungeon_rewards` is on **or** `bridge != vanilla`. It covers closed/song_only/open Door wording, and vanilla/stones/medallions/rewards/tokens bridge modes, including zero. This is not missing altar support; no replacement writer proposed.
+
+**Real conditional gap for Claude to select or leave:** with `dungeon_rewards=false`, `bridge=vanilla`, and `door_of_time=song_only` or `open`, the altar writer does not run. In particular open Door retains native song-required wording. An additive writer could cover only these otherwise-unhandled configurations; the existing writer must remain unchanged. This does not justify rewriting the altar for already-covered settings. The hint is reachable as either age whenever the Temple can be entered; it does not require song ownership just to read it.
+
+Existing oracle `tests/test_static_hints_dump.py:test_altar_and_ganondorf_name_regions_not_checks_or_junk_in_every_language` asserts reward/condition output and restores just the edited labels, then compares the whole parsed MSBT and archive. This is existing coverage, not a test run this round.
+
+## Dampé diary: feasible, needs two pages corrected
+
+Native `Diary_Hylia_Dampe_Adult:Talk` is registered by the actor's default `AIScheduleParam`; no conditional schedule. Actor Hash `14183460808538011978` in `Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs`, no placement Presence or Dynamic gate. Adult era; the talk flow has no Forest-completion, race-completion, Hookshot-ownership or time-of-day check. Adult hut door Hash `9857402180820067604` has no instance restriction, unlike child door `11317197928420415449`, whose `CheckEventName` and indoor check both name `Npc_Hylia_Dampe_001_Child_CheckRestrictedDoor`. Physical hut access stays native (`diary_hut_doors.json`); no child diary edit proposed.
+
+Exact reading chain: Event0 `InitTalk_Book` → Event9 checks `Diary_Hylia_Dampe_Child_Read`, then first/repeat Navi prompt (Event18/Event17/Event22); accepting its 2-choice prompt enters Event12. Depending on `GraveYard_DiggingHoleTour_Played`, Event1/Talk_01 or Event13/Talk_04 is first. Continue at Event2 → **Event14/Talk_02** → continue at Event5 → **Event27/Talk_03**. Both retain native choices; Talk_03 ends with the native single close choice and Event30's existing `NaviHelp_SageOfForest_Step02_2` write. Reading history changes the introduction only; the pages can be reread.
+
+`HINT_GIVERS` currently lists only Talk_03. **Talk_02 also describes the native stretching treasure being taken into the grave**; editing Talk_03 alone leaves a contradictory vanilla tool clue. Proposed minimum: replace Talk_02 and Talk_03 with seed-derived Hookshot-family area information and truthful grave advice, preserving native flow/choices/state. Do not promise one particular progressive copy is always the first tier; identify the family/copy area, and handle starting inventory explicitly. No race/tool grant or gate edits.
+
+Both labels exist in all 16 archives. Talk_02: 6 pages, at most 3 rows/page; USen maximum 53 columns. Talk_03: 5 pages, at most 3 rows/page across languages; USen maximum 48 columns, including one native 125% emphasis span. Proposed English D26 output: conservative **40 columns × 2 rows/page**, ordinary inherited opening style only, no enlarged native inline emphasis or dangling Japanese ruby. MSBT has no pixel-limit metadata: these are observed envelopes, not a measured renderer limit. Play acceptance remains required.
+
+Private trace: `diary_altar_Diary_Hylia_Dampe_{Adult,Child}.txt`, `diary_altar_envelopes.json`, `diary_altar_placements.json`, `diary_altar_schedule_report.txt`. Every target label found in all 16 languages, zero missing files/labels in the read-only census.
+
+## Public-doc equivalents (not remake access evidence)
+
+- [OoTR Readme — Misc. Hints](https://wiki.ootrandomizer.com/index.php?title=Readme): adult diary reveals an area containing one Hookshot; altar reveals dungeon rewards/bridge/boss-key conditions; frogs log text previews the final ocarina-game reward; warp Yes/No text reveals the actual destination when warp destinations are shuffled. House/Ganondorf also documented, already excluded here.
+- [OoTR Hints](https://wiki.ootrandomizer.com/index.php?title=Hints): song-location/item-area hint categories are possible analogues, not evidence of a dedicated Malon or Saria static hint.
+- [SoH public changelog](https://www.shipofharkinian.com/changelog), Additional hint options: diary Hookshot, House token rewards, revealed/hidden shuffled warp destination, altar and Ganondorf toggles; later Warp Song Hints fix. This source establishes those features only, not the remake's native triggers. No OoTR/SoH code opened.
+
+## Saria: technically feasible remote slot, product choice required
+
+Native in-person Saria is a poor preview giver. `Npc_Kokiri_Saria_Child_SacredForestMeadow`, Hash `17308300580803265256` in `SacredForestMeadow_Child_Static`, has no placement Presence flag, but its schedule registers ordinary Talk only after `HavePlayedEvent.Dm_MelodyGet_Saria`: her own reward is already received. First talk: Talk_004 and the Talk_007 choice tree; repeat selector alternates Talk_024/025, then Talk_026/027 after `SariaAboutSacredForestMeadow_Child`. After Forest completion, Talk_028/029 plus Talk_030 is a once-per-stage exchange. These labels exist in all 16 archives, at most 3 rows/page and 52 columns. The Kokiri Forest actor is excluded because `patch/saria_farewell.py` replaces its schedule; no farewell files may change.
+
+The repeatable remote surface is **`EventFlowMsg/Dm_SY_Ocarina.msbt:Talk_10`**. `Dm_SY_Ocarina:PlayOcarinaFree` Event14 melody case2 → Event100 → `Dm_SY_Ocarina_SariaSong:SariaSong`. Its Event0 child / Event46 adult shows the same opener on every successful call, not a once-only story hint. The user must have a usable ocarina and Saria's Song; native normal-song recognition/age permissions remain. The call is not taken when the NPC's requested song consumes the performance. `EventQueryPlayerIsAbleWarp=false` selects refusal branches instead; child after `SageOfForest_IsCompleted_Exp` gets the unavailable-Saria branch.
+
+After Talk_10, native story/place/time selection continues. Child story labels: Talk_14/15/16/18/19/30/20/21/110; adult: Talk_26/25/22/24. Place selection uses `EventTalkSariaSongPlace` for Talk_31–92; time uses Talk_93/95/97/99/101. Saved story-step/read state controls new-stage topics; the saved reset9 topic flags' area-change reset interpretation is **[INFERENCE]**, not played evidence. A single story-line replacement would not guarantee a repeatable hint.
+
+Talk_10 exists in all 16 archives: one page, at most 2 rows, maximum 49 columns. An added separate **40-column × 2-row page** after the opener is technically text-only and leaves the conversation running. **What should Saria reveal?** Naming her own song-location reward is redundant once she has given it, and no dedicated Saria static hint is established by the public docs read. Recommendation: defer unless Claude chooses a specific useful seed-derived fact. This is a new Clawshot product design, not OoTR parity.
+
+Private evidence: `saria_warp_census.txt`, `saria_warp_flows.txt`, `saria_warp_refs.txt`, `saria_warp_width.tsv`, `saria_warp_sched.txt`; all under the private root. Native text remains external.
+
+## Warp-song destinations: already correct, no gap
+
+`Dm_SY_Ocarina:PlayOcarinaFree` Event14 dispatches these six calls to `:OcarinaWarp`. All labels are in **`EventFlowMsg/Dm_SY_Ocarina.msbt`** and all 16 archives:
+
+| Song | Caller | Label | Native destination / start position |
+|---|---|---|---|
+| Minuet | Event77, melody6 | Talk_02 | Sacred Forest Meadow / ForestMinuet |
+| Bolero | Event15, melody7 | Talk_03 | Death Mountain Crater / FireBolero |
+| Serenade | Event16, melody8 | Talk_04 | Lake Hylia (`HyruleField` Banc) / WaterSerenade |
+| Requiem | Event17, melody9 | Talk_05 | Desert Colossus / SpiritRequiem |
+| Nocturne | Event18, melody10 | Talk_06 | Graveyard / ShadowNocturne |
+| Prelude | Event20, melody11 | Talk_07 | Temple of Time (`Market` Banc) / LightPrelude |
+
+`:OcarinaWarp` Event132 requires `Player_Event.EventQueryPlayerIsAbleWarp`; Event7's native SystemTextNPC talk asks the two-choice confirmation. On acceptance, Event33 chooses the child/adult Banc and reserves the named start position. Each message's destination is already a fixed, correct, localized string matching the fixed flow arguments, not an unresolved run-time field. Repeat: every permitted warp performance, both ages. A child Prelude story-return branch (after `Dm_DesertColossus_0030`, before `Dm_TimeTemple_0086/0087`) keeps the same initial confirmation. The six calls are the only callers; `WarpEvent` is Farore's Wind, not these songs.
+
+Native envelope: one page, at most 2 rows; maximum 49 columns across languages, USen at most 34, CJK at most 29. European grammar/Japanese ruby tags remain native. No warp/destination shuffle is supported, so there is **no seed-dependent destination mismatch to repair**. Recommendation: no text change. An unrelated item hint on every warp would be new product scope, not destination parity.
+
+## Malon: feasible song-check preview, not a documented dedicated OoTR hint
+
+Recommended member **`EventFlowMsg/Npc_Hylia_Malon_Child.msbt`**, labels **Talk_12, Talk_04, Talk_05, Talk_06**. All four exist in all 16 archives. This is a Clawshot source-reward preview analogous to public-doc song-location hints; the public Misc. Hints list does not establish a dedicated Malon feature.
+
+Child ranch placement: `Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs`, Hash `16230097737274633186`, Presence `Goto_HyruleCastle_IsAfter_Step03_02_Exp` (after Talon returns). `Component/AIScheduleParam/Npc_Hylia_Malon_Child` conditional C0 selects `Npc_Hylia_Malon_Child_C0_T` → `Npc_Hylia_Malon_Child:AfterTaronIsBack_Talk`. Schedule sings from 06:00, sleeps from 20:00. Song lesson additionally needs a usable ocarina. Castle/Market placements serve earlier quest phases, not the ranch lesson; adult Malon (Hash `14412290844336489598`) has many general/random/menu lines and no corresponding song-preview slot.
+
+Ranch daytime path: Event66's singing branch → first Epona introduction → Event74 checks `HavePlayedEvent.Dm_MelodyGet_Epona`; Event79 checks `IsNpc_Hylia_Malon_Child_Talk_02_Played`; before the lesson and first invitation, **Event56 shows Talk_12**. Event71 saves that invitation's history; Event72 clears `Forbid_MelodyGet_Epona` (default true). The actor's ReplaceEventParam only admits `Get_EponaSong` while Forbid is false; its grant chain is `SubEvent_GetEponaSong:GetEponaSong_MelodyGet_Epona` → `Dm_MelodyGet_Epona/Event11`. The lesson resets Forbid at Event81.
+
+Thus the invitation is a before-grant surface, but only once per save. Before the lesson, recent talk shows **Talk_06**; otherwise the native nonduplicating random selector shows **Talk_04 or Talk_05**. For a repeatable preview, edit all four. After the lesson, Talk_08/03/10 or Talk_38 contains no item-specific claim and stays untouched. Keep the invitation's ocarina/play-along instruction; a reward-only replacement would hide the actionable cue. No other Malon pre-lesson line names Epona's Song, so a Talk_12-only version is possible but not rereadable. The quest-log `ChallengeMsg/Info_Get_Epona:AfterGetEponaSong` still describes the native lesson; outside this static-dialogue scope, not silently fixed.
+
+Observed envelopes (all-language maxima): Talk_12 = 1 page, 2 rows, Latin43/CJK36 columns; Talk_04 = 2 pages, 2 rows, Latin44/CJK36; Talk_05 = 1 page, 2 rows, Latin49/CJK36; Talk_06 = 2 pages, 3 rows, Latin54/CJK39. Default NPC talk, no choices or window override. Proposed generated text **40 × 2**, inherited leading voice/animation tags, highlighted item name. Malon's file has no `event_marks` entry or competing writer.
+
+Evidence limits: singing/sleep action case interpretation and precedence when several conditional schedules match remain **[INFERENCE]**; native Forbid/first-invitation writes and message references are dump facts, not a played hint. The nondefault `IsMalonAppear_And_NearLonLon` schedule has no event entry, so reachability is not advertised as every possible story/schedule state.
+
+## Frogs: feasible pre-first-win preview; existing PR43 wording stays
+
+Member **`EventFlowMsg/MiniGame_FrogTenors.msbt`**, recommended minimum **Talk_23**. All target labels below exist in all 16 archives. This matches [OoTR Readme's Frogs Ocarina Game hint](https://wiki.ootrandomizer.com/index.php?title=Readme): preview the final minigame reward, not where a random unrelated item lies.
+
+Child-only `Banc/ZoraRiver/ZoraRiver_Child_Static.bcett.byml.zs`; blue frog Hash `15999323896026353246`, no Presence. Other frogs depend on their song flags. The final game requires the six native song performances; only its text changes.
+
+`MiniGame_FrogTenors:FrogMiniGame_Insectrepellent` Event252 checks first-clear count. Before the first win, **both native introduction paths show Talk_23**, Event145/Event27, before the native three-way or abbreviated offer. The reward source is **`ZR Frogs Ocarina Game`, Event161**. A win sets `MiniGame_FrogTenors_InsectRepellent` at Event151 and increments the clear count at Event251; future payouts/wording are separate native repeat paths. Talk_23 repeats until the first win; no save or offer changes needed.
+
+An earlier preview could also use **Talk_11, Talk_12, Talk_13, Talk_14** from `Animal_Frog_Blue:Talk`, registration `Animal_Frog_Blue_D_T`: zero songs →11; some →13 on the same visit as the last song, otherwise12; all six before first game win →14; completed game →15 (leave15 unchanged). Whether the blue frog's talk affordance is actually available at that point is **[INFERENCE]**, not played, so the guaranteed native game-offer Talk_23 is the safer minimum. A remote/local normal ocarina performance must still satisfy native recognition.
+
+**Already covered, do not duplicate:** PR43 `event_lines` replaces the native heart-prize noun in **Talk_19** for `ZR Frogs Ocarina Game`, with all-16 fingerprints/marks. It also rewrites **Talk_29, Talk_31, Talk_39, Talk_41, Talk_42** for the separate blue-rupee/repeat grants. These six labels are **off limits** to the new writer: production applies static hints before `event_lines`, whose native fingerprint check would reject an overlapping edit. The existing Talk_19 explanation is not guaranteed before the first attempt; Talk_23 supplies that real preview gap without replacing it.
+
+Observed envelopes: Talk_23 = 1 page, 3 rows, Latin51/CJK34 columns; Talk_11 = 1 page, 3 rows, Latin54/CJK32; Talk_12 = 1 page, 2 rows, Latin49/CJK31; Talk_13 = 1 page, 3 rows, Latin50/CJK36; Talk_14 = 1 page, 2 rows, Latin46/CJK27. Plain NPC talk, leading voice tag, no style override. Proposed output **40 × 2**, inherited leading tag and closed item highlight.
+
+Private Malon/frogs source: `malon_frogs_trace.py`, `malon_frogs_census.json` (version resolution, placements, schedule and registration identifiers, paths, widths, all-language label existence); all readers completed without a decode error. Raw text/caches stay outside the repository.
+
+## Test/resource impact and approval boundary
+
+No native inverse test currently targets either diary label or Saria's remote opener. Existing Sheik inverse is `tests/test_sheik_text_dump.py`; existing altar inverse is `tests/test_static_hints_dump.py`. Each selected new message file needs assertions of the actual seed-derived change, restoration of **each edited label**, then whole-MSBT/whole-archive comparison. No test may merely confirm an archive still parses.
+
+`pack/resources.toml:29` already includes `Mals/*.Product.110.sarc.zs`, and these archives are already production outputs. New labels edited inside those archives add no loose resource. Do not add native research-only schedule/actor inputs to production; if implementation reads a new resource, declare it and run the pack oracle. The whole pack matrix belongs to the ordered full gate, not the prefreeze focus.
+
+New frog coverage must also compose static text with `event_lines` for moved final-game and both repeat grants: the six marked labels must equal event-lines-only output; new preview labels must equal static-only output; every unrelated message must remain native. Existing `tests/test_event_lines_dump.py` covers the registered writer alone, not this composition.
+
+## Census decision table — awaiting Claude's pick
+
+| Giver | Feasibility / minimum new surface | Recommendation |
+|---|---|---|
+| Dampé's adult diary | Talk_02 **and** Talk_03, repeat reading; seed Hookshot-family area, truthful starting-inventory handling | Pick |
+| Child ranch Malon | Talk_12 once before lesson; Talk_04/05/06 for repeats; preview Song from Malon reward while keeping play-along cue | Pick four labels if a repeat preview is wanted |
+| Frogs | Talk_23 before every first-win attempt; optional earlier Talk_11–14; preview final Ocarina Game reward | Pick Talk_23 minimum; keep PR43 labels untouched |
+| Saria | Remote Talk_10 on every successful call; local meadow talk only after own reward | Defer: needs a useful fact selected, not redundant own-reward preview |
+| Six warp destinations | Native Talk_02–07 already name actual fixed destinations in every language | No gap; no change |
+| Temple altar | Existing reward/Door/bridge writer complete when enabled; only standalone nondefault Door misses it | Consider only door-only gap; no duplicate writer |
+| Adult Sheik / House / Ganondorf | Existing generated writers | Excluded / leave unchanged |
+
+**Product question for Claude: which rows/labels should ship, and should the Malon/frog source previews name junk rewards as the existing House/sale previews do, or remain native for non-worthwhile rewards (D29)?** No new setting proposed; if one is requested it must default off/retain current behavior and work or refuse clearly for every offered value. Any approved diary clue must describe a copy/family, not promise a deterministic concrete progressive tier.
+
+The reading packet is **planned, not staged**: one private seed, private copies of natural adult/child checkpoints near picked givers, candidate required/control optional, one row totalling at most 10 minutes on **Longshot 3.2.0**. Read inventory/story flags from the actual private copies first; keep any needed ocarina/songs in the prerequisites, never assume them from a filename. Two original backup collections were located but not copied or changed. This agent may dry-run launchers but never boot the game. Claude boot-checks before Kareem reads the lines. No grant/collection or whole playthrough is being requested.
+
+### Census verification / status
+
+- Read-only dictionary/flow/message/placement/schedule probes completed; the documented target labels exist across all 16 native archives, no missing-label or decode-error result. Native envelopes measured from parsed messages, not renderer pixels.
+- Checked current writers and existing inverse-test coverage by source inspection; **no pytest, Ruff, full gates, sweep or seed generation run**, because this is still the required research/selection phase.
+- No product source, resource list, settings, world logic, placements, flows, saved state, grants, windows, Saria farewell or existing writer changed.
+- Not READY/FROZEN. **Waiting for Claude's giver/content pick before coding or staging.**
