@@ -520,3 +520,24 @@ was attempted.
 Current state unchanged: no product/test code, mod rebuild, new family/kind admission or
 Fairy fix. WP-L/WP-K remain title-booted only; idle until Kareem's results. Any later use of
 these reported runtime behaviors needs its own authorized confirmation before reliance.
+
+## 14. Re-FROZEN after audited main — target0.3.2
+
+Per Claude's17:44 cs-r25 instruction, merged main
+`fdf0307995685a53e2b42316bf244594204c5376` with **`--no-ff`** from frozen
+`c145c2bc5a`. Clean merge; no manual production/test changes.
+
+- Scanned tests and private delivery/verification fixture scripts for the changed DC
+  routes and dependent checks, Shadow block/hearts, Forest blue warp/Kokiri landing,
+  SFM entry/chest/stone, and Din's Fire/helper/receipt names. No additional fixture edits
+  were needed; the closed-forest comment in the old delivery recipe remains historical.
+- Ran the **same11-file focus once:498 passed in170.84s**, exit0, `-n2`,
+  `CLAWSHOT_WORKERS=1`, native dump enabled, windowless. Windows reported the child at
+  BelowNormal (`0x4000`). Receipt, including exact command:
+  `E:/OOTRemake/work/r25-world-pickups/focused-tests-post-main-fdf03079.log`.
+- **Re-FROZEN, target0.3.2.** Claude reports294/300 placements changed versus old main;
+  any future paired comparison must use the audited main baseline, not the old packet's
+  control. No comparison/generation batch, sweep, boot, gate or additional heavy run here.
+- Staged play packets, mods, launchers, profiles and build-head labels remain unchanged:
+  candidates `a16763a176`, controls `89490a72`. The existing title-only boot receipts do
+  not become audited-main or gameplay evidence. Idle for Kareem's results.
