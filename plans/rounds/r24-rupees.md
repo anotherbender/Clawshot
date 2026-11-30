@@ -1333,3 +1333,19 @@ fixture availability or dry-run output.
 No custom body/attention/height adaptation is selected without an observed failure.
 Production surface holds remain. Final FROZEN/gate work still waits on the necessary
 body results and the announced PR43 main merge; cs24d has not taken the gate lock.
+
+#### S5 preparation while predecessor gate runs
+
+Prepared private `work/r24-rupees/sweep_rupees.py`: paired Broad200 (Rupee enabled
+on the candidate), unchanged Defaults50 and Recommended50; exact-owner/player-runtime
+guards, retry counts, placement/sphere digests, source fingerprint and all109 shuffled
+Rupee assignments per candidate Broad seed. CLI help and the foreign-lock refusal
+smoke passed; no receipt directory or seed was created. The actual sweep has not run.
+
+Read-only resource check against the prescribed
+`work/rounds/r22/line26-layered-7968343` fixture: **1301 indexed files,
+1299 current working-set inputs, zero missing**. All18 game inputs from the native
+all109 structural proof match their recorded SHA256 and sizes; zero mismatches.
+The nineteenth proof input is the private ledger, not a game resource. No fixture
+or game source was written. This is input coverage, **not** the cache-only NUP/dump
+generation matrix or the full gate; re-evaluate the working set after PR43 integration.
