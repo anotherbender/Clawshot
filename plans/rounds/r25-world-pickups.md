@@ -800,3 +800,25 @@ relabel the artifact. **BATCH readiness: no, pending WP-H played acceptance (Cla
 load check first)**. Adds Hammer only under the existing default-false private keyword;
 public options, Defaults/Recommended ceilings and Fairy hold remain unchanged.
 No gate, sweep, generation batch or boot is started here; await Claude/Kareem.
+
+### Claude WP-H load-check PASS — Hammer still unplayed
+
+Claude reported the headless Longshot3.2.0 check using this packet's scratch-profile
+bytes and unchanged `b45f3be8f4` candidate. **LOADED in23.5s**: FireTemple, adult,
+7 hearts, Hookshot on X. His bridge teleport reached `KakarikoVillage_Adult` in
+282 frames at about(-119,97,59),60fps, with0 fatal/crash lines and130 candidate
+RomFS files. He confirmed all12 staged `.sav` files writable, none stuck.
+
+**Corrected route fact:** this teleport lands at the **village gate, Hyrule Field
+side**, not near Impa's house. PLAY.md step2 now says to turn travel tools off there
+and walk through the village toward Impa's house. The overall5min cap is unchanged.
+He did not visit the roof or see the pickup: this proves loading and the Kakariko
+scene, **not Hammer visibility, collection, use, persistence or the adult roof route**.
+
+Receipt: `work/r25-world-pickups-hammer/loadcheck/results.json`; scene image:
+`work/r25-world-pickups-hammer/loadcheck/kakariko-after-teleport.png`.
+PLAY.md now says **LOAD-CHECKED, KAREEM'S PLAY PENDING**; WP-H is on his page as
+the5min `--live` row. Source/mod/profile build labels remain unchanged. BATCH remains
+no pending his played acceptance, not pending another load check. This update is
+documentation only: no test, generation, rebuild, boot or gate; nothing else until
+Kareem plays it.
