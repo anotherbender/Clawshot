@@ -1,8 +1,9 @@
-# Round 25 — world pickups (cs25a): private Boomerang slice
+# Round 25 — world pickups (cs25a): private fixed-major slices
 
-Branch `r25/world-pickups`, separate worktree `E:/OOTRemake/clawshot-r25/world-pickups`,
-created from main `89490a72c71a2a228cdd2d5d3dcd61a9dc823338`; now targets **0.3.2**
-after the FROZEN main/v0.3.1 merge recorded in section11.
+Branch `r25/world-pickups-hammer`, separate worktree `E:/OOTRemake/clawshot-r25/world-pickups`,
+starts from merged main `6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`; targets **0.3.2**.
+The original Boomerang branch started from `89490a72`; its staged artifacts and historical
+receipts below retain their original heads. Hammer authorization and scope are in section17.
 Model: `openai-codex/gpt-6.1-sol`. Requested by Claude,2026-11-30, relaying BBender.
 This new instruction supersedes the generic-pickup deferral in `r25-overview.md:31-33`;
 it does not authorize pot shuffle, runtime changes, a gate, or contacting BBender.
@@ -748,3 +749,54 @@ handoff; old WP-K's child-owl PASS does not establish the adult route.
 - Receipts: `work/r25-world-pickups-hammer/focused-tests-hammer.log` and
   `focused-palette-cause-fix.log`. Native composed Hammer/ocarina output checks passed
   in the initial focus; visibility, get pose and usable/persistent Hammer remain unplayed.
+
+### WP-H READY for Claude's load check — play-held
+
+Artifact code **`b45f3be8f410f79e2b8574ad8dde76a451616732`**, based on main
+`6d19b058`. One new seed9252103, existing private forest-open/Chest+Freestanding recipe,
+explicit floor palette Piece of Heart + Megaton Hammer. No old row was regenerated.
+Main's original map places Hammer in **Jabu Jabus Belly Compass Chest**; the candidate
+makes only its pool-preserving exchange with the Impa roof heart piece. Production
+admission/goal/tier checks passed,24 spheres, target sphere4, pool and fixed map preserved.
+One candidate mod,133 manifest files; no control mod/play row.
+
+- Written proof passed: every catalogued source copy retains its Hash/Phive/other fields,
+  with only Gyaml and the existing0.3m lift changed; canonical native Hammer rows are
+  untouched and the generated component/registry agree on the single Large grant.
+- **Before staging profiles/launchers**, an isolated same-head/same-seed scratch replay
+  passed: identical file manifests, placements, pool, fixed map, settings and sphere
+  digests, **0 differing files**. This did not replace the selected output or an old row.
+- Human and separate load-check scratch profiles are byte copies of the natural four
+  files plus INI. Actual no-write `r+b` opens, attributes, independent file identities and
+  one-link checks prove both are writable copies, not hardlinks or read-only saves.
+  Originals and dump inputs remain unchanged; no inventory/flag/position/age edit.
+- **14 real launcher dry scenarios passed**, never-launch guard active, no new game
+  process and no profile mutation. Closing a game starts nothing else; the used human
+  profile is never reset/recopied. **No runtime or game was launched by cs25a.**
+
+Load-check root:
+`E:/OOTRemake/work/r25-world-pickups-hammer/delivery/builds/WP-H/9252103-forest-open/candidate/mods`
+
+Claude-only scratch `--user`:
+`E:/OOTRemake/work/r25-world-pickups-hammer/delivery/rows/WP-H/candidate/bootcheck-profile`
+with its own `longshot_options.ini`, pinned Longshot3.2.0. Never use the human profile
+for the load check. Packet:
+`E:/OOTRemake/work/r25-world-pickups-hammer/PLAY.md`; future human entry `WP-H.bat --live`
+only after Claude's PASS and explicit offer.
+
+The **5min total** checklist records visible spinning body through camera motion,
+unclipped full get pose, one owned/assignable Hammer and swings before reload, numeric
+capacity/pieces/other stocks, explicit scene leave/return, Save/title/Continue, retained
+use and no repeat source. Ordinary travel damage is separated from a grant/capacity
+change. Required source/pack overlay-load lines and before/after capture are still
+**pending**, not inferred from files or a title screen. Adult Hookshot approach remains
+the disclosed route risk; stop within90s if blocked, no noclip fallback.
+
+Receipts under `work/r25-world-pickups-hammer`: `build-candidate.log`,
+`verify-and-stage.log`, `delivery/written-proof.json`,
+`replay/b45f3be8f4/determinism.json`, `delivery/rows/WP-H/candidate/profile.json`,
+and dated `delivery/dry-runs-*.json`. Code is FROZEN; this documentation tail does not
+relabel the artifact. **BATCH readiness: no, pending WP-H played acceptance (Claude
+load check first)**. Adds Hammer only under the existing default-false private keyword;
+public options, Defaults/Recommended ceilings and Fairy hold remain unchanged.
+No gate, sweep, generation batch or boot is started here; await Claude/Kareem.
