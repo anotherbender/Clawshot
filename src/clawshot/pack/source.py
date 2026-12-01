@@ -305,6 +305,7 @@ def working_files(source: "NupRomfs | NxRomfs | StackedRomfs | FolderRomfs", spe
         event_lines,
         event_models,
         floor_keys,
+        fortress,
         getitem,
         items,
         jail_keys,
@@ -326,6 +327,7 @@ def working_files(source: "NupRomfs | NxRomfs | StackedRomfs | FolderRomfs", spe
     # Scripted floor/jail keys retain native lifecycle packs and source-bound flow contracts.
     wanted.update(floor_keys.native_inputs())
     wanted.update(jail_keys.native_inputs())
+    wanted.update(fortress.native_inputs())
     # Every seed's ocarina get model reads the ocarina packs, its donor and the animation files it names.
     wanted.update(getitem.native_inputs())
     # The song get effects read the ELink table, static, the song and donor packs and three actor tables; with the

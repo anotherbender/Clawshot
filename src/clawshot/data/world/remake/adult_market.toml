@@ -1,4 +1,4 @@
 [locations."Market 10 Big Poes"]
-rule = "is_adult and (Big_Poe or (Bottle_with_Big_Poe, 5))"
+rule = "is_adult and (Big_Poe or (Bottle_with_Big_Poe, big_poe_count))"
 was = "is_adult and (Big_Poe or (Bottle_with_Big_Poe, big_poe_count))"
-source = "https://www.nintendolife.com/guides/zelda-ocarina-of-time-bottle-locations-switch-2 (Bottle 5): adult Poe Collector awards the bottle for five Poes in the remake, not ten. Retain the stable N64 location name; Big Poe event still represents repeatable Epona/Bow/bottle hunting. N64 big_poe_count settings do not patch the remake's collector."
+source = "Native Npc_Hylia_048_BottleShop Event2/21/258 compare pre-sale GhostShop_CouponNum=400 (five sales); r25-qol.md P. The paired big_poe_count setting patches all seven threshold comparisons and localized point lines. Adult and repeatable Epona/Bow/bottle hunting remain; the separate tenth-sale quest milestone is untouched. Stable N64 location name retained."

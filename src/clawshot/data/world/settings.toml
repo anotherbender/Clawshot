@@ -5,7 +5,7 @@
 # Logic settings the rules name, at OoT Randomizer's defaults. A seed's settings may override them.
 [settings]
 adult_trade_shuffle = false
-big_poe_count = 10
+big_poe_count = 5 # Native remake default, not the translated N64 ten: Npc_Hylia_048_BottleShop Event2/21/258; r25-qol.md P
 blue_fire_arrows = false
 bridge = "medallions"
 bridge_hearts = 20

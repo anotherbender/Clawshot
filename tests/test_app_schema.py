@@ -206,3 +206,61 @@ def test_withdrawn_story_skip_is_not_a_player_control_but_still_refuses_old_form
     with pytest.raises(ValueError, match="Skippable story dialogue isn't available yet"):
         validate({"skippable_story": True})
     assert validate({"skippable_story": False, "fast_start": ["kaepora"]}).fast_start == ("kaepora",)
+
+
+def test_big_poe_and_fortress_controls_offer_only_supported_values_with_native_defaults():
+    rows = {row["key"]: row for row in schema()}
+    poe, fortress = rows["big_poe_count"], rows["gerudo_fortress"]
+    assert (poe["kind"], poe["min"], poe["max"], poe["default"]) == ("integer", 1, 9, 5)
+    assert (fortress["kind"], fortress["choices"], fortress["default"]) == ("choice", ["normal", "fast"], "normal")
+    values = settings_payload(Settings())["values"]
+    assert (values["big_poe_count"], values["gerudo_fortress"]) == (5, "normal")
+
+
+@pytest.mark.parametrize("value", [0, 10, -1, True, "5", 5.0, None])
+def test_app_refuses_big_poe_counts_outside_one_to_nine(value):
+    with pytest.raises(ValueError, match="must be an integer from 1 to 9"):
+        validate({"big_poe_count": value})
+
+
+@pytest.mark.parametrize("value", ["open", "", None, True])
+def test_app_refuses_unsupported_fortress_modes(value):
+    with pytest.raises(ValueError, match="must be one of"):
+        validate({"gerudo_fortress": value})
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {},
+        {"big_poe_count": 1},
+        {"big_poe_count": 9},
+        {"gerudo_fortress": "fast"},
+        {"big_poe_count": 9, "gerudo_fortress": "fast"},
+    ],
+)
+def test_physical_settings_submit_replay_and_compile_into_the_native_world(values):
+    selected = validate(values)
+    assert selected == Settings(**values)
+    payload = settings_payload(selected)
+    assert validate(payload["values"]) == selected  # the form posts its values back
+    assert validate(text=payload["settings_string"]) == selected
+    effective, world = prepare(load_spec(), selected)
+    physical = (selected.big_poe_count, selected.gerudo_fortress)
+    assert (world.settings["big_poe_count"], world.settings["gerudo_fortress"]) == physical
+    assert not {"big_poe_count", "gerudo_fortress"} & effective.logic.keys()
+    _, replay = prepare(load_spec(), validate(text=effective.to_string()))  # the spoiler's effective string
+    assert (replay.settings["big_poe_count"], replay.settings["gerudo_fortress"]) == physical
+
+
+def test_form_cannot_submit_a_raw_override_that_contradicts_the_physical_setting():
+    with pytest.raises(ValueError, match="gerudo_fortress logic must agree"):
+        validate({"gerudo_fortress": "fast", "logic": {"gerudo_fortress": "normal"}})
+    with pytest.raises(ValueError, match="big_poe_count logic must agree"):
+        validate({"big_poe_count": 3, "logic": {"big_poe_count": 5}})
+    for logic in ({"gerudo_fortress": "fast"}, {"big_poe_count": 10}):
+        with pytest.raises(ValueError, match="isn't supported in the remake yet"):
+            validate({"logic": logic})  # only the top-level setting selects a non-native value
+    assert validate({"logic": {"big_poe_count": 5, "gerudo_fortress": "normal"}}) == Settings(
+        logic={"big_poe_count": 5, "gerudo_fortress": "normal"}
+    )
