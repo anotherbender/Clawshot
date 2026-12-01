@@ -14,6 +14,7 @@ from clawshot.tracker.state import build_state
 from clawshot.world.load import load_spec
 from clawshot.world.rules import ADULT, CHILD
 from clawshot.world.search import Search
+from clawshot.world.softlocks import reachable_traps
 
 
 @pytest.fixture(scope="module")
@@ -185,3 +186,63 @@ def test_tracker_never_falls_back_to_seed_zero_for_paired_map(tmp_path, swapped)
     seed = tracked(tmp_path, number, settings, world)
     seed = replace(seed, metadata={**seed.metadata, "seed": None})
     assert not load_world(seed).available
+
+
+@pytest.mark.parametrize("number", [25008022, 25008061], ids=["identity", "swapped"])
+@pytest.mark.parametrize(
+    "extra,beans",
+    [((), False), (("Requiem of Spirit",), False), (("Farores Wind",), False), (("Hover Boots",), False), ((), True)],
+)
+def test_bolero_cannot_reach_crater_or_its_own_escape_reward_without_a_return(number, extra, beans):
+    spec = load_spec()
+    spec["start"] = "Bolero of Fire Warp"
+    original = deepcopy(spec)
+    logic = {"plant_beans": True} if beans else {}
+    _, world = prepare(spec, Settings(dungeon_entrances="paired", logic=logic), seed=number)
+    assert world.settings["plant_beans"] is beans
+    assert spec == original
+    search = Search(world, ["Ocarina of Time", "Bolero of Fire", *extra])
+    search.collect_spheres({"Sheik in Crater": "Minuet of Forest"})
+    assert not search.can_reach("DMC Central Local", ADULT), search.inventory(ADULT)
+    assert "Sheik in Crater" not in search.collected
+    # Off mode deliberately remains the native graph; this fix is not a MAIN policy change.
+    _, native = prepare(spec, Settings(logic=logic), seed=number)
+    assert Search(native, ["Ocarina of Time", "Bolero of Fire", *extra]).can_reach("DMC Central Local", ADULT)
+
+
+@pytest.mark.parametrize("number", [25008022, 25008061], ids=["identity", "swapped"])
+@pytest.mark.parametrize(
+    "escape",
+    [
+        "Progressive Hookshot",
+        "Minuet of Forest",
+        "Serenade of Water",
+        "Nocturne of Shadow",
+        "Prelude of Light",
+    ],
+)
+def test_bolero_retains_held_walking_and_song_returns_for_both_maps(number, escape):
+    spec = load_spec()
+    # Retain native song dispatch/return anchors but remove abstract free spawns.
+    regions = {region["name"]: region for region in spec["regions"]}
+    regions["Root"]["exits"] = {"Root Exits": "True"}
+    regions["Root Exits"]["exits"] = {
+        target: rule for target, rule in regions["Root Exits"]["exits"].items() if target.endswith(" Warp")
+    }
+    _, world = prepare(spec, Settings(dungeon_entrances="paired", forest="open"), seed=number)
+    search = Search(world, ["Ocarina of Time", "Bolero of Fire", escape])
+    assert search.can_reach("DMC Central Local", ADULT), search.inventory(ADULT)
+    assert search.can_reach("Temple of Time", ADULT), search.regions(ADULT)
+    assert not [
+        trap
+        for trap in reachable_traps(
+            search,
+            regions=(
+                "DMC Central Local",
+                "DMC Fire Temple Entrance",
+                "Fire Temple Lower",
+                "Forest Temple Lobby",
+            ),
+        )
+        if trap.age == ADULT
+    ]

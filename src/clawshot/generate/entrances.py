@@ -8,6 +8,7 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from clawshot.world.load import apply_overrides
 from clawshot.world.model import World
 
 if TYPE_CHECKING:
@@ -44,10 +45,16 @@ class Mouth:
 
 
 @cache
-def mouths() -> tuple[Mouth, ...]:
+def _data() -> dict[str, Any]:
     data = tomllib.loads(DATA.read_text(encoding="utf-8"))
     if data["version"] != VERSION:
         raise ValueError("unsupported dungeon entrance definition version")
+    return data
+
+
+@cache
+def mouths() -> tuple[Mouth, ...]:
+    data = _data()
     result = tuple(
         Mouth(
             **{
@@ -147,6 +154,9 @@ def prepare_spec(
         # Native final landing, not the paired door's inverse. MAIN can retain explicitly
         # closed historical edges; preserve the single live rule and its clock metadata.
         warp["exits"] = {mouth.blue_warp_target: rule}
+    # These are logic-only arrival guards, not physical doors. Use the same sourced,
+    # fail-closed override format as the native world without changing the caller's spec.
+    apply_overrides({"regions": list(regions.values())}, [(DATA.name, _data()["arrival_guards"])])
     flags = dict(spec.get("flags", {}))
     if "ensure_tod_access" not in flags:
         raise FillError("paired dungeon entrances require the native time-of-day access model")

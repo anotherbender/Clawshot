@@ -550,8 +550,16 @@ Existing first-clear clock metadata is retained; it is not a claim that repeat w
 On mode enables actual time-access predicates without enabling inherited OoTR entrance shortcuts.
 First-pull and return-kit searches see the moved graph; Forest behind Fire also stages the Bomb Bag
 and Goron Tunic approach families, never assumes they are already held. The no-save-warp certificate
-adds admitted front-arrival/return components to the native scope; it does not certify every unmodeled
-ordinary room. Arrival rewards still cannot supply their own first escape.
+adds admitted front-arrival/return components to the native scope, including Crater for identity maps;
+it does not certify every unmodeled ordinary room. In paired mode only, adult Bolero arrival requires
+usable Hookshot or an already playable Minuet/Serenade/Nocturne/Prelude. Requiem alone does not
+satisfy the existing warp-only Colossus return policy; Farore ownership proves no saved point.
+Kareem confirmed the central-Crater trap on 2026-12-01: only centre/Fire remain without a verified
+exit, and death offers loading an earlier save, not a save warp. Hover Boots and bean returns still
+need play checks in both directions; neither is an ON arrival certificate. The inherited walking
+edges, native/OFF rules and native/OFF certificate are unchanged pending Kareem's separate policy
+decision. Arrival rewards cannot supply their own first escape; pooled sphere checks are not an
+exhaustive certificate for every optional pickup order.
 
 The writer validates native actor Hash/type/routes, destination starts and era layers, then transplants
 whole compatible arrival bundles in both directions. It changes front prefetch resource pointers while
