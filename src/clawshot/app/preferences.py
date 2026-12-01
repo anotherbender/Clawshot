@@ -1,13 +1,15 @@
-"""Small atomic path preferences in the user's config folder; never in the checkout."""
+"""Small atomic user preferences; paths and app choices never live in the checkout."""
 
 import json
 import os
 import sys
 import threading
+from copy import deepcopy
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from clawshot.app.paths import SOURCE_ROOT
+from clawshot.app.updates import valid_preferences as valid_release_preferences
 
 KEYS = {"dump", "update", "game", "emulator_mods"}  # update: a separate update; "" when the dump has it
 # paths.json written before Longshot support: renamed on read, gone from the file at the next save; "game" wins.
@@ -15,6 +17,8 @@ RENAMED = {"hookshot": "game"}
 
 
 def _valid_value(key, value):
+    if key == "release_updates":
+        return valid_release_preferences(value)
     if key == "seed_roots":
         return isinstance(value, list) and all(isinstance(path, str) for path in value)
     return key in KEYS and isinstance(value, str)
@@ -65,15 +69,15 @@ class Preferences:
 
     def snapshot(self) -> dict:
         with self.lock:
-            return {key: list(value) if isinstance(value, list) else value for key, value in self.values.items()}
+            return deepcopy(self.values)
 
-    def remember(self, key: str, value: str | list[str]) -> str:
+    def remember(self, key: str, value: str | list[str] | dict) -> str:
         if not _valid_value(key, value):
             raise ValueError("Unknown saved folder.")
         with self.lock:
             if self.values.get(key) == value and not self.warning:
                 return ""
-            self.values[key] = list(value) if isinstance(value, list) else value
+            self.values[key] = deepcopy(value)
             temporary = None
             try:
                 if self.path is not None:
@@ -93,7 +97,11 @@ class Preferences:
                     temporary.replace(self.path)
                 self.warning = ""
             except OSError:
-                self.warning = "Folder selected, but it could not be remembered. Choose it again next time."
+                self.warning = (
+                    "Update preference changed, but it could not be saved. Choose it again next time."
+                    if key == "release_updates"
+                    else "Folder selected, but it could not be remembered. Choose it again next time."
+                )
             finally:
                 if temporary is not None and temporary.exists():
                     temporary.unlink()

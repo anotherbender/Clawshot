@@ -15,7 +15,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     server = LocalServer(Application(preferences=Preferences(user_preferences_path())))
     print(f"Clawshot UI: {server.url}", flush=True)
-    print("Local only. Keep this terminal running; Ctrl+C stops it and cancels its worker.", flush=True)
+    print("Local UI. Keep this terminal running; Ctrl+C stops it and cancels its worker.", flush=True)
     try:
         if args.no_open:
             server.serve_forever()

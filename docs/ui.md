@@ -12,7 +12,8 @@ announces a one-time download of pinned uv 0.13.7 from its official GitHub relea
 embedded SHA-256 before extracting/executing, and keeps it inside `.tools`. It changes no PATH,
 profile or system install. No internet or a blocked download gives the manual release link.
 Dependencies come from `uv.lock` with `--frozen --no-dev`; Windows also selects the optional UI extra.
-The first start may also fetch Python and these dependencies; it never fetches a game.
+The first start may also fetch Python and these dependencies; it never fetches a game. These starter
+downloads are separate from the app's opt-in [update check](#update-check), which installs nothing.
 
 Optional terminal commands for a source checkout:
 
@@ -24,7 +25,8 @@ uv run python -m clawshot.ui --no-open        # print a local URL; no window, br
 
 Python 3.12+, no JavaScript build step. The optional `ui` extra includes pywebview (BSD-3-Clause)
 and texture2ddecoder (MIT) for [local tracker icons](tracker.md#local-icons-and-fallback).
-The page, scripts and styles are local; the interface makes no external requests. A pywebview
+The page, scripts and styles are local, and the page itself makes no external requests. Once running,
+Clawshot's only outside request is the opt-in [update check](#update-check), and only after you say Yes. A pywebview
 window needs its platform web engine (WebView2 on Windows; native WebKit on macOS; an appropriate
 system GTK/WebKit installation on Linux). The browser route needs no pywebview dependency.
 The browser's click-only Browse dialogs use standard-library tkinter, opened over the browser
@@ -79,7 +81,8 @@ The game folder is saved as `game`; a folder an older Clawshot saved as `hooksho
   ([settings](settings.md#door-of-time-and-returning-to-child)). Ineffective dependent settings are
   dimmed, retaining their values for later reactivation. Changes update the versioned share string;
   paste and Apply does the reverse. Copy copies it, or selects it with keyboard-copy instructions if
-  permission is denied.
+  permission is denied. **Clawshot updates** on Settings is an app preference, not a seed setting:
+  settings strings never include it ([update check](#update-check)).
   **Copy for Discord** (here and under Seed ready) copies the same string inside single backticks.
   Discord reads text between two `_` as italics and drops them, which breaks a pasted string; inside
   backticks it stays exact. If you copy the plain string, wrap it in single backticks yourself.
@@ -162,12 +165,67 @@ Later gameplay checks passed on **Longshot 3.0.0** and **3.2.0**, including stor
 2026-11-25 ([played results](../plans/rounds/r22-scenes.md#v2-played-acceptance-and-withdrawn-equipment-intervention)).
 Not every item or route has been played.
 
+## Update check
+
+Clawshot can tell you when a newer version is out. It is a check and a notice, not an updater: it never
+downloads, installs or runs a new version. Get the new release zip yourself, as on first install.
+
+The app's first start asks **May Clawshot check for new versions when it starts?** with **No** and **Yes**:
+
+> One request to GitHub for the latest Clawshot release. No player, game or seed data is sent. Nothing is
+> downloaded or installed.
+>
+> GitHub sees standard connection information, such as your IP address.
+
+Until you answer, nothing is checked. Either answer is remembered and takes effect at once; change it any
+time under **Settings → Clawshot updates → Check for new versions at startup**. This is an app
+preference, saved in your user configuration (`paths.json`, beside your remembered folders), not a seed
+setting: it is not in settings strings and changes no seed.
+
+With **Yes**, starting the app asks GitHub for the latest Clawshot release
+(`https://api.github.com/repos/hiKareeem/Clawshot/releases/latest`), at most once in 24 hours. The time
+of every attempt is saved, whether it worked or not, so reloading the page, restarting Clawshot or
+turning the setting off and on does not ask again within that day; Clawshot uses the saved answer instead.
+Answering Yes checks straight away unless a check already ran in the last 24 hours.
+The app also keeps a small `.release-check.lock` timestamp beside `paths.json`, so opening two app
+processes cannot make two checks in the same day. It contains no player, game or seed information.
+If the timestamp cannot be safely saved, no request is made.
+
+- Clawshot's own Python code makes the request with the standard library, not the page. It
+  identifies itself only as `Clawshot/<version>`, sends no cookies, account, game, seed, save or folder
+  information, and follows no redirects. The reply is a small description of the latest release; release
+  files are never fetched. Like any connection, your network, operating system and GitHub can see that
+  your computer (its IP address) connected; Clawshot cannot hide that.
+- Only the latest full release counts; drafts and pre-releases are ignored.
+- A newer version shows a notice with its version number and a **View release** link to its release page.
+  Finish a seed you are playing on the Clawshot version that made it: shared settings strings and the
+  tracker's in-logic highlights need that same version ([sharing](#sharing)). **Dismiss this version**
+  hides the notice for that version only; a later release shows again.
+- A failed check (offline, timeout, a GitHub error or an unexpected reply) shows nothing in the app and
+  prints one line, `Update check skipped: <reason>.`, in the terminal running Clawshot, never to a file.
+  The last successful answer is kept.
+
+With **No**, or no answer yet, Clawshot makes no request and shows no notice. Choosing No hides a notice at
+once, and the answer of a check already under way is discarded.
+
+Set the environment variable `CLAWSHOT_NO_UPDATE_CHECK` to any non-empty value to force the check off,
+whatever the setting says (for example `set CLAWSHOT_NO_UPDATE_CHECK=1` in a Command Prompt before running
+`Clawshot.bat`, or `CLAWSHOT_NO_UPDATE_CHECK=1 sh clawshot.sh`). Your saved answer is kept unchanged and
+applies again once the variable is gone.
+
+Only the full app page can begin a check: the window or browser tab the starter opens, or the printed page
+of a `--no-open` session once you open it in a browser. A `--no-open` server alone never checks; it serves
+the page and waits. The standalone OBS tracker page, the generator command line (`python -m clawshot`) and
+seed packs' Make/Play never check. The starters' one-time downloads of uv, Python and dependencies are not
+part of this check, and neither the setting nor the variable changes them.
+
 ## Keyboard and layout
 
 Q/E changes tabs outside text editors. Up/Down moves focus; Left/Right changes a chooser, switch
 or card; Enter activates the focused action or toggles a card/switch. Text fields retain normal
-text/caret input; Esc leaves an editor, and closes a dialog. The hint bar lists only actions that
-work for the current control. Disabled cards/rows remain focusable so their reasons can be read.
+text/caret input; Esc leaves an editor, and closes a dialog. The first-launch update question instead
+requires Yes or No; Esc does not answer it. The hint bar lists only actions that work for the current
+control. Disabled cards/rows remain focusable so their reasons can be read.
 Mouse hover and focus both update the description panel from schema help.
 
 The menu uses flat tan/brown colors, a label/value layout and system typography, based only on
@@ -187,7 +245,8 @@ The Generate action fits without scrolling at 1280×860.
 | One-worker generation lifecycle, cancellation and publication | `src/clawshot/app/jobs.py` |
 | Read-only verified Play plan and one running seed | `src/clawshot/app/play.py` |
 | Durable manifest and known-folder seed catalog | `src/clawshot/app/library.py` |
-| Atomic user-config path preferences | `src/clawshot/app/preferences.py` |
+| Atomic user-config path and update-check preferences | `src/clawshot/app/preferences.py` |
+| Opt-in release check: 24-hour limit, consent and notice state | `src/clawshot/app/updates.py` |
 | Exclusive real-folder emulator export | `src/clawshot/app/emulator.py` |
 | Generator-version-bound player share strings | `src/clawshot/app/sharing.py` |
 | Game-free source-release allowlist and archive command | `src/clawshot/ui/release.py` |
@@ -247,9 +306,13 @@ OS dialog/window may be triggered. Keep screenshots outside the repository.
 Kareem confirmed a real pywebview window was responsive and Browse opened a normal folder picker
 on 2026-11-10. This does not confirm its NUP file picker or browser/Tk picker.
 
+Update-check tests replace the GitHub request with invented replies; they never contact GitHub. A live
+check against GitHub has not been verified by the maintainers.
+
 Not implemented in the current checkout:
 - gamepad/Steam Deck controller navigation (keyboard/mouse only);
 - a bundled executable/installer or bundled fonts;
+- automatic updating: the [update check](#update-check) only shows a notice;
 - Linux/macOS UI runtime certification.
 
 Seed packs still use Make/Play; the UI is available in the public release zip, from a source checkout or an
