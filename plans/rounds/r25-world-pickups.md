@@ -822,3 +822,43 @@ the5min `--live` row. Source/mod/profile build labels remain unchanged. BATCH re
 no pending his played acceptance, not pending another load check. This update is
 documentation only: no test, generation, rebuild, boot or gate; nothing else until
 Kareem plays it.
+
+### Kareem WP-H played PASS —2026-12-01
+
+Claude relayed **PLAYED PASS**, Longshot3.2.0, the unchanged seed9252103 artifact built
+on **`b45f3be8f410f79e2b8574ad8dde76a451616732`**. Kareem, verbatim:
+
+> WPH: Hammer spinning on roof, pretty cool, picks up with correct itemget/text, no return after reload, hammer still in inventory.
+
+Claude also reported Kareem's screenshot: the spinning Hammer on the cow-shed roof,
+Take prompt,7 hearts. This is actual pickup evidence, not the earlier scene-only
+load check. His capture is
+`work/r25-world-pickups-hammer/delivery/captures/20261201-093747-013023/capture.json`.
+Its saved-state evidence is combined with Kareem's report for the played verdict:
+
+| Snapshot | Hammer stock | IsGet / get history | Source consumed | Life / max life | Heart pieces |
+|---|---:|---|---|---|---:|
+| Natural start, slot05 | 0 | false / false | false | 28 / 28 | 0 |
+| Played saved slot01 | 1 | true / true | true | 28 / 28 | 0 |
+| Played saved slot02 | 1 | true / true | true | 28 / 28 | 0 |
+
+No other **captured** stock changed; the capture's source profile was unmodified by
+the copy and its copied bytes matched. The captured runtime log proves actual loads
+from the selected candidate mod: Kakariko adult Static at line3332 and generated
+`Obj_Clawshot_Item_Hammer.pack.zs` at line4057, with the adult Kakariko map entry.
+No Alternative-load claim is needed or made.
+
+The reported reload/source absence, inventory retention, visible model and correct
+item-get/text are now played PASS. Assigning/swinging, a distinct scene leave-and-return
+and the exact approach/latch method were **not separately reported**; do not infer
+those from stock flags or the screenshot. In particular this is not a new Hookshot
+route/logic receipt, all-camera culling proof, child-Hammer proof or another source-kind
+qualification. The reported PASS stands within these limits.
+
+PLAY.md now says **PLAYED PASS,1Dec**; preserve its used profiles, captures and frozen
+mod. No replay, reset, generation, test or boot accompanies this documentation update.
+**BATCH readiness is now yes for the private-only Hammer head**, subject to Claude's
+combined gate. The final handoff supplies that frozen head and its explicit merge-tree
+result against main `6d19b058`; no rebase or code change. Merging adds Hammer alongside
+Boomerang under the existing default-false `private_world_pickups` keyword only:
+no app/CLI/public option, default palette/logic change or Fairy exclusion lift.
