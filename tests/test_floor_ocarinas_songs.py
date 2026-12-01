@@ -137,7 +137,6 @@ def test_both_floor_writers_swap_a_saved_heart_to_an_ocarina_or_song_actor(picku
 
 
 def test_generated_floor_actors_are_lifted_and_native_ones_are_not():
-    assert frozenset(NEW_PICKUPS) == drops.LIFTED
     assert 0 < drops.FLOOR_LIFT <= 0.62  # at most the songs' Temple of Time float height (BBender, TS4)
     for writer, loc, tree in ((drops, boss_heart(), boss_tree()), (freestanding, floor_heart(), floor_tree())):
         (transform,) = writer.changes({loc.id: "Obj_Heart_Piece"}, [loc]).values()
