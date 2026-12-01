@@ -234,3 +234,31 @@ Claude's product CLI matrix isolates **Gift setup plus particular saved state**:
 
 Correction/provenance: private `loading-diagnosis/builder-note.md`. These facts are Claude's measured results, not replayed checks. No tests, generation, agent game boot, saved-state edit or runtime change in this correction.
 
+## Gift saved-schema investigation — static byte result
+
+On Claude's GO, compared every Gift-added/changed schema hash and all 20 `patch_initial_values` targets against the six named immutable baselines. There are **five unique progress payloads**: the proposed owner-adult baseline is the original POE backup itself. Read raw section markers and every entry pair, preserving duplicates rather than trusting the reader's dictionary alone.
+
+**No conflicting entry found.** All five share the native table layout: 33 sections, 11926 entries in identical key/type order, table end95704; no duplicate or cross-type hash and no missing/extra native saved entries. Every one of 306 pointed payloads per file fits its type/count/schema bounds. Gift adds only appended saved Bools: two in the contaminated Chest-only helper output, nine in CLI Chest+Gift; no retyping or unsaved-to-saved change. Every added Gift flag is absent in every save, not stored false. All20 initialization targets are present at identical offsets with identical values. No single equal-valued entry or Bool64 key uniquely separates both failed saves from all successful baselines.
+
+This kills the proposed unique wrong-type/size/array/duplicate saved-entry collision, **not every possible state-dependent loader defect**. The next static suspect is the nine Gift-step EventFlow overrides plus message changes, interacting with saved state. Existing runs always co-vary these with the schema additions, so they do not isolate GameDataList from flows. No runtime fix is claimed.
+
+**Continuation answer:** settings-sensitive continuation can stall for the actual observed saves (same MALON bytes load with CLI Chest-only, hang with Chest+Gift). Earlier-Clawshot origin alone is not the discriminator: S has the same walk origin/schema and loads. These imported-save cases neither establish every older-version save fails nor demonstrate a normal own-save/unchanged-seed reload failure. No blanket compatibility guarantee or debug-only exemption follows.
+
+Private byte evidence and reproducible read-only script: `loading-diagnosis/gift-save-schema/REPORT.md`, `evidence.json`, `raw-table-*.tsv`, `gift_save_schema.py`. No tests, boots, generation, product changes or save edits. Merchant label correction: NPC044 is the carpet seller; NPC053 is Granny.
+
+## HINT-01b restaged — owner backups, unchanged hinted mod
+
+Claude authorized fresh-copy staging after loading the unchanged hinted candidate with Kareem's child Market backup (24s) and original adult Castle/POE backup (23s). Those are **source-pair** load results, not proof that the new launcher profiles have loaded. Exact new human/scratch profiles still await Claude's recheck before Kareem.
+
+Private packet: `work/r25-hints/ingame/HINT-01b/PLAY.md` and `HINT-01b-READY.json`; launchers `Read - HINT-01b MALON-candidate.bat` and `Read - HINT-01b ADULT-candidate.bat`. Four fresh human/bootcheck profiles plus immutable baseline copies; each original account/option/caption/progress payload copied byte-for-byte, with source-before/source-after and destination readback hashes. Zero state edits. The existing `374cfcd8` hinted seed25050001 mod is referenced unchanged, not rebuilt or copied.
+
+Save selectors use the actual captions/photographs, never slot numbers: child Hyrule Castle Town, Nov9 10:07, 5½/6 hearts; adult Inside Ganondorf's Castle, Nov16 13:22, 5/12 hearts. Child has not visited the ranch; native first entry clears the town-Malon state. Adult already played LACS/Prelude/first child return, holds all six frog songs and the Master Sword, and has no first frog win. No inventory/age cheats.
+
+**4/4 actual launcher dry-runs PASS**, windowless BelowNormal, human and `bootcheck` branch for both launchers. Exact pinned executable/profile/single-mod paths printed; all 332 watched file entries unchanged, no runtime log created, no game boot. Evidence: private `HINT-01b/evidence/dry-runs.json`. Staged mod-tree digest unchanged before/after.
+
+**Time correction approved:** cs25e proposed an honest estimated 17½ minutes, range14–22, including two starts/loads, travel and six native frog performances. In this conversation's reading-budget form, the user approved the full route, superseding the earlier10-minute allowance. Not timed gameplay. Debug Teleport/clock remain allowed; the route also uses owned Prelude after the diary to shorten the Temple approach and normally equips the owned Master Sword before the pedestal. Native Market-walk alternative remains documented if the song warp is refused.
+
+**Staged/dry-run, not played and not yet exact-profile load-checked.** Old failed walk-save launchers remain HOLD; their checklist now points to HINT-01b. No tests, generation, runtime/source fix, gate, sweep or agent boot. The two-job GO did not authorize the pending full gate: Kareem's reading PASS and Claude's separate ordered GO are still required.
+
+
+
