@@ -7,14 +7,14 @@ Agent/model: `cs25d`, `openai-codex/gpt-6.1-sol`.
 - **GO Big Poe count:** native5 default, integer1–9 selectable;0/10 refused. Ten is a later
   option because its bottle threshold collides with the native tenth-sale milestone; no combined-event
   chaining is implemented. Preserve that milestone untouched.
-- **GO fast carpenters:** residual policy below approved as written by Claude after the initial proposal.
-  One bottom-left/one-torch rescue remains actual, three coherently pre-rescued; remove their checks/keys
-  together, captain's card native on the actual final rescue, no starting card.
+- **GO fast carpenters:** Claude's provisional post-play decision ships the observed result:
+  one bottom-left/one-torch rescue remains actual; the other three cells are **empty and stay locked**,
+  with no carpenter, guard or key. Their checks/keys are removed together; no starting card.
 - Build both with paired logic/app/CLI/tests. **Claude's subsequent staging approval:** two separate
   natural rows, Poe≤8 minutes (hunt/bottle/sell one; closest ranch-road Poe and route specified), Fortress≤7
   minutes (natural0/4, final rescue/card/Continue plus skipped cells). **Zero save edits.**
 - Then **FROZEN**, ask Claude for a gate line. No full gate/sweep before assigned order/lock.
-  Built, not played until Kareem's check; current-main controls ship, control play optional.
+  Played scope is limited to the2026-11-30 count1/one-rescue observations below; Save → Continue is NOT REPORTED.
 - **HOLD later candidates:** Jabu mouth/arrival/shared-Water(J), Epona race/owned-horse/source(E),
   courtyard-only security/no-Zelda-skip(C). No product edits for these candidates.
 External research: `E:/OOTRemake/work/r25-qol/`; canonical dump and natural backups read-only.
@@ -172,17 +172,17 @@ says only the bottom-left carpenter must be rescued and only one Fortress Small 
 Its separate “Start with Gerudo Card” mode pre-rescues all four; fast must not become that mode.
 This is a public 2018 description, not a claim about current implementation; no OoTR code/diffs read.
 
-**Approved remake policy (Claude, provisional):** retain the native one-torch cell's rescue
-(its N64 correspondence is the existing translated fast rule; verify native identity before coding).
-Coherently pre-rescue the other three: their cell doors open, carpenters no longer captive, and their
-guard/key encounter no longer produces a collectible check. Do not leave three optional jail-key
+**Current remake policy (Claude, provisional after2026-11-30 play; Kareem may overturn):** retain the
+native one-torch cell's rescue. The other three cells are **empty and stay locked**, with no carpenter,
+guard or key. This supersedes the earlier opened-cell proposal; nothing a player needs is behind
+those three doors per Claude's decision. Do not leave three optional jail-key
 sources that can still hold seed items. Remove those three checks and their three key copies from
 the active seed/pool/hints/tracker together; preserve their stable definitions for normal mode.
 With shuffled hideout keys, exactly one key/source remains, using today's supported destinations.
 No unrelated pots, crates, exterior guards or optional items disappear.
 
-Initialize the three skipped rescues' native rescued/defeated/shutter state and helped3/remaining1
-coherently, never just a fake helped3 counter. Their fights, key drops/spends, conversations and
+Keep the existing three skipped rescues' saved state and helped3/remaining1; no behavior patch this round.
+Their fights, key drops/spends, conversations and
 walk-outs are intentionally skipped. Preserve the last actual guard fight/key spend/rescue and
 the captain's native once-only card grant, Step02, patrol transition and rebuilt bridge; no starting
 card, no new card shuffle, no premature quest Complete. If the remake's flags cannot realize that
@@ -270,7 +270,7 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   identical because`Big Poe` already represents repeatable hunting (`world/hyrule_field.toml:15`);
   compare placement/sphere digests and add a binding bottled-Poe cohort, not just the usual sweep.
 
-## Implementation — built, not played
+## Implementation — Experimental; exact played scope below
 
 - `Settings.big_poe_count`1–9/default5 and`gerudo_fortress=normal|fast`/defaultnormal share the
   existing dataclass/CS1/CLI/app contract. `prepare._physical_settings` pairs each physical choice
@@ -284,8 +284,8 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   plus`Dm_Gerudo_0000/EntryPoint0` for native first visit. Helped0 only: pre-rescue013/014/015 with
   native saved fields, found3/remaining1/helped3(last). Any prior rescue1–4 is untouched.
   The actual016/key04 rescue/card/Step02/patrol/bridge continuation stays native; no starting card.
-- **Review caught and fixed a missing physical consumer before QA:** `IsAfterHelpCarpenter` is an
-  outcome, not the cell lock's open input. Six extra native saved Bools are required:
+- **Review added saved restore fields before QA, not proof of live opening:** `IsAfterHelpCarpenter`
+  is an outcome, not the lock's open input. The implementation still writes six extra native saved Bools:
   `IsChainLockDoorOpen.<shutter Hash>` and`IsDoorKeepOpen.<shutter Hash>`, for
   013=`3863558049542520938`,014=`12201947902126135747`,015=`13654920463841843247`.
   The kept016's`13796324535605592497` is untouched. Fresh GDL confirms false/reset24/save0;
@@ -297,7 +297,7 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   reads`IsDoorKeepOpen`(96–102) into its kept state. Fresh canonical member SHA256s match decoded
   cache:`9574ffadf91ed15a4d8fea7d0ee3e643d9a2fc6872ee160c9000a4e188709c45` and
   `015f60a27a8ad6669cf0efe14f81ed823d4a65fabe0c2a2c0ad7992fb8e72166`.
-  Live first-arrival/re-entry/Continue consumption remains a required play check, not a build claim.
+  Saved fields do not prove live opening; locked/empty is now the accepted result. Continue is NOT REPORTED.
 - `key_families.prepare_spec` removes skipped key01–03 before world compilation. One source/copy
   remains under shuffled jail keys; absent checks also cannot appear in spheres/spoiler/hints/tracker.
   Normal-mode conservative rules and stable location definitions remain.
@@ -458,19 +458,54 @@ Claude's relayed human observations; no game or check was rerun to confirm them.
 - **Sale price:** native`GameParameter/PriceParam/Item_Bottle_BigPoe.game__pouchcontent__PriceParam.bgyml`
   has`SellingPrice=30` in the Item, Pouch and Weapon bottled-Big-Poe packs. The bottle sale retains
   native Event254`EventTriggerIncreaseRupeeBySell`. **+30 is native; no change proposed.**
-- **Skipped doors:** the approved policy at175–189 explicitly requires **open and empty**, not merely
-  empty. Therefore the reported locked state is a **product/door-consumer failure**, not permission
-  to weaken the checklist. The bootstrap writes both saved door fields at arrival, but native
+- **Skipped doors, assessment before Claude's post-play override:** the earlier policy expected
+  opened cells; the reported locked state did not meet that earlier expectation. Claude has now
+  provisionally accepted locked/empty cells (decision below). The bootstrap writes saved fields at arrival, but native
   `DoorChainLock.root` reads the lock's restore flag in its Enter path (nodes24→25→5);
   the shutter's root likewise samples`IsDoorKeepOpen` into`IsKeepState` on Enter (nodes4→97→96).
   Those saved writes are not a live OpenKey/door-animation request. **[INFERENCE]** arrival-versus-
   actor-initialization timing explains the stale locked actors; static graphs do not prove the
   exact frame order, and no Continue/reload result is reported.
-  **cs25d proposal:** establish the skipped cells' native open state before their actors initialize,
-  retaining the zero-rescue guard and untouched retained cell. This **would touch src**, so it needs
-  approval, affected consumer proof/play and re-freeze before any gate; **not implemented**.
+  **cs25d follow-up proposal, not applied:** establish the skipped cells' native open state before
+  their actors initialize, retaining the zero-rescue guard and untouched retained cell. This would
+  touch src and need approval, new consumer play and re-freeze; Claude explicitly deferred it this round.
 - This assessment changed no src, staged mod, launcher, save or build-head label. No boot, rebuild,
-  generation, sweep, gate or lock acquisition. Frozen product remains unchanged pending Claude's call.
+  generation, sweep, gate or lock acquisition. The later text-only ship decision is recorded below.
+
+### Provisional ship decision and text-only acceptance wording — 2026-11-30
+
+- **Claude's decision; Kareem may overturn:** ship exactly what Kareem played. The three skipped
+  cells are **empty and stay locked**, with no carpenter, guard or key; nothing needed is behind them.
+  Do not apply the pre-init door fix this round: a behavior change would need another play session.
+  The native Enter-path evidence and unapplied follow-up proposal above are retained, not discarded.
+- **Experimental Fortress, played by Kareem, Longshot3.2.0,2026-11-30:** one rescue (guard fight,
+  key drop, cell and talk) gave the Gerudo Membership Card at once. No added claim for shuffled keys,
+  alternate arrivals, patrols or bridge travel. **Save → Continue for the card: NOT REPORTED.**
+- **Experimental Big Poe count, played by Kareem, Longshot3.2.0,2026-11-30, count1 only:** one sale
+  gave the bottle reward; repeat talk gave no additional reward. Decline worked, sale paid native30
+  rupees and100 points. Native1000-point golden-milestone text remains unchanged and accurate for1–9.
+  **Save → Continue: NOT REPORTED.** No new play claim for other counts.
+- Change scope: only app field/choice help in`src/clawshot/app/settings.toml`, feature prose in
+  `docs/settings.md`, and this round record. No patch code, logic, settings values, tests, fixtures,
+  staged mods, launchers, saves or original build-head labels change.
+- `tests/` grep found no Fortress/Poe assertion of the old opened-cell or not-played prose;
+  the only not-played hits were unrelated Master Sword module docstrings, not assertions.
+  Tonight's gate remains Claude's, on the newly frozen text-only head after Kareem is off the PC.
+- Requested diff proof against`32127cb3` passed: the only changed paths are the three above.
+  Parsed app TOML differs only at`gerudo_fortress.help`, `gerudo_fortress.choice_help.fast`,
+  and`big_poe_count.help`, all strings; every other app value/table is identical.
+  Receipt:`E:/OOTRemake/work/r25-qol/played-text-scope-proof.json`.
+- Actual Chromium settings surface visually checked for both features: Experimental, locked/empty,
+  exact Kareem/build/date/scope and both NOT REPORTED limitations render in the contextual help.
+  Screenshots:`ui-played-fortress-help.webp`, `ui-played-poe-help.webp` in the work folder.
+  Only an isolated UI preview was used; no seed/game launch from it. Owned tab/server stopped.
+- One focused set passed, run once sequentially with`-n2`/`CLAWSHOT_WORKERS=1`, BelowNormal/windowless:
+ 14-file format/lint PASS;1055 synthetic PASS/149.78s;18 native PASS/32.45s;
+ changed broad registration1 PASS/237.72s. Logs:`played-text-focus-{format,lint}.log`,
+ `played-text-synthetic-focus.log`, `played-text-native-focus.log`,
+ `played-text-broad-registration-focus.log`, all under`E:/OOTRemake/work/r25-qol`.
+- Re-freeze contains help/docs text only relative to`32127cb3`; no behavior fix was applied.
+  Save → Continue remains NOT REPORTED for both features at this handoff. No gate was started.
 
 ## Decisions and later candidates
 

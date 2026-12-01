@@ -735,17 +735,23 @@ Evidence: [trials play record](../plans/rounds/r20-trials.md), [count 1 and 2 ch
 | Option | Effect |
 |---|---|
 | `--gerudo-fortress normal` | Default and native: rescue all four jailed carpenters, each behind its guard's jail key; the Gerudo Membership Card scene follows the last rescue. Existing settings strings keep their bytes. |
-| `--gerudo-fortress fast` | Experimental, **built, not played**. Only the carpenter in the yard-level cell is rescued in play: the first door on the left after dropping from the prison window (OoT Randomizer's one-torch, bottom-left jail; native guard 04, check **Gerudo Fortress Jail Key 04**). On arrival into the Fortress (from the Valley, Wasteland or Training Ground, and the first-visit intro) the other three cells are open with no carpenter, guard or key. Their three jail-key checks and keys are not in the seed, including pool, hints and tracker, so [Fortress jail keys](#what-enters-the-shuffle) (`--shuffle-hideout-keys`) moves one source and one key. The card, captain step, patrols and Valley bridge still come from the native captain scene after that one rescue; the card is never a starting item. |
+| `--gerudo-fortress fast` | Experimental. Only the carpenter in the yard-level cell is rescued in play: the first door on the left after dropping from the prison window (OoT Randomizer's one-torch, bottom-left jail; native guard 04, check **Gerudo Fortress Jail Key 04**). The other three cells are **empty and stay locked**, with no carpenter, guard or key. Their three jail-key checks and keys are not in the seed, including pool, hints and tracker, so [Fortress jail keys](#what-enters-the-shuffle) (`--shuffle-hideout-keys`) moves one source and one key. The card, captain step, patrols and Valley bridge still come from the native captain scene after that one rescue; the card is never a starting item. |
 
 A New Game converts on its first Fortress arrival. An existing save converts on its next arrival only while no
 carpenter has been rescued; a save with one to four rescues done stays a normal four-rescue save.
+
+**Played by Kareem, Longshot 3.2.0, 2026-11-30:** one rescue (guard fight, key drop, cell and talk)
+gave the Gerudo Membership Card at once. The other three cells were empty and stayed locked.
+**Save → Continue for the card: NOT REPORTED.** This report does not establish shuffled-key mode,
+other arrival paths or the patrol/bridge continuations.
 
 App: **Gerudo Fortress carpenters**, under World. The translated logic already models both modes: fast needs
 one jail key and that one rescue. `prepare()` sets the world's `gerudo_fortress` logic value from this
 setting. A raw `--logic gerudo_fortress=fast` stays refused, so only the top-level setting selects fast. A raw
 `normal` that contradicts `--gerudo-fortress fast` is refused by app validation and generation; like other
 conflicts, `--print-settings` only encodes it.
-`open` is not offered. A play row is held for Kareem ([round 25 qol record](../plans/rounds/r25-qol.md)).
+`open` is not offered. Played scope and the provisional locked-cell decision are recorded in the
+[round 25 qol record](../plans/rounds/r25-qol.md).
 
 ## Big Poe count (experimental)
 
@@ -763,8 +769,11 @@ line and in the app. Logic: the remake's collector rule reads `big_poe_count`, w
 setting; adult Link and Big Poe hunting stay required. A raw `--logic big_poe_count=N` override never selects
 the count: only the native value 5 passes the logic policy, and app validation and generation refuse even that
 unless it agrees with `--big-poe-count`.
-Status: **built, not played**; a short count-1 row is held for Kareem
-([round 25 qol record](../plans/rounds/r25-qol.md)).
+**Experimental. Played by Kareem, Longshot 3.2.0, 2026-11-30, at count 1:** one hunted/bottled Big Poe
+sale gave the bottle reward at 100 points; decline worked, the sale paid the native 30 rupees, and
+repeat talk gave no additional reward. Its 1000-point golden-reward line remains accurate.
+**Save → Continue: NOT REPORTED.** Other counts have no new play claim.
+Evidence: [round 25 qol record](../plans/rounds/r25-qol.md).
 
 
 ## Master Sword shuffle
