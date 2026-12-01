@@ -40,6 +40,24 @@ def test_lobby_chests_need_the_eye_switch_and_the_lens(gtg_lobby, chest):
     assert search.can_access(location, ADULT)
 
 
+@pytest.mark.parametrize(
+    "items, age, reachable",
+    [
+        pytest.param(["Hookshot", "Lens of Truth"], ADULT, True, id="short-hook"),
+        pytest.param(["Longshot", "Lens of Truth"], ADULT, True, id="long-hook"),
+        pytest.param(["Hookshot"], ADULT, False, id="lens-still-required"),
+        pytest.param(["Lens of Truth"], ADULT, False, id="eye-tool-still-required"),
+        pytest.param(["Hookshot", "Lens of Truth"], CHILD, False, id="child-short-hook"),
+        pytest.param(["Longshot", "Lens of Truth"], CHILD, False, id="child-long-hook"),
+    ],
+)
+def test_lobby_hookshot_preserves_other_gates(gtg_lobby, items, age, reachable):
+    search = Search(gtg_lobby, items)
+    location = gtg_lobby.locations["Gerudo Training Ground Lobby Left Chest"]
+    assert search.can_access(location, age) is reachable
+    assert not search.can_access(gtg_lobby.locations["Gerudo Training Ground Lobby Right Chest"], age)
+
+
 def test_like_like_room_is_behind_the_room_three_silver_block_and_lens_eye(gtg_wolfos_room):
     room = "Gerudo Training Ground Like Like Room"
     # N64's route (Hookshot up to the eye statue, then the silver block) no longer reaches it without the Bow.

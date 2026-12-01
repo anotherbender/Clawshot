@@ -11,9 +11,9 @@
 # the adult override must not duplicate that root location entry.
 
 [locations."Gerudo Training Ground Lobby Left Chest"]
-rule = "(can_use(Bow) or can_use(Slingshot)) and can_use(Lens_of_Truth)"
+rule = "(can_use(Bow) or can_use(Slingshot) or can_use(Hookshot)) and can_use(Lens_of_Truth)"
 was = "can_use(Bow) or can_use(Slingshot)"
-source = "Banc room 0: the only lobby eye switch (Obj_EyeSwitch_A_02 11495024771723587729, above the entrance) drops the east chest 2436665354602612279 (GerudoTrainingGround_00_FallTreasureBox, TBox_Rupee_Blue; EG section 4: shoot the eye above the entrance, a chest with a Blue Rupee drops); the west chest 11182647876438515984 is Obj_TBox_GlassTruth_A_01 (Lens-only, always placed). Which OoT Randomizer name each takes is unconfirmed, so both lobby chests ask for the eye switch and the Lens until Kareem settles it."
+source = "Banc room 0: lobby eye Obj_EyeSwitch_A_02 11495024771723587729 above the entrance drops east chest2436665354602612279 (GerudoTrainingGround_00_FallTreasureBox, TBox_Rupee_Blue), bound to Lobby Left Chest by locations.toml. Kareem, GTG-LOBBY-EYE-HS, Longshot3.2.0, reported via Claude 2026-12-01: 'GTGEYE: Hookshot on eye works, spawns the chest with blue Rupee.' Add the usable short Hookshot for this eye only. Retain the existing Lens guard; no Lens exemption, other lobby chest, timed statue or hidden eye is certified by this result. plans/rounds/r25-audit.md."
 
 [locations."Gerudo Training Ground Lobby Right Chest"]
 rule = "(can_use(Bow) or can_use(Slingshot)) and can_use(Lens_of_Truth)"
