@@ -219,6 +219,10 @@ def make_seed(
     custom = custom_step(romfs, out, links, table, foreign or {}, possessive_text=possessive_text)
     changes = tuple(step(out.placements) for step in extra_steps)
     changes += (longshot_vines.changes(),)
+    if out.world.entrances:
+        from clawshot.patch import entrances as entrance_patch
+
+        changes += (entrance_patch.changes(romfs, out.world),)
     flags = list(custom.flags)
     new_files = dict(custom.new_files)
     token_rows: tuple[tokens.SourceChange, ...] = ()

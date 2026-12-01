@@ -145,6 +145,7 @@ class Settings:
     bridge: str = DEFAULTS["bridge"]
     bridge_count: int = DEFAULTS["bridge_count"]
     trials_count: int = DEFAULTS["trials_count"]
+    dungeon_entrances: str = DEFAULTS["dungeon_entrances"]
     logic: dict[str, Any] = field(default_factory=dict)
     areas: tuple[str, ...] = ()
     goal: str | None = None
@@ -246,6 +247,10 @@ class Settings:
             raise ValueError(f"bridge_count for {self.bridge} must be an integer from 0 to {limits[self.bridge]}")
         if type(self.trials_count) is not int or not 0 <= self.trials_count <= 6:
             raise ValueError("trials_count must be an integer from 0 to 6")
+        if not isinstance(self.dungeon_entrances, str) or self.dungeon_entrances not in ("off", "paired"):
+            raise ValueError("dungeon_entrances must be 'off' or 'paired'")
+        if self.dungeon_entrances == "paired" and self.areas:
+            raise ValueError("paired dungeon entrances require the complete world, not playtest areas")
         if self.goal is not None and not self.areas:
             raise ValueError("a goal is given only with the areas of a slice")
         if self.songs not in ("song", "anywhere"):
@@ -334,6 +339,8 @@ class Settings:
             out["starting_full_wallet"] = True
         if self.trials_count != 6:
             out["trials_count"] = self.trials_count
+        if self.dungeon_entrances != "off":
+            out["dungeon_entrances"] = self.dungeon_entrances
         if self.gerudo_fortress != "normal":
             out["gerudo_fortress"] = self.gerudo_fortress  # absent at native defaults: existing strings keep bytes
         if self.big_poe_count != 5:

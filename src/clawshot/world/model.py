@@ -121,6 +121,8 @@ class World:
     only raw copies count toward the chains' logical items, the Nth copy tier N. Their fixed tiers, and every other
     alias to those items (a spell's magic meter), are plain items: a native reward that stays is a bonus, whatever
     the order of play. A world built directly keeps fixed tiers counting (``Item.tier``)."""
+    entrances: tuple[tuple[str, str], ...] = ()
+    """Canonical (outer mouth ID, inner dungeon ID) pairs; empty with native entrances."""
 
     @property
     def age_return(self) -> tuple[str, str] | None:

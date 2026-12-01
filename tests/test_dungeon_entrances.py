@@ -1,0 +1,187 @@
+"""Paired front mouths: topology, age safety, replay and spoiler boundaries."""
+
+from copy import deepcopy
+from dataclasses import replace
+
+import pytest
+
+from clawshot.generate import Seed, Settings, entrances, play_note, prepare, spoiler
+from clawshot.generate.fill import FillError
+from clawshot.tracker.logic import SeedLogic, load_world
+from clawshot.tracker.seeds import Seed as TrackedSeed
+from clawshot.tracker.seeds import installed_version
+from clawshot.tracker.state import build_state
+from clawshot.world.load import load_spec
+from clawshot.world.rules import ADULT, CHILD
+from clawshot.world.search import Search
+
+
+@pytest.fixture(scope="module")
+def swapped():
+    # Exercise the nonidentity Forest/Fire map, without depending on a particular seed.
+    number = next(number for number in range(64) if dict(entrances.connections(number))["forest"] == "fire")
+    settings, world = prepare(load_spec(), Settings(dungeon_entrances="paired"), seed=number)
+    return number, settings, world
+
+
+def targets(world, region):
+    return {exit.target for exit in world.regions[region].exits}
+
+
+def tracked(tmp_path, number, settings, world):
+    return TrackedSeed(
+        root=tmp_path,
+        seed_dir=tmp_path,
+        spoiler_path=tmp_path / "spoiler.json",
+        user_path=None,
+        layout="raw",
+        metadata={
+            "seed": number,
+            "generator": f"clawshot {installed_version()}",
+            "settings_string": settings.to_string(),
+        },
+        checks=(),
+        entrances=entrances.metadata(world),
+    )
+
+
+def test_default_strings_and_graph_stay_native():
+    settings = Settings()
+    assert settings.dungeon_entrances == "off"
+    assert settings.to_string() == "CS1"
+    assert "dungeon_entrances" not in settings.as_dict()
+    spec = load_spec()
+    spec["start"] = "Phantom Ganon Blue Warp"
+    original = deepcopy(spec)
+    _, world = prepare(spec, settings, seed=3)
+    assert spec == original
+    assert not world.entrances
+    search = Search(world)
+    search.update()
+    assert search.can_reach("Kokiri Forest", ADULT)
+    assert not search.can_reach("Sacred Forest Meadow", ADULT)
+    assert "Forest Temple Lobby" in targets(world, "SFM Forest Temple Entrance Ledge")
+
+
+def test_paired_map_rewires_front_returns_and_keeps_native_side_exits(swapped):
+    number, _, world = swapped
+    assert dict(world.entrances) == {
+        "deku": "deku",
+        "dodongo": "dodongo",
+        "forest": "fire",
+        "fire": "forest",
+    }
+    for mouth in entrances.mouths():
+        destination = next(
+            candidate for candidate in entrances.mouths() if candidate.id == dict(world.entrances)[mouth.id]
+        )
+        assert destination.lobby in targets(world, mouth.outer_region)
+        assert mouth.return_region in targets(world, destination.lobby)
+        if mouth.id != destination.id:
+            assert mouth.lobby not in targets(world, mouth.outer_region)
+            assert destination.return_region not in targets(world, destination.lobby)
+        assert targets(world, destination.blue_warp) == {destination.blue_warp_target}
+    spec = load_spec()
+    compiled, _ = entrances.prepare_spec(spec, Settings(dungeon_entrances="paired"), number)
+    native = {region["name"]: region for region in spec["regions"]}
+    current = {region["name"]: region for region in compiled["regions"]}
+    for region in (
+        "Graveyard Warp Pad Region",
+        "Shadow Temple Entryway",
+        "Desert Colossus",
+        "Spirit Temple Lobby",
+        "Spirit Temple Central Chamber",
+        "Child Spirit Temple Climb",
+        "Bongo Bongo Blue Warp",
+        "Twinrova Blue Warp",
+    ):
+        assert current[region] == native[region], region
+    assert world.locations["Forest Temple First Room Chest"].region == "Forest Temple Lobby"
+    assert world.items["Small Key (Forest Temple)"].dungeon == "Forest Temple"
+
+
+def test_paired_never_introduces_child_adult_dungeon_access(swapped):
+    _, _, world = swapped
+    inventory = [name for name in world.items for _ in range(20)]
+    search = Search.child_only(world, inventory)
+    search.update()
+    for region in ("Forest Temple Lobby", "Fire Temple Lower"):
+        assert not search.can_reach(region, CHILD)
+    assert world.settings["ensure_tod_access"] is True
+    assert world.settings["shuffle_dungeon_entrances"] is False
+    assert world.settings["entrance_shuffle"] is False
+
+
+@pytest.mark.parametrize("field", ["ensure_tod_access", "shuffle_dungeon_entrances", "entrance_shuffle"])
+def test_paired_refuses_inherited_shortcut_overrides(field):
+    with pytest.raises(FillError, match=field):
+        prepare(load_spec(), Settings(dungeon_entrances="paired", logic={field: True}))
+
+
+def test_map_cannot_cross_age_classes_or_duplicate_a_destination():
+    pairs = list(entrances.connections(3))
+    pairs[0] = ("deku", "dodongo")
+    pairs[1] = ("dodongo", "deku")
+    with pytest.raises(ValueError, match="incompatible"):
+        entrances.validate(tuple(pairs))
+    pairs = list(entrances.connections(3))
+    pairs[0] = ("deku", "forest")
+    with pytest.raises(ValueError, match="bijection"):
+        entrances.validate(tuple(pairs))
+
+
+def test_settings_replay_and_partial_world_refusal():
+    settings = Settings(dungeon_entrances="paired")
+    assert Settings.from_string(settings.to_string()) == settings
+    for value in (True, "all", "decoupled", None):
+        with pytest.raises(ValueError, match="dungeon_entrances"):
+            Settings(dungeon_entrances=value)
+    with pytest.raises(ValueError, match="complete world"):
+        Settings(dungeon_entrances="paired", areas=("KokiriForest",))
+    with pytest.raises(FillError, match="complete world regions"):
+        prepare({"regions": [], "items": {}, "settings": {}}, settings)
+
+
+def test_spoiler_and_play_note_name_same_pairs_without_moving_items(swapped):
+    number, settings, world = swapped
+    seed = Seed(world, number, settings, {}, [], [])
+    log = spoiler(seed)
+    assert log["entrances"] == entrances.metadata(world)
+    note = play_note(seed, log)
+    assert "| Forest Temple | Fire Temple |" in note
+    assert "| Fire Temple | Forest Temple |" in note
+    native = Seed(prepare(load_spec(), Settings())[1], number, Settings(), {}, [], [])
+    assert "entrances" not in spoiler(native)
+
+
+def test_tracker_rebuilds_same_map_but_does_not_reveal_it_by_default(tmp_path, swapped):
+    number, settings, world = swapped
+    seed = tracked(tmp_path, number, settings, world)
+    loaded = load_world(seed)
+    assert loaded.available, loaded.reason
+    assert loaded.world.entrances == world.entrances
+    logic = SeedLogic(loaded)
+    hidden = build_state(seed, None, logic=logic)
+    assert "entrances" not in hidden
+    assert "entrances" not in hidden["seed"]
+    revealed = build_state(seed, None, logic=logic, show_locations=True)
+    assert revealed["entrances"] == entrances.metadata(world)
+
+
+@pytest.mark.parametrize("bad", [None, {"version": True}, {"version": 1, "connections": []}])
+def test_bad_tracker_map_disables_logic_not_inventory(tmp_path, swapped, bad):
+    number, settings, world = swapped
+    seed = replace(tracked(tmp_path, number, settings, world), entrances=bad)
+    loaded = load_world(seed)
+    assert not loaded.available
+    state = build_state(seed, None, logic=SeedLogic(loaded), show_locations=True)
+    assert state["logic"]["available"] is False
+    assert any(item["id"] == "ocarina" for item in state["items"])
+    assert "entrances" not in state
+
+
+def test_tracker_never_falls_back_to_seed_zero_for_paired_map(tmp_path, swapped):
+    number, settings, world = swapped
+    seed = tracked(tmp_path, number, settings, world)
+    seed = replace(seed, metadata={**seed.metadata, "seed": None})
+    assert not load_world(seed).available

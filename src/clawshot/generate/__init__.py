@@ -16,10 +16,10 @@ from importlib.metadata import version
 from typing import Any
 
 from clawshot import starting
+from clawshot.generate import entrances, trials
 from clawshot.generate import hints as stone_hints
 from clawshot.generate import names as location_names
 from clawshot.generate import start as starting_inventory
-from clawshot.generate import trials
 from clawshot.generate.fill import (
     FillError,
     Settings,
@@ -318,6 +318,7 @@ def spoiler(seed: Seed, item_names: Mapping[str, str] | None = None) -> dict[str
     def location_name(name: str) -> str:
         return catalog[name].name if name in catalog else name
 
+    entrance_log = entrances.metadata(seed.world)
     hint_log = [
         {
             "stone": hint.stone,
@@ -342,6 +343,7 @@ def spoiler(seed: Seed, item_names: Mapping[str, str] | None = None) -> dict[str
             if seed.settings.trials_count != 6
             else {}
         ),
+        **({"entrances": entrance_log} if entrance_log is not None else {}),
         "placements": {name: seed.placements[name] for name in seed.shuffled},
         "item_names": {item: display[item] for item in sorted(display.keys() & named) if display[item] != item},
         "locations": locations,
@@ -375,6 +377,23 @@ def play_note(seed: Seed, log: Mapping[str, Any] | None = None) -> str:
 
     collected = {name: index for index, sphere in enumerate(seed.spheres, 1) for name in sphere}
     lines = [f"# Clawshot seed {seed.seed}", ""]
+    if entrance_log := log.get("entrances"):
+        lines.extend(
+            [
+                "## Dungeon entrances (experimental)",
+                "",
+                "One map for both ages. Front returns are reciprocal; blue warps stay native.",
+                "Built, not played. Other dungeon mouths, boss doors, songs, owls and interiors stay native.",
+                "",
+                "| Outer mouth | Dungeon | Entry / clear ages | Native blue-warp landing |",
+                "|---|---|---|---|",
+            ]
+        )
+        for connection in entrance_log["connections"]:
+            ages = "/".join(connection["entry_ages"]) + " / " + "/".join(connection["clear_ages"])
+            values = (connection["outer"], connection["dungeon"], ages, connection["native_blue_warp"])
+            lines.append("| " + " | ".join(_markdown_cell(value) for value in values) + " |")
+        lines.append("")
     if seed.settings.excluded_locations:
         catalog = location_names.load()
         lines.extend(["## Excluded locations", "", "These checks never hold progression in this seed.", ""])

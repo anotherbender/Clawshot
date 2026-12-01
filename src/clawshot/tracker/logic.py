@@ -41,6 +41,7 @@ from typing import Any
 from clawshot import save as save_format
 from clawshot.app.schema import validate
 from clawshot.generate import Settings
+from clawshot.generate.entrances import metadata as entrance_metadata
 from clawshot.patch import shops
 from clawshot.patch.logic_world import logic_world
 from clawshot.settings import shop_price
@@ -207,7 +208,19 @@ def load_world(seed: Seed) -> LogicWorld:
         number = seed.metadata.get("seed")
         if settings.trials_count != 6 and type(number) is not int:
             raise ValueError("A partial-trials seed needs its seed number to rebuild the selected trials.")
+        if settings.dungeon_entrances != "off" and type(number) is not int:
+            raise ValueError("A shuffled-entrance seed needs its seed number to rebuild the entrance map.")
         settings, world = logic_world(settings, spec, seed=number if type(number) is int else 0)
+        expected_entrances = entrance_metadata(world)
+        if expected_entrances is not None:
+            if (
+                not isinstance(seed.entrances, dict)
+                or type(seed.entrances.get("version")) is not int
+                or seed.entrances != expected_entrances
+            ):
+                raise ValueError("The entrance spoiler map is missing, incompatible or differs from this seed.")
+        elif seed.entrances is not None:
+            raise ValueError("A native-entrance seed cannot carry a shuffled entrance map.")
     except Exception as error:  # noqa: BLE001 - any failure to rebuild disables logic, never the tracker
         return _unavailable(f"The seed's settings could not be rebuilt into its logic: {error}")
     missing = [check.location for check in seed.checks if check.location not in world.locations]
@@ -773,6 +786,8 @@ class SeedLogic:
         if not self.loaded.available:  # no vanilla rows either, and no other field added (1.3, 8.1)
             return
         world = self.loaded.world
+        if state.get("show_locations") and (entrances := entrance_metadata(world)) is not None:
+            state["entrances"] = entrances
         inv = inventory(seed, save, world)
         logic["unknown_items"] = list(inv.unknown)
         search = self.search(inv)
