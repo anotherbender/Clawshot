@@ -672,3 +672,79 @@ Stop for a missing body, bad grant, control loss, repeat, crash or exhausted tim
   Compare against the then-current approved main (currently audited `fdf03079`), with
   constrained workers/windowless BelowNormal and no overlap with Kareem's play. No gate
   acquisition, generation batch, sweep or boot now.
+
+## 17. Hammer GO — private follow-on from merged main
+
+Claude authorized this slice2026-12-01 after merging Boomerang in batch1:
+new branch **`r25/world-pickups-hammer`** starts directly from
+**`6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`**, not from the old staged packet.
+The frozen Boomerang head's `git merge-tree` against that main completed without conflict;
+it was not rebased or rebuilt.
+
+Approved scope: **Megaton Hammer only** added alongside Boomerang behind the existing
+`make_seed(..., private_world_pickups=True)` keyword, default false. Only saved
+Freestanding heart-piece sources; no app/CLI option, public/default palette expansion,
+BossHeart/Rupee admission, boots, progressive families or Fairy lift.
+Reuse Hammer's canonical single Large grant, checked model/animation/pouch closure and
+sanitized Arrow mechanism; native rows/parents and the original source identity survive.
+
+Main now admits Hookshot access/return at GC Grotto Platform and its five checks:
+GC Deku Scrub Grotto Left/Center/Right, GC Grotto Beehive, and
+Goron City Chest (TBox_Rupee_Purple) #2. Claude reports300/300 placements changed versus
+`fdf03079`; new work uses the new main, never regenerates an old play row.
+Static scans covered these names in tests, fixtures and guards. Main's ocarina dump test
+already selects its own step by transform/file identity and composes later changes;
+no literal `extra_changes[-1]` remains in the scanned tests/delivery helpers. Native
+world-pickup changes and the last Fortress-arrival step must not be mistaken for another
+writer's own step.
+
+Delivery limit: **one new WP-H candidate, at most5min**, independent writable copies of
+an unedited natural adult save, Hammer absent, native Hookshot access, target unconsumed.
+No LLR adult shortcut, inventory/age/flag edits, or reuse/reset of a played profile.
+Staging requires typed prerequisites, focused proof and written-artifact/launcher checks.
+Claude performs the load check **before** Kareem sees the row; cs25a does not boot.
+No gate, sweep or generation batch is authorized; only the single scheduled play fixture.
+
+### Natural adult prerequisite and visual limits
+
+Read-only preflight found the unedited main Fire Temple backup used by PRODUCT-01:
+`work/save-backups/2026-11-10_1254-main-fire-temple`, slot05, progress digest
+`62dcbb17...cd68`. Typed state: adult, Hammer stock0/IsGet false/history false, native
+Hookshot1 with ownership/history, Impa source unset,7 full hearts and0 heart pieces.
+The OC adult source already owned Hammer and was not used. No save edits or kit.
+The prior PRODUCT-01 source manifest supplies provenance; this is not an independent
+claim about every historical action on Kareem's original main save.
+
+The Hammer model uses the common item animation graph and canonical Large single grant.
+Its checked native heap budgets are92488/7608, versus the Arrow body's145992/13136;
+the existing conservative sum/max rule reserves238480/13136 for its generated row.
+The wrapper still uses Arrow radii45/45/145 rather than Hammer's70/70/170, and Arrow
+get offsetY0.23 rather than Hammer's0.4. These differences are **visual risks, not
+observed runtime failures**. The play row checks approach/camera visibility and the
+full held get pose, records anomalies, and makes no guessed scaling or runtime fix.
+
+The five-minute row uses the inherited adult Hookshot route to Impa's roof; that route
+has no separate remake play receipt. Travel-only teleport to Kakariko is within the
+existing test rules, switched off before approach/get/use. No noclip fallback is
+authorized: stop if the Hookshot approach fails within90s, without weakening logic or
+calling a route failure a pickup failure. This risk goes to Claude with the load-check
+handoff; old WP-K's child-owl PASS does not establish the adult route.
+
+### Focused implementation proof before staging
+
+- Private catalogue now supports canonical `Item_Hammer` alongside Boomerang; no public
+  ceiling, setting, logic or location change. Synthetic/native tests cover each canonical
+  grant independently, palette intersection, source identity/copies, native-row retention,
+  heaps/resource sizes and public Freestanding/BossHeart/Rupee refusals.
+- Changed-file Ruff format/check passed,6 files. The16-file focus ran once with the native
+  dump, `-n2`, `CLAWSHOT_WORKERS=1`, observed BelowNormal0x4000 and no console window:
+  **683 passed;2 newly added tests failed solely on incidental palette tuple order**,
+  1215.58s. Exact mismatches were printed (item precedes Piece of Heart). No product
+  defect or production change resulted.
+- Removed the incidental ordering assertion, not the admission contract: the tests still
+  require the correct canonical body and reject palette-excluded rewards. Cause-directed
+  rerun of **only `test_private_world_pickups.py`:23 passed in2.18s**, same process caps.
+  The expensive focus was not repeated; no full gate or sweep.
+- Receipts: `work/r25-world-pickups-hammer/focused-tests-hammer.log` and
+  `focused-palette-cause-fix.log`. Native composed Hammer/ocarina output checks passed
+  in the initial focus; visibility, get pose and usable/persistent Hammer remain unplayed.
