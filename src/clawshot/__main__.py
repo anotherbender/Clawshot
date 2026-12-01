@@ -309,6 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.romfs is None or args.seed is None or args.out is None:
         parser.error("generation needs --romfs, --seed and --out")
+    __import__("clawshot.formats.byml", fromlist=("report_backend",)).report_backend()
     try:
         check_output_folder(args.romfs, args.out)
         if not args.romfs.exists():

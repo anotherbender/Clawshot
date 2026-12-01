@@ -82,6 +82,7 @@ def generate_seed(request: GenerationRequest, stage: Path, report) -> dict:
 
 def _worker(run, request, stage, sender):
     try:
+        __import__("clawshot.formats.byml", fromlist=("report_backend",)).report_backend()
         result = run(request, Path(stage), lambda name: sender.send(("stage", name)))
         sender.send(("result", result))
     except BaseException as error:

@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from clawshot.formats import byml
 
 SOURCE = Path(__file__).resolve().parents[1] / "src"
@@ -115,3 +117,25 @@ def test_game_free_diagnostic_reports_the_selected_backend():
     assert "python" in result.stdout
     assert "forced-python" in result.stdout
     assert result.stderr == ""
+
+
+@pytest.mark.parametrize(
+    "mode, verbose, reported",
+    [(None, False, False), ("python", False, True), ("auto", False, True), (None, True, True)],
+)
+def test_startup_diagnostic_is_opt_in_and_keeps_stdout_clean(mode, verbose, reported):
+    result = run_python(
+        BLOCK_NATIVE
+        + f"""
+from clawshot.formats import byml
+byml.report_backend(verbose={verbose!r})
+""",
+        mode,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == ""
+    if reported:
+        assert len(result.stderr.splitlines()) == 1
+        assert result.stderr.startswith("BYML backend: python")
+    else:
+        assert result.stderr == ""

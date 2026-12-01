@@ -32,6 +32,7 @@ before the data (data - 8), the data, and the containers (root first) at the nex
 """
 
 import os
+import sys
 
 from . import _byml_python
 from ._byml_common import (
@@ -118,6 +119,7 @@ __all__ = [
     "dump",
     "backend_info",
     "diagnostic_line",
+    "report_backend",
 ]
 
 
@@ -169,6 +171,12 @@ def diagnostic_line() -> str:
     """A game-free diagnostic; not seed metadata and not printed on library import."""
     version = f" {_native_version}" if _native_version is not None else ""
     return f"BYML backend: {_backend}{version} ({_reason})"
+
+
+def report_backend(*, verbose: bool = False) -> None:
+    """Report an explicitly requested or non-default backend to stderr; ordinary starts stay silent."""
+    if verbose or _reason != "default-python" or "CLAWSHOT_BYML_BACKEND" in os.environ:
+        print(diagnostic_line(), file=sys.stderr, flush=True)
 
 
 if __name__ == "__main__":

@@ -45,9 +45,9 @@ errors always propagate; later environment changes do not change an already impo
 The public release dependency/zip configuration remains Python-only: the Rust directory is not in the
 source-release allowlist, and no native requirement/extra is added to the root project.
 
-**Shared startup diagnostic additions are awaiting Claude's approval**: CLI after required generation
-arguments, UI after argument parsing, and the spawned job worker before running. The core diagnostic does
-not require those shared-file edits. No other track's startup files are edited without permission.
+**Shared startup diagnostics approved by Claude after the outage**, with default starts silent. CLI after
+required generation arguments, UI after parsing, and the job worker before running each get one additive
+call. Only non-default/explicitly requested backends or an explicit diagnostic request are reported.
 
 ### 1b: experimental native hardening
 
@@ -154,14 +154,15 @@ BYML backend: native 0.1.0 (native-ready)
 | Phase | Frozen scope |
 |---|---|
 | 1a | Complete: one canonical hierarchy and facade; no production caller changes; original tests and exact-base seed A/B pass. |
-| 1c | Core complete: import-once policy, Python default/force, required-native refusal, non-retry and module diagnostic. Application-startup insertion sites remain unapproved and untouched. |
+| 1c | Complete: import-once policy, Python default/force, required-native refusal, non-retry, module diagnostic and approved conditional application-startup diagnostics. Default starts stay silent. |
 | 1b | Partial, deliberately experimental: public FFI registration, bounded parsing/serialization and graph budgets, native synthetic contracts and fixed-sample equality. Not full shipping-hardening qualification. |
 
 Changed files: `src/clawshot/formats/{byml,_byml_common,_byml_python}.py`,
 `rust/byml/src/lib.rs`, `rust/byml/python/clawshot_byml/__init__.py`, removal of that package's
 `pytest_plugin.py`, `.github/workflows/native-byml.yml.disabled`,
 `tests/test_byml_backend.py`, `tests/test_byml_native.py`, `tests/data/byml-sample.toml`, and this report.
-No shared CLI/UI/job startup file was edited while permission was pending.
+Shared-file edits (approved additive calls only): `src/clawshot/__main__.py:312`,
+`src/clawshot/ui/__main__.py:16`, `src/clawshot/app/jobs.py:85`. Other tracks' branches were not changed.
 
 Contributor import before/after: `import clawshot.formats` still only imports the lazy package, silently;
 it does not populate/import BYML or native. `from clawshot.formats import byml` retains the public API but
@@ -169,10 +170,47 @@ now binds the chosen implementation once. Default and forced Python use the inde
 even with an optional binary present. Releases still ship only Python.
 
 Unproven: exhaustive requalification of the new native limits/FFI across the entire corpus and platforms;
-shared malformed-input/resource-limit policy, allocation-pressure/fuzz/sanitizer cases, and application-startup
-diagnostic integration pending permission. The five shared unsupported documents are not counted as parse
-successes. None of these gaps is hidden by an error fallback or a release/native-default change.
+shared malformed-input/resource-limit policy and allocation-pressure/fuzz/sanitizer cases.
+The five shared unsupported documents are not counted as parse successes.
+None of these gaps is hidden by an error fallback or a release/native-default change.
 
 No gameplay behavior intentionally changes; **play rows: none, 0 minutes**. No boot requested.
 `pack/resources.toml` has no additions. Main merge stays held until 0.3.2 is released. Final commit/head is
 reported in the FROZEN thread post.
+
+## Approved additive startup diagnostics
+
+Additive implementation on `188fa4dcda`; policy proposed by cs25i and approved/amended by Claude after
+the outage: **ordinary default-Python startup emits no BYML line**. `report_backend(verbose=False)`
+reports to stderr with flushing only for a non-default frozen selection/reason, a set
+`CLAWSHOT_BYML_BACKEND`, or its explicit verbose argument. No CLI option was added;
+`python -m clawshot.formats.byml` remains the explicit, unconditional stdout diagnostic.
+Library imports remain silent and codec calls keep their direct bindings.
+
+The three shared seams each contain exactly one added lazy import/call line, with no import-section
+churn, parser changes or other track-owned edits. CLI logging follows required-argument validation and
+does not contaminate `--print-settings` stdout. Worker logging precedes the run without changing its
+stage/result/error transport. No seed metadata or release dependency changes.
+
+Proof, with fresh successful player queries, no later GATE START hold, BelowNormal/windowless processes:
+
+- Real CLI, `--no-open` UI and worker entry exercised in fresh processes for unset, `python`, `auto`
+  and `native`, using the existing private native build (no compilation or wheel build).
+  Unset: no BYML stderr lines at all three seams, even with native installed.
+  Forced Python: exactly one Python line per seam; auto/native: exactly one actual native line per seam.
+- Every UI startup served HTTP 200 on loopback without opening a browser. `APPDATA` was redirected to
+  the private work folder; no user preferences, game or seed output was touched.
+- Invalid CLI arguments remain diagnostic-silent; `--print-settings` remains clean stdout in every mode.
+  Missing synthetic romfs fails normally without writing output. Synthetic worker stage/result IPC is unchanged.
+- `uv run --with pytest-xdist python -m pytest -n 2 tests/test_byml.py tests/test_byml_backend.py
+  tests/test_cli_romfs.py -q`: **39 passed (16.53 s)**, with `CLAWSHOT_WORKERS=1`.
+  Includes four new isolated default/force/auto-unavailable/explicit-verbose policy cases.
+  Initial direct-venv launcher refused `-n` because xdist was absent; supplying the existing uv test dependency
+  fixed that printed cause. No tests had run in the refused invocation.
+- Scoped `uv run ruff format --check` and `uv run ruff check` across the five changed Python files: pass.
+
+Private receipt: `E:/OOTRemake/work/r26-rust-phase1/startup-proof.json`; throwaway proof script removed.
+No additional corpus, seed timing, A/B, builds, wheels, pushes, enabled workflow, boot or game run.
+The earlier byte-identical seed proof remains the codec evidence; this additive commit changes logging only.
+Play rows: none, 0 minutes. Branch remains unmerged until 0.3.2 is released.
+
