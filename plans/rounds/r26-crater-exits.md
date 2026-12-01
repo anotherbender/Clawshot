@@ -195,19 +195,76 @@ Overlapping model envelopes prove neither an open gap nor a walkable join.
 Actual native collision inputs **exist**:
 `Phive/Shape/Dcc/Land_DeathMtCrater_Cliff_A_03__Physical.Nin_Ounce_NVN2.bphsh.zs`
 (19024 decompressed bytes), A_02 counterpart (148400 bytes), and
-`Phive/StaticCompoundBody/DeathMountainCrater_Adult_X0_Z0.Nin_Ounce_NVN2.bphsc.zs`.
-Main inspected the shape headers: `Phive` wrapping Havok `TAG0`/hknp data.
-No available reader decoded their triangles/materials.
-`TerrainArc/DeathMountainCrater_01.tscb` is a TSCB container, not an immediately
-following zstd frame as a scout assumed. Its “zero Phive shape files /
-pack-contained BFRES” claim is rejected: direct listings found the Dcc shapes
-and standalone models. Spike: `work/r26-crater-exits/terrain_mesh.py`;
-`surface-inputs.json` and raw private models remain outside the repo. No production
-parser or complete collision qualification is claimed.
+`Phive/StaticCompoundBody/DeathMountainCrater/DeathMountainCrater_Adult_X0_Z0.Nin_Ounce_NVN2.bphsc.zs`.
+The scout's “zero Phive shape files / pack-contained BFRES” claim is rejected:
+direct listings found Dcc shapes and standalone models.
 
-No inspected native parameter proves Hover duration, speed, reset condition or
-maximum gap; those values were not decoded. Assumed jump apex and numeric pass
-percentages from a scout are not used.
+### Post-freeze static supplement — no new runtime or logic change
+
+Main's private bounded `collision_mesh.py` now decodes **seven** native
+Havok20250200 `__Physical` shapes: **181 sections, 29211 triangles**. Every
+section's decoded vertices fit its independently quantized native BVH envelope;
+all seven aggregate bounds match their actor pack's native
+`Phive/ShapeParam/<actor>__Physical.phive__ShapeParam.bgyml` AutoCalc bounds,
+maximum coordinate error **4.77e-7m**. This is stronger than a render-model AABB
+check, but is **not** a complete scene collision or player traversal oracle.
+Only the seven named terrain actors and their Static translations were combined;
+other shapes, baked-body composition, terrain holes and runtime enablement are not qualified.
+
+Layout facts, not copied SDK/library code:
+[Bphsh](https://epd.zeldamods.org/wiki/Bphsh). The 2023.2 root offsets in that
+reference differ from this dump; the reader pins SDK20250200 and checks its
+geometry array against the native ITEM table. One section stores290 vertex-buffer
+bytes for48 referenced six-byte vertices: the two unreferenced bytes are not
+interpreted as another vertex. Receipts: `work/r26-crater-exits/collision-receipt.json`,
+`native-collision-binding.json`; decoded geometry stays outside the repository.
+
+Native materials are also read against Bootup's `Phive/Config/PhiveConfig.byml`.
+The western A_03 shape has Stone/Undefined and `NoStick`, **not** a Climb/Ladder
+tag. This does not itself define every runtime material behavior. Upper A_04
+has WireNet material variants and a separate `__AirwallForClimb` polytope whose
+body uses `EnableSubLayerHitMask=AirWallForClimb`. Thus neither “ordinary wall
+climb” nor “no ladder actor means no climb” is a qualified onward-route proof.
+
+The Physical-only vertical-ray probe finds **no face under Bolero or the bean
+boarding point**. This demonstrates incomplete surface coverage, not missing
+ground in the game. `TerrainArc/DeathMountainCrater_01.tscb` describes85 tiles;
+their `.hght` files wrap a zstd frame in a20-byte TARB header. A private
+`terrain_height.py` additionally reads their R32F GPU surfaces. Nearest-sample
+height checks use a0.1220703125m finest grid:
+
+| Terrain sample near | Sample Y, metres |
+|---|---:|
+| Bolero arrival | 111.470 |
+| Goron City-side arrival | 120.351 |
+| Summit-side arrival | 131.872 |
+
+These are **sampled terrain heights, not exact collision lips or a gap**. Shared
+borders, the separate packed section/hole mask, safe materials and agreement with
+the runtime collision remain unqualified; nonzero height does not prove solid
+ground. The straight centre→door transect is not a walking route. TSCB/TARB
+field reference: [TrackStudioWorld format notes](https://raw.githubusercontent.com/cube-one-ber/TrackStudioWorld/main/docs/format.md);
+this dump differs from that game's R16 surface format. Receipt:
+`sampled-terrain-probes.json`, TSCB SHA256
+`621cba1067b0bae72541ba24a39443a3aa68a8e894eae3862317cc2847a43681`.
+
+Native adult pack member
+`Player/PlayerGameParam/Player.game__player__PlayerGameParam.bgyml`,
+SHA256`24da0f9a042ebc51a5cf6c80545fb317ae0218d369a0969ac8c5887b0156dbc2`,
+provides these actual tuning values:
+
+| Field | Native value |
+|---|---:|
+| HoverBootsFloatingTime | 84 |
+| HoverBootsFloatingTimeAfterJump | 42 |
+| HoverBootsAccel | 0.10000000149 |
+| JumpHeight | 0.6999999881 |
+
+Receipt: `native-player-tuning.json`. Timer units, consumption/reset semantics,
+ground/air speed and a played positive calibration are not established. No
+seconds, maximum flight distance or automatic height gain is inferred from these
+names/values. The prior “no decoded Hover parameter” limit is superseded; the
+**requested exact usable gaps and calibrated range remain unresolved**.
 
 ### Played comparison: positive Hover calibration missing
 
