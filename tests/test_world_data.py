@@ -63,9 +63,14 @@ def test_all_other_vanilla_checks_with_keys_and_an_escape_tool(world):
         "Kokiri Forest Chest (TBox_Rupee_Purple)",
     }
     # GC-HS1b (Kareem, 2026-11-30) proves Hookshot crossing and return; no extra chest exemption remains.
-    assert sorted(
-        n for n in placements if n not in search.collected and n not in excluded and world.locations[n].type == "Chest"
-    ) == []
+    assert (
+        sorted(
+            n
+            for n in placements
+            if n not in search.collected and n not in excluded and world.locations[n].type == "Chest"
+        )
+        == []
+    )
 
 
 def test_forest_start(world):
