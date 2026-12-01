@@ -39,8 +39,10 @@ def require_idle():
         raise RuntimeError("Implement the game-process guard before running elsewhere")
     command = (
         "Get-CimInstance Win32_Process | Where-Object { "
-        "$_.Name -in @('longshot.exe','hookshot.exe') -and "
-        "$_.CommandLine -notmatch 'bootcheck' } | "
+        "(($_.Name -in @('longshot.exe','hookshot.exe')) -and "
+        "$_.CommandLine -notmatch 'bootcheck') -or "
+        "(($_.Name -match '^(python[^ ]*|uv|pytest)(\\.exe)?$') -and "
+        "$_.CommandLine -match 'pytest|sweep') } | "
         "Select-Object ProcessId,Name | ConvertTo-Json -Compress"
     )
     found = subprocess.check_output(
@@ -49,7 +51,7 @@ def require_idle():
         text=True,
     ).strip()
     if found:
-        raise RuntimeError(f"Player game is running; heavy measurement refused: {found}")
+        raise RuntimeError(f"Player game or gate is running; heavy measurement refused: {found}")
 
 
 def save(name, value):
@@ -68,6 +70,7 @@ def corpus():
     times = Counter()
     versions = Counter()
     mismatches = []
+    oracle_errors = []
     start = time.perf_counter()
 
     def compare(name, data):
@@ -80,10 +83,27 @@ def corpus():
         if stats["files"] % 2:
             readers.reverse()
         trees = {}
+        failures = {}
+        durations = {}
         for backend, read in readers:
             tick = time.perf_counter()
-            trees[backend] = read(data)
-            times[f"{backend}_read_s"] += time.perf_counter() - tick
+            try:
+                trees[backend] = read(data)
+            except Exception as exc:
+                failures[backend] = {"type": type(exc).__name__, "message": str(exc)}
+            durations[backend] = time.perf_counter() - tick
+        if failures:
+            oracle_errors.append({"file": name, "version": version, "operation": "read", "errors": failures})
+            stats["read_rejected_documents"] += 1
+            for backend, elapsed in durations.items():
+                times[f"{backend}_rejected_read_s"] += elapsed
+            print(f"ORACLE ERROR {name}: {failures}", flush=True)
+            if len(failures) != 2 or failures["python"] != failures["rust"]:
+                mismatches.append({"file": name, "kind": "read-error-parity", "errors": failures})
+            return
+        stats["read_compared_documents"] += 1
+        for backend, elapsed in durations.items():
+            times[f"{backend}_read_s"] += elapsed
         # Enforce both Python equality and the stricter type/float-bit oracle.
         if trees["python"] != trees["rust"] or not byml.same(trees["python"], trees["rust"]):
             mismatches.append({"file": name, "kind": "read"})
@@ -103,10 +123,21 @@ def corpus():
                     continue
                 mismatches.append({"file": name, "kind": f"{backend}-accepted-None"})
             return
+        failures = {}
         for backend, write in writers:
             tick = time.perf_counter()
-            outputs[backend] = write(tree, order, version)
+            try:
+                outputs[backend] = write(tree, order, version)
+            except Exception as exc:
+                failures[backend] = {"type": type(exc).__name__, "message": str(exc)}
             times[f"{backend}_write_s"] += time.perf_counter() - tick
+        if failures:
+            oracle_errors.append({"file": name, "version": version, "operation": "write", "errors": failures})
+            print(f"ORACLE ERROR writing {name}: {failures}", flush=True)
+            if len(failures) != 2 or failures["python"] != failures["rust"]:
+                mismatches.append({"file": name, "kind": "write-error-parity", "errors": failures})
+            return
+        stats["write_compared_documents"] += 1
         stats["canonical_bytes"] += len(outputs["python"])
         if outputs["python"] != outputs["rust"]:
             a, b = outputs["python"], outputs["rust"]
@@ -161,6 +192,7 @@ def corpus():
         "seconds": dict(times),
         "scan_and_equality_wall_s": time.perf_counter() - start,
         "mismatches": mismatches,
+        "oracle_errors": oracle_errors,
         "python": sys.version,
         "method": (
             "one pass, alternating backend order per document; I/O/decompression/equality excluded from codec timers"
@@ -169,6 +201,8 @@ def corpus():
     save("corpus.json", result)
     if mismatches:
         raise RuntimeError(f"{len(mismatches)} equality mismatches; comparisons were not relaxed")
+    if oracle_errors:
+        raise RuntimeError(f"{len(oracle_errors)} oracle errors; full-corpus equality is NOT proven")
 
 
 def seed(backend, number):

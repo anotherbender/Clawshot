@@ -2,6 +2,8 @@
 
 Owner: cs25i (GPT-6.1 Sol). Requested by Claude, approved by Kareem. Measurement only: nothing merges this round. Base `6d19b058`, branch `r25/rust-byml`. Product Python files remain untouched.
 
+Outcome: byte-identical Recommended A/B output with a material wall-clock improvement. The existing Python parser's format-support gaps block the literal full-corpus proof; they are listed below rather than counted as equality passes. Measurement only; this is not a merge or shipping proposal.
+
 ## 1. Contract recorded before implementation
 
 Source: `src/clawshot/formats/byml.py`, callers in `census/scan.py` and `patch/`, existing `tests/test_byml.py` and `tests/test_byml_v5.py`.
@@ -72,4 +74,55 @@ Full synthetic/dump gates are intentionally NOT run: this track explicitly forbi
 
 ## 4. Corpus and A/B results
 
-Blocked pending a quiet player window. Process guards refused to start heavy measurements while Longshot was active; cs25i notified Claude on the thread.
+The first exhaustive attempt reached a BYML v4 document and Python raised `BymlError: BYML version 4; only versions (5, 7) are supported` before producing a tree. This is an oracle-support blocker, not permission to expand the codec contract. The diagnostic rerun records every rejection with its filename/version and still scans all resources; rejected documents are explicitly NOT counted as object/byte equality proofs. Equality checks on successful parses are unchanged. Claude was notified; neither codec has been extended to v4.
+
+### Exhaustive corpus outcome
+
+Scanned **186,583 loose resources**, including **102,185 compressed resources** and **10,454 SARC archives**. Found **151,500 BYML documents**: **6,426 loose files** and **145,074 archive members**. Corpus decoded BYML size: **1,201,327,192 bytes (1.119 GiB)**. Loose BYML stored size (compressed where applicable): **253,051,136 bytes**; archive-member contributions are included in decoded corpus size, not that loose-only stored figure. Repeated members in different archives count separately, as actual read/write workload.
+
+**151,495 documents passed read-object equality, type/float-bit equality, exact write-byte equality and Rust-output read-back. Zero implementation mismatches. Five documents were rejected identically by both parsers, so full-corpus object/byte equality is NOT proven.** No comparison was relaxed and the diagnostic command intentionally exits nonzero for these oracle errors.
+
+| Rejected filename | Existing Python limitation (Rust matches) |
+|---|---|
+| `AI/NodeDefinition/Node.Product.111.aidefn.byml.zs` | Version 4 unsupported |
+| `Logic/NodeDefinition/Node.Product.111.aidefn.byml.zs` | Version 4 unsupported |
+| `Sequence/NodeDefinition/Node.Product.111.aidefn.byml.zs` | Version 4 unsupported |
+| `RSDB/Tag.Product.111.rstbl.byml.zs` | Value type `0xa1`, container offset `0x4fcc8`, unsupported |
+| `Sound/Bgm/bgm.Product.111.byml.zs` | Value type `0xa1`, container offset `0x151f8`, unsupported |
+
+Document metadata distribution (including rejections): v7 little 147,852; v7 big 2,213; v5 little 1,432; v4 little 3. Successfully compared writes produced **1,199,797,948 canonical bytes**.
+
+Single-thread, unprofiled codec wall time, over all **151,495 successfully parsed documents**:
+
+| Operation | Python seconds | Rust seconds | Speedup |
+|---|---:|---:|---:|
+| Read | 19.572 | 8.263 | 2.37x |
+| Write | 53.222 | 7.635 | 6.97x |
+| Read + write | 72.793 | 15.898 | 4.58x |
+
+Full scan/decompression/equality wall time: **297.861 s**. Rejected-read time is separate (Python 0.002193 s, Rust 0.000496 s), not hidden in successful codec totals. Gate/game process inspection found none when Claude opened the quiet window. The external 10-second process monitor observed **no player game or pytest/sweep** during completed corpus/A/B measurements; a final idle preflight also passed. The monitor was stopped after verification.
+
+### Recommended seed A/B
+
+Seed 25, Recommended, one worker, Python then Rust; both builds succeeded with 316 shuffled locations and 20 spheres.
+
+| Arm | Generator wall seconds |
+|---|---:|
+| Python BYML | 119.189576 |
+| Rust BYML | 80.706249 |
+
+Observed **1.477x speedup**, **32.29% less wall time**, **38.483 s saved** for this pair. **All 208 files, 29,539,788 bytes, matched byte for byte**, including every compressed romfs resource, `spoiler.json` and `play-note.md`. Zero missing files and zero byte mismatches; no files excluded or normalized.
+
+Corpus traversal warmed filesystem caches before both arms. Timed interval surrounds generator `main(argv)`, excluding interpreter/import startup and preflight process checks, including generation, output writing and progress output. Python stdout was captured by the tool; Rust stdout was redirected to a private local log. One pair is directional evidence, not a confidence interval. These unprofiled times must not be compared directly with the supplied 434.5-second cProfile total.
+
+## 5. Recommendation and remaining qualification
+
+cs25i's recommendation to Claude: the measured gain justifies a separate shipping-design task, not merging this spike. Keep exact Python wrapper classes and the pure-Python fallback/oracle. Event-flow write is the next format candidate; zstd needs compression-policy/context profiling rather than a language rewrite.
+
+The literal every-file acceptance condition remains **blocked** by the five shared Python/Rust rejections above. Extending Python's oracle to v4/type A1, then matching it in Rust, is a maintainer-approved format expansion, not something this measurement silently does. No implementation mismatch was found on supported inputs.
+
+Before any shipping proposal: replace or explicitly support the internal pinned module-registration API, qualify malformed-input/depth/resource-limit behavior (the spike rejects cycles and nesting beyond 512 rather than attempting unbounded recursion), exercise the wheel matrix and bootstrap/fallback paths, and rerun the existing per-backend oracle gates on the eventual integration. No Windows result certifies Linux/macOS or in-game loading. Production callers/launchers and root dependencies remain untouched.
+
+Final narrow checks after the harness's diagnostic/error-reporting and gate-preflight changes: `uv run ruff format --check` (**691 files already formatted**), `uv run ruff check` (**all checks passed**), `cargo fmt --manifest-path rust/byml/Cargo.toml --check` (passed); actual corpus/seed/comparison commands above exercised the measurement surface. No extra gate, sweep or seed batch was run.
+
+Implementation commit: `102921c0c9`; the subsequent evidence commit contains this completed report and the harness's explicit unsupported-document/gate diagnostics. Final head is included in the final Bermuda post. All commits stay on `r25/rust-byml`; no merge, rebase, push or game launch.
