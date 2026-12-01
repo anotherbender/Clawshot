@@ -260,5 +260,20 @@ Save selectors use the actual captions/photographs, never slot numbers: child Hy
 
 **Staged/dry-run, not played and not yet exact-profile load-checked.** Old failed walk-save launchers remain HOLD; their checklist now points to HINT-01b. No tests, generation, runtime/source fix, gate, sweep or agent boot. The two-job GO did not authorize the pending full gate: Kareem's reading PASS and Claude's separate ordered GO are still required.
 
+## Root cause measured — read-only account replacement; original HINT-01 restored
+
+Claude's controlled attribute loads supersede the Gift/save-value hypotheses above: **read-only `account.sav` × grown saved table**. Growing the table requests a 320-byte account rewrite; Longshot cannot replace a read-only account, leaves `<uid>/0.longshot-new` and `save-work/<uid>.journal`, and load never completes. Writable MALON with Q5 loads; writable ADULT with the unchanged hinted mod loads adult Field in25s. S-row with only account read-only hangs, while only slot files read-only loads. Receipts: private `loading-diagnosis/attr-test/results.json`, `bisect/log.txt`. This is Claude's measured diagnosis, not another agent boot.
+
+**Provenance: inherited from the walk library, not an explicit protection step.** Source-library and baseline account/caption/progress files all have Windows attributes0x21; the original staging helper's `copy2`/`copytree` preserved R into playable copies. cs25e failed to clear inherited attributes. Future source protection is before/after hashes, never setting read-only; the historical staging helper now uses content-only copies.
+
+The structural byte proof remains valid as **the saves are structurally fine**. Withdraw the saved-value, EventFlow/Mals and general old-Clawshot/different-settings product-compatibility diagnoses. No additional Gift costing, flag experiments, product fix or release claim. The actual discriminator here was filesystem writability, not the save bytes or a malformed schema.
+
+**Original HINT-01 restaged, A2+B8 =10-minute budget:** `work/r25-hints/ingame/HINT-01-writable/PLAY.md`, `READY.json`, and `Read - MALON-candidate.bat` / `Read - ADULT-candidate.bat`. Four NEW human/bootcheck profiles reference the unchanged original candidate mod; every account/option/caption/progress byte equals the original baseline, and every copied file is writable. The actual launchers copy only into fresh profiles, run `attrib -r` recursively on the profile save folder after copying and on later launches, and refuse if clearing fails or account remains read-only.
+
+**4/4 actual launcher copy-path/dry-runs PASS**, windowless BelowNormal. Each printed `Writable account confirmed` and the correct isolated profile/mod/executable; all copied files were checked writable, no content edits, no runtime log/journal/new replacement file created. Before/after hashes+attributes prove original sources, both baselines, all8 old profiles and candidate mod untouched. Old stuck profiles/launchers remain HOLD with evidence retained. HINT-01b remains staged **as a spare only, not on Kareem's page**; its longer budget is no longer the primary row.
+
+**Staged, not exact-profile load-checked or read.** Claude must load-check the new profile bytes with the candidate before publication. No tests, generation or game boot by cs25e. Reading PASS and separate ordered GO still precede any full gate.
+
+
 
 
