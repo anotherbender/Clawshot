@@ -1,0 +1,332 @@
+# Deliberately NOT a .yml/.yaml file: GitHub does not discover this workflow.
+# Rename/enable only by a separate maintainer-approved change AFTER 0.3.2 ships.
+# Builds the checked-out crate (currently the spike); does not publish a release.
+name: Native BYML candidate wheels
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_032_is_out:
+        description: "Confirm 0.3.2 is released and this candidate run is approved"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-byml-candidate-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_BUILD_JOBS: "2"
+  CLAWSHOT_WORKERS: "1"
+  RAYON_NUM_THREADS: "1"
+  OOT_ROMFS: ""
+  UV_LINK_MODE: copy
+  UV_VERSION: "0.13.7"
+  RUST_VERSION: "1.99.1"
+  MANYLINUX_IMAGE: quay.io/pypa/manylinux_2_28_x86_64@sha256:138aa47510791068def4919c447e639cbcf5b40ccd70950015782bfda3f0503f
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: ${{ inputs.release_032_is_out }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - id: windows-x64
+            os: windows-2022
+            target: x86_64-pc-windows-msvc
+            manylinux: "off"
+            interpreter: python
+            platform_tag: win_amd64
+            deployment_target: ""
+          - id: linux-x64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            manylinux: "2_28"
+            interpreter: python3.12
+            platform_tag: manylinux_2_28_x86_64
+            deployment_target: ""
+          - id: macos-arm64
+            os: macos-15
+            target: aarch64-apple-darwin
+            manylinux: "off"
+            interpreter: python
+            platform_tag: macosx_15_0_arm64
+            deployment_target: "15.0"
+          - id: macos-x64
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            manylinux: "off"
+            interpreter: python
+            platform_tag: macosx_15_0_x86_64
+            deployment_target: "15.0"
+    runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment_target }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Pin host Rust toolchain
+        if: runner.os != 'Linux'
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update
+          rustup override set "$RUST_VERSION"
+      - name: Build one abi3 wheel with explicit platform policy
+        uses: PyO3/maturin-action@86b9d133d34bc1b40018696f782949dac11bd380 # v1.49.4
+        with:
+          maturin-version: v1.11.5
+          command: build
+          rust-toolchain: "1.99.1"
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          container: ${{ runner.os == 'Linux' && env.MANYLINUX_IMAGE || 'off' }}
+          args: >-
+            --release --locked --strip --jobs 2
+            --manifest-path rust/byml/Cargo.toml
+            --interpreter ${{ matrix.interpreter }}
+            --out dist/byml
+      - name: Check wheel tags, metadata and record the artifact hash
+        env:
+          EXPECTED_PLATFORM: ${{ matrix.platform_tag }}
+        run: |
+          python - <<'PY'
+          import email.parser
+          import hashlib
+          import os
+          import pathlib
+          import tomllib
+          import zipfile
+
+          project = tomllib.loads(pathlib.Path("rust/byml/pyproject.toml").read_text())["project"]
+          wheels = list(pathlib.Path("dist/byml").glob("*.whl"))
+          if len(wheels) != 1:
+              raise SystemExit(f"Expected exactly one platform wheel, got {wheels}")
+          wheel = wheels[0]
+          python_tag, abi_tag, platform_tag = wheel.stem.rsplit("-", 3)[1:]
+          if (python_tag, abi_tag) != ("cp312", "abi3"):
+              raise SystemExit(f"Not the intended CPython stable ABI: {wheel.name}")
+          if os.environ["EXPECTED_PLATFORM"] not in platform_tag.split("."):
+              raise SystemExit(f"Unexpected platform tag: {wheel.name}")
+          with zipfile.ZipFile(wheel) as archive:
+              metadata = [n for n in archive.namelist() if n.endswith(".dist-info/METADATA")]
+              if len(metadata) != 1:
+                  raise SystemExit("Wheel has ambiguous metadata")
+              parsed = email.parser.BytesParser().parsebytes(archive.read(metadata[0]))
+              if parsed["Name"] != project["name"] or parsed["Version"] != project["version"]:
+                  raise SystemExit("Wheel project/version differs from the checked-out source")
+          digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+          wheel.with_name("SHA256SUMS").write_text(f"{digest}  {wheel.name}\n", encoding="ascii")
+          print(f"Verified {wheel.name}: {digest}")
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: byml-${{ matrix.id }}
+          path: dist/byml/*
+          if-no-files-found: error
+          retention-days: 14
+
+  test:
+    needs: build
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - id: windows-x64
+            os: windows-2022
+            machine: AMD64
+          - id: linux-x64
+            os: ubuntu-22.04
+            machine: x86_64
+          - id: macos-arm64
+            os: macos-15
+            machine: arm64
+          - id: macos-x64
+            os: macos-15-intel
+            machine: x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: byml-${{ matrix.id }}
+          path: dist/byml
+      - name: Install locked Python dependencies and only the built native wheel
+        env:
+          EXPECTED_MACHINE: ${{ matrix.machine }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import os
+          import pathlib
+          import platform
+
+          if platform.machine() != os.environ["EXPECTED_MACHINE"]:
+              raise SystemExit(f"Runner architecture drifted: {platform.machine()}")
+          root = pathlib.Path("dist/byml")
+          digest, filename = (root / "SHA256SUMS").read_text().strip().split(maxsplit=1)
+          wheel = root / filename
+          if wheel.parent != root or hashlib.sha256(wheel.read_bytes()).hexdigest() != digest:
+              raise SystemExit("Downloaded wheel digest/path mismatch")
+          PY
+          python -m pip install "uv==$UV_VERSION"
+          uv sync --frozen
+          uv pip install "pytest-xdist==3.8.0"
+          uv pip install --no-index --no-deps dist/byml/*.whl
+      - name: Existing contracts with Python forced
+        env:
+          CLAWSHOT_BYML_BACKEND: python
+        run: uv run --frozen --no-sync python -m pytest -n 2 -m 'not dump' tests/test_byml*.py
+      - name: Existing contracts against the actual native codec
+        env:
+          CLAWSHOT_BYML_BACKEND: native
+        run: >-
+          uv run --frozen --no-sync python -m pytest -n 2 -m 'not dump'
+          -p clawshot_byml.pytest_plugin tests/test_byml*.py
+      - name: Direct cross-backend byte and typed-tree equality on synthetic data
+        env:
+          CLAWSHOT_BYML_BACKEND: python
+        run: |
+          uv run --frozen --no-sync python - <<'PY'
+          import runpy
+
+          import clawshot_byml as native
+          from clawshot.formats import byml as reference
+
+          ordinary = runpy.run_path("tests/test_byml.py")["EVERY_TYPE"]
+          effect = runpy.run_path("tests/test_byml_v5.py")["effect_like"]()
+          binary = reference.Binary(b"synthetic", 16)
+          shared = {"x": reference.U64(42), "b": binary}
+          cases = [ordinary, effect, {}, [], reference.Hash32Map({2: "x", 1: [True]}),
+                   reference.Hash64Map({2**64-1: reference.I64(-1)}),
+                   {"shared": [shared, shared], "equal": [{"x": 1}, {"x": 1}],
+                    "binary": [binary, binary, reference.Binary(b"synthetic", 16)]},
+                   {"bits": [reference.F32(-0.0), reference.F64(-0.0),
+                             reference.F32(float("nan")), reference.F64(float("inf"))]}]
+          checked = 0
+          for case in cases:
+              for order in ("little", "big"):
+                  for version in (5, 7):
+                      expected = reference.write(case, order, version)
+                      actual = native.write(case, order, version)
+                      if actual != expected:
+                          raise AssertionError(("write bytes", checked, order, version))
+                      py_tree, native_tree = reference.read(expected), native.read(expected)
+                      if not reference.same(py_tree, native_tree):
+                          raise AssertionError(("typed read tree", checked, order, version))
+                      document = native.load(expected)
+                      if document.byte_order != order or document.version != version:
+                          raise AssertionError("Document lost its encoding metadata")
+                      if native.dump(document) != reference.dump(reference.load(expected)):
+                          raise AssertionError("load/dump byte mismatch")
+                      checked += 1
+          encoded = reference.write([{"x": 1}, {"x": 1}])
+          parsed = native.read(encoded)
+          parsed[0]["x"] = reference.I32(9)
+          if parsed[1]["x"] != 1:
+              raise AssertionError("Reader aliased deduplicated mutable containers")
+          print(f"{checked} cross-backend synthetic documents matched; mutable alias check passed")
+          PY
+
+  linux-baseline:
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: byml-linux-x64
+          path: dist/byml
+      - name: Native loader and contracts on the declared glibc 2.28 baseline
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/io" -w /io \
+            -e CLAWSHOT_WORKERS=1 -e CLAWSHOT_BYML_BACKEND=native -e OOT_ROMFS= \
+            -e UV_VERSION="$UV_VERSION" "$MANYLINUX_IMAGE" /bin/bash -euc '
+              export PATH=/opt/python/cp312-cp312/bin:$PATH
+              python -m pip install "uv==$UV_VERSION"
+              uv sync --frozen
+              uv pip install "pytest-xdist==3.8.0"
+              (cd dist/byml && sha256sum --check SHA256SUMS)
+              uv pip install --no-index --no-deps dist/byml/*.whl
+              uv run --frozen --no-sync python -m pytest -n 2 -m "not dump" \
+                -p clawshot_byml.pytest_plugin tests/test_byml*.py
+            '
+
+  bundle:
+    needs: [test, linux-baseline]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: byml-*
+          path: artifacts
+      - name: Assemble game-free inputs for the separately reviewed zip packager
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import shutil
+          import tomllib
+
+          project = tomllib.loads(pathlib.Path("rust/byml/pyproject.toml").read_text())["project"]
+          expected = {"byml-windows-x64", "byml-linux-x64", "byml-macos-arm64", "byml-macos-x64"}
+          root = pathlib.Path("artifacts")
+          if {p.name for p in root.iterdir()} != expected:
+              raise SystemExit("Incomplete or unexpected candidate wheel matrix")
+          destination = pathlib.Path("dist/native-byml/wheels/byml")
+          destination.mkdir(parents=True)
+          records = []
+          for name in sorted(expected):
+              folder = root / name
+              digest, filename = (folder / "SHA256SUMS").read_text().strip().split(maxsplit=1)
+              wheel = folder / filename
+              if wheel.parent != folder or hashlib.sha256(wheel.read_bytes()).hexdigest() != digest:
+                  raise SystemExit(f"Candidate wheel hash/path mismatch: {name}")
+              shutil.copyfile(wheel, destination / filename)
+              records.append({"platform": name.removeprefix("byml-"), "file": f"wheels/byml/{filename}",
+                              "sha256": digest, "bytes": wheel.stat().st_size})
+          manifest = {"format": 1, "source_commit": os.environ["SOURCE_COMMIT"],
+                      "distribution": project["name"], "version": project["version"], "wheels": records}
+          pathlib.Path("dist/native-byml/native-byml-manifest.json").write_text(
+              json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: native-byml-candidate-inputs
+          path: dist/native-byml/
+          if-no-files-found: error
+          retention-days: 14
