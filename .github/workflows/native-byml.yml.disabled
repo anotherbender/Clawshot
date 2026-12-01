@@ -202,7 +202,7 @@ jobs:
           CLAWSHOT_BYML_BACKEND: native
         run: >-
           uv run --frozen --no-sync python -m pytest -n 2 -m 'not dump'
-          -p clawshot_byml.pytest_plugin tests/test_byml*.py
+          tests/test_byml*.py
       - name: Direct cross-backend byte and typed-tree equality on synthetic data
         env:
           CLAWSHOT_BYML_BACKEND: python
@@ -272,7 +272,7 @@ jobs:
               (cd dist/byml && sha256sum --check SHA256SUMS)
               uv pip install --no-index --no-deps dist/byml/*.whl
               uv run --frozen --no-sync python -m pytest -n 2 -m "not dump" \
-                -p clawshot_byml.pytest_plugin tests/test_byml*.py
+                tests/test_byml*.py
             '
 
   bundle:

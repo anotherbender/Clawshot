@@ -1,0 +1,178 @@
+# Round 26: Rust BYML phase 1 (cs25i)
+
+Owner: cs25i / GPT-6.1 Sol, through Claude. Base: `4c4d92dc931541dd3e87bb6f5dd0473cd5ec2bd7`
+(`r25/batch-3`). Branch: `r26/rust-phase1`. The requested merge of `r25/rust-byml-ship` at `72c52a9384`
+carried both round-25 reports, the inert workflow and the experimental native source. No merge to main,
+rebase, push, version bump, native wheel or workflow activation. Nothing merges before 0.3.2 is released.
+
+## Approved scope and constraints
+
+Read `work/rounds/r26/_early.txt`, round 25's `_common.txt`, and the standing orchestration rules.
+No round-26 overview existed on this base. PLAN posted; the base/branch source and proof outputs are private
+under `E:/OOTRemake/work/r26-rust-phase1/`. No saves or protected played seed paths read, no writes under
+`E:/Games`, no game/viewer/boot. `pack/resources.toml` is unchanged.
+
+Claude explicitly clarified that one single-process import/per-call facade comparison under a minute is
+permitted now under the player check; the ban is on corpus/seed timing batches. Seed 25 A/B builds are also
+permitted sequentially as the track's private single-seed proofs. Every execution checks for an explicit
+`NO_PLAYER_GAME` result and the latest orchestrator `GATE START`/`LOCK RELEASED` state. A failed/blank process
+query refuses execution. Runs are BelowNormal/windowless; pytest uses `-n 2`, `CLAWSHOT_WORKERS=1`;
+Cargo build/test use `-j 2`. A `GATE START` allows only the run already in hand to finish.
+
+## Implementation decisions (proposed by cs25i, within the approved engineering scope)
+
+### 1a: internal split
+
+- `_byml_common.py`: exactly one scalar/hash-map/Binary/Document type hierarchy, constants and typed/bitwise
+  comparison helpers. Canonical public type/pickle paths remain `clawshot.formats.byml`.
+- `_byml_python.py`: the independent original Python codec, with reader/writer bodies moved mechanically,
+  not rewritten. No range-check/dispatch layer was inserted into the Python hot path.
+- `byml.py`: existing public API, explicit exports and direct bindings to the selected codec's four functions.
+  No per-call selector or proxy. Production callers retain their imports and their tree/wrapper identities.
+- `import clawshot.formats` remains the unchanged lazy package import: it does not import BYML, parse its
+  environment variable or attempt a native import. `from clawshot.formats import byml` imports the facade.
+
+### 1c: import-once policy
+
+`CLAWSHOT_BYML_BACKEND=python|auto|native`, **default `python`**, as required by Claude's latest brief
+(overrides the shipping design's proposed auto default). Default/forced Python never probes native.
+Auto may fall back only on the optional import/compatibility boundary; required native refuses absence or
+incompatible compiled ABI. Both adapter and compiled module must advertise API version 1. Runtime codec
+errors always propagate; later environment changes do not change an already imported facade.
+
+`backend_info()` and `diagnostic_line()` expose the selected backend without dump paths/values.
+`python -m clawshot.formats.byml` prints the diagnostic line without reading game files. Import is silent.
+The public release dependency/zip configuration remains Python-only: the Rust directory is not in the
+source-release allowlist, and no native requirement/extra is added to the root project.
+
+**Shared startup diagnostic additions are awaiting Claude's approval**: CLI after required generation
+arguments, UI after argument parsing, and the spawned job worker before running. The core diagnostic does
+not require those shared-file edits. No other track's startup files are edited without permission.
+
+### 1b: experimental native hardening
+
+Replaced private `pyo3::impl_::pymodule` registration with public CPython stable-ABI/PyO3 FFI module creation,
+public callable registration, a static-lifetime module definition and panic containment. The native codec
+imports only common types, not the selectable facade. Removed the obsolete monkeypatch pytest adapter;
+the still-disabled workflow selects native through the real facade environment policy instead.
+
+Added bounded spans and string-table data/UTF-8 checks, container reference-tag validation, native byte/node/
+string/entry/alignment budgets, active depth/cycle detection, fallible reservations for large owned entry,
+string and output buffers, and output-size planning checks. Kept supported versions/types/layout and binary
+identity semantics; no v4/A1 expansion. Synthetic tests cover malformed/truncated data, cycles, depth boundary,
+exact bits/identity/encoding bytes and observable non-retry behavior.
+
+A new regression exposed a real budget inconsistency: 21 shared lists registered only 63 entries but encoded
+a DAG that would materialize 4,194,303 nodes, beyond the reader's 2,000,000-node cap. The writer accepted
+352 bytes. Printed these values before changing the cause. Each interned container now carries expanded
+node/binary-byte counts; the writer rejects graphs the reader could not materialize. Reference counts,
+serialized key+value table string bytes and identical 256-MiB input/output ceilings are checked consistently.
+The two new regressions cover that DAG and a repeated binary at/one-over its expanded-byte boundary.
+
+These caps are **experimental native-only**, not a claim that the shipping design's shared limit policy is
+complete. The Python default's accepted inputs/hot path remain untouched. Full-corpus maxima, shared normalized
+malformed-input errors, comprehensive allocation/fuzz/sanitizer qualification and all-platform wheels remain
+outside this phase's shipping proof. This native backend is not published or enabled in any release.
+
+## Evidence
+
+### Default-path and source/seed equality
+
+Base and branch each built exactly one private Recommended seed 25, sequentially, with the same relative
+output layout and unchanged default-Python behavior. **All 208 files / 29,534,320 bytes were byte-identical**,
+including romfs, spoiler and play note; no exclusions, normalization or placement-only comparison.
+The base came from an isolated archive of the exact requested base, not the round-25 outputs. Seed build
+durations are not used as performance evidence.
+
+The initial focused synthetic run passed 54 cases. The added DAG regression then failed as intended
+(`DID NOT RAISE BymlError`); after the printed-cause fix, the final focused run passed **56 tests in 2.27 s**:
+
+```sh
+CLAWSHOT_WORKERS=1 CLAWSHOT_BYML_BACKEND=python CLAWSHOT_TEST_NATIVE_REQUIRED=1 \
+  uv run --with pytest-xdist pytest -n 2 -m 'not dump' \
+  tests/test_byml.py tests/test_byml_v5.py tests/test_byml_backend.py tests/test_byml_native.py -q
+```
+
+Private `PYTHONPATH` points to the staged development DLL/adapter and this branch's source. No wheel is used
+to test the current native implementation. With `CLAWSHOT_BYML_BACKEND=native`, the **35 existing BYML/v5
+contracts passed in 1.10 s** through the real public facade, with no monkeypatch adapter.
+
+`cargo build --release --locked --manifest-path rust/byml/Cargo.toml -j 2` passed. The corresponding guarded
+`cargo test --release --locked --manifest-path rust/byml/Cargo.toml -j 2` passed **1 native span-boundary test**.
+After the DAG fix both were rerun against the changed cause and passed; no maturin/wheel build was run.
+
+### Focused facade cost (Claude-authorized, synthetic only)
+
+One **16.84-second** run: one active interpreter at a time; three small in-memory documents; alternating
+base/direct/facade order; nine samples of 2,000 batches. Import probes used fresh interpreters sequentially,
+excluding the initial warm pair. The four facade callables are exactly the direct Python codec function
+objects: **zero additional dispatch calls, selectors, wrappers or allocations per read/write/load/dump**.
+
+| Hot call | Exact base, median us | Direct moved codec, median us | Public facade, median us |
+|---|---:|---:|---:|
+| Read | 13.344 | 13.184 | 13.247 |
+| Write | 51.492 | 51.051 | 50.191 |
+
+No observed pure-Python hot-path slowdown. These small differences are measurement noise, not a claimed
+speedup. No changed codec algorithm is being credited to the facade.
+
+| Fresh-process import | Exact base, median ms | Branch, median ms |
+|---|---:|---:|
+| `import clawshot.formats` | 0.6836 | 0.7203 |
+| Subsequent BYML import | 26.6726 | 24.6927 |
+
+Fresh-process imports include process/filesystem variance; the package initializer is unchanged and still
+does not import BYML/native. Do not attribute the first row's 36.7-us difference to facade dispatch. The
+subsequent BYML import was lower in this sample, not evidence of a causal speedup. Raw samples/method are
+private in `facade-cost.json`; no corpus or seed timing batch.
+
+### Native fixed sample
+
+`tests/data/byml-sample.toml` records 18 loose paths and **31 exact archive-member IDs** from four packs,
+plus the five unsupported controls from the round-25 report. The IDs are pinned, not reselected per test;
+missing IDs fail rather than silently resampling. The sample totals **49 supported documents /
+60,335,656 decoded bytes**, all passing typed/float-bit/map-order equality, exact encoding-preserving/default
+write bytes, and native-output read-back. The **five common rejections matched** (three v4, two A1).
+This is not a full-corpus proof or a new claim that those five parse.
+
+The first sample run passed in 10.81 s. After freezing the identical member IDs explicitly, the final
+fixed-manifest run passed **1 test in 10.09 s**. It selects only
+`tests/test_byml_native.py::test_dump_fixed_native_sample`, at `-n 2`, workers 1, required native; all three
+prescribed dump variables are present on that command only. No whole BYML dump-tier file or gate was run.
+
+Final style checks passed: `uv run ruff format --check` (**705 files already formatted**),
+`uv run ruff check` (**all checks passed**), and `rustfmt --edition 2021 --check rust/byml/src/lib.rs`.
+Actual game-free diagnostic commands printed:
+
+```text
+BYML backend: python (default-python)
+BYML backend: native 0.1.0 (native-ready)
+```
+
+## Freeze handoff
+
+| Phase | Frozen scope |
+|---|---|
+| 1a | Complete: one canonical hierarchy and facade; no production caller changes; original tests and exact-base seed A/B pass. |
+| 1c | Core complete: import-once policy, Python default/force, required-native refusal, non-retry and module diagnostic. Application-startup insertion sites remain unapproved and untouched. |
+| 1b | Partial, deliberately experimental: public FFI registration, bounded parsing/serialization and graph budgets, native synthetic contracts and fixed-sample equality. Not full shipping-hardening qualification. |
+
+Changed files: `src/clawshot/formats/{byml,_byml_common,_byml_python}.py`,
+`rust/byml/src/lib.rs`, `rust/byml/python/clawshot_byml/__init__.py`, removal of that package's
+`pytest_plugin.py`, `.github/workflows/native-byml.yml.disabled`,
+`tests/test_byml_backend.py`, `tests/test_byml_native.py`, `tests/data/byml-sample.toml`, and this report.
+No shared CLI/UI/job startup file was edited while permission was pending.
+
+Contributor import before/after: `import clawshot.formats` still only imports the lazy package, silently;
+it does not populate/import BYML or native. `from clawshot.formats import byml` retains the public API but
+now binds the chosen implementation once. Default and forced Python use the independent codec directly,
+even with an optional binary present. Releases still ship only Python.
+
+Unproven: exhaustive requalification of the new native limits/FFI across the entire corpus and platforms;
+shared malformed-input/resource-limit policy, allocation-pressure/fuzz/sanitizer cases, and application-startup
+diagnostic integration pending permission. The five shared unsupported documents are not counted as parse
+successes. None of these gaps is hidden by an error fallback or a release/native-default change.
+
+No gameplay behavior intentionally changes; **play rows: none, 0 minutes**. No boot requested.
+`pack/resources.toml` has no additions. Main merge stays held until 0.3.2 is released. Final commit/head is
+reported in the FROZEN thread post.

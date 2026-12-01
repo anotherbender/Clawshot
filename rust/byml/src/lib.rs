@@ -4,13 +4,50 @@ use pyo3::types::{PyBool, PyBytes, PyDict, PyFloat, PyInt, PyList, PyModule, PyS
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
+// Experimental native-only budgets. The Python default remains unchanged; a
+// shared shipping policy still requires full-corpus qualification.
+const MAX_INPUT: usize = 256 << 20;
+const MAX_OUTPUT: usize = MAX_INPUT;
+const MAX_DEPTH: usize = 128;
+const MAX_NODES: usize = 2_000_000;
+const MAX_ENTRIES: usize = 1_000_000;
+const MAX_STRING_BYTES: usize = 64 << 20;
+const MAX_STRING: usize = 16 << 20;
+const MAX_ALIGNMENT: usize = 1 << 20;
+
+fn checked_span(total: usize, off: usize, size: usize) -> Option<std::ops::Range<usize>> {
+    let end = off.checked_add(size)?;
+    (end <= total).then_some(off..end)
+}
+
+fn reserve_output(out: &mut Vec<u8>, additional: usize, py: Python<'_>) -> PyResult<()> {
+    let end = out
+        .len()
+        .checked_add(additional)
+        .filter(|end| *end <= MAX_OUTPUT)
+        .ok_or_else(|| error(py, "native BYML output exceeds its byte budget"))?;
+    out.try_reserve(end - out.len())
+        .map_err(|_| pyo3::exceptions::PyMemoryError::new_err("BYML output allocation failed"))
+}
+
+fn charge(spent: &mut usize, amount: usize, limit: usize, py: Python<'_>) -> PyResult<()> {
+    *spent = spent
+        .checked_add(amount)
+        .filter(|n| *n <= limit)
+        .ok_or_else(|| error(py, "native BYML resource budget exceeded"))?;
+    Ok(())
+}
+
 fn error(py: Python<'_>, message: impl Into<String>) -> PyErr {
     let message = message.into();
     match py
-        .import("clawshot.formats.byml")
+        .import("clawshot.formats._byml_common")
         .and_then(|m| m.getattr("BymlError"))
     {
-        Ok(cls) => PyErr::from_value(cls.call1((message,)).unwrap()),
+        Ok(cls) => match cls.call1((message,)) {
+            Ok(value) => PyErr::from_value(value),
+            Err(err) => err,
+        },
         Err(e) => e,
     }
 }
@@ -21,7 +58,7 @@ struct Types<'py> {
 }
 impl<'py> Types<'py> {
     fn new(py: Python<'py>) -> PyResult<Self> {
-        let module = py.import("clawshot.formats.byml")?;
+        let module = py.import("clawshot.formats._byml_common")?;
         let mut classes = Vec::new();
         for (t, name) in [
             (0xd1, "I32"),
@@ -97,15 +134,14 @@ struct Reader<'a, 'py> {
     keys: Vec<Bound<'py, PyString>>,
     strings: Vec<Bound<'py, PyString>>,
     active: HashSet<usize>,
+    nodes: usize,
+    string_bytes: usize,
+    binary_bytes: usize,
 }
 impl<'a, 'py> Reader<'a, 'py> {
     fn bytes(&self, off: usize, size: usize) -> PyResult<&'a [u8]> {
-        self.data
-            .get(
-                off..off
-                    .checked_add(size)
-                    .ok_or_else(|| error(self.types.module.py(), "offset overflow"))?,
-            )
+        checked_span(self.data.len(), off, size)
+            .map(|range| &self.data[range])
             .ok_or_else(|| {
                 error(
                     self.types.module.py(),
@@ -138,7 +174,7 @@ impl<'a, 'py> Reader<'a, 'py> {
         };
         Ok((b[0], n))
     }
-    fn table(&self, off: usize) -> PyResult<Vec<Bound<'py, PyString>>> {
+    fn table(&mut self, off: usize) -> PyResult<Vec<Bound<'py, PyString>>> {
         if off == 0 {
             return Ok(Vec::new());
         }
@@ -149,23 +185,46 @@ impl<'a, 'py> Reader<'a, 'py> {
                 format!("string table at 0x{off:x} has type 0x{t:02x}"),
             ));
         }
-        self.bytes(off + 4, 4 * (n + 1))?;
-        let mut out = Vec::with_capacity(n);
+        let py = self.types.module.py();
+        if n > MAX_ENTRIES {
+            return Err(error(py, "native BYML string count exceeds its budget"));
+        }
+        let base = 4 + 4 * (n + 1);
+        self.bytes(off + 4, base - 4)?;
+        let end = self.u32(off + 4 + 4 * n)? as usize;
+        if end < base {
+            return Err(error(py, "BYML string table ends before its data"));
+        }
+        self.bytes(off, end)?;
+        let mut out = Vec::new();
+        out.try_reserve(n).map_err(|_| {
+            pyo3::exceptions::PyMemoryError::new_err("BYML string allocation failed")
+        })?;
         for i in 0..n {
-            let start = off + self.u32(off + 4 + 4 * i)? as usize;
-            let rest = self.bytes(start, self.data.len().saturating_sub(start))?;
-            let end = rest
+            let relative = self.u32(off + 4 + 4 * i)? as usize;
+            if relative < base || relative >= end {
+                return Err(error(py, "BYML string offset lies outside its table data"));
+            }
+            let available = (end - relative)
+                .min(MAX_STRING + 1)
+                .min(MAX_STRING_BYTES - self.string_bytes + 1);
+            let rest = self.bytes(off + relative, available)?;
+            let length = rest
                 .iter()
                 .position(|b| *b == 0)
-                .ok_or_else(|| error(self.types.module.py(), "unterminated string"))?;
-            let text = std::str::from_utf8(&rest[..end])
-                .map_err(|e| error(self.types.module.py(), e.to_string()))?;
-            out.push(PyString::new(self.types.module.py(), text));
+                .ok_or_else(|| error(py, "unterminated or oversized BYML string"))?;
+            charge(&mut self.string_bytes, length, MAX_STRING_BYTES, py)?;
+            let text = std::str::from_utf8(&rest[..length])
+                .map_err(|_| error(py, "BYML string is not UTF-8"))?;
+            out.push(PyString::new(py, text));
         }
         Ok(out)
     }
     fn value(&mut self, t: u8, raw: u32, at: usize) -> PyResult<Bound<'py, PyAny>> {
         let py = self.types.module.py();
+        if !container(t) {
+            charge(&mut self.nodes, 1, MAX_NODES, py)?;
+        }
         match t {
             0xa0 => self
                 .strings
@@ -176,15 +235,21 @@ impl<'a, 'py> Reader<'a, 'py> {
                 let off = raw as usize;
                 let size = self.u32(off)? as usize;
                 let alignment = self.u32(off + 4)? as usize;
-                if !alignment.is_power_of_two() {
+                if !alignment.is_power_of_two() || alignment > MAX_ALIGNMENT {
                     return Err(error(py, "binary alignment is not a power of two"));
                 }
                 let start = (off + 8 + alignment - 1) & !(alignment - 1);
+                charge(&mut self.binary_bytes, size, MAX_INPUT, py)?;
                 self.types
                     .class(t)
                     .call1((PyBytes::new(py, self.bytes(start, size)?), alignment))
             }
-            0xc0 | 0xc1 | 0x20 | 0x21 => self.node(raw as usize),
+            0xc0 | 0xc1 | 0x20 | 0x21 => {
+                if self.header(raw as usize)?.0 != t {
+                    return Err(error(py, "BYML container reference has a different type"));
+                }
+                self.node(raw as usize)
+            }
             0xd0 => Ok((raw != 0).into_pyobject(py)?.to_owned().into_any()),
             0xd1 => self.types.class(t).call1((raw as i32,)),
             0xd3 => self.types.class(t).call1((raw,)),
@@ -204,10 +269,14 @@ impl<'a, 'py> Reader<'a, 'py> {
     }
     fn node(&mut self, off: usize) -> PyResult<Bound<'py, PyAny>> {
         let py = self.types.module.py();
-        if self.active.len() >= 512 || !self.active.insert(off) {
+        charge(&mut self.nodes, 1, MAX_NODES, py)?;
+        if self.active.len() >= MAX_DEPTH || !self.active.insert(off) {
             return Err(error(py, "cyclic or excessively deep BYML"));
         }
         let (t, n) = self.header(off)?;
+        if n > MAX_ENTRIES {
+            return Err(error(py, "native BYML container count exceeds its budget"));
+        }
         let result = match t {
             0xc0 => {
                 let vals = off + 4 + align4(n);
@@ -274,6 +343,9 @@ impl<'a, 'py> Reader<'a, 'py> {
     }
 }
 fn read<'py>(py: Python<'py>, data: &[u8]) -> PyResult<Bound<'py, PyAny>> {
+    if data.len() > MAX_INPUT {
+        return Err(error(py, "native BYML input exceeds its byte budget"));
+    }
     let big = match data.get(..2) {
         Some(b"YB") => false,
         Some(b"BY") => true,
@@ -286,6 +358,9 @@ fn read<'py>(py: Python<'py>, data: &[u8]) -> PyResult<Bound<'py, PyAny>> {
         keys: Vec::new(),
         strings: Vec::new(),
         active: HashSet::new(),
+        nodes: 0,
+        string_bytes: 0,
+        binary_bytes: 0,
     };
     let v = r.bytes(2, 2)?;
     let version = if big {
@@ -319,6 +394,8 @@ enum Value {
 struct Node {
     t: u8,
     entries: Vec<(u64, Value)>,
+    expanded_nodes: usize,
+    expanded_binary: usize,
 }
 struct Blob<'py> {
     data: Bound<'py, PyBytes>,
@@ -336,6 +413,9 @@ struct Writer<'py> {
     strings: HashSet<usize>,
     blobs: Vec<Blob<'py>>,
     blob_index: HashMap<usize, usize>,
+    nodes_seen: usize,
+    string_bytes: usize,
+    binary_bytes: usize,
 }
 impl<'py> Writer<'py> {
     fn text(&mut self, v: &Bound<'py, PyAny>) -> PyResult<usize> {
@@ -343,6 +423,10 @@ impl<'py> Writer<'py> {
         if let Some(i) = self.text_index.get(text) {
             return Ok(*i);
         }
+        if text.len() > MAX_STRING || self.texts.len() >= MAX_ENTRIES {
+            return Err(error(v.py(), "native BYML string exceeds its budget"));
+        }
+        charge(&mut self.string_bytes, text.len(), MAX_STRING_BYTES, v.py())?;
         let i = self.texts.len();
         let text: Rc<str> = Rc::from(text);
         self.texts.push(text.clone());
@@ -368,9 +452,10 @@ impl<'py> Writer<'py> {
                 }
                 let data = v.getattr("data")?.downcast_into::<PyBytes>()?;
                 let alignment = v.getattr("alignment")?.extract::<usize>()?;
-                if !alignment.is_power_of_two() {
+                if !alignment.is_power_of_two() || alignment > MAX_ALIGNMENT {
                     return Err(error(py, "binary alignment is not a power of two"));
                 }
+                charge(&mut self.binary_bytes, data.as_bytes().len(), MAX_INPUT, py)?;
                 let i = self.blobs.len();
                 self.blobs.push(Blob { data, alignment });
                 self.blob_index.insert(ptr, i);
@@ -406,17 +491,28 @@ impl<'py> Writer<'py> {
         if let Some(i) = self.memo.get(&ptr) {
             return Ok(*i);
         }
-        if self.active.len() >= 512 || !self.active.insert(ptr) {
+        if self.active.len() >= MAX_DEPTH || !self.active.insert(ptr) {
             return Err(error(py, "cyclic or excessively deep BYML"));
         }
-        let mut entries = Vec::with_capacity(v.len()?);
+        let count = v.len()?;
+        if count > MAX_ENTRIES {
+            return Err(error(py, "native BYML container count exceeds its budget"));
+        }
+        charge(&mut self.nodes_seen, count, MAX_NODES, py)?;
+        let mut entries = Vec::new();
+        entries.try_reserve(count).map_err(|_| {
+            pyo3::exceptions::PyMemoryError::new_err("BYML entry allocation failed")
+        })?;
         if t == 0xc0 {
             for (i, item) in v.downcast::<PyList>()?.iter().enumerate() {
                 entries.push((i as u64, self.value(&item)?));
             }
         } else {
             let dict = v.downcast::<PyDict>()?;
-            let mut sorted = Vec::with_capacity(dict.len());
+            let mut sorted = Vec::new();
+            sorted.try_reserve(count).map_err(|_| {
+                pyo3::exceptions::PyMemoryError::new_err("BYML key allocation failed")
+            })?;
             for (key, item) in dict.iter() {
                 let k = if t == 0xc1 {
                     if !key.is_instance_of::<PyString>() {
@@ -451,7 +547,28 @@ impl<'py> Writer<'py> {
                 entries.push((k, self.value(&item)?));
             }
         }
-        let node = Rc::new(Node { t, entries });
+        // Deduplicated bytes can describe exponentially more mutable Python
+        // objects. Refuse output the bounded reader could not materialize.
+        let mut expanded_nodes = 1;
+        let mut expanded_binary = 0;
+        for (_, value) in &entries {
+            let (nodes, binary) = match value {
+                Value::Node(id) => (
+                    self.nodes[*id].expanded_nodes,
+                    self.nodes[*id].expanded_binary,
+                ),
+                Value::Bin(id) => (1, self.blobs[*id].data.as_bytes().len()),
+                _ => (1, 0),
+            };
+            charge(&mut expanded_nodes, nodes, MAX_NODES, py)?;
+            charge(&mut expanded_binary, binary, MAX_INPUT, py)?;
+        }
+        let node = Rc::new(Node {
+            t,
+            entries,
+            expanded_nodes,
+            expanded_binary,
+        });
         let id = if let Some(i) = self.intern.get(&node) {
             *i
         } else {
@@ -522,6 +639,15 @@ impl<'py> Writer<'py> {
         keys.sort_unstable_by_key(|i| &self.texts[*i]);
         let mut strings: Vec<_> = self.strings.iter().copied().collect();
         strings.sort_unstable_by_key(|i| &self.texts[*i]);
+        let mut table_bytes = 0;
+        for id in keys.iter().chain(strings.iter()) {
+            charge(
+                &mut table_bytes,
+                self.texts[*id].len(),
+                MAX_STRING_BYTES,
+                py,
+            )?;
+        }
         if keys.len() >= 1 << 24 {
             return Err(error(py, "a map key index has 24 bits"));
         }
@@ -551,6 +677,7 @@ impl<'py> Writer<'py> {
             off
         };
         let long_base = out.len();
+        reserve_output(&mut out, 8 * longs.len(), py)?;
         for (_, bits) in &longs {
             put64(&mut out, *bits, big);
         }
@@ -558,6 +685,12 @@ impl<'py> Writer<'py> {
         for id in blobs {
             let b = &self.blobs[id];
             let start = (out.len() + 8 + b.alignment - 1) & !(b.alignment - 1);
+            let end = start
+                .checked_add(b.data.as_bytes().len())
+                .filter(|end| *end <= MAX_OUTPUT)
+                .ok_or_else(|| error(py, "native BYML binary exceeds its output budget"))?;
+            let additional = end - out.len();
+            reserve_output(&mut out, additional, py)?;
             out.resize(start - 8, 0);
             binary_offsets[id] = out.len() as u32;
             put32(
@@ -592,19 +725,29 @@ impl<'py> Writer<'py> {
                 0x20 => 4 + 8 * n + align4(n),
                 _ => 4 + 12 * n + align4(n),
             };
+            if offset > MAX_OUTPUT {
+                return Err(error(py, "native BYML containers exceed the output budget"));
+            }
         }
-        let mut header = Vec::with_capacity(16);
-        header.extend_from_slice(if big { b"BY" } else { b"YB" });
-        header.extend_from_slice(&if big {
+        out[..2].copy_from_slice(if big { b"BY" } else { b"YB" });
+        out[2..4].copy_from_slice(&if big {
             version.to_be_bytes()
         } else {
             version.to_le_bytes()
         });
-        put32(&mut header, keys_off as u32, big);
-        put32(&mut header, strings_off as u32, big);
-        put32(&mut header, offsets[root], big);
-        out[..16].copy_from_slice(&header);
-        out.reserve(offset - out.len());
+        for (at, value) in [
+            (4, keys_off as u32),
+            (8, strings_off as u32),
+            (12, offsets[root]),
+        ] {
+            out[at..at + 4].copy_from_slice(&if big {
+                value.to_be_bytes()
+            } else {
+                value.to_le_bytes()
+            });
+        }
+        let remaining = offset - out.len();
+        reserve_output(&mut out, remaining, py)?;
         let raw = |v: &Value| -> u32 {
             match v {
                 Value::Node(i) => offsets[*i],
@@ -659,6 +802,13 @@ impl<'py> Writer<'py> {
     }
     fn table(&self, out: &mut Vec<u8>, ids: &[usize], big: bool) -> PyResult<()> {
         let py = self.types.module.py();
+        let bytes = ids
+            .iter()
+            .try_fold(4 + 4 * (ids.len() + 1), |size, i| {
+                size.checked_add(self.texts[*i].len() + 1)
+            })
+            .ok_or_else(|| error(py, "BYML string table size overflow"))?;
+        reserve_output(out, align4(bytes), py)?;
         node_header(out, 0xc2, ids.len(), big, py)?;
         let mut pos = 4 + 4 * (ids.len() + 1);
         for i in ids {
@@ -730,6 +880,9 @@ fn write<'py>(
         strings: HashSet::new(),
         blobs: Vec::new(),
         blob_index: HashMap::new(),
+        nodes_seen: 1,
+        string_bytes: 0,
+        binary_bytes: 0,
     };
     let t = w.types.tag(root)?;
     if !container(t) {
@@ -743,6 +896,7 @@ fn write<'py>(
 // data licences; this spike's dependency graph stays MIT/Apache-2.0 only.
 fn initialize(m: &Bound<'_, PyModule>) -> PyResult<()> {
     use pyo3::types::{PyCFunction, PyTuple};
+    m.add("API_VERSION", 1)?;
     m.add_function(PyCFunction::new_closure(
         m.py(),
         Some(c"read"),
@@ -765,29 +919,52 @@ fn initialize(m: &Bound<'_, PyModule>) -> PyResult<()> {
     Ok(())
 }
 
-use pyo3::impl_::pymodule::{ModuleDef, ModuleInitializer};
-// SAFETY: the definition and its C strings live for the entire process, and
-// CPython calls the exported initializer with the GIL held.
-static MODULE: ModuleDef = unsafe {
-    ModuleDef::new(
-        c"_native",
-        c"Clawshot BYML measurement spike",
-        ModuleInitializer(initialize),
-    )
-};
+// SAFETY: CPython holds the GIL during initialization. The definition/C strings
+// have process lifetime; no Python objects are cached in process-global state.
+struct Definition(std::cell::UnsafeCell<pyo3::ffi::PyModuleDef>);
+unsafe impl Sync for Definition {}
+static MODULE: Definition = Definition(std::cell::UnsafeCell::new(pyo3::ffi::PyModuleDef {
+    m_base: pyo3::ffi::PyModuleDef_HEAD_INIT,
+    m_name: c"_native".as_ptr(),
+    m_doc: c"Optional Clawshot BYML codec".as_ptr(),
+    m_size: 0,
+    m_methods: std::ptr::null_mut(),
+    m_slots: std::ptr::null_mut(),
+    m_traverse: None,
+    m_clear: None,
+    m_free: None,
+}));
 
 #[no_mangle]
 pub unsafe extern "C" fn PyInit__native() -> *mut pyo3::ffi::PyObject {
     let py = Python::assume_gil_acquired();
-    match std::panic::catch_unwind(|| MODULE.make_module(py, true)) {
+    match std::panic::catch_unwind(|| -> PyResult<Py<PyModule>> {
+        let module =
+            Py::<PyModule>::from_owned_ptr_or_err(py, pyo3::ffi::PyModule_Create(MODULE.0.get()))?;
+        initialize(module.bind(py))?;
+        Ok(module)
+    }) {
         Ok(Ok(module)) => module.into_ptr(),
         Ok(Err(err)) => {
             err.restore(py);
             std::ptr::null_mut()
         }
         Err(_) => {
-            pyo3::exceptions::PyImportError::new_err("panic initializing BYML spike").restore(py);
+            pyo3::exceptions::PyImportError::new_err("panic initializing BYML codec").restore(py);
             std::ptr::null_mut()
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bounded_spans_reject_truncation_and_offset_overflow() {
+        assert_eq!(checked_span(16, 12, 4), Some(12..16));
+        assert_eq!(checked_span(16, 12, 5), None);
+        assert_eq!(checked_span(16, usize::MAX, 2), None);
+        assert_eq!(checked_span(16, 17, 0), None);
     }
 }

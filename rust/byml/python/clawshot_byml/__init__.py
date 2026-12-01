@@ -1,16 +1,17 @@
-"""Measurement-only Rust BYML backend; the production module is not modified."""
+"""Optional native BYML codec; shares the public facade's canonical Python types."""
 
 import struct
 
-from clawshot.formats import byml as _python
+from clawshot.formats import _byml_common as _common
 
 from . import _native
 
-# Reuse the exact public wrapper classes, error type, comparison and constants.
-# No duplicate type hierarchy: existing direct imports remain compatible.
-for _name in dir(_python):
-    if not _name.startswith("_") and _name not in {"read", "write", "load", "dump"}:
-        globals()[_name] = getattr(_python, _name)
+API_VERSION = getattr(_native, "API_VERSION", None)
+__version__ = "0.1.0"
+
+for _name in dir(_common):
+    if not _name.startswith("_") and _name != "API_VERSION":
+        globals()[_name] = getattr(_common, _name)
 
 
 def read(data: bytes):
@@ -18,15 +19,16 @@ def read(data: bytes):
 
 
 def write(root, byte_order: str = "little", version: int = 7) -> bytes:
-    if version not in _python.VERSIONS:
-        raise _python.BymlError(f"BYML version {version}; only versions {_python.VERSIONS} are supported")
+    if version not in _common.VERSIONS:
+        raise _common.BymlError(f"BYML version {version}; only versions {_common.VERSIONS} are supported")
     return _native.write(root, byte_order, version)
 
 
 def load(data: bytes):
-    order = _python.byte_order(data)
+    root = read(data)
+    order = _common.byte_order(data)
     version = struct.unpack_from((">" if order == "big" else "<") + "H", data, 2)[0]
-    return _python.Document(read(data), order, version)
+    return _common.Document(root, order, version)
 
 
 def dump(document):
