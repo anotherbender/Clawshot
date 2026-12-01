@@ -432,6 +432,46 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   Future paired comparisons must use`fdf03079` as baseline; earlier placement comparisons cannot
   stand in for it, because the merged audit moves placements in294/300 reported seeds.
 
+### Kareem's played report and static-only assessment — 2026-11-30
+
+Claude relayed play at approximately18:35–18:50 on **Longshot3.2.0**, using the staged candidate
+packets (built product649c839e, private seed25040001), not a rebuilt32127cb3 artifact.
+
+**POE, verbatim:** “Talked to collector, caught big poe in bottle, declined first sell fine, sold on
+second +30 rupees, 100 points reward which was the bottle. No repeat, second talk mentions 1000 points.”
+
+**FORTRESS, verbatim:** “Perfect, one carpenter, guard procs, key dropped, Card given. Other cells
+were locked but empty.”
+
+**Save → Continue: NOT REPORTED for either row.** No inferred persistence acceptance. These are
+Claude's relayed human observations; no game or check was rerun to confirm them.
+
+- **Collector repeat:** `EventFlowMsg/Npc_Hylia_048_BottleShop:Talk_07`, used by Event105/111/160
+  after the configured bottle threshold: “Once you've reached 1,000, I'll reward you with
+  something golden! Hehehe!” The immediate bottle-grant tail Event1 uses`Talk_66`, which likewise
+  promises something golden at1000. Read-only decode of native and played USen archives shows
+  both labels unchanged; played`Talk_64` correctly says100 rather than native500.
+  This is the separate native **tenth-sale/1000-total-points gold reward**, not another bottle
+  requirement or ten additional Poes after the bottle. Event70 still compares pre-sale900 and
+  the native tail grants200 rupees and completes GhostShop. Counts1–9 only move the bottle.
+  **Proposal: no text/logic/src change**; these lines remain accurate and distinguish the golden reward.
+- **Sale price:** native`GameParameter/PriceParam/Item_Bottle_BigPoe.game__pouchcontent__PriceParam.bgyml`
+  has`SellingPrice=30` in the Item, Pouch and Weapon bottled-Big-Poe packs. The bottle sale retains
+  native Event254`EventTriggerIncreaseRupeeBySell`. **+30 is native; no change proposed.**
+- **Skipped doors:** the approved policy at175–189 explicitly requires **open and empty**, not merely
+  empty. Therefore the reported locked state is a **product/door-consumer failure**, not permission
+  to weaken the checklist. The bootstrap writes both saved door fields at arrival, but native
+  `DoorChainLock.root` reads the lock's restore flag in its Enter path (nodes24→25→5);
+  the shutter's root likewise samples`IsDoorKeepOpen` into`IsKeepState` on Enter (nodes4→97→96).
+  Those saved writes are not a live OpenKey/door-animation request. **[INFERENCE]** arrival-versus-
+  actor-initialization timing explains the stale locked actors; static graphs do not prove the
+  exact frame order, and no Continue/reload result is reported.
+  **cs25d proposal:** establish the skipped cells' native open state before their actors initialize,
+  retaining the zero-rescue guard and untouched retained cell. This **would touch src**, so it needs
+  approval, affected consumer proof/play and re-freeze before any gate; **not implemented**.
+- This assessment changed no src, staged mod, launcher, save or build-head label. No boot, rebuild,
+  generation, sweep, gate or lock acquisition. Frozen product remains unchanged pending Claude's call.
+
 ## Decisions and later candidates
 
 **Resolved provisionally by Claude:** Big Poe1–9/default5/0 and10 refused; fast residual policy above;
