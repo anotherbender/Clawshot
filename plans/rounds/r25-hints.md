@@ -225,3 +225,12 @@ Grep over the complete `tests/` tree (including fixture references) covered Dodo
 Ran **one** unchanged nine-file focused set on that merge: **44 PASS / 29.92s**, `-n 2`, `CLAWSHOT_WORKERS=1`, canonical `OOT_ROMFS`, `OOT_NUP/OOT_DUMP` unset. Windowless subprocess launch and actual pytest-process state observed: **priority `0x4000` (BelowNormal), console window `None`**. Output: **`E:/OOTRemake/work/r25-hints/focused-merge-fdf03079.log`**. No rerun or additional QA stage.
 
 Receipt-only child is the new FROZEN head posted on cs-r25. **Future paired350 baseline is `fdf03079`, not pre-audit main**: Claude reports audit placements moved in 294/300 seeds. No comparison result is inferred from the focused tests. **All staged HINT-01 packet files and original build-head labels remain unchanged** (`374cfcd8` candidate / `14fe56dc` control); no rebuild or relabel. Still no human reading result reported, no lock, generation batch, sweep, boot or full gate. Hold for Kareem's HINT-01 PASS and Claude's GO.
+
+## HINT-01 load diagnosis — Gift-off harness correction
+
+Claude's product CLI matrix isolates **Gift setup plus particular saved state**: pure Chest-only builds on main `fdf03079` and the batch head load MALON (Q0/Q1/Q4); Chest+Gift hangs MALON/ADULT (Q5/Q5A), while the same Gift output loads S-row. J1–J5 all failed MALON. S under G can also reload adult Hyrule Field after teleport/age travel; map identity and the earlier Door/free-travel theory are not the cause established by this evidence.
+
+**My private builder was not CLI-equivalent.** `work/r25-hints/loading-diagnosis/build_arm.py` unconditionally called `gifts.seed_setup(...)` and passed `extra_steps=(step,)`, whereas product `__main__.py:290–294` guards both with Gift/GIFT_TYPES activation. B/G/I/J1–J5 therefore retained Gift setup despite their Chest-only settings strings. They are not valid Gift-off or exact Defaults controls. The prior inference that B ruled Gift out is withdrawn. The helper and historical reports now carry the correction; existing mod bytes, requested-setting records, seeds and build-head labels are untouched. No product CLI defect or fix is implied.
+
+Correction/provenance: private `loading-diagnosis/builder-note.md`. These facts are Claude's measured results, not replayed checks. No tests, generation, agent game boot, saved-state edit or runtime change in this correction.
+
