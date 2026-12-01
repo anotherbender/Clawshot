@@ -375,7 +375,7 @@ Claude alone boot-checks. Separate human/bootcheck copies, no source writes; tem
 | Row | Natural start / action | Pass | Minutes |
 |---|---|---|---:|
 | A1 — Longshot 3.2.0 | Named natural adult baseline, Time ocarina/Storms/Longshot; enter actual Valley tent grotto, open green/Saw then adult red/Broken, inspect/assign/select both, swing owned Hammer before reload, Save/Quit/Continue | Correct native chest get models/text and stock; Saw still independently selectable after Broken pickup and Continue; ordinary Hammer use not jammed | 7 |
-| A2 — Longshot 3.2.0 | A1's new natural checkpoint; leave the grotto, reach carpenter, show Broken Sword first, then Saw; decline once, accept, re-talk/re-enter, Continue | Wrong input/No gives nothing; Yes consumes only Saw and pays 5 once; consumed Saw no longer selectable, Broken Sword remains selectable, independent check-done flag persists | 7 |
+| A2 — Longshot 3.2.0 | A1's new natural checkpoint; leave the grotto, reach carpenter, show Broken Sword first, then Saw; decline once, accept, re-talk/re-enter, Continue | Broken Sword gets a Biggoron referral without reward or consumption; No retains Saw; Yes consumes only Saw and pays 5 once; Broken Sword remains selectable and no repeat after reload | 7 |
 
 **14 candidate minutes**, only after exact baseline/chest/widget qualification and Claude's
 boot-check. If a full native menu selector needs upstream work first, do not stage a static
@@ -445,7 +445,7 @@ Record the actual failed data-only mechanism and missing native port before clai
 Longshot dependency. No runtime code, upstream submission, build, boot or compatibility
 claim follows from this interface list.
 
-## I. Approved private proof staged — boot-check and play pending
+## I. Original private proof staging — before boot and play
 
 All scripts, resource diagnostics, saves and logs stay outside the repository under
 `E:/OOTRemake/work/r25-trade-anywhere/`. No product file or public shuffle rule was changed.
@@ -535,17 +535,16 @@ No product writer/input list was added; those gates remain prerequisites for lat
   Real launchers never received plain `--live`. Sentinel copies could not start a program
   and their scratch packet was deleted. No synthetic/dump test suite or gate ran.
 
-Still unverified: boot, actual native item-get/callee behavior, two-cell rendering and input,
-ordinary item use, actual hand-in, saved done-state and Continue. Claude boot-checks both
-arms first; Kareem then plays A1/A2. Load evidence must include the runtime's
-`mods: <file> <- <path>` lines plus the observed results. Full selector, all other hand-ins,
-parallel timed deliveries and Claim Check policy remain outside this private proof.
+At original staging, boot, native item-get/callee behavior, two-cell rendering/input,
+ordinary item use, hand-in, saved state and Continue were unverified. Later boot and played
+receipts are recorded in sections J and K. Full selector, all other hand-ins, parallel timed
+deliveries and Claim Check policy remain outside this private proof.
 
 ## Status
 
-**READY (play-held), private TR-A1/A2; Claude candidate boot PASS. No public/product admission.**
-Resource readbacks and dry-runs do not establish in-game behavior: **built, not played**.
-No gate lock requested or taken. The initial proof is deliberately not release-ready items-anywhere.
+**Private TR-A1 and TR-A2 PLAYED PASS, as reported by Kareem through Claude.**
+This proves the scoped two-item diagnostic, not full adult-trade-anywhere admission.
+No public option or generator keyword was added; native trade holds remain unchanged.
 
 ## What was checked while planning
 
@@ -612,5 +611,52 @@ private proof and main89490a72 control, delivery record ed55dd1e98.
 
 Claude previously reported **candidate boot PASS**, Longshot3.2.0 headless using the dedicated
 bootcheck profile: crash0, fatal0, save mounted, one mod,15 RomFS entries. Accepted as reported,
-not rerun; receipt `E:/OOTRemake/work/rounds/r25/bootcheck-trade.txt`. TR-A1/A2 are on
-Kareem's page; Claude owns the save readback before A2. Gameplay remains **unplayed**.
+not rerun; receipt `E:/OOTRemake/work/rounds/r25/bootcheck-trade.txt`. At this integration
+point gameplay remained unplayed; section K records the subsequent played results.
+
+## K. Kareem's played receipts — 2026-11-30
+
+Claude relayed both rows as **PLAYED PASS**. Original private candidate packet, delivery
+record `ed55dd1e98`, Longshot **3.2.0**; the later main integration did not rebuild or
+relabel it. These are Kareem's observations, not a new run by cs25h.
+
+### TR-A1 — independent acquisition and selection — PASS
+
+Earlier than TR-A2 on 2026-11-30, Kareem:
+
+> Both given, selectable.
+
+Claude reports that Kareem's screenshot showed the Saw in its own square beside the
+Broken Goron Sword. The two-item native acquisition/selection proof is played; no screenshot
+path or additional per-step observations were supplied with this receipt.
+
+### TR-A2 — native carpenter exchange and reload — PASS
+
+2026-11-30, approximately **19:20**, on **A1's manual save**, Longshot **3.2.0**.
+Kareem, verbatim:
+
+> Refers to Biggorn for the sword, doesn't take it, takes the saw, can decline, gave saw, got blue rupee, saw in Amiibo slot gone, broken sword remains in trade slot. No repeat after reload.
+
+**Checklist correction:** showing the Broken Sword is not a silent no-op. The carpenter
+refers Link to **Biggoron**, leaves the Broken Sword with Link and awards no trade reward
+for that presentation. Saw refusal and acceptance still work; acceptance gives the blue
+rupee, removes only the Saw from its borrowed Amiibo item cell, leaves Broken Sword in
+the trade cell and does not repeat after reload.
+
+No new decoded save/check-done/trade-step readback or measured play duration was supplied
+with these quotes; do not invent one. The earlier 14 minutes remain an estimate, not
+recorded elapsed play. No main-control play or timed-item/full-selector result is claimed.
+
+### Documentation-only completion and handoff
+
+This commit records the two played rows and corrects the private `PLAY.md` wording only.
+No product code, public option, private generator keyword, placement logic or settings
+change; no resource, launcher, save or original build-head label changed.
+Full adult-trade-anywhere remains a later implementation, including the complete selector,
+independent hand-ins and parallel native expiry/retry clocks.
+
+Claude already merged `97ff245c` into `r25/batch-1`; this new documentation commit rides
+the next merge. **No BATCH line requested. No tests, builds, generation or boots run.**
+The interrupted attempt ended after successful checklist-read and todo results; the retained
+transcript contains an empty assistant entry and **no error payload**, so the reported
+interruption's exact error/cause cannot be identified from retained evidence.
