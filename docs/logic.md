@@ -61,6 +61,13 @@ upper-Lizalfos/timed-eye approaches remain. Din's is not admitted as staircase B
 startup (T3): its ignition-to-manager timing is unproved. Normal explosives and carried flowers
 remain; no Hammer startup or disabled movement trick is newly admitted.
 
+**Gerudo Training Ground lobby eye:** Kareem's short Hookshot activated the entrance eye and
+spawned its Blue Rupee chest (GTG-LOBBY-EYE-HS, Longshot3.2.0, reported2026-12-01). Only
+`Gerudo Training Ground Lobby Left Chest` (native Hash2436665354602612279) gains the usable
+Hookshot alternative alongside Bow/Slingshot. Its existing Lens guard and the other lobby chest
+remain unchanged; no timed-statue or hidden-eye Hookshot method is inferred.
+[Played result and scope](../plans/rounds/r25-audit.md#gtg-lobby-eye-hs-played-pass-and-dc-closed--2026-12-01).
+
 **Shadow Temple's absent Time Blocks:** the reverse Before Boss→SoT Block edge and two
 Invisible Blades recovery-heart rules are closed (R25 T5/T6). The remake places no Time Blocks
 in this dungeon. Its forward block-to-boss bypass was already closed; neither that guard,

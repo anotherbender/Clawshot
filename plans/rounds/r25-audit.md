@@ -1,8 +1,8 @@
 # Round 25 — unplayed-rule audit (cs25c)
 
-Branch `r25/audit`; source snapshot `0203456e40af39dbce0b59cefd177145ce978a0d`.
+Branch `r25/audit-gtg-eye` from main `6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`; original REPORT source snapshot `0203456e40af39dbce0b59cefd177145ce978a0d`.
 Model `openai-codex/gpt-6.1-sol`. Research root: `E:/OOTRemake/work/r25-audit/`.
-**Status: GC-HS1b PLAYED; one source cutover prepared on main `fdf03079` for tonight's combined BATCH. Tests/execution HELD until Claude posts LOADCHECK DONE. Earlier approved audit fixes are already in main.**
+**Status: GTG-LOBBY-EYE-HS PLAYED PASS; minimal one-chest Hookshot admission prepared for tonight's combined batch. DC-HAMMER-START CLOSED, never released for human play; prior Hammer timing failure cited on the existing unchanged staircase rule. Focused tests permitted; no boots or individual gate.**
 The original REPORT was read-only; authorized sweep/gate evidence follows below. Kareem has now played GC-HS1b with short Hookshot both ways; no agent game launch.
 The inventory/proposal sections retain the original snapshot; the approved implementation record below supersedes their pending status.
 No player seed placements were inspected or disclosed. Nothing writes to a game, player save or seed folder.
@@ -701,3 +701,56 @@ must have zero exhausted/oracle failures. Newly reachable adult-Hookshot access 
 chest can move placements and spheres; the failure chest must remain excluded. Compare stored maps and sphere
 digests against the combined baseline. If the standard cohort does not bind, include a Hookshot-before-GC-check
 binding cohort under the same combined gate rather than claiming an unchanged sweep proves the new route.
+
+## GTG-LOBBY-EYE-HS PLAYED PASS and DC CLOSED — 2026-12-01
+
+Claude relayed Kareem's two observations verbatim and authorized the source scope below.
+The earlier proposal/load-check history remains on preserved branch `r25/audit` through `fdb4f0272e`;
+this small source branch starts directly from main `6d19b058`, not that docs-only chain.
+
+### GTG — played PASS
+
+> GTGEYE: Hookshot on eye works, spawns the chest with blue Rupee.
+
+The approved GTG packet used Longshot3.2.0 and a natural adult checkpoint with short Hookshot owned,
+Longshot absent, exact lobby-eye and chest flags false. Claude load-checked it in23.8s and put the
+about-three-minute double-click row on Kareem's page. This is the reported eye/chest result, not a
+pass of every eye or a shuffled-reward combination.
+
+Stable native chest **2436665354602612279**, `TBox_Rupee_Blue`, is already bound to
+**Gerudo Training Ground Lobby Left Chest** in `locations.toml`; its physical east/right-hand position
+does not rename the world key. Only that location gains `can_use(Hookshot)` alongside Bow/Slingshot.
+Keep `can_use(Lens_of_Truth)`, the Right Chest rule, generated `was` guard and all other eyes unchanged.
+No global helper or native resource changes. Usable Hookshot includes its existing Longshot upgrade;
+no new child usability follows.
+
+### DC — earlier play closes the question; no new play row
+
+> Dodongo: I actually tried to proc the stairs with the Hammer a few days ago, there is a space in between the two bomb chains at the base of the stairs, intended to place a bomb/bombflower there, Megaton in the center does not set off the flowers, hitting one flower chain then the other offsets the explosions and the final explosion of each chain needs to overlap within a certain tolerance that I wasn't able to get with hammer quickly enough. Ended up using bombs, hammer should not be in logic for the stairs
+
+**Claude's ruling: DC-HAMMER-START CLOSED; never stage it for play. Hammer stays OUT.**
+The earlier attempt's runtime/build was not supplied; do not attribute the new packet's runtime or
+walked/debug-Bow history to it. Existing load-check artifacts are archival only, never a human-play release.
+This is a failed timing attempt plus an explicit admission ruling, not a proof of physical impossibility.
+
+Main already agrees: staircase→Climb remains
+`has_explosives or dc_bomb_flower or (logic_dc_staircase and can_use(Bow))`.
+**Only its source note changes** to credit this observation. No Hammer branch, flower/helper edit,
+new test packet, save edit, boot or rebuild. The existing Hammer-negative consumer test is retained.
+
+### Focus and combined-gate handoff
+
+Focused tests cover GTG lobby/other-eye guards, DC Hammer-negative/ordinary routes and ranged consumers,
+at `-n2`, `CLAWSHOT_WORKERS=1`, BelowNormal, windowless. New GTG cases exercise adult short/long hook,
+child refusal, retained Lens/eye-tool gates and no Hookshot admission for the other lobby chest.
+Full gates and sweeps belong to Claude tonight; no individual gate, generation batch or boot.
+The logic loosening may change new seeds' placements/spheres; never rebuild an already staged/played row.
+Maintainers handle the combined public generator-version cutover.
+
+Focused proof: **40 passed in8.97s**, no skips/failures, using
+`uv run --frozen --with pytest-xdist pytest -n 2 tests/test_world_remake_adult_gerudo_training_ground.py tests/test_r22_dodongo_flowers.py tests/test_ranged_pickups.py`.
+`CLAWSHOT_WORKERS=1`, BelowNormal, windowless; `OOT_ROMFS` unset for this synthetic focus.
+Targeted `uv run --frozen ruff format --check tests/test_world_remake_adult_gerudo_training_ground.py`
+and `uv run --frozen ruff check tests/test_world_remake_adult_gerudo_training_ground.py` both passed.
+No full gate, sweep, seed build or boot ran. The exact committed head, merge-tree result against main
+and READY line are posted to `cs-r25` and retained externally in the GTG batch handoff.
