@@ -2759,8 +2759,8 @@ ids = ["Npc_Hylia_045_Child/Event113"]
 
 [[location]]
 location = "Market 10 Big Poes"
-name = "Poe Collector 5 Big Poes"
-where = "Hyrule Castle Town ruins (adult), the Poe Collector's purple-lit Ghost Shop: sell Big Poes until 500 points, i.e. 5 Big Poes, not the N64's 10"
+name = "Poe Collector"
+where = "Hyrule Castle Town ruins (adult), the Poe Collector's purple-lit Ghost Shop: sell the configured number of Big Poes (normally 5, for 500 points)"
 oot_randomizer_name = "Market 10 Big Poes"
 source = "https://www.nintendolife.com/guides/zelda-ocarina-of-time-bottle-locations-switch-2 (Bottle 5); https://zeldacentral.com/games/ocarina-of-time-remake/big-poes/; https://www.eurogamer.net/big-poe-locations-in-zelda-ocarina-of-time; world rule src/clawshot/data/world/remake/adult_market.toml; data: census gift step(s) Npc_Hylia_048_BottleShop/Event329 (src/clawshot/data/locations.toml; gift_rules.toml class swap; plans/03-game-data.md section 19)"
 ids = ["Npc_Hylia_048_BottleShop/Event329"]

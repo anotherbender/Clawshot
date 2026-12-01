@@ -16,7 +16,7 @@ from clawshot.formats import byml
 from clawshot.generate import Settings
 from clawshot.generate.fill import shuffled_locations
 from clawshot.patch import items as item_actors
-from clawshot.patch import ocarina_pickup
+from clawshot.patch import ocarina_pickup, world_pickups
 from clawshot.patch.drops import NATIVE_ITEMS as NATIVE_ITEMS  # the native palette, shared with drops
 from clawshot.patch.drops import PICKUPS, floor_items, place
 from clawshot.patch.plan import PatchError
@@ -55,16 +55,18 @@ def _saved_heart(loc: Location) -> bool:
     return loc.kind == FREESTANDING and loc.actor in HEART_PIECES and loc.has_save_flag and bool(loc.files)
 
 
-def changes(placements: Mapping[int, str], census: Sequence[Location]) -> FileChanges:
-    """Replace only Gyaml on all copies of saved, ungrouped heart-piece pickups (and lift a generated ocarina or song
-    actor, ``drops.place``)."""
+def changes(
+    placements: Mapping[int, str], census: Sequence[Location], *, private_world_pickups: bool = False
+) -> FileChanges:
+    """Replace only saved heart-piece bodies; unplayed Boomerang requires explicit private opt-in."""
     locations = {loc.id: loc for loc in census}
     files: dict[str, dict[int, tuple[str, str]]] = {}
+    accepted = PICKUPS | frozenset(world_pickups.PICKUPS.values()) if private_world_pickups else PICKUPS
     for actor_id, pickup in placements.items():
         loc = locations.get(actor_id)
         if loc is None or not _saved_heart(loc):
             raise PatchError(f"{actor_id}: not a saved freestanding heart piece")
-        if pickup not in PICKUPS or any(
+        if pickup not in accepted or any(
             pickup == actor and SHUFFLE not in ocarina_pickup.KINDS[ocarina]
             for ocarina, actor in ocarina_pickup.PICKUPS.items()
         ):
@@ -110,9 +112,13 @@ def seed_setup(
     census: Sequence[Location],
     definitions: Sequence[Definition],
     vanilla: Mapping[str, str],
+    *,
+    private_world_pickups: bool = False,
 ):
-    """Link selected hearts; restrict Freestanding destinations to ``drops.floor_items``
-    (``Settings.location_type_items``), intersecting a palette already given."""
+    """Restrict saved hearts to the public ceiling, or the approved private Boomerang experiment.
+
+    The opt-in is not a user setting or public admission; explicit palettes still intersect this ceiling.
+    """
     shuffled = shuffled_locations(world, settings)
     checks = [name for name in shuffled if world.locations[name].type == SHUFFLE]
     locations = {loc.id: loc for loc in census}
@@ -126,6 +132,8 @@ def seed_setup(
             raise PatchError(f"{name}: not a saved native heart piece in its world area")
         linked[name] = loc
     pickups = floor_items(world, settings, item_actors.load(), kind=SHUFFLE)
+    if private_world_pickups:
+        pickups |= {item: actor for item, actor in world_pickups.LOGICAL_ITEMS.items() if item in world.items}
     palettes = dict(settings.location_type_items)
     palette = [item for item in pickups if item in palettes.get(SHUFFLE, pickups)]
     pickups = {item: pickups[item] for item in palette}
@@ -140,6 +148,6 @@ def seed_setup(
             # An unmoved piece retains its native GV variant, physics and AI too.
             if item != "Piece of Heart":
                 targets[loc.id] = pickups[item]
-        return changes(targets, census)
+        return changes(targets, census, private_world_pickups=private_world_pickups)
 
     return settings, step

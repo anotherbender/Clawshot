@@ -4,7 +4,7 @@
 The game's only ocarina world pickup, ``Obj_Ocarina_Time``, floats in the castle moat: its physics are a large dynamic
 object's ``Box`` body, which on a floor is an invisible box Link grabs and hangs on (BBender, runs F1, 2026-11-24:
 findings F1-a and F1-c). These actors are built instead on ``Obj_Arrow_Fire``, the native free-standing item pickup
-the song floor actors use (``songs.pickup_pack``; played at floors, boss hearts and Skulltulas):
+the song floor actors use (``songs.arrow_pickup_pack``; played at floors, boss hearts and Skulltulas):
 
 - the pack: the arrow's, its ActorParam renamed and pointing at the ocarina (ActorName, the ocarina's ModelInfo
   member, an AnimationParam of its own built in code, a PouchContentParam of its own ``{$parent: the ocarina's,
@@ -26,7 +26,7 @@ when the settings could place that ocarina where one is needed (:func:`pickups_f
 """
 
 import copy
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
@@ -36,7 +36,7 @@ from clawshot.patch import bags, getitem, keys, songs
 from clawshot.patch.items import ItemActors
 from clawshot.patch.plan import PatchError
 from clawshot.patch.shops import actor_path, member_path
-from clawshot.patch.songs import PICKUP_DONOR, PICKUP_DROPPED, _insert, _need, _rows, elink_member
+from clawshot.patch.songs import PICKUP_DONOR, PICKUP_DROPPED, _insert, _need, _rows
 from clawshot.patch.write import FileChanges, NewFile
 from clawshot.world.model import World
 
@@ -88,59 +88,23 @@ def pickup_pack(ocarina: str, *, arrow: bytes, ocarina_pack: bytes) -> NewFile:
     if ocarina not in PICKUPS:
         raise PatchError(f"{ocarina}: not an ocarina with a world pickup")
     pickup = PICKUPS[ocarina]
-    donor = sarc.read(arrow)
-    old_param = member_path(actor_path(PICKUP_DONOR))
-    if old_param not in donor:
-        raise PatchError(f"{PICKUP_DONOR}: the pack has no {old_param}")
     members = sarc.read(ocarina_pack)
     own_param = member_path(actor_path(ocarina))
     if own_param not in members:
         raise PatchError(f"{ocarina}: the pack has no {own_param}")
     own = byml.read(members[own_param])["Components"]
-    model_member, pouch_parent = _ref_member(own["ModelInfoRef"]), _ref_member(own["PouchContentRef"])
-    for member in (model_member, pouch_parent):
-        if member not in members:
-            raise PatchError(f"{ocarina}: {member!r} is not a member of its pack")
-    pack = dict(donor)
-    document = byml.load(pack.pop(old_param))
-    components = document.root["Components"]
-    for key in ("ModelInfoRef", "PouchContentRef", "AnimationRef"):
-        if key not in components:
-            raise PatchError(f"{PICKUP_DONOR}: its ActorParam has no {key}")
-    donor_pouch = byml.read(donor[_ref_member(components["PouchContentRef"])])
-    if "GetDemoOffsetPos" not in donor_pouch:
-        raise PatchError(f"{PICKUP_DONOR}: its pouch component has no GetDemoOffsetPos")
-    for key in DROPPED:
-        components.pop(key, None)
-    param, animation = member_path(actor_path(pickup)), getitem.animation_member(pickup)
-    pouch = f"Component/PouchContentParam/{pickup}.game__component__PouchContentParam.bgyml"
-    link = elink_member(pickup)
-    for member in (param, animation, pouch, link, model_member, pouch_parent):
-        if member in pack:
-            raise PatchError(f"{PICKUP_DONOR}: the pack already holds {member}")
-    components["ActorNameRef"] = f"?ActorSystem/ActorName/{ocarina}.engine__actor__ActorName.bgyml"
-    components["ModelInfoRef"] = "?" + model_member
-    components["AnimationRef"] = "?" + animation
-    components["PouchContentRef"] = "?" + pouch
-    components["ELinkRef"] = "?" + link
-    pack[link] = byml.write({"UserName": USERS[ocarina]})
-    pack[model_member] = members[model_member]
-    pack[pouch_parent] = members[pouch_parent]
-    pack[animation] = getitem.animation_param(ocarina)
-    pack[pouch] = byml.write(
-        {
-            "$parent": "Work/" + pouch_parent.replace(".bgyml", ".gyml"),
-            "GetDemoOffsetPos": donor_pouch["GetDemoOffsetPos"],
-            "PouchActor": actor_path(ocarina),
-        }
+    return songs.arrow_pickup_pack(
+        arrow,
+        pickup=pickup,
+        item=ocarina,
+        item_members=members,
+        item_pack=pack_path(ocarina),
+        model=_ref_member(own["ModelInfoRef"]),
+        pouch_parent=_ref_member(own["PouchContentRef"]),
+        animation=getitem.animation_member(pickup),
+        animation_data=getitem.animation_param(ocarina),
+        user=USERS[ocarina],
     )
-    pack[param] = byml.dump(document)
-    data = sarc.write(pack)
-    if sarc.read(data) != pack:
-        raise PatchError(f"{pickup}: the pickup pack does not read back")
-    copied = {name: pack_path(PICKUP_DONOR) for name in donor if name != old_param}
-    copied[model_member] = copied[pouch_parent] = pack_path(ocarina)
-    return NewFile(data, copied=copied)
 
 
 def patch_actor_info(data: bytes, ocarinas: Iterable[str] = tuple(PICKUPS)) -> bytes:
@@ -183,28 +147,35 @@ def patch_pouch_actor_info(data: bytes, ocarinas: Iterable[str] = tuple(PICKUPS)
 
 
 def patch_elink(data: bytes, ocarinas: Iterable[str] = tuple(PICKUPS), *, effects: songs.SongEffects) -> bytes:
-    """The ``.110`` ELink table with each ocarina's glow user: the heart container's user copied (as the song users
-    are), its ``Wait`` (floor) call a container of :data:`GLOW` alone and its ``GetDemo`` call one of the unlit
-    :data:`GET_POSE_GLOW`, under the songs' floor and get-pose conditions. Every other user decodes as before."""
+    """The ``.110`` ELink table with each ocarina's glow user (:func:`patch_glow`). Every other user decodes as
+    before."""
     ocarinas = [o for o in PICKUPS if o in set(ocarinas)]
+    return patch_glow(data, [USERS[ocarina] for ocarina in ocarinas], effects=effects)
+
+
+def patch_glow(data: bytes, users: Sequence[str], *, effects: songs.SongEffects) -> bytes:
+    """The ``.110`` ELink table with a glow user per name of ``users``, in that order: the heart container's user
+    copied (as the song users are), its ``Wait`` (floor) call a container of :data:`GLOW` alone and its ``GetDemo``
+    call one of the unlit :data:`GET_POSE_GLOW`, under the songs' floor and get-pose conditions. Shared by the
+    ocarina and world-item pickups (``world_pickups``). Every other user decodes as before."""
     try:
         table = elink.decode(data)
-        for ocarina in ocarinas:
-            if table.has_user(USERS[ocarina]):
-                raise PatchError(f"{songs.ELINK}: already has the user {USERS[ocarina]}")
-            table.add_user_copy(songs.EFFECT_DONOR, USERS[ocarina])
-        for ocarina in ocarinas:
+        for user in users:
+            if table.has_user(user):
+                raise PatchError(f"{songs.ELINK}: already has the user {user}")
+            table.add_user_copy(songs.EFFECT_DONOR, user)
+        for user in users:
             for key in ("Wait", "GetDemo"):  # the child copies these records: bone Root
-                table.set_call_params(USERS[ocarina], key, {"RuntimeAssetName": songs.CHARGE, "Bone": "Root"})
-        for ocarina in ocarinas:
-            table.make_container(USERS[ocarina], "GetDemo", [dict(GET_POSE_GLOW)], effects.get_pose_condition)
-            table.make_container(USERS[ocarina], "Wait", [dict(GLOW)], effects.floor_condition)
+                table.set_call_params(user, key, {"RuntimeAssetName": songs.CHARGE, "Bone": "Root"})
+        for user in users:
+            table.make_container(user, "GetDemo", [dict(GET_POSE_GLOW)], effects.get_pose_condition)
+            table.make_container(user, "Wait", [dict(GLOW)], effects.floor_condition)
         out = table.encode()
         again = elink.decode(out)
     except elink.ElinkError as error:
         raise PatchError(f"{songs.ELINK}: {error}") from error
     if again.encode() != out or sorted(again.user_names()) != sorted(table.user_names()):
-        raise PatchError(f"{songs.ELINK}: the ocarina glow users do not read back")
+        raise PatchError(f"{songs.ELINK}: the glow users do not read back")
     return out
 
 

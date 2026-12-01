@@ -468,6 +468,8 @@ RECIPES: dict[str, tuple[int, Settings, dict]] = {
             shuffle_master_sword=True,
             bridge="rewards",
             bridge_count=6,
+            big_poe_count=1,
+            gerudo_fortress="fast",
             logic={"free_time_travel": True},
             fast_start=("deku_tree", "intro", "kaepora", "saria"),
             skip_saria_farewell=True,
@@ -503,9 +505,11 @@ _EVERY_RECIPE = _modules(
     "scrubs",
 )
 _OPT_IN = _modules(
+    "big_poes",
     "custom_items",
     "door",
     "event_models",  # event-items: events show the given item (setting on by default) once a gift or reward moves
+    "fortress",
     "gifts",
     "master_sword",
     "mido",

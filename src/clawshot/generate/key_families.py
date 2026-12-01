@@ -32,9 +32,16 @@ Fortress grant, ``clawshot.patch.key_targets.HIDEOUT``) or a jail source (its na
 Jail sources (``data/world/remake/hideout_keys.toml``): four native identities, eight census copies. Each
 ``Obj_Dungeon_SmallKey_GerudoFortress_0N`` has one resting copy (linked in ``data/locations.toml``) and one
 ``SmallKeyForEvent_0N`` event copy present after its guard's defeat; the guard's drop is a third representation.
-Which identity stands in which torch-named jail is not established, so each check needs all four guards' defeat, a
-conservative rule, and the inherited torch-named checks are retired. A key found elsewhere credits only the Fortress
-inventory: carpenter rescues still need their own guard's defeat and all four keys, and the D39 card stays vanilla.
+Under ``gerudo_fortress = normal`` each check conservatively needs all four guards' defeat, and the inherited
+torch-named checks are retired. A key found elsewhere credits only the Fortress inventory: carpenter rescues still
+need their own guard's defeat and all four keys, and the D39 card stays vanilla.
+
+``gerudo_fortress = fast`` (round 25, Claude provisional; ``plans/rounds/r25-qol.md`` F) keeps one actual rescue,
+carpenter ``Npc_Hylia_016_Adult``'s cell, whose guard drops source 04 (:data:`FAST_RETAINED_SOURCE`: OoT Randomizer's
+one-torch jail, ``clawshot.patch.fortress``). The game pre-rescues the other three cells, so :func:`prepare_spec`
+drops their sources (:data:`FAST_SKIPPED_SOURCES`) from the world before any retyping: neither their checks nor their
+keys reach the pool, the hints, the spoiler or the tracker, and ``shuffle_hideout_keys`` releases one source and one
+key. Their definitions stay for ``normal``.
 """
 
 from collections.abc import Mapping
@@ -69,6 +76,10 @@ HIDEOUT_SOURCES: Mapping[str, str] = MappingProxyType(
     {f"Gerudo Fortress Jail Key 0{n}": f"Obj_Dungeon_SmallKey_GerudoFortress_0{n}" for n in range(1, 5)}
 )
 """Jail-key check -> its native source identity, the actor all its representations share."""
+FAST_RETAINED_SOURCE = "Gerudo Fortress Jail Key 04"
+"""``gerudo_fortress = fast``'s one actual rescue: Npc_Hylia_016_Adult's cell (Enemy_MiddleBoss_GerudoThief_04)."""
+FAST_SKIPPED_SOURCES: tuple[str, ...] = tuple(name for name in HIDEOUT_SOURCES if name != FAST_RETAINED_SOURCE)
+"""The sources of the three cells ``gerudo_fortress = fast`` pre-rescues, absent from that world."""
 PALETTES: Mapping[str, tuple[str, ...]] = MappingProxyType(
     {
         FLOOR_KEY_SOURCE: (REPLACEMENT, *FLOOR_SOURCES.values()),
@@ -88,9 +99,38 @@ def _sources(settings: Settings) -> dict[str, tuple[str, str]]:
     return out
 
 
+def _fast_fortress(spec: Mapping[str, Any], settings: Settings) -> Mapping[str, Any]:
+    """``spec`` without :data:`FAST_SKIPPED_SOURCES` under ``gerudo_fortress = fast``; unchanged otherwise. A world
+    without a source (a synthetic world) keeps going without it; a source that is no longer its native key is
+    refused rather than dropped."""
+    if settings.gerudo_fortress != "fast":
+        return spec
+    skipped = set(FAST_SKIPPED_SOURCES)
+    locations = spec.get("locations", {})
+    for name in FAST_SKIPPED_SOURCES:
+        info = locations.get(name)
+        if info is not None and (info.get("type") != NATIVE_TYPE or info.get("vanilla") != HIDEOUT_KEY):
+            raise FillError(
+                f"{name}: gerudo_fortress = fast pre-rescues its cell; expected the native {HIDEOUT_KEY!r} "
+                f"{NATIVE_TYPE} source, not a {info.get('type')!r} check holding {info.get('vanilla')!r}"
+            )
+    return {
+        **spec,
+        "locations": {name: info for name, info in locations.items() if name not in skipped},
+        "regions": [
+            {**region, "locations": {name: rule for name, rule in region["locations"].items() if name not in skipped}}
+            if skipped & region.get("locations", {}).keys()
+            else region
+            for region in spec.get("regions", ())
+        ],
+    }
+
+
 def prepare_spec(spec: Mapping[str, Any], settings: Settings) -> Mapping[str, Any]:
-    """``spec`` with each released key source retyped; unchanged when the settings release none. A world without a
-    source (a synthetic world) keeps going without it; a source that is no longer its native key is refused."""
+    """``spec`` with the fast Fortress's pre-rescued sources dropped (:func:`_fast_fortress`) and each released key
+    source retyped; unchanged when the settings drop and release none. A world without a source (a synthetic world)
+    keeps going without it; a source that is no longer its native key is refused."""
+    spec = _fast_fortress(spec, settings)
     sources = _sources(settings)
     if not sources:
         return spec

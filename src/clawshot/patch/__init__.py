@@ -25,10 +25,12 @@ from clawshot.generate import tokens as token_policy
 from clawshot.generate.fill import SWORD_PEDESTAL_SOURCE, shuffled_locations
 from clawshot.patch import (
     bags,
+    big_poes,
     bombs,
     custom_items,
     darunia,
     drops,
+    fortress,
     freestanding,
     gamedata,
     gifts,
@@ -70,7 +72,7 @@ class SeedOutput:
     token_sources: tuple[tokens.SourceChange, ...] = ()
     """Every shuffled Token location's source and grant, for the spoiler's ``patch.tokens``."""
     steps: tuple[str, ...] = ()
-    """The optional cosmetic steps that ran (:data:`OPTIONAL_STEPS`, in that order), for the spoiler's
+    """The optional build steps that ran (:data:`OPTIONAL_STEPS`, in that order), for the spoiler's
     ``patch.steps``: a bug report shows which build a seed has without working it out from the settings."""
 
     def spoiler(self) -> dict[str, Any]:
@@ -87,8 +89,9 @@ class SeedOutput:
 OCARINA_GET_MODEL = "ocarina_get_model"
 SONG_GET_EFFECTS = "song_get_effects"
 OCARINA_PICKUPS = "ocarina_pickups"
-OPTIONAL_STEPS = (OCARINA_GET_MODEL, SONG_GET_EFFECTS, OCARINA_PICKUPS)
-"""The optional cosmetic get-display steps ``make_seed`` runs when the settings could produce what they show."""
+PRIVATE_WORLD_PICKUPS = "private_world_pickups"
+OPTIONAL_STEPS = (OCARINA_GET_MODEL, SONG_GET_EFFECTS, OCARINA_PICKUPS, PRIVATE_WORLD_PICKUPS)
+"""Settings-selected display steps, plus explicitly opted-in private pickup experiments."""
 
 
 def make_seed(
@@ -103,6 +106,7 @@ def make_seed(
     possessive_text: bool = False,
     receive_event: bool = False,
     event_models: Collection[str] | None = None,
+    private_world_pickups: bool = False,
 ) -> SeedOutput:
     """Fill a seed; kind-specific steps turn placements into decompressed file transforms.
 
@@ -111,9 +115,14 @@ def make_seed(
     ``foreign`` names the player and item of each location placed ``Archipelago Item``; ``possessive_text`` makes
     the get line of every item the seed holds say "your" (``clawshot.patch.custom_items``); ``receive_event`` adds
     the event a runtime module requests to give an item with the game's own notice (``patch.receive_event``).
-    A solo seed places neither custom item and sets neither switch, so none of this changes its output."""
+    A solo seed places neither custom item and sets neither switch, so none of this changes its output.
+
+    ``private_world_pickups`` enables only the approved Boomerang Freestanding experiment on private
+    seeds; default palettes and the app/CLI remain unchanged. It is recorded as an explicit patch step."""
     spec = load_spec() if spec is None else spec
     validate_logic_overrides(spec, settings.logic)
+    if private_world_pickups and freestanding.SHUFFLE not in settings.shuffle:
+        raise PatchError("private Boomerang pickups require Freestanding shuffle")
     definitions = census_definitions.load()
     if scrubs.SHUFFLE in settings.shuffle:
         spec, settings, step = scrubs.seed_setup(spec, settings)
@@ -187,7 +196,9 @@ def make_seed(
     vanilla = remake_vanilla(world, links, table)
     spec = restrict_event_openings(spec, world, links, chest_events.load())
     if freestanding.SHUFFLE in settings.shuffle:
-        settings, step = freestanding.seed_setup(world, settings, census, definitions, vanilla)
+        settings, step = freestanding.seed_setup(
+            world, settings, census, definitions, vanilla, private_world_pickups=private_world_pickups
+        )
         extra_steps = (*extra_steps, step)
     if drops.SHUFFLE in settings.shuffle:
         settings, step = drops.seed_setup(world, settings, census, definitions, vanilla)
@@ -215,7 +226,7 @@ def make_seed(
     flags = list(custom.flags)
     new_files = dict(custom.new_files)
     token_rows: tuple[tokens.SourceChange, ...] = ()
-    from clawshot.patch import ocarina_pickup, songs
+    from clawshot.patch import ocarina_pickup, songs, world_pickups
 
     # Built here, composed at their usual place below: a Skulltula pickup may take one of their actors as its donor.
     # Both run when the settings could produce what they show (PR #41's rule, the maintainers' option 2); a placement
@@ -233,6 +244,11 @@ def make_seed(
         ocarina_delivery = ocarina_pickup.build(romfs, ocarinas, with_static=song_delivery is None)
     elif ocarinas := ocarina_pickup.needed(shuffled_placements, out.world, table):
         raise PatchError(f"{ocarinas} sit at world pickups, but the settings do not run the ocarina pickups")
+    world_delivery = (
+        world_pickups.build(romfs, with_static=song_delivery is None and ocarina_delivery is None)
+        if private_world_pickups
+        else None
+    )
     if token_sources:
         placed_actors = {
             token_rewards[out.placements[name]][0] for name in token_sources if out.placements[name] in token_rewards
@@ -314,6 +330,7 @@ def make_seed(
         scene_gifts.changes(out.placements, table),
     )
     changes += (reward_bridge.changes(mode=settings.bridge, count=settings.bridge_count),)
+    changes += (big_poes.changes(romfs, count=settings.big_poe_count),)
     scrub_previews = {name: out.placements[name] for name in out.shuffled if name in scrubs.SALES}
     changes += (text.scrub_hint_changes(romfs, scrub_previews, table, scrubs.sale_prices(settings)),)
     changes += (text.static_hint_changes(romfs, out, table),)
@@ -424,6 +441,14 @@ def make_seed(
             raise PatchError(f"another step and the ocarina pickups both create {overlap}")
         new_files.update(delivery.new_files)
         steps.append(OCARINA_PICKUPS)
+    if world_delivery is not None:
+        changes += (world_delivery.changes,)
+        if overlap := sorted(new_files.keys() & world_delivery.new_files.keys()):
+            raise PatchError(f"another step and private world pickups both create {overlap}")
+        new_files.update(world_delivery.new_files)
+        steps.append(PRIVATE_WORLD_PICKUPS)
+    # Last on both Fortress arrival flows: preserve Door, Sword, fast-start and scene-handoff edits.
+    changes += (fortress.changes(romfs, mode=settings.gerudo_fortress),)
     return SeedOutput(out, links, plan, changes, fast_files, item_names, new_files, token_rows, tuple(steps))
 
 

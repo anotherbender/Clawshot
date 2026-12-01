@@ -13,6 +13,10 @@ from clawshot.world.load import build_world
 from clawshot.world.model import World
 from clawshot.world.shops import with_shop_prices, with_shop_slots
 
+PHYSICAL_LOGIC = ("gerudo_fortress", "big_poe_count")
+"""World logic settings owned by the top-level setting of the same name (round 25): the world reads the seed's
+physical value, never its translated default, and a raw logic override may only repeat it, like ``trials_count``."""
+
 
 def world_spec(spec: Mapping[str, Any], settings: Settings) -> Mapping[str, Any]:
     """The spec cut down to ``settings.areas`` (the regions in those census areas and the area-less start regions,
@@ -38,7 +42,9 @@ def prepare(spec: Mapping[str, Any], settings: Settings, *, seed: int = 0) -> tu
     Native setup also uses this compilation before its pool overrides are known. The UI checks return-kit
     construction against the spec; :func:`generate` checks it against the effective native pool before filling.
     ``seed`` selects partial Ganon trials; zero is the UI/source-contract preview. Six ignores it.
+    ``gerudo_fortress`` and ``big_poe_count`` replace the world's settings of the same names (:data:`PHYSICAL_LOGIC`).
     """
+    spec = _physical_settings(spec, settings)
     spec = rewards.prepare_spec(tokens.prepare_spec(prepare_spec(spec), settings), settings)
     spec = key_families.prepare_spec(spec, settings)
     spec = swords.prepare_spec(spec, settings)
@@ -88,6 +94,20 @@ def prepare(spec: Mapping[str, Any], settings: Settings, *, seed: int = 0) -> tu
     settings = swords.restrict_settings(world, settings)
     settings = key_families.restrict_settings(world, restrict_settings(world, settings))
     return settings, world
+
+
+def _physical_settings(spec: Mapping[str, Any], settings: Settings) -> Mapping[str, Any]:
+    """The spec with :data:`PHYSICAL_LOGIC` taken from ``settings``; a differing raw override (value or JSON type,
+    so ``True`` never stands for 1) is refused rather than compiled over the game the seed patches."""
+    table = spec.get("settings", {})
+    owned = {name: getattr(settings, name) for name in PHYSICAL_LOGIC if name in table}
+    for name, value in owned.items():
+        given = settings.logic.get(name, value)
+        if type(given) is not type(value) or given != value:
+            raise FillError(
+                f"{name} logic must agree with the seed's {name} setting ({value!r}); remove that logic override"
+            )
+    return {**spec, "settings": {**table, **owned}} if owned else spec
 
 
 def _exclude_locations(world: World, settings: Settings) -> World:

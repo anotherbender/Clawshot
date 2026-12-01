@@ -1,6 +1,7 @@
 # Native guard floor sources, grouped by actor identity across drop/event/resting forms.
-# Torch-room correspondence is unproven: each source conservatively requires every
-# inherited guard-access event, not a guessed suffix-to-torch mapping. No rescue or card flow is patched.
+# Under gerudo_fortress = normal each source conservatively requires every inherited guard-access event, not a
+# guessed suffix-to-torch mapping. No rescue or card flow is patched for normal. Under fast only source 04's cell
+# (carpenter 016, the one-torch jail) keeps a guard; generate/key_families.py drops sources 01-03 from that world.
 
 [locations."Hideout 1 Torch Jail Gerudo Key"]
 n64_only = "replaced by the four hash-linked native Fortress source identities; torch-room correspondence unproven"
@@ -51,5 +52,5 @@ region = "Gerudo Fortress"
 area = "GerudoFortress"
 type = "Collectable"
 vanilla = "Small Key (Thieves Hideout)"
-rule = "'Hideout 1 Torch Jail Gerudo' and 'Hideout 2 Torches Jail Gerudo' and 'Hideout 3 Torches Jail Gerudo' and 'Hideout 4 Torches Jail Gerudo'"
-source = "plans/rounds/r18-keys.md: Obj_Dungeon_SmallKey_GerudoFortress_04, resting Hash 10731814783987785199; same conservative guard-route intersection as source 01, no guessed torch mapping."
+rule = "(gerudo_fortress == 'fast' and 'Hideout 1 Torch Jail Gerudo') or (gerudo_fortress != 'fast' and 'Hideout 1 Torch Jail Gerudo' and 'Hideout 2 Torches Jail Gerudo' and 'Hideout 3 Torches Jail Gerudo' and 'Hideout 4 Torches Jail Gerudo')"
+source = "plans/rounds/r18-keys.md: Obj_Dungeon_SmallKey_GerudoFortress_04, resting Hash 10731814783987785199; normal: same conservative guard-route intersection as source 01. fast: plans/rounds/r25-qol.md F (cs25d, 2026-11-30): Enemy_MiddleBoss_GerudoThief_04 (Banc BoolGameDataRecordingDeath GerudoFortress_DestroyGerudoThief_Npc_Hylia_016_Adult, Drop__DropActor this source) guards carpenter 016's yard-level cell (Land_Gerudo_FortressRoom_A_04), the first door left after the prison drop, as thonky.com/ocarina-of-time/carpenter-rescue gives the N64 one-torch jail and polygon.com's remake carpenter guide gives this cell; the other three cells are pre-rescued, so this guard alone remains (OoT Randomizer wiki, Setting Information, Rescue One Carpenter)."
