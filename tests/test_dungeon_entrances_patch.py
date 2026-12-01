@@ -149,7 +149,7 @@ def test_writer_refuses_an_already_changed_route(native):
 
 def test_duplicate_front_preload_fails_instead_of_touching_a_boss_or_side_unit(native):
     root, world, original = native
-    mouth = next(mouth for mouth in entrances.mouths() if mouth.id == "spirit")
+    mouth = next(mouth for mouth in entrances.mouths() if mouth.id == "forest")
     path = f"{entrances.PARAM_DIR}/{mouth.banc}{entrances.PARAM_SUFFIX}"
     altered = deepcopy(original[path])
     altered["OptimizeChangeBancUnits"].append(deepcopy(altered["OptimizeChangeBancUnits"][0]))

@@ -68,15 +68,15 @@ data. Otherwise in-logic is off with the reason shown and item tracking continue
 ## Dungeon entrances (experimental)
 
 `--dungeon-entrances off|paired` (app: **Dungeon entrances (experimental)**) defaults to `off`
-in both presets. **Built, not played; not yet gameplay-qualified.** Product qualification needs its own
-paired-mouth routing and Save/Continue check; the separately staged Deku/DC WALK-01 is prototype-only.
+in both presets. **Experimental, Forest/Fire only.** Adult front routing, spawns and Save/Continue
+passed on Longshot 3.2.0 ([EN-01](../plans/rounds/r25-entrances.md));
+this is not a full shuffled playthrough or a boss-clear/blue-warp check.
 
 `paired` selects one deterministic, reciprocal front-mouth map shared by both ages:
 
-- Forest/Fire mouths permute together: supported adult entry and clear.
-- Shadow/Spirit mouths permute together: supported child/adult lobby entry, adult clear.
-- Deku and Dodongo stay fixed because their entry/clear age contracts differ from those groups.
-  Jabu, Water, Ice, Well, Training Ground, Ganon and other mouths stay native.
+- Only Forest and Fire mouths can swap; both require supported adult entry and clear.
+- Deku and Dodongo stay fixed because their entry/clear age contracts differ.
+- Shadow, Spirit, Jabu, Water, Ice, Well, Training Ground, Ganon and all other mouths stay native.
 
 Fixed points are possible and listed. The inside front return leads to the paired outside mouth;
 it is not an independently randomized one-way exit. Source blockers stay at the source; keys, checks

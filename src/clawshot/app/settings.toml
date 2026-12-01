@@ -85,13 +85,13 @@ label = "Dungeon entrances (experimental)"
 kind = "choice"
 choices = ["off", "paired"]
 group = "World"
-help = "Off by default; built, not played. Paired shuffles Forest/Fire mouths together and Shadow/Spirit mouths together, with one age-stable map and reciprocal front returns. Deku, Dodongo and all other entrances stay native. Boss doors, blue warps, songs and owls stay native: a blue warp does not return to the shuffled mouth. Complete worlds only; no new age gates or free time travel."
+help = "Experimental, off by default. Only Forest Temple and Fire Temple front mouths can swap, with reciprocal front returns. Adult front routes and Save/Continue passed on Longshot 3.2.0; not a full shuffled playthrough. All other entrances, including Shadow/Spirit, stay native; boss doors, blue warps, songs and owls stay native. Complete worlds only; no new age gates or free time travel."
 [dungeon_entrances.labels]
 off = "Off (native entrances)"
-paired = "Paired dungeon mouths"
+paired = "Forest / Fire only"
 [dungeon_entrances.choice_help]
 off = "Keep every native entrance and the released seed topology."
-paired = "Experimental, built not played: reciprocal Forest/Fire and Shadow/Spirit front mouths. Age-incompatible mouths stay fixed; blue warps stay native."
+paired = "Experimental, Forest/Fire only. The two front mouths may swap or remain native; their returns stay reciprocal and blue warps stay native."
 
 [songs]
 label = "Song placement"

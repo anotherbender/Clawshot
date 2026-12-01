@@ -18,13 +18,8 @@ from clawshot.world.search import Search
 
 @pytest.fixture(scope="module")
 def swapped():
-    # Cover both nonidentity pairs, without depending on a particular RNG sample's wording/order.
-    number = next(
-        number
-        for number in range(64)
-        if dict(entrances.connections(number))["forest"] == "fire"
-        and dict(entrances.connections(number))["shadow"] == "spirit"
-    )
+    # Exercise the nonidentity Forest/Fire map, without depending on a particular seed.
+    number = next(number for number in range(64) if dict(entrances.connections(number))["forest"] == "fire")
     settings, world = prepare(load_spec(), Settings(dungeon_entrances="paired"), seed=number)
     return number, settings, world
 
@@ -69,14 +64,12 @@ def test_default_strings_and_graph_stay_native():
 
 
 def test_paired_map_rewires_front_returns_and_keeps_native_side_exits(swapped):
-    _, _, world = swapped
+    number, _, world = swapped
     assert dict(world.entrances) == {
         "deku": "deku",
         "dodongo": "dodongo",
         "forest": "fire",
         "fire": "forest",
-        "shadow": "spirit",
-        "spirit": "shadow",
     }
     for mouth in entrances.mouths():
         destination = next(
@@ -88,8 +81,21 @@ def test_paired_map_rewires_front_returns_and_keeps_native_side_exits(swapped):
             assert mouth.lobby not in targets(world, mouth.outer_region)
             assert destination.return_region not in targets(world, destination.lobby)
         assert targets(world, destination.blue_warp) == {destination.blue_warp_target}
-    assert "Desert Colossus Hands" in targets(world, "Spirit Temple Central Chamber")
-    assert "Spirit Temple Central Chamber" in targets(world, "Child Spirit Temple Climb")
+    spec = load_spec()
+    compiled, _ = entrances.prepare_spec(spec, Settings(dungeon_entrances="paired"), number)
+    native = {region["name"]: region for region in spec["regions"]}
+    current = {region["name"]: region for region in compiled["regions"]}
+    for region in (
+        "Graveyard Warp Pad Region",
+        "Shadow Temple Entryway",
+        "Desert Colossus",
+        "Spirit Temple Lobby",
+        "Spirit Temple Central Chamber",
+        "Child Spirit Temple Climb",
+        "Bongo Bongo Blue Warp",
+        "Twinrova Blue Warp",
+    ):
+        assert current[region] == native[region], region
     assert world.locations["Forest Temple First Room Chest"].region == "Forest Temple Lobby"
     assert world.items["Small Key (Forest Temple)"].dungeon == "Forest Temple"
 
@@ -99,9 +105,7 @@ def test_paired_never_introduces_child_adult_dungeon_access(swapped):
     inventory = [name for name in world.items for _ in range(20)]
     search = Search.child_only(world, inventory)
     search.update()
-    for region in ("Deku Tree Lobby", "Dodongos Cavern Beginning", "Shadow Temple Entryway", "Spirit Temple Lobby"):
-        assert search.can_reach(region, CHILD)
-    for region in ("Forest Temple Lobby", "Fire Temple Lower", "Bongo Bongo Boss Room", "Twinrova Boss Room"):
+    for region in ("Forest Temple Lobby", "Fire Temple Lower"):
         assert not search.can_reach(region, CHILD)
     assert world.settings["ensure_tod_access"] is True
     assert world.settings["shuffle_dungeon_entrances"] is False
@@ -145,7 +149,7 @@ def test_spoiler_and_play_note_name_same_pairs_without_moving_items(swapped):
     assert log["entrances"] == entrances.metadata(world)
     note = play_note(seed, log)
     assert "| Forest Temple | Fire Temple |" in note
-    assert "| Shadow Temple | Spirit Temple |" in note
+    assert "| Fire Temple | Forest Temple |" in note
     native = Seed(prepare(load_spec(), Settings())[1], number, Settings(), {}, [], [])
     assert "entrances" not in spoiler(native)
 

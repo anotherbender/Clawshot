@@ -160,11 +160,7 @@ def test_cache_only_generates_and_writes_every_resource_mode(romfs, cached_romfs
     if settings.dungeon_entrances == "paired":
         from clawshot.generate.entrances import connections
 
-        seed = next(
-            number
-            for number in range(64)
-            if dict(connections(number))["forest"] == "fire" and dict(connections(number))["shadow"] == "spirit"
-        )
+        seed = next(number for number in range(64) if dict(connections(number))["forest"] == "fire")
     actual = generate_and_write(cached_romfs, tmp_path / "cached", settings, capsys, seed)
     if mode == "gift":
         # Prove that this real cache-only CLI build exercises both newly released patches,

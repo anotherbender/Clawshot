@@ -1,8 +1,8 @@
 # Round 25 — entrance shuffle research (cs25f)
 
-**Current phase: EN-01 adult Forest/Fire PLAYED PASS; product code remains FROZEN.**
-The accepted play packet is still `9a6ae1b054`; later repaired head `3ba9ebb8b1` has196 focused passes.
-Next slice is a docs-only proposal for scheduling by Claude after tonight's gate; no build is authorized here.
+**Current phase: FROZEN / BATCH READY — public paired mode is Forest/Fire only, off by default.**
+EN-01's original `9a6ae1b054` adult route/reload PASS remains the played proof; all packets stay immutable.
+MAIN `6d19b058` is integrated; scoped proof is recorded below. Claude owns the next combined gate/build.
 
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
 `0203456e40af39dbce0b59cefd177145ce978a0d`. No product, setting, world, fill or location changes;
@@ -984,4 +984,79 @@ inventing a result. This does not waive any full-product acceptance item without
 **Today: proposal/evidence only.** No source/settings changes, packet staging, build, generation,
 test run, sweep, boot or gate accompanies this section; Claude schedules any next work after
 tonight's gate and after the proposal's scope is approved.
+
+
+## Forest/Fire-only public cutover — 2026-12-01
+
+Claude directed this cutover after batch1, not a Shadow/Spirit qualification build.
+This **supersedes the earlier four-mouth proposal for the public option**; Shadow/Spirit remains
+unplayed and outside the public shuffle. No new dungeon, private keyword, age map or physical gate.
+
+### MAIN integration and consumer inspection
+
+- `merge-tree` against **`6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`** found one real `fill.py`
+  serialization conflict. Merged **--no-ff**, no rebase, at **`8b917b4924`**; retained both sides:
+  optional entrance serialization plus MAIN's Fortress and Big Poe fields. Native defaults still omit
+  all three optional overrides. No source history or staged artifact was rebased/rebuilt.
+- Grepped the GC Grotto Platform, three named Scrubs, Beehive and purple chest consumers/guards;
+  the incoming MAIN Goron City suite now covers the played Hookshot/Longshot approach/return and
+  retained negative methods. Ran that suite with the entrance focus.
+- Inspected the incoming pipeline's world-pickup step and Fortress-arrival-last ordering.
+  Incoming `test_songs_dump.py` finds its song step by `songs.ELINK` and checks later file disjointness,
+  rather than `extra_changes[-1]`; no entrance-owned ordinal assumption remained to migrate.
+  Did not run that seed-generating dump case or the cache-only generation matrix locally.
+
+### Clean public scope
+
+- Removed Shadow/Spirit physical definitions from `data/dungeon_entrances.toml`, rather than retaining
+  an unplayed public class, hidden mode or compatibility alias. The canonical recorded domain is
+  Deku/Dodongo fixed singletons plus Forest/Fire; **only Forest/Fire can move**. All unrelated
+  Shadow/Spirit front/side/blue-warp logic records remain native, checked against the input spec.
+- CLI/app help, README and settings/logic references now name the limited played scope.
+  Raw option remains `dungeon_entrances=off|paired`; both presets remain **off**.
+  The app shows **Dungeon entrances (experimental)**, **Off (native entrances)** or
+  **Forest / Fire only**. Help says **Experimental, off by default**, describes adult
+  front-route/Save-Continue evidence and explicitly keeps Shadow/Spirit and all other mouths native.
+  Identity is still a legitimate draw, not an undocumented failure fallback.
+- Updated topology, age, patch-negative, play-note/render and pack-matrix selection contracts.
+  No consumer still requires a Shadow/Spirit permutation to select a valid paired seed.
+  The shared spoiler/tracker machinery consumes the narrowed canonical domain; old six-mouth
+  metadata must fail closed for in-logic rather than being reinterpreted as this map.
+- Native boss doors/blue warps and physical blockers remain unchanged. The existing Forest warp
+  rule/clock guard still sends the modeled landing to Kokiri, not the inverse Fire mouth.
+  No source/quest/inventory changes or edits to the original EN-01 save/mod/launcher/labels.
+
+### Observed focused and actual-surface proof
+
+- Scoped20-file Ruff format/check **PASS**.
+- One focused run, **310 collected:309 passed,1 failed,92.75s**, including the current MAIN GC
+  suite and selected native80-file allocation oracle. Failure was in the new conservation assertion:
+  printed rule/source/read sets matched, but independently compiled rule lambdas had different
+  function identities. No product behavior failure was indicated by that payload.
+- Corrected only that test to compare the original/compiled **logic-data records**, not runtime
+  closure identities; its targeted rerun **1 passed/4.87s**, plus changed-file Ruff PASS.
+  The other309 were not rerun unchanged. Logs:
+  `work/r25-entrances/forest-fire-cutover-focus.log` and `forest-fire-targeted-fixture.log`.
+  All pytest work used **-n2/CLAWSHOT_WORKERS=1/BelowNormal/windowless**, ephemeral xdist3.8.0.
+- Actual isolated headless Chromium app: initial Recommended was off; selected paired successfully,
+  applied Defaults (off), selected paired, applied Recommended (off), selected paired. Actual
+  focused field/help panel displayed Forest/Fire-only and Experimental wording. No page-state/DOM
+  injection or mocked API; in-memory preferences, no generation or game launch. No browser/console
+  errors. Private screenshot `work/r25-entrances/forest-fire-only-ui.png`; proof server/tab closed.
+- Actual UI-produced raw recipes (before the optional `Clawshot-0.3.1:` sharing prefix):
+  Defaults+paired **`CS1.eNqrVkopzUtPzc-LT80rKUrMS04tVrJSKkjMLEpNUaoFALMRC0I`**;
+  Recommended+paired **`CS1.eNqrVkopzUtPzc-LT80rKUrMS04tVrJSKkjMLEpNUdJRKs4oTUvLSVWyilZyyi8u9khNLCoBCjtnpBaDaPfMNBAVnFxUmgSiM_ILlGJrAeTmHDo`**.
+
+**BATCH readiness: yes for the combined gate, not an already-gated/fully-played release.**
+Defaults/Recommended placement behavior is unchanged by this feature relative to **MAIN6d19b058**
+because both keep it off, the compiler returns the untouched spec and uses no entrance RNG;
+this is code-path evidence, not a newly measured paired placement sweep. MAIN itself changed
+placements versus fdf03079; never compare against that stale baseline or rebuild a staged packet.
+Any combined sweep must keep the option on in its feature arm, explicitly cover a nonidentity
+Forest/Fire map, retain inverse/age/return/native-warp/tracker/determinism guarantees, and report
+full-map/sphere comparisons against the same new MAIN. The earlier200+50+50 plan is a requirement
+for Claude's scheduled batch, not an agent-launched job.
+
+Product is **FROZEN** after scoped proof. No local full gate, sweep, generation batch, seed build,
+boot or packet staging/relabel occurred; the UI proof server had no play capability.
 

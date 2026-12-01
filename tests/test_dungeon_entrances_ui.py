@@ -66,7 +66,8 @@ def test_renderer_shows_reciprocal_routes_only_after_reveal_and_never_in_obs(tmp
     shown = render_tracker(tmp_path, data, obs=False)
     text = " ".join(row["text"] for row in shown["entrances"] if row["shown"])
     assert "Fire Temple → Forest Temple" in text
-    assert "Spirit Temple → Shadow Temple" in text
+    assert "Shadow Temple" not in text
+    assert "Spirit Temple" not in text
     assert "KF Outside Deku Tree" in text
     obs = render_tracker(tmp_path, data, obs=True)
     assert not any(row["shown"] for row in obs["entrances"])

@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         "--dungeon-entrances",
         choices=("off", "paired"),
         help=(
-            "experimental, default off, built not played: pair Forest/Fire and Shadow/Spirit mouths; "
+            "experimental, default off: only Forest/Fire front mouths can swap (adult routing/reload played); "
             "same map for both ages, reciprocal front returns; all other entrances and blue warps stay native"
         ),
     )

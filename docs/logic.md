@@ -534,11 +534,12 @@ N64/remake mismatch; player answers remain essential. Sources: `AGENTS.md` rule 
 
 ## Paired dungeon topology (experimental)
 
-**Built, not played; off by default.** `generate/entrances.py` compiles the physical definitions in
+**Experimental, off by default; Forest/Fire only.** Adult front routing/spawns and Save/Continue
+passed in EN-01; no full shuffled playthrough is claimed. `generate/entrances.py` compiles
 `data/dungeon_entrances.toml` before fill and tracker search. Canonical `World.entrances` pairs bind
 outer mouth IDs to inner dungeon IDs; their inverse binds front returns. Every age copy shares
-that permutation. Forest/Fire and Shadow/Spirit are separate entry/clear-age classes; Deku/Dodongo
-remain fixed. No physical age blocker, boss door, blue warp or warp song is changed.
+the map, but only Forest/Fire's adult-entry/adult-clear class can move. Deku/Dodongo stay fixed;
+Shadow, Spirit and all other mouths remain native. No physical age blocker, boss door or warp is changed.
 
 Source access rules remain at the outer mouth; dungeon traversal, locations and key ownership remain
 inside. Native Spirit hand routes remain separate. The on-mode graph uses native blue-warp final
