@@ -862,3 +862,152 @@ combined gate. The final handoff supplies that frozen head and its explicit merg
 result against main `6d19b058`; no rebase or code change. Merging adds Hammer alongside
 Boomerang under the existing default-false `private_world_pickups` keyword only:
 no app/CLI/public option, default palette/logic change or Fairy exclusion lift.
+
+## 18. Bender whole-feature spec reconciliation — docs only, 2026-12-01
+
+Source: BBender's Clawshot contribution document,
+`E:/OOTRemake/work/rounds/r25/bbender-world-pickups-spec.md` (193 lines).
+Its “Claude, accepted” means **Bender's own Claude and Bender**, not this round's
+orchestrator or Kareem. Claude relayed Kareem's actual answers verbatim:
+**“W7: sounds good, W10 agree, W13 that seems fine”.** Implementation ownership
+is unconfirmed. Claude recommends Bender implement from main after today's merge,
+one phase per PR; that is a recommendation, not an assignment.
+
+The spec supersedes section16 and answers section8 questions2–5. **HOLD all new
+world-pickups code commits**, including the factory, drops/rupees palettes,
+`tokens.GeneratedDonor`, `data/token_rewards.toml` and `tests/test_world_pickups.py`,
+until Claude says otherwise. Frozen private Hammer head **`58d122ed12`** stays
+in batch2; this section neither replaces it nor implements P1. No Bender contact.
+
+### (a) Snapshot differences and decisions requiring explicit migration
+
+Read-only comparison main: **`6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`**,
+as reported by `git -C E:/OOTRemake/Clawshot rev-parse HEAD`. Code citations
+below are relative to `src/clawshot/` in that main checkout, not the Hammer
+branch; local section references refer to this record. Prospective requirements
+are distinguished from errors in the spec's “Current state” snapshot.
+
+| Spec reference | Difference / required handoff |
+|---|---|
+| Current-state line18; P1 line72 | “Builder builds one item” is correct **on this main**, where `patch/world_pickups.py:43–47` contains only Boomerang. It is stale against the pending private Hammer work: sections17 and its played tail, frozen `58d122ed12`, already add/play Hammer. P1 must start after batch2 and incorporate that slice, not implement or advertise Hammer as a new unplayed item. Neither item is publicly admitted by those private heads. |
+| Current-state line19 | “Generated items explicitly refused” is too broad. Generated **Time and songs already work through the Rupee writer**; it refuses Fairy and generic majors. `patch/rupees.py:1–7,39–45` explicitly includes `drops.PICKUPS` minus Fairy, whose generated members are defined at `patch/drops.py:38–48`. The9/21 palette counts do not imply all nine are native actors. |
+| Current-state line22; W4 line48 | Shop and Scrub cannot share “native goods only” as a present-tense limit. One-time Scrubs already grant non-shelf rewards, including ocarinas: `patch/scrubs.py:103–117` rewrites the ActorName, and OC AT/AF played their adult40rupee Time/Fairy purchases (`r25-ocarina.md:276–287`). Keeping both kinds **out of this feature's widening** is consistent; do not narrow or remove their existing admissions. |
+| Current-state lines24–25; W2 line46;2.1 lines100–101 | A mechanical common body builder already exists: `patch/songs.py:494–569`, called by songs at580, ocarinas at `patch/ocarina_pickup.py:96`, and Boomerang at `patch/world_pickups.py:130`. Section9 records its byte-preserving extraction. P1 still needs unified representation/admission ownership, not a second Arrow composer or a claim that the shared-body extraction is new. |
+| Design lines29–31; W13 line57;2.2 lines102–103 | A uniform `Obj_Clawshot_Item_<X>` name/shared ground glow is not today's song/ocarina output. Ocarinas use `Obj_Clawshot_Ocarina_*` (`patch/ocarina_pickup.py:45,56–74`); songs use `Obj_Clawshot_Melody_*` and their own floor/get effects (`patch/songs.py:1–18`). Songs' effective display packs are transformed before body construction (`:703–708`), not their raw native green-rupee models. Preserve those identities/effects in the shared recipe or list each intentional byte/name/effect change with its reason under2.2; W13 does not imply deleting non-builder song effects or receipt policy. |
+| W10 line54;2.2/2.4 lines102–107 | Large for **every** generated pickup is a deliberate change from legacy inheritance, not a byte-identical extraction. `patch/ocarina_pickup.py:96–107,137–145` keeps the native pouch classification; Fairy's Small versus Time's Large is recorded in `r25-ocarina.md:55–60`. New generic wrappers already require both Large fields (`patch/world_pickups.py:126–141,200–210`). Kareem agreed W10; enumerate normalization exceptions to2.2 while leaving native rows unchanged. The prior Fairy Large experiment failed and was reverted (section2); Large alone is not an established roof repair. |
+| W7 line51;5.4 lines147–148 | Automatic public admission/removing the private keyword is new policy implementation, not the current state. Sections9/17 retain the default-false private experiment and public refusals. Kareem agreed W7, but proof-qualified per-kind widening and private-flag removal need the scheduled implementation/gate; no palette or exclusion changes follow from this note. |
+| W8 line52;6.1–6.6 lines155–169 | Per-item plus per-adapter proof with labelled inferred pairings differs from this record's conservative per-item/per-kind follow-ons (sections7/16). The existing reported PASSes also do **not** contain every new6.1 subcheck; see(b). Do not backfill those observations. Reconcile6.5's permitted inference with6.6's “unplayed row” hold explicitly: an inferred pairing needs named valid evidence/capabilities, while a failed Fairy roof remains an exception. W8 is not an independent Kareem/round-Claude approval merely because its author column says “Claude, accepted”. |
+| W13 line57;6.4 lines164–166 | Fairy Freestanding is still refused, with Token/BossHeart retained (`patch/ocarina_pickup.py:51–53`); both original-child roof failure and ineffective Large normalization remain recorded (sections2/15). A byte-identical move by itself is not a diagnosed repair. W13 now authorizes the proposed shared-builder replay direction, not an exclusion lift before its original-child roof PASS. A failed replay keeps the exception. |
+| W15 line59 | Foreign/Nothing at non-chests is a future extension, not existing representation support: `patch/__init__.py:460–471` explicitly refuses their non-chest placements. P2 must cover this screening/custom-item consumer too, not just add floor models or a table row. No new pool item is authorized. |
+|2.7 lines111–112, with W13 | “Only actually placed packs” changes existing settings-selected construction: songs' policy is explicit at `patch/songs.py:607–628`, and `patch/__init__.py:227–246` selects song/ocarina resources from settings and builds all private catalogue items. Section4 preserves that PR41 convention. Distinguish floor representations from mandatory canonical get models (`patch/getitem.py:167–183`); a placement-pruning change needs its own output-difference record and coverage, not a byte-identical-migration claim or removal of gift-only models. |
+
+Resolved section8 questions, without silently expanding their scope:
+
+- **Q2 → W6:** retain played native floor bodies; generated representations fill gaps.
+  The existing native five are explicit at `patch/drops.py:29–35`. Token keeps its
+  enemy/drop wrapper; P6 unifies the donor, not the token's lifecycle.
+- **Q3 → W5:** game-file pre-grant tier selection only; keep all eight chains
+  Chest-only until qualified (`data/world/world.toml:141–162`). This supersedes
+  section3's possible later upstream-hook suggestion for this spec: no runtime hook.
+- **Q4 → W10/W14:** full Large get for generated wrappers, native amounts preserved;
+  ammo does not award its container and the fill's container policy remains.
+  This is not permission to invent new bottle contents/pool members or amounts.
+- **Q5 → W11/7.x:** define actor/grant/amount/dependency/glow/lift/body metadata for
+  a future pot adapter; no pot sources, logic, break effects or code. Pot-source
+  persistence/collection acknowledgment is not qualified by an interface alone.
+
+### (b) Short evidence handoff for the eventual implementer
+
+- **Donor recipe/provenance:** sections2/9. Sanitized Arrow item-base AI/physics,
+  not a raw Fire Arrow, equipment body or native moat prop; drop only the checked
+  GameParameterTable/SLink/Capture refs. Copy actual model/animation/pouch closure,
+  not fabricated animation names. Retain canonical grant, source Hash/copies and
+  generated/native identity separation. Section13's hook/base cautions are metadata
+  findings, not confirmed external-spawn crashes or an explanation of Fairy.
+- **Geometry/budgets:** section17, “Natural adult prerequisite and visual limits”
+  (lines719–725): inherited Arrow row radii **45/45/145**, get-offset **Y0.23**,
+  versus Hammer70/70/170 andY0.4; placement lift is separately0.3m (section2).
+  These are recorded visibility risks, not measured universal safe dimensions.
+  Generic instance heaps sum native+Arrow, render-info heaps take the maximum;
+  Hammer238480/13136, Boomerang260840/29192 (sections9/17), not minimum-budget proofs.
+- **Legacy baseline:** section9: all14 prior song/ocarina packs with provenance and
+ 22 transforms were byte-identical at extraction. Private
+  `work/r25-world-pickups/native-contract-proof.json` records51 Boomerang members,
+ 48 copied origins, Large/canonical/native-preservation checks. Its old
+  `BUILT_NOT_PLAYED` status predates the later human results; do not relabel its head.
+- **WP-L/WP-K:** section15; Longshot3.2.0,2026-11-30, build `a16763a176`,
+  seeds9252101/9252102, untouched original-child baseline, approved forest-open
+  fixtures. WP-L LLR Hash9814903750835309225; WP-K Impa roof
+  Hash17926402522258180222. Reported spin/full get/use/reload-no-repeat PASS;
+  leave/return and heart-piece delta were unreported, with no new typed capture
+  or source/pack-load receipt supplied in that relay. Original receipts/paths and
+  title-only boot limits remain in sections9–12; do not treat title boots as play.
+- **WP-H:** section17 played tail; Longshot3.2.0,2026-12-01, seed9252103,
+  artifact `b45f3be8f4`, natural adult Fire Temple backup with Hammer absent,
+  Hookshot present, roof clear. Frozen delivery head `58d122ed12` is not the
+  artifact's build head. Capture
+  `work/r25-world-pickups-hammer/delivery/captures/20261201-093747-013023/capture.json`
+  has stock0→1, IsGet/history/source consumed,28/28 life and0 pieces unchanged,
+  no other captured stock delta; source Static/pack loads are3332/4057.
+  Correct spinning model/get/text, inventory/reload/source absence PASS.
+  Swing/use, distinct leave/return and exact adult approach were not separately
+  reported; no child-Hammer, Hookshot-route or new-adapter qualification follows.
+- **No evidence transfer by name alone:** section15's Boomerang roof success
+  disproves a blanket “no generated pickup can work here”, not Fairy's
+  item-dependent failure. None of WP-L/K/H qualifies new Rupee/BossHeart adapters,
+  bottles, bundles, progressives, remote/WithoutPlayer contexts or all6.1 checks.
+
+### (c) W13 versus the pending L/Q item-get presentation plan
+
+The plans solve different paths. W13/2.1 migrates **floor actor construction**;
+2.2 constrains output differences;6.4 replays original child Fairy at the Impa
+roof before a Freestanding lift. L/Q currently performs an ordinary by-name
+text receipt. A repaired/shared floor actor or Large registry field does not
+make that flow create a held item. OC results and the approval-pending
+GetInEvent plan remain in `r25-ocarina.md` sections4–5 (`fedbd9a14b`).
+
+File seams (not permission to edit):
+
+- W13's builder migration owns `patch/world_pickups.py`, the world-building
+  portions of `patch/songs.py`/`patch/ocarina_pickup.py`, their palette consumers,
+  `patch/__init__.py:227–258,401–445`, `pack/source.py:299–340`, and world/song/
+  ocarina/floor composition tests. Preserve song effects and token donor contracts.
+- L/Q's **direct proposed edits** are `patch/scene_handoff.py:425–465`,
+  `patch/scene_handoffs.toml:121–164`, and `tests/test_scene_handoff.py` /
+  `tests/test_scene_handoff_dump.py`; W13 need not change these. There is not
+  yet a necessary same-function code conflict.
+- **Shared integration/possible edit overlap:** `patch/__init__.py` if receipt
+  composition/admission changes, `pack/source.py` if required resources move,
+  and `patch/getitem.py` if the canonical get-model API/ownership changes.
+  Both consume the same Time/Fairy canonical packs and animation/ActorInfo
+  resources (`getitem.py:108–146,180–193`); the generated world pack is distinct.
+  Both must preserve `patch/ocarina.py`'s keep-Time behavior and its native
+  GetInEvent target (`:19–25`), plus `tests/test_getitem_ocarina_dump.py` /
+  `tests/test_ocarina.py` coverage. These are shared dependencies to qualify,
+  not a claim that both bounded changes must edit every listed module.
+- If retiring the old builder module, preserve/relocate its **specialized**
+  floor receipt (`patch/ocarina_pickup.py:279–366`): normal/WithoutPlayer
+  own-add then the established ocarina by-name activation, before keep-Time
+  (`patch/__init__.py:401–417`). That workaround is not a generic grant recipe.
+  L/Q's `Dm_SY_GetInEvent.GetInEvent_NotTurn_NotNpc` already performs a by-name
+  receipt (the played frog precedent is `patch/gifts.py:444–449`); do not copy
+  the floor activation add into it or double its grant/heart handling.
+
+**Recommended sequence, awaiting Claude/ownership confirmation:** today's
+private Hammer batch2 first; then P1 shared-builder migration with explicit2.2
+baseline/difference ledger and W13 roof result/disposition; then rebase the
+still-unimplemented L/Q presentation change onto that merged resource contract.
+Do not wait for all six phases, and do not require Fairy roof success to permit
+a separately qualified Fairy NPC get: a roof failure keeps only its existing
+floor exception. Neither plan may overwrite today's played artifacts/profiles.
+
+L/Q keeps the proposed serial full receipts: QT **Time, then Scrub Business
+Seed**, with cleanup between and source histories/callback after both; QF
+**Fairy, then Red Rupee(+20)**. Do not re-enter the native lesson after the
+first instrument arrives. W13 does not qualify these new held presentations;
+they still need their own fresh written/load/play proof after approval.
+
+Documentation only: read spec/main/records and existing proof, no code, native
+probe, test, gate, generation, boot or Bender contact. LSP references were
+unavailable (no Python language server); file seams above are static source
+evidence, not a claimed language-server reference inventory.
