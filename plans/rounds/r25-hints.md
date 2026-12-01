@@ -274,6 +274,17 @@ The structural byte proof remains valid as **the saves are structurally fine**. 
 
 **Staged, not exact-profile load-checked or read.** Claude must load-check the new profile bytes with the candidate before publication. No tests, generation or game boot by cs25e. Reading PASS and separate ordered GO still precede any full gate.
 
+## Claude load PASS — reading pending, frogs optional
+
+Claude reports **exact writable bootcheck-profile bytes + unchanged hinted candidate loaded** headless on Longshot3.2.0: Malon `HyruleField_Child`, child3/3 hearts, 24.6s; adult `HyruleField_Adult`, adult8/8 hearts, 22.3s. He checked every staged .sav writable and baseline-byte-identical, with no stuck `0.longshot-new`. Receipt: private `loading-diagnosis/hint01-writable-check/results.json`. This is Claude's runtime proof, not a repeated agent check.
+
+The packet is now on Kareem's page per Claude. Primary PLAY matches his call: **A required2–3min; B required about7min (diary, Prelude, altar, pedestal); frogs OPTIONAL about5min more**, with allowance toward6 for native six-song preparation. If skipped, the frog line counts as **text-file checked only**, not read in game. The earlier “B8 including frogs” estimate is withdrawn. Load PASS does not establish any human hint-reading PASS.
+
+Trace correction from Claude's `HOS_FS_TRACE=1`: the game rewrites account.sav at **every load**. Identical bytes give `Commit: 0 files` and continue even with read-only account; grown-table differing bytes give `Commit: 1 files ... result 0x2ee202`, followed by `journal replay pending` each second. The prior “native table does not request a write” explanation is incorrect; REPORT.md now records no-change versus differing commits.
+
+**Documentation only; hold until Kareem's reading.** No tests, boots, source/mod/profile changes, generation, sweep or gate. HINT-01b remains spare/off his page; old stuck profiles remain HOLD.
+
+
 
 
 
