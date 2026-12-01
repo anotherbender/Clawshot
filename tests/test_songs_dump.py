@@ -143,8 +143,13 @@ def test_dump_a_gift_seed_writes_every_feature_file_and_no_pickup(romfs, song_se
     assert set(FEATURE_FILES) <= set(files)
     assert not set(PICKUP_FILES) & (set(files) | set(output.new_files))
     assert "ELink2/elink2.Product.100.belnk.zs" not in files
-    assert songs.ELINK in output.extra_changes[-1]  # last on ActorInfo and the song packs
-    assert {songs.GAME_ACTOR_INFO, songs.POUCH_ACTOR_INFO}.isdisjoint(output.extra_changes[-1])
+    # Last on ActorInfo and the song packs: the song step is found by its own table, since later steps may follow
+    # it (the Fortress arrival flows, an empty set when gerudo_fortress is normal), and none may touch its files.
+    writers = [i for i, step in enumerate(output.extra_changes) if songs.ELINK in step]
+    assert writers, "no step writes the song effects' table"
+    song_step = output.extra_changes[writers[-1]]
+    assert not any(song_step.keys() & step.keys() for step in output.extra_changes[writers[-1] + 1 :])
+    assert {songs.GAME_ACTOR_INFO, songs.POUCH_ACTOR_INFO}.isdisjoint(song_step)
     dicts = zsdic.Dictionaries.from_romfs(romfs)
     for path in files:
         if path.startswith("Banc/") or path in (songs.ACTOR_INFO, songs.GAME_ACTOR_INFO, songs.POUCH_ACTOR_INFO):

@@ -1,12 +1,35 @@
 import base64
 import json
 import zlib
+from collections import Counter
 
 import pytest
 from test_generate import dungeon_world
 
 from clawshot.__main__ import main
-from clawshot.generate import Settings, generate, spoiler_json
+from clawshot.app import validate
+from clawshot.generate import FillError, Settings, generate, prepare, spoiler_json
+
+# A world whose translated defaults differ from the physical ones: prepare() must replace them.
+PHYSICAL_SPEC = {
+    "start": "Root",
+    "goal": "True",
+    "items": {"Big Poe": {}},
+    "settings": {"big_poe_count": 10, "gerudo_fortress": "normal"},
+    "regions": [
+        {
+            "name": "Root",
+            "locations": {
+                "Collector": {"rule": "(Big_Poe, big_poe_count)", "type": "Chest", "vanilla": "Big Poe"},
+                "Fast Jail": {"rule": "gerudo_fortress == 'fast'", "type": "Chest", "vanilla": "Big Poe"},
+            },
+        }
+    ],
+}
+
+
+def settings_string(payload):
+    return "CS1." + base64.urlsafe_b64encode(zlib.compress(json.dumps(payload).encode())).decode().rstrip("=")
 
 
 def test_string_round_trip_preserves_complete_settings_and_seed_behavior():
@@ -102,3 +125,112 @@ def test_old_story_skip_strings_are_refused_only_when_enabled(enabled):
         restored = Settings.from_string(text)
         assert restored.fast_start == ("kaepora",)
         assert restored.skippable_story is False
+
+
+def test_big_poe_and_fortress_defaults_are_native_and_keep_existing_strings():
+    default = Settings()
+    assert (default.big_poe_count, default.gerudo_fortress) == (5, "normal")
+    assert not {"big_poe_count", "gerudo_fortress"} & default.as_dict().keys()
+    assert Settings(big_poe_count=5, gerudo_fortress="normal").to_string() == default.to_string() == "CS1"
+    assert Settings.from_string("CS1") == default
+
+
+@pytest.mark.parametrize("count", [1, 9])
+@pytest.mark.parametrize("mode", ["normal", "fast"])
+def test_big_poe_boundaries_and_fortress_modes_replay_through_cli_string_and_app(count, mode, capsys):
+    assert main(["--big-poe-count", str(count), "--gerudo-fortress", mode, "--print-settings"]) == 0
+    text = capsys.readouterr().out.strip()
+    chosen = Settings.from_string(text)
+    assert chosen == Settings(big_poe_count=count, gerudo_fortress=mode)
+    assert chosen.to_string() == text
+    assert validate({"big_poe_count": count, "gerudo_fortress": mode}).to_string() == text
+    # Explicit options override a settings string's values.
+    assert main(["--settings", text, "--big-poe-count", "5", "--gerudo-fortress", "normal", "--print-settings"]) == 0
+    assert capsys.readouterr().out.strip() == "CS1"
+
+
+@pytest.mark.parametrize("value", [0, 10, -1, True, False, "5", 5.0, None])
+def test_unsupported_big_poe_count_is_refused(value):
+    with pytest.raises(ValueError, match="big_poe_count must be an integer from 1 to 9"):
+        Settings(big_poe_count=value)
+
+
+@pytest.mark.parametrize("value", ["open", "Fast", "", None, True, ["fast"]])
+def test_unsupported_fortress_mode_is_refused(value):
+    with pytest.raises(ValueError, match="gerudo_fortress must be 'normal' or 'fast'"):
+        Settings(gerudo_fortress=value)
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"big_poe_count": 0},
+        {"big_poe_count": 10},
+        {"big_poe_count": True},
+        {"big_poe_count": 5.0},
+        {"gerudo_fortress": "open"},
+    ],
+)
+def test_unsupported_values_in_a_settings_string_are_refused(payload):
+    with pytest.raises(ValueError, match=next(iter(payload))):
+        Settings.from_string(settings_string(payload))
+
+
+@pytest.mark.parametrize(
+    "args, message",
+    [
+        (["--big-poe-count", "0"], "big_poe_count must be an integer from 1 to 9"),
+        (["--big-poe-count", "10"], "big_poe_count must be an integer from 1 to 9"),
+        (["--big-poe-count", "five"], "--big-poe-count"),
+        (["--gerudo-fortress", "open"], "--gerudo-fortress"),
+    ],
+)
+def test_cli_refuses_unsupported_values_before_generation(args, message, capsys):
+    with pytest.raises(SystemExit) as error:
+        main([*args, "--print-settings"])
+    assert error.value.code == 2
+    assert message in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("count", [1, 5, 9])
+def test_world_reads_the_physical_big_poe_count_not_its_translated_default(count):
+    effective, world = prepare(PHYSICAL_SPEC, Settings(big_poe_count=count))  # 5 is Settings()' own default
+    rule = world.locations["Collector"].rule
+    assert world.settings["big_poe_count"] == count
+    assert not rule(Counter({"Big Poe": count - 1}), "adult", 1)
+    assert rule(Counter({"Big Poe": count}), "adult", 1)
+    assert "big_poe_count" not in effective.logic  # the effective string replays through the top-level field
+    _, replay = prepare(PHYSICAL_SPEC, Settings.from_string(effective.to_string()))
+    assert replay.settings["big_poe_count"] == count
+
+
+@pytest.mark.parametrize("mode", ["normal", "fast"])
+def test_world_reads_the_physical_fortress_mode(mode):
+    effective, world = prepare(PHYSICAL_SPEC, Settings(gerudo_fortress=mode))
+    assert world.settings["gerudo_fortress"] == mode
+    assert world.locations["Fast Jail"].rule.always is (mode == "fast")
+    assert "gerudo_fortress" not in effective.logic
+    _, replay = prepare(PHYSICAL_SPEC, Settings.from_string(effective.to_string()))
+    assert replay.settings["gerudo_fortress"] == mode
+
+
+@pytest.mark.parametrize(
+    "physical, logic",
+    [
+        ({}, {"big_poe_count": 10}),  # the translated N64 default is not a game the seed patches
+        ({"big_poe_count": 3}, {"big_poe_count": 5}),
+        ({"big_poe_count": 1}, {"big_poe_count": True}),
+        ({}, {"big_poe_count": 5.0}),
+        ({"gerudo_fortress": "fast"}, {"gerudo_fortress": "normal"}),
+        ({}, {"gerudo_fortress": "fast"}),
+    ],
+)
+def test_raw_logic_override_cannot_contradict_the_physical_setting(physical, logic):
+    with pytest.raises(FillError, match=f"{next(iter(logic))} logic must agree"):
+        prepare(PHYSICAL_SPEC, Settings(**physical, logic=logic))
+
+
+def test_raw_logic_override_may_repeat_the_physical_setting():
+    selected = Settings(big_poe_count=3, gerudo_fortress="fast", logic={"big_poe_count": 3, "gerudo_fortress": "fast"})
+    _, world = prepare(PHYSICAL_SPEC, selected)
+    assert (world.settings["big_poe_count"], world.settings["gerudo_fortress"]) == (3, "fast")

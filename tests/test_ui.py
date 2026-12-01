@@ -317,3 +317,19 @@ def test_a_cancelled_check_that_fails_does_not_cancel_a_later_check_with_its_id(
         status, _, value = request(server, "detect", {"dump": str(tmp_path / "cart"), "check": 7})
         assert status == 200 and value["dump"]["version"] == "1.1.1"
     assert app.cancelled_checks == set()
+
+
+@pytest.mark.parametrize("count, mode", [(1, "fast"), (5, "normal"), (9, "fast")])
+def test_http_qol_settings_round_trip_and_refuse_unsupported_counts(count, mode):
+    with running_server(Application(Jobs(synthetic_run))) as server:
+        values = {"big_poe_count": count, "gerudo_fortress": mode}
+        status, _, payload = request(server, "settings", {"values": values})
+        assert status == 200, payload
+        chosen = Settings.from_string(payload["settings_string"])
+        assert (chosen.big_poe_count, chosen.gerudo_fortress) == (count, mode)
+        status, _, replay = request(server, "settings", {"settings_string": payload["settings_string"]})
+        assert status == 200 and replay["values"] == payload["values"]
+        for refused in (0, 10, True, 1.5):
+            status, _, error = request(server, "settings", {"values": {**values, "big_poe_count": refused}})
+            assert status == 400 and "integer from 1 to 9" in error["error"], error
+        assert request(server, "job")[2]["status"] == "idle"
