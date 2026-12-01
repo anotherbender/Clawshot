@@ -2,8 +2,8 @@
 
 Branch `r25/audit`; source snapshot `0203456e40af39dbce0b59cefd177145ce978a0d`.
 Model `openai-codex/gpt-6.1-sol`. Research root: `E:/OOTRemake/work/r25-audit/`.
-**Status: READY (merge) for approved fixes; gated head `800be1461c3130180eea8545d37ca7f7f7b0a52e`; gate LOCK RELEASED. Release target0.3.2.**
-The original REPORT was read-only; authorized sweep/gate evidence follows below. GC-HS1 human play remains pending; no agent game launch.
+**Status: GC-HS1b PLAYED; one source cutover prepared on main `fdf03079` for tonight's combined BATCH. Tests/execution HELD until Claude posts LOADCHECK DONE. Earlier approved audit fixes are already in main.**
+The original REPORT was read-only; authorized sweep/gate evidence follows below. Kareem has now played GC-HS1b with short Hookshot both ways; no agent game launch.
 The inventory/proposal sections retain the original snapshot; the approved implementation record below supersedes their pending status.
 No player seed placements were inspected or disclosed. Nothing writes to a game, player save or seed folder.
 
@@ -102,7 +102,7 @@ unverified route from a contradicted but currently non-progression-bearing edge.
 | P1 evidence debt | Mechanism-specific inherited routes: Spirit high/grated Bombchu/projectile switches, Fire elevator switch, Water Torches Chest and Spirit Boss Key Hookshot range | INHERITED/ASSUMED. Family contracts do not settle site-specific acceptance, timer, range or trigger identity. Jabu's failed bomb method is not a blanket explosive-switch ban. | Held for later selection: no global helper rewrite or guessed range. Implementation cross-check found Shadow's forward block-to-boss continuation already closed by its remake override. |
 | P1 evidence debt | Required Scarecrow/Hover/Time traversal in `remake/adult_ganons_castle.toml:15`, `adult_spirit_temple.toml:17,42`, `adult_forest_temple.toml:29`, `extra_fire_temple.toml:11,19` | Mostly guide-dependent routes. Native markers/Time Blocks corroborate mechanisms, not standable approach, short/long hook range or complete traversal. A sole required tool that cannot execute its route is as serious as an over-loose alternative. | Retain evidence debt individually; no wholesale closure of required dungeon routes without Claude's selection. |
 | P2 confirmed stale edge | SFM → historical Storms Grotto, `remake/child_sacred_forest_meadow.toml:35` | STALE: current native cover is bomb/Hammer, and R8-SFM-TOPHOLE already played adult bombs, not Storms. Current admitted chest/hint use a separate root-meadow rule, so no seed break is claimed from this edge alone. | T4 withdraws Storms; L2 can reuse exact old adult-bomb play rather than spending new minutes. |
-| P2 conservative hold | GC → GC Grotto Platform, `remake/adult_goron_city.toml:18` | DUMP/PLAYED absence of Time Block; entrance remains unproved. Kareem does not remember Hookshot versus Longshot and requested a single natural-save row with both plus red tunic. | L1 / GC-HS1 is staged, candidate-only ≤6min. No logic change until the result and complete return are known. |
+| P2, now answered | GC → GC Grotto Platform, `remake/adult_goron_city.toml:18` | PLAYED: Kareem, GC-HS1b,2026-11-30, Longshot3.2.0, Hookshot-only natural adult save: reaches first try from the middle platform jumped to, returns via Hookshot posts. No Longshot, Time Block, tunic or lava-floor requirement inferred. | L1: prepare inbound `can_use(Hookshot)` and add that alternative to the existing return; combined gate pending. |
 | P2 contradicted reference/return edge | Shadow Before Boss → Beyond Boat SoT Block, `shadow_temple.toml:248`, and loose hearts `:75,76` | STALE: no Time Blocks exist in current Shadow. This edge starts after reaching the boss side; optional heart consumers have no admitted census link. | Approved T5/T6 cleanup, not a newly proved seed break. The forward block-to-boss continuation was already closed by `remake/adult_shadow_temple.toml`; the bomb bridge is unchanged. |
 | P2/P3 placement evidence debt | Generated songs/ocarinas and family palettes | A played family representative does not certify every song/source/age. Fairy Ocarina on Freestanding remains excluded after the cow-shed-roof failure; DMT's later absence report was closed, not fixed. PR43 scene play does not certify floor pickup lifecycle. | Keep existing holds; cs25a owns the decisive Fairy row and delivery re-cut. No duplicate packet or palette lift here. |
 | P2 experimental placement | Master Sword pedestal palette, `generate/swords.py:117-134` | ASSUMED for50/51 members: only Rupees(20) has pedestal play. The optional setting admits progression payloads far beyond that receipt. | Optional PT4 bounded palette; selection and per-family rows, not an assertion the current grant fails. |
@@ -204,7 +204,7 @@ triage missed that override. T5/T6 close only the stale return and hearts, not a
 
 | ID | Candidate | Evidence still required / short row |
 |---|---|---|
-| L1 | GC grotto entrance with the proven short/long tool and return requirements | GC-HS1 staged on Claude's explicit request, candidate-only ≤6min, natural adult both hooks + red tunic, no edits. Hookshot-first, Longshot fallback, no-warp return. Await play; no guessed damage or range terms. |
+| L1 | GC grotto entrance and post return with short Hookshot | GC-HS1b PLAYED PASS, Kareem via Claude,2026-11-30, Longshot3.2.0, natural Hookshot-only adult save. Quote/screenshots recorded below. Entry `can_use(Hookshot)` and the added Hookshot return are prepared for the combined batch; no repeat play or separate Longshot trial. |
 | L2 | Replace upper SFM's false Storms association with a bounded route | Already played **adult ordinary bombs** in R8-SFM-TOPHOLE, corroborated by current native cover. Narrow candidate `is_adult and Bombs` needs no repeated play; broader Hammer/child/Bombchu admission requires Claude to accept the exact native chain or select a row. Do not loosen the admitted chest/stone's Time/adult gates. |
 | L3 | Narrow ordinary adult-Fairy song capability | Adult Sun's Song has a played counterexample to the old UI-derived exclusion. A broad `can_play` relaxation would admit every song/Scarecrow route, which that check does not prove. Choose native per-song trace or a specific short row before any change. |
 | L4 | Other earlier held alternatives (DC Hammer staircase startup, remaining DC ledge movements, GTG Hookshot eyes, Water short-Hookshot range, Shadow torch/fire-arrow variants) | DC lobby archway jump/climb and Hookshot-on-archway are answered: PLAYED observation by Kareem, own playthrough, build not stated, relayed by Claude on2026-11-30. Retire `r22-ledge-*.bat`, seed22040004, as answered including its Hookshot step. Other unplayed ledge routes remain held; no route is admitted by analogy. Reuse remaining native questions only on Claude's selection; no new packet here. |
@@ -226,7 +226,7 @@ These correspond to the placement artifact's L1–L10. No additional packets hav
 | PL9 | If PT3 is selected, remaining songs require learn/use/persistence rows per admitted kind; family resemblance remains ASSUMED. |
 | PL10 | If PT4 is selected, pedestal majors/equipment/hearts/spells need their own grant-family rows beyond the played rupee. |
 
-## Goron City's sign-puzzle grotto — entrance remains held
+## Original Goron City grotto hold — historical, superseded by GC-HS1b below
 
 The existing inbound rule stays **False**. No Time Block is restored. The correct-order chest's current swords,
 Bombs and Hookshot attack alternatives are from Kareem's r22 played report; they do not certify reaching the
@@ -358,8 +358,7 @@ the actor-specific crash reason. Old valid receipts and the dead Missable guard 
 - **PT1:** unchanged, decide after cs25a's ocarina rows are played; no global hand-over hold applied.
 - **PT3, PT4, PT5, PT6, PT8:** unchanged, later candidates only; no palette rollback or latent-path refactor.
 - **L3, L4 and selection-only families:** rules unchanged. L4's lobby archway is now answered by PLAYED observation and the old ledge packet is retired; other unplayed ledge routes remain held. No adult-Fairy global helper or other dungeon route relaxed.
-- **GC-HS1:** Claude boot PASS already on Kareem's page; natural profile/mod/launcher untouched by these fixes.
-  Human result pending. GC inbound remains `False`; no guessed short/long-hook or damage-tolerance term.
+- **GC-HS1 / GC-HS1b:** the first packet could equip only Longshot because the hooks share a slot; retained as an optional return check. GC-HS1b used a natural Hookshot-only adult save and is now PLAYED both ways. The source cutover and pending combined-gate status are recorded below.
 - **Fairy Freestanding, Shadow floor key, trade/merchant stock holds and other source limits:** unchanged.
 
 ### FROZEN / next authorized gate
@@ -615,9 +614,9 @@ all-green full synthetic run; no original failure is relabeled as a pass.
 
 **LOCK RELEASED** was posted to `cs-r25` after the changed-file stage passed; this agent's owner file
 and gate-lock directory were removed. Kareem's PC gate hold is over.
-Approved implemented fixes are **READY (merge)**. GC-HS1 remains **READY (play-held)** only, with its
-existing Hookshot-first/Longshot-fallback/no-warp-return row and candidate launcher at
-`E:/OOTRemake/work/r25-audit/GC-HS1/GC-HS1-candidate.bat`; human result remains pending, inbound logic stays False.
+At completion of that gate, implemented fixes were **READY (merge)** and the original GC-HS1 diagnostic
+was still play-held. The later GC-HS1b played result and new source cutover below supersede that
+diagnostic status; the original gate does not qualify the new source change.
 
 ## Post-gate T1/L4 evidence — Kareem's confirmed archway observation
 
@@ -642,3 +641,63 @@ or deleted. Other unplayed DC ledge routes remain held, including T2's Hover/Lon
 
 No TOML source string, `src` file, rule or test changed for this evidence update; **no rerun**.
 As Claude directed, the TOML citation can pick up the confirmed observation in the next src-changing commit.
+
+## GC-HS1b PLAYED — source cutover for combined batch, 2026-11-30
+
+**Player:** Kareem, relayed by Claude. **Runtime:** Longshot3.2.0.
+Natural adult Hookshot-only save, Longshot not owned, Goron Tunic owned; no save edits.
+The original two GC scene mods were unchanged native files, independent of this save.
+
+Verbatim:
+
+> Hookshot reaches first try from the middle platform that you jump to. Leave the same way via Hookshot posts.
+
+Claude reports two screenshots: the post target lit green in Hookshot range from the platform, and Link
+latched on a post over the lava. These are the relayed descriptions, not images independently opened here.
+**Short Hookshot is enough both ways.** The observed approach is a jump to the middle platform; it does not
+prove a shot from the original doorway, lava-floor travel, damage tolerance or a tunic requirement.
+No unreported puzzle, leaf, elapsed-time or Save/Continue observation is added.
+
+Packet row and staging proof: `E:/OOTRemake/work/r25-audit/GC-HS1/PLAY.md:49-69`,
+`GC-HS1/GC-HS1b/manifest.json`. The prior both-hooks packet failed as a test fixture because only
+Longshot could be equipped. I treated separate stock entries as separately equippable tools without
+checking their shared slot. Its profile stays preserved and optional; no new run is requested.
+
+### Exact main comparison and one-commit scope
+
+`r25/audit` fast-forwarded from`b176474292` to requested main`fdf03079` before editing.
+On that main, `src/clawshot/data/world/remake/adult_goron_city.toml:18` is **False**;
+`:23` allows only the existing damage/defense return, not the played Hookshot posts.
+This requires **src**, not docs only:
+
+- `:18`: **`can_use(Hookshot)`**. Existing helper requires adult usability and includes the Longshot upgrade;
+  no Time Block, tunic, spell, damage multiplier or default-off trick is needed for the played post route.
+- `:23`: **`can_use(Hookshot) or (damage_multiplier != 'ohko' and (damage_multiplier != 'quadruple' or can_use(Goron_Tunic))) or can_use(Nayrus_Love)`**.
+  Add the played return without removing existing damage/defense alternatives.
+- Both generated-base `was` guards remain unchanged; both source citations record this exact played result.
+- Solution chest's local attack rule is unchanged. Failure chest stays keep-vanilla/False. No destination,
+  puzzle/reset, generated game file, setting or runtime patch is added.
+- Existing approach tests retain itemless/tunic/Hover/Time-Block negatives and child exclusion, replacing
+  the now-stale Hookshot/Longshot closures. A consumer regression covers both directions, short/long hooks
+  and normal/quadruple/OHKO damage without lava-defense gear.
+- The same reference scan caught `test_world_data.py`'s explicit held-solution-chest exception:
+  remove that exception so its all-vanilla-chest oracle now requires no extra unreachable chest.
+
+### BATCH receipt and execution hold
+
+Literal grep covers both exit endpoints, the destination region, admitted solution chest, keep-vanilla failure
+chest and the inherited three scrub/beehive names behind it. **8 matching test files**; complete pattern list,
+line receipt and file list are retained in `GC-HS1/GC-HS1b/batch-rule-names.txt`,
+`batch-test-reference-grep-final.txt` and `batch-test-files.txt` under the external research root.
+Direct crossing/behind-check consumers: `tests/test_world_remake_adult_goron_city.py` and
+`tests/test_world_data.py`; the broader endpoint receipt also includes the tracker seam.
+
+**No tests, format/lint, fill, sweep, boot or game launch run for this change.**
+Claude's **LOADCHECK DONE on cs-r25** is required before any testing; execution belongs to the combined gate,
+not an individual gate started by this agent.
+
+**Sweep expectation, not an observed result:** the standard Broad200 + Defaults50 + Recommended50 batch
+must have zero exhausted/oracle failures. Newly reachable adult-Hookshot access to the admitted GC solution
+chest can move placements and spheres; the failure chest must remain excluded. Compare stored maps and sphere
+digests against the combined baseline. If the standard cohort does not bind, include a Hookshot-before-GC-check
+binding cohort under the same combined gate rather than claiming an unchanged sweep proves the new route.
