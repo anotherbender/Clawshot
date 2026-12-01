@@ -284,6 +284,19 @@ Trace correction from Claude's `HOS_FS_TRACE=1`: the game rewrites account.sav a
 
 **Documentation only; hold until Kareem's reading.** No tests, boots, source/mod/profile changes, generation, sweep or gate. HINT-01b remains spare/off his page; old stuck profiles remain HOLD.
 
+## HINT-01 PLAYED PASS — 1 December 2026; combined gate handoff
+
+Claude relayed Kareem's **HINT-01 reading PASS**, including the optional frogs actually read in game. He reported the Malon reward correct and repeating on another talk, the diary naming the seed's Hookshot-family area, a cleaner altar, the frog offer naming its actual reward, and everything looking good with no clipping. Private verbatim report/seed-specific values are retained only in `ingame/HINT-01-writable/PLAY.md` and `READY.json`; no private seed placements copied here. This is reading acceptance, not a reward-delivery or full-playthrough claim.
+
+Kareem asked why Song of Storms was last: **no game requirement; the check counts all six flags in any order**. cs25e's ordering instruction was unnecessary and is removed. Frogs count as read in game, not merely text-file checked. No altar/reward writer change follows from Kareem's preference comment.
+
+Frozen product receipt head remains **`d5f5440abf3242c068f9bb0a54a62d4042e8c551`** (tested product head `78b158bb`); later children are documentation only. The previously executed `git merge-tree --write-tree d5f5440abf3242c068f9bb0a54a62d4042e8c551 6d19b058c4fd8952d9c2b97f2344b52ce6047e8c` returned cleanly, no conflicts. No rebase/merge or staged candidate rebuild.
+
+Changed-name/positional-step grep across `tests/`, the hint writer and hint census found only other tracks' `test_world_data.py`, `test_world_remake_adult_goron_city.py` and `test_songs_dump.py`; no owned hint test/fixture/guard hit for the five newly admitted checks, platform name or `extra_changes[-1]`. No own test change required; no tests run here.
+
+**BATCH hints: READY yes** for Claude's combined night gate against main `6d19b058`; adds the selected diary, Malon, frog and standalone Door altar text. cs25e runs no boot, gate, sweep or generation batch.
+
+
 
 
 
