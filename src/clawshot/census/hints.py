@@ -374,11 +374,12 @@ HINT_GIVERS: tuple[HintGiver, ...] = (
         ("Talk_28", "Talk_23", "Talk_24", "Talk_25", "Talk_26", "Talk_27"),
         "10/20/30/40/50/100 Skulltulas Reward Hint",
     ),
+    # r25-hints.md: Event14/27; both pages contain the native grave/tool claim, rereadable as adult.
     HintGiver(
-        "Dampe's diary, adult: the page about his own grave",
+        "Dampe's diary, adult: the treasure and grave pages",
         "Diary_Hylia_Dampe_Adult",
         "EventFlowMsg/Diary_Hylia_Dampe_Adult.msbt",
-        ("Talk_03",),
+        ("Talk_02", "Talk_03"),
         "Dampe Diary Hint",
     ),
     HintGiver(
@@ -387,5 +388,29 @@ HINT_GIVERS: tuple[HintGiver, ...] = (
         "EventFlowMsg/Npc_Hylia_Sheik_Adult.msbt",
         ("Talk_01", "Talk_03"),
         "",
+    ),
+    # r25-hints.md: Event56 is the first ranch invitation; 04/05/06 repeat before the lesson.
+    HintGiver(
+        "Malon, child ranch: invitation and repeat talks before her song check",
+        "Npc_Hylia_Malon_Child",
+        "EventFlowMsg/Npc_Hylia_Malon_Child.msbt",
+        ("Talk_12", "Talk_04", "Talk_05", "Talk_06"),
+        "",  # Source-reward preview, not a dedicated OoTR Misc. Hint in the public docs.
+    ),
+    # r25-hints.md: Event145/27 before the first win; PR43's marked Talk_19/repeats stay native inputs.
+    HintGiver(
+        "Frogs, child: final game offer before the first win",
+        "MiniGame_FrogTenors",
+        "EventFlowMsg/MiniGame_FrogTenors.msbt",
+        ("Talk_23",),
+        "Frogs Ocarina Game",
+    ),
+    # r25-hints.md: Check_SpiritStoneBase -> Event172 -> Event35/36, repeatable at both ages.
+    HintGiver(
+        "Temple of Time altar: reward regions and Door/bridge requirements",
+        "DoorOfTime",
+        "EventFlowMsg/SignboardWood.msbt",
+        ("TempleOfTime_000",),
+        "Temple of Time Altar",
     ),
 )
