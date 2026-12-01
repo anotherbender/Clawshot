@@ -12,6 +12,10 @@ sources, private seeds, WP-L5min + WP-K10min, optional native-PoH main controls.
 then post READY with mod roots for Claude's boot-check. **No public admission and no gate until
 Claude assigns a line.** Other families/kinds remain proposals. Private read-only findings:
 `E:/OOTRemake/work/r25-world-pickups/native-family-facts.json`.
+
+**Played update:** Kareem reported WP-L and WP-K PASS on2026-11-30, about19:00,
+Longshot3.2.0, original candidate build `a16763a176`; exact quotes and unreported checks
+are in section15. This is not public admission or a Fairy exclusion lift.
 OC1–OC3 remain a separate, already boot-checked delivery batch; do not add these rows to it.
 
 ## 1. Goal and safety boundary
@@ -541,3 +545,130 @@ Per Claude's17:44 cs-r25 instruction, merged main
 - Staged play packets, mods, launchers, profiles and build-head labels remain unchanged:
   candidates `a16763a176`, controls `89490a72`. The existing title-only boot receipts do
   not become audited-main or gameplay evidence. Idle for Kareem's results.
+
+## 15. Kareem played WP-L / WP-K — reported PASS
+
+Claude relayed Kareem's play on2026-11-30, approximately19:00, Longshot3.2.0.
+Both candidate packets were built on **`a16763a176`**, not the subsequently merged main.
+WP-L is seed9252101 at LLR Freestanding PoH, Hash9814903750835309225; WP-K is seed9252102
+at Kak Impas House Freestanding PoH, Hash17926402522258180222. Both retain the approved
+private `forest=open` fixture and original-child natural start. Optional controls were
+not reported played.
+
+**WP-L — PASS, verbatim Kareem:**
+
+> Wow this is really cool too, spinning boomerang on the ground, full itemget, works, stays working after reload with no repeat item at the spot.
+
+**WP-K — PASS, verbatim Kareem:**
+
+> Same, perfect.
+
+Record WP-K as the same reported success, not as a separately narrated checklist.
+The report supports visible spinning Boomerang, full item-get, usable reward and use
+after reload without a repeat item at the source. **Leave-and-return was not separately
+reported. Heart-piece count was not reported**: do not infer a zero delta or that every
+unrelated counter stayed unchanged. This relay supplies no new per-file overlay-load
+lines, typed before/after readback or capture receipt; none is claimed here.
+The reported PASSes stand; missing details remain missing rather than becoming failures
+or invented observations. No extra play is requested by this record.
+
+**Roof inference (Claude, consistent with these data):** a non-ocarina generated pickup
+can draw and work for original child Link at the same Impa roof source where Fairy was
+empty. This contradicts a blanket explanation that this spot cannot support a generated
+world pickup. An item-specific generated-Fairy actor/resource/dispatch problem is the
+leading inference, **not a diagnosed defect in the canonical Fairy actor**. These packets
+do not isolate its component, animation, grant or resource cause, or prove every actor/
+placement combination safe. Fairy's Freestanding exclusion remains; Boomerang's success
+does not lift it. No failed Fairy normalization is being retried.
+
+## 16. Next-slice proposal — documentation only, awaiting scheduling
+
+Proposed by cs25a at Claude's request after the two reported PASSes,2026-11-30.
+**No implementation, admission, build, generation or boot is authorized by this proposal.**
+Claude schedules any execution after tonight's gate; existing packets/profiles stay as
+played, with their original build labels. Public/default ceilings remain unchanged.
+
+### Items and source boundary
+
+1. **Next executable slice: Megaton Hammer only**, canonical `Item_Hammer`. It is the
+   next fixed-major contract: existing `token_rewards.toml:61-64` records the same
+   Large/single-item grant fields as Boomerang with Hammer's assignable identity.
+   This reduces grant-family changes; it is not prior floor-play evidence.
+2. **Following, separately approved equipment slice: Iron Boots, then Hover Boots**,
+   canonical `Item_HeavyBoot` / `Item_HoverBoot`. Existing reward facts at:91-99 require
+   their distinct AdultEquipment identities, not merely an owned material item.
+   Prove ownership versus current equipment and adult usability; child storage/age
+   transition needs its own natural-save check before claiming age-independent delivery.
+   Do not bundle boots into the Hammer PASS or infer one boot from the other.
+3. Keep the next slice to **existing saved Freestanding heart-piece sources**. Prefer
+   Hammer at the Impa roof source above, using a natural adult save with native Hookshot
+   access and an unconsumed source. Approach, collect, return and demonstrate Hammer use
+   on safe ground with travel helpers off. Preflight must show Hammer absent; the new
+   reward cannot be its own access prerequisite. Do not use Hover Boots to reach a test
+   whose reward is Hover Boots. No save/flag/age edits or new locations.
+4. Do **not** reuse WP-L as an adult row: the current LLR tower heart-piece rule is
+   child-only (`world/lon_lon_ranch.toml:76`). Any child acquisition followed by adult
+   use needs a legal natural age transition and a separately budgeted check, not a rule
+   relaxation. A suitable unedited save and permitted source are staging prerequisites,
+   not asserted available in this proposal.
+5. BossHeart and Rupee are later independent **per-item/per-kind** approvals with their
+   own spawn/cleanup/warp or denomination/route contracts. Token retains its existing
+   donor mechanism; pots require their own source contract. No new progressive, ammo,
+   bottle, spell, sword/pedestal or Fairy admission; no new logical pool entries.
+
+### Donor-body risks and evidence required
+
+- Reuse the **sanitized Arrow pickup mechanism**, not the bare arrow, an equipped weapon
+  or boot body. Section13's dump check distinguishes inventory/event-item actors from
+  shootable hooks and generic weapon bases, even when model names match. The reported
+  external-creation failures remain unconfirmed runtime warnings, not a new blacklist
+  implementation or a reason to manipulate runtime actor handles.
+- Take the chosen item's checked model/animation dependency closure. Boots' model and
+  equipment names differ from their inventory names; Longshot's animation exception is
+  another reason not to fabricate resource names. A pack or registry row is not a safety
+  oracle. Do not import weapon/boot physics to obtain its appearance.
+- Verify both generated Large fields, canonical single grant, inherited native equipment
+  fields, spin/get animation compatibility, namespaced light cleanup, actor heaps and
+  member sizing. Keep native rows/parents intact and avoid a second post-own-add grant.
+  An invisible wrapper or missing dependency must fail closed, not use a fake fallback.
+- Leave the tested Boomerang and old song/ocarina outputs unchanged. The roof result
+  justifies a targeted Fairy investigation only when separately assigned, not an
+  automatic body swap or an exclusion lift.
+
+### Proposed play checks after authorization
+
+One bounded candidate row per item, starting with Hammer; optional native-PoH control.
+Budget proposal: Hammer10min; later boots10min each, approved/scheduled separately.
+Before staging, verify the natural save, age/access, absent target, unconsumed source,
+existing equipment and **numeric hearts/heart pieces**. Freeze the recipe/build head;
+any controls use that scheduled main baseline, never the historical `89490a72` control.
+
+Require the source Banc and generated pack overlay-load evidence, visible correct body,
+full correct Large get/text, restored control and exactly one usable canonical reward.
+For Hammer, equip/assign and swing before reload, then demonstrate normal Hammer behavior
+on a safe, already-supported target; do not test a new logic shortcut. For boots, equip/
+unequip each independently and demonstrate its native adult effect on a safely returnable
+route; no underwater source admission is implied by testing Iron Boots in safe water.
+Explicitly record **leave and return**, then Save/title/Continue, retained ownership/use,
+source absence and no duplicate. Compare before/after heart-piece and unrelated stock
+counts; capture logs/save evidence rather than treating verbal silence as zero change.
+Stop for a missing body, bad grant, control loss, repeat, crash or exhausted time cap.
+
+### Gate and admission needs
+
+- First obtain Claude's item/source/recipe/save/budget approval and execution slot after
+  tonight's gate. Implementation then needs narrow semantic checks of raw/effective
+  refusal ceilings, native grant/resource composition, cleanup and deterministic bytes;
+  preserve existing builders' byte/provenance contracts. No run starts from this document.
+- Scheduled artifacts need written-output/readback proof and Claude's isolated title boot
+  before a human row. Only the approved candidate needs play; controls remain optional.
+  Record omissions explicitly, as for WP-L/WP-K.
+- Production admission or any exclusion lift is a **separate approved head**, after its
+  exact item's source-kind evidence and required gates. Claude decides whether the two
+  unreported Boomerang details need supplemental evidence for that decision; this record
+  neither invents it nor downgrades his reported PASS.
+- Full format/lint/synthetic/dump and any paired placement/beatability sweep require an
+  assigned gate line, explicit GO and the shared lock after the current gate releases.
+  Compare against the then-current approved main (currently audited `fdf03079`), with
+  constrained workers/windowless BelowNormal and no overlap with Kareem's play. No gate
+  acquisition, generation batch, sweep or boot now.
