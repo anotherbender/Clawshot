@@ -1,7 +1,7 @@
 # Round 25 — entrance shuffle research (cs25f)
 
-**Current phase: FIX FROZEN — ON-only verified-return guard, awaiting Claude's combined en-on rerun.**
-All15 reported Broad seeds passed first fill; repaired positive fixture passed. OFF remains unchanged.
+**Current phase: FROZEN — verified-return Bolero rule and Crater certificate native for EVERY seed.**
+Child of `6dca38b2`; focused99 + native3 first-attempt cases passed; paired semantic graph preserved.
 No rebase/merge, sweep, build, boot or staging; EN-01's original packet remains immutable.
 
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
@@ -1270,4 +1270,114 @@ No sweeps, patch builds, gate lock, boot or packet rewrites.
   the measured OFF-equality check and en-on sweep after **LOCK RELEASED**.
 - Counts/evidence and Kareem's quote are documentation only; native/OFF policy remains his call.
   Private throwaway reader/reproduction scripts removed; logs/count receipts retained.
+
+## Native Bolero guard for EVERY seed — Kareem's ruling, 2026-12-01
+
+Claude offered (1) document, (2) native arrival tightening, (3) constrain Bolero placement.
+Kareem's answer, verbatim: **"Agree with 2, the sentence from 1 doesn't hurt."**
+This **supersedes the earlier option-OFF-unchanged restriction**; the prior receipt/counts remain
+historical evidence, not current policy. No placement-only rule or physical warp-menu patch.
+
+### Native cutover and certificate decision
+
+- `world/remake/child_warp_returns.toml` now owns the same exact rule as `6dca38b2` for all
+  native seeds: usable adult Hookshot or playable Minuet/Serenade/Nocturne/Prelude. The
+  child arm still requires a safe song; Hookshot cannot be used as child. Native age/ocarina
+  permissions remain authoritative. Requiem alone, Farore, Hovers and bean do not qualify.
+- Removed the paired-only arrival table and `apply_overrides` path from entrance compilation,
+  plus its now-unneeded extra cached loader. Existing `mouths()` cache/parser convention
+  restored; **one native source**, no duplicate requirement, compatibility alias or mode flag.
+  Mouth permutations, physical routing/prefetches, blockers and all walking edges are untouched.
+- **Certificate covers every seed too**, not only paired mode: add **DMC Central Local,
+  DMC Fire Temple Entrance, Fire Temple Lower** to the native evidenced-region list. The
+  physical hazard does not depend on shuffle. This catches future entry regressions and
+  external placements instead of allowing the same trap merely because the option is off.
+  Paired attachment still adds its other front components; no wider claim about Pierre,
+  ladder drops or every internal Fire room. Unverified Hover/bean walking alternatives are
+  not newly vouched for by this bounded acceptance certificate.
+- Player-facing plain warning is in `docs/logic.md`'s warp/hazard section, including **Requiem
+  alone is not a way out** and keeping an earlier safe exterior save. `r18-logic.md` records
+  both Kareem's physical fact and his new every-seed decision.
+- No actor/resource writer, schema, setting, preset or version bump. This is a native
+  **logic tightening**; OFF placements/spheres can change. Public versioning belongs to Claude.
+  Existing played/staged outputs and saves are never regenerated or silently repaired.
+
+### Tracker confirmation
+
+`tracker.logic.load_world` uses `patch.logic_world.logic_world` → shared `prepare` →
+native world rules; `SeedLogic.search` runs the same Search over that world and saved counts.
+No tracker-specific warp rule needs editing. New public tracker-search tests load a real
+native/paired recipe, supply an adult-pull inventory with Time Ocarina/Bolero/Tunic but no
+escape, and require **Sheik in Crater and Fire Temple Near Boss Chest closed**. Adding held
+Hookshot must open those checks. This tests the consumer, not a source-text/wiring assertion.
+
+### Test/fixture audit and changed cases
+
+Grepped **all `tests/`, including `*_dump.py`**, for Bolero, central Crater, Fire entrance/lower
+and bean references. Actual free-adult-arrival assumption was in:
+
+- `test_dungeon_entrances.py::test_bolero_cannot_reach_crater_or_its_own_escape_reward_without_a_return`:
+  its old native/OFF free-arrival assertion now requires denial, matching paired mode.
+- `test_softlock_warps.py`: existing safe-song arrival cases expanded to both ages and
+  both ocarinas; adult positive cases now explicitly have an adult-usable instrument and
+  pre-held safe song. New native Bolero cases isolate child/adult phases and verify no
+  return, Requiem, Farore, Hover-only and even enabled bean capability do not supply escape;
+  adult Hookshot/Longshot do. The landing's own reward is not borrowed.
+- `test_dungeon_entrances.py`: added the native/paired tracker consumer regression above.
+- `test_dungeon_entrances_fill_dump.py`: added native/OFF **25008022,25008052,25008087**
+  first-attempt fill regressions, reusing canonical native pool/palettes (routing does not
+  alter the pool), with explicit independent Crater audits. No patch steps/output builds.
+  The original15 paired cases remain unchanged; no new free-arrival prerequisite there.
+
+Audited but **no prerequisite repair needed**: `test_world_data.py`'s vanilla oracle already
+supplies Hookshot; `test_world_remake_adult_fire.py` deliberately starts inside Fire and
+already uses grapple for its progression routes; `test_world_rupee_routes.py` checks local
+equipment predicates/explicit approaches, not a free adult Bolero. `test_tracker_state.py`
+and `test_tracker_track.py` use Bolero as an item identity, not a Crater reachability assertion.
+`test_containers_dump.py`, `test_event_models_dump.py`, `test_scene_handoff_dump.py` are
+presentation/serialized-grant fixtures, not warp traversal; they were not built/run here.
+No unrelated fixtures gained invented inventory to hide a failure.
+
+### ON preservation and expected orchestrator sweep
+
+Before editing, captured paired semantic world signatures for **25008022 (identity)** and
+**25008061 (swap)**. After the native move, **both compare equal**, using the existing
+`test_logic_world.signature` and normalizing only certificate-list order (sets are identical).
+Rule text, exits/events, locations/items, starts/goal/settings all agree. This is observed
+graph-equivalence proof, **not a measured new ON placement sweep**. No entrance RNG or fill
+algorithm changed, so paired placements/spheres should match `6dca38b2`.
+
+| Arm | Expected comparison to its old stored rows |
+|---|---|
+| Broad OFF | Some placements/spheres may move under the tighter assumed/reachable searches; no exact moved count is predicted |
+| Defaults OFF | Likely unchanged in the stored sample: fixed Bolero normally follows an already available walking/grapple approach; not a universal no-change guarantee |
+| Recommended OFF | May remain unchanged, but zero old canonical gaps does not prove zero assumed-fill changes |
+| ON, any recipe | Expect **zero moved placements and zero changed spheres** versus `6dca38b2`; semantic world is preserved |
+
+Crater-centre/Sheik, Fire-front/near-boss and dependent progression can leave an **early**
+Bolero-only sphere and appear later, after verified escape. No location IDs/checks are removed;
+changed fill choices may cascade to other areas. The old **35 owned/16 playable** Broad
+four-safe-song frontier exposures are not a prediction of the number of placement changes.
+Acceptance remains no exhausted seeds, beatable/return-safe outputs and no evidenced traps.
+Claude owns the actual sweep and full gate; none is run here.
+
+### Native cutover proof and FROZEN handoff
+
+- Scoped Ruff format/check on `generate/entrances.py` and the **three touched test files**:
+  **4 files formatted / all checks passed**.
+- One sequential BelowNormal/windowless wrapper, **`-n2 --dist loadfile`**,
+  `CLAWSHOT_WORKERS=1`, ephemeral frozen pytest-xdist3.8.0:
+  - `tests/test_softlock_warps.py tests/test_dungeon_entrances.py`: **99 passed,52.66s**.
+  - `tests/test_dungeon_entrances_fill_dump.py::test_native_bolero_exposure_seeds_generate_with_verified_returns`:
+    **3 passed,75.24s**, all three exact native exposure seeds succeeded with `attempts=1`.
+    `OOT_ROMFS=E:/Games/Hookshot/romfs`, read only. One worker owned that entire fill file;
+    stages were sequential, never concurrent fills across test files.
+- Logs: `work/r25-entrances/native-bolero-unit.log` and `native-bolero-three-seeds.log`.
+  No failing test, unchanged retry, full synthetic/dump gate, placement sweep or patch build.
+  The old15 paired regressions were not regenerated; paired preservation was the two-map
+  pre/post semantic oracle above. Temporary oracle removed after proof.
+- Tracker public-query negatives and Hookshot positives passed in both native and paired
+  modes. No source changes to the tracker were required; it already uses shared native rules.
+- **FROZEN for Claude's review/sweep**; this is an intentional native/OFF logic/output
+  tightening, not a continued OFF-equality claim. Expected ON equality is against `6dca38b2`.
 

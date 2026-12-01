@@ -3,13 +3,6 @@
 # Match entry AND clear ages. No destination age changes or new physical blockers.
 version = 1
 
-# Paired mode certifies the Crater arrival component even for an identity map.
-# Native adult Bolero otherwise admits an inventory with no modeled return.
-[arrival_guards.exits."Bolero of Fire Warp"."DMC Central Local"]
-was = "is_adult or can_play(Minuet_of_Forest) or can_play(Serenade_of_Water) or can_play(Nocturne_of_Shadow) or can_play(Prelude_of_Light)"
-rule = "can_use(Hookshot) or can_play(Minuet_of_Forest) or can_play(Serenade_of_Water) or can_play(Nocturne_of_Shadow) or can_play(Prelude_of_Light)"
-source = "Kareem, 2026-12-01 via Claude: adult Bolero centre/Fire is a physical trap without Hookshot or another held warp; death opens the load-save menu, not a save warp. Paired-only guard retains the four native safe-destination songs; Requiem alone cannot satisfy the existing Colossus/physical-anchor policy. Hover Boots and bean returns lack recorded remake play evidence and are not certificates. Native/off walking edges unchanged. plans/rounds/r25-entrances.md."
-
 [[mouth]]
 id = "deku"
 name = "Deku Tree"

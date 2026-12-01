@@ -387,7 +387,8 @@ may still be there when another usable exit tool is already available.
 age-specific inventory and arrival time. Targets are physical safe anchors: child Link's House or Kokiri
 Forest, adult Temple of Time, never the abstract `Root`. Generated and external placements are refused
 when the data's `softlock_verified_regions` certificate fails. Its evidenced scope covers the played
-Slingshot Room and Dampé traps and Kareem's warp-only Colossus policy, not the whole world.
+Slingshot Room and Dampé traps, warp-only Colossus and the Crater centre/Fire-front component in
+**every seed** (Kareem, 2026-12-01), not the whole world.
 Unscoped `audit(world, placements)` reports unresolved graph returns for triage; an absent ordinary
 edge is not physical-trap proof. Held warp songs count as returns indoors too (Kareem, played 2026-11-17),
 through the same age/instrument rules as normal travel. Farore's Wind ownership proves no saved escape point.
@@ -406,12 +407,19 @@ After collection the native second race and its timed prize resume. Kareem playe
 Without either tool, Dampé explains the requirement before race setup, then returns Link to the surface.
 [Native trigger chain and played evidence](../plans/rounds/r22-dampe.md).
 
-Child Bolero and both-age Requiem arrivals require an already playable Minuet, Serenade, Nocturne or
-Prelude. The final Wasteland leg into Colossus has the same guard, before its one-way boundary.
-Kareem ruled Colossus warp-exit-only at either age: reverse desert walking is impractical. Neither
-hazardous arrival rescues the other and a destination reward cannot provide its own first escape song.
-This affects all new seeds, including Defaults, without changing settings.
-[Evidence and unresolved audit questions](../plans/rounds/r18-logic.md).
+**Bolero without the Hookshot or another warp song strands you; load an earlier save.**
+Requiem alone is **not** a way out: it only takes you to warp-only Desert Colossus. Death opens
+the load-save menu, not a safe respawn; keep an earlier safe save outside the Crater.
+
+For every seed, adult Bolero arrival requires usable Hookshot or an already adult-playable Minuet,
+Serenade, Nocturne or Prelude. Child Link still needs one of those four playable songs; he cannot
+use Hookshot. Farore's Wind ownership proves no saved point; Hover Boots and bean escapes remain
+unverified. This tightens logic, not the game's warp menu or a physical blocker.
+Both-age Requiem and the final one-way Wasteland leg require one of those four playable songs.
+Kareem ruled Colossus warp-exit-only: reverse desert walking is impractical. Neither hazardous
+arrival rescues the other, and a destination reward cannot provide its own first escape.
+The generator and tracker compile this same native rule for all new seeds, including Defaults.
+[Evidence and remaining audit questions](../plans/rounds/r18-logic.md).
 
 New seeds also validate the incoming native era-change Kokiri Sword equipment candidate against pouch
 ownership before equipping it. An absent sword clears only that candidate; no item is granted and logic
@@ -550,16 +558,13 @@ Existing first-clear clock metadata is retained; it is not a claim that repeat w
 On mode enables actual time-access predicates without enabling inherited OoTR entrance shortcuts.
 First-pull and return-kit searches see the moved graph; Forest behind Fire also stages the Bomb Bag
 and Goron Tunic approach families, never assumes they are already held. The no-save-warp certificate
-adds admitted front-arrival/return components to the native scope, including Crater for identity maps;
-it does not certify every unmodeled ordinary room. In paired mode only, adult Bolero arrival requires
-usable Hookshot or an already playable Minuet/Serenade/Nocturne/Prelude. Requiem alone does not
-satisfy the existing warp-only Colossus return policy; Farore ownership proves no saved point.
-Kareem confirmed the central-Crater trap on 2026-12-01: only centre/Fire remain without a verified
-exit, and death offers loading an earlier save, not a save warp. Hover Boots and bean returns still
-need play checks in both directions; neither is an ON arrival certificate. The inherited walking
-edges, native/OFF rules and native/OFF certificate are unchanged pending Kareem's separate policy
-decision. Arrival rewards cannot supply their own first escape; pooled sphere checks are not an
-exhaustive certificate for every optional pickup order.
+adds admitted front-arrival/return components to the native scope, including identity maps;
+it does not certify every unmodeled ordinary room. The Crater centre/Fire-front certificate and
+verified-return Bolero arrival rule now belong to the native world for **all seeds**, not to paired
+mode. This preserves paired behavior from `6dca38b2`; there is no second override or shortcut.
+The inherited walking edges stay unchanged; Hover Boots and bean returns still need play checks
+in both directions. Arrival rewards cannot supply their own first escape, and pooled sphere
+checks are not an exhaustive certificate for every optional pickup order.
 
 The writer validates native actor Hash/type/routes, destination starts and era layers, then transplants
 whole compatible arrival bundles in both directions. It changes front prefetch resource pointers while

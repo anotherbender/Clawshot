@@ -137,8 +137,10 @@ Braced lists expand the common region prefix; ages are explicit. None blocks the
   Saving all six manual slots there can remove that recovery. Hover Boots and planted-bean escape
   are **not verified**, need a play check in both directions, and the inherited walking edges are
   unchanged. See [verbatim ruling and scope](r25-entrances.md#kareems-physical-crater-ruling--2026-12-01).
-  Child Central Local/Nearby warp arrivals remain guarded by round17; the all-seed/OFF policy is
-  Kareem's pending decision, not silently changed here.
+  Child Central Local/Nearby arrivals retain their held-safe-song guard. **Kareem chose the native
+  verified-return arrival rule for every seed, option OFF included**, 2026-12-01: adult usable
+  Hookshot or already playable Minuet/Serenade/Nocturne/Prelude. Requiem alone is not a safe exit.
+  The centre/Fire-front certificate now also covers every seed; no walking edge is loosened.
 - **Dodongo (both ages): what reopens the return from `Dodongos Cavern {Lower Right Side, Torch Room}` and the
   eye/bridge route `{Before Upper Lizalfos, Climb, Staircase Room, Bomb Bag Ledge, Upper Lizalfos, Lobby}`?
   Adult `Far Bridge` is also retained from round 16.** Frontier rescues include adult Bow and child Bombchus;

@@ -7,7 +7,7 @@ import pytest
 
 from clawshot.generate import Seed, Settings, entrances, play_note, prepare, spoiler
 from clawshot.generate.fill import FillError
-from clawshot.tracker.logic import SeedLogic, load_world
+from clawshot.tracker.logic import Inventory, SeedLogic, load_world
 from clawshot.tracker.seeds import Seed as TrackedSeed
 from clawshot.tracker.seeds import installed_version
 from clawshot.tracker.state import build_state
@@ -205,9 +205,9 @@ def test_bolero_cannot_reach_crater_or_its_own_escape_reward_without_a_return(nu
     search.collect_spheres({"Sheik in Crater": "Minuet of Forest"})
     assert not search.can_reach("DMC Central Local", ADULT), search.inventory(ADULT)
     assert "Sheik in Crater" not in search.collected
-    # Off mode deliberately remains the native graph; this fix is not a MAIN policy change.
+    # Native and paired seeds now share the same verified-return arrival rule.
     _, native = prepare(spec, Settings(logic=logic), seed=number)
-    assert Search(native, ["Ocarina of Time", "Bolero of Fire", *extra]).can_reach("DMC Central Local", ADULT)
+    assert not Search(native, ["Ocarina of Time", "Bolero of Fire", *extra]).can_reach("DMC Central Local", ADULT)
 
 
 @pytest.mark.parametrize("number", [25008022, 25008061], ids=["identity", "swapped"])
@@ -246,3 +246,25 @@ def test_bolero_retains_held_walking_and_song_returns_for_both_maps(number, esca
         )
         if trap.age == ADULT
     ]
+
+
+@pytest.mark.parametrize("mode", ["off", "paired"])
+def test_tracker_does_not_open_crater_or_fire_checks_from_bolero_alone(tmp_path, mode):
+    number = 6
+    settings, world = prepare(load_spec(), Settings(dungeon_entrances=mode, forest="open"), seed=number)
+    loaded = load_world(tracked(tmp_path, number, settings, world))
+    assert loaded.available, loaded.reason
+    logic = SeedLogic(loaded)
+    inventory = Inventory(
+        {"Time Travel": 1, "Ocarina": 2, "Bolero of Fire": 1, "Goron Tunic": 1, "Sarias Song": 1},
+        (),
+    )
+    checks = ("Sheik in Crater", "Fire Temple Near Boss Chest")
+    before = logic.search(inventory)
+    assert not before.can_reach("DMC Central Local", ADULT)
+    for name in checks:
+        assert not before.can_access(loaded.world.locations[name], ADULT), (mode, name)
+    after = logic.search(replace(inventory, counts={**inventory.counts, "Progressive Hookshot": 1}))
+    assert after.can_reach("DMC Central Local", ADULT)
+    for name in checks:
+        assert after.can_access(loaded.world.locations[name], ADULT), (mode, name)

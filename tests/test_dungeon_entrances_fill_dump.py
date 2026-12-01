@@ -1,5 +1,7 @@
 """Gate-reported Broad failures: canonical native inputs, fill only, no patch builds."""
 
+from dataclasses import replace
+
 import pytest
 
 import clawshot.patch as patch
@@ -80,4 +82,17 @@ def test_reported_broad_seeds_generate_on_first_attempt_without_crater_traps(bro
             "Fire Temple Lower",
             "Forest Temple Lobby",
         ),
+    ), number
+
+
+@pytest.mark.parametrize("number", [25008022, 25008052, 25008087])
+def test_native_bolero_exposure_seeds_generate_with_verified_returns(broad_inputs, number):
+    # Mouth routing never changes the native pool/palettes captured by the shared fixture.
+    settings = replace(broad_inputs["settings"], dungeon_entrances="off")
+    seed = generate(broad_inputs["spec"], number, settings, attempts=1, vanilla=broad_inputs["vanilla"])
+    assert not seed.world.entrances
+    assert not audit(
+        seed.world,
+        seed.placements,
+        regions=("DMC Central Local", "DMC Fire Temple Entrance", "Fire Temple Lower"),
     ), number
