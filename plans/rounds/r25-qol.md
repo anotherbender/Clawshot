@@ -633,3 +633,54 @@ resource declarations/registration coverage for every writer. Logic changes requ
 current-main control must be staged and dry-run, then Claude boot-checks before Kareem's required candidate
 play on **Longshot3.2.0**; control play optional. No map step teleports into an unexplored dungeon and no
 check uses Debug age change. No existing Door/fountain writer will be touched without a prior thread post.
+
+## Saved-field / path / reset discriminator — static result, 2026-12-01
+
+Claude authorized this discriminator only, **not a search for a native pre-actor window**.
+Read the existing played private profile and canonical/played metadata without changing any save,
+mod or source. Receipts in`E:/OOTRemake/work/r25-qol`:
+`door-played-readback.json`, `door-static-metadata.json`, plus the retained
+`fortress-before-door-fields.json` and native`played-door-state.json` controls.
+
+Each door has two Bools: `IsChainLockDoorOpen.<controller Hash>` and
+`IsDoorKeepOpen.<controller Hash>`. “Skipped” below means all six fields for013/014/015.
+
+| Existing snapshot | Helped / remaining / card | Skipped six Bools | Retained016 two Bools |
+|---|---|---|---|
+| Baseline slot04, hash304af323… | 0 / 4 / 0 | false | false |
+| Played slot00, hashe0b7fa2d… | 3 / 1 / 0 | true | false |
+| Played slot01, hash029c1ec8… | 4 / 0 / 1 | true | true |
+| Played slot02, hashdaaca7e5… | 4 / 0 / 1 | true | true |
+
+The pre-card snapshot already contains every skipped door write, before the retained carpenter is
+saved. Later snapshots retain them. Slot04 is still byte-identical to the staged baseline.
+These files are not a frame trace and are not assigned individual Save/Continue actions by guesswork.
+Kareem's explicit Continue/no-repeat report remains the human persistence evidence.
+
+**Paths/serialization:** all eight fields exist as typed native Bool entries, not missing values
+or newly invented mod flags. Both native and played GDL resolve each numeric controller member
+through its parent Struct to the same full-name murmur3 leaf hash. Their defaults remain false,
+`SaveFileIndex=0`, `ResetTypeValue=24`, unchanged in the played mod.
+Both written arrival/first-visit helpers encode the six expected true writes to those exact paths.
+The untouched016 fields change only with its real native rescue, and native r20 rescue controls use
+the same door fields. This rules out absent fields, wrong serialized leaf addresses, or omitted
+writes as an explanation of these captured states.
+
+**Reset limit:**24 is the existing persistent native-door class, with the documented New Game bit8.
+No custom transient/save-index reset was introduced, and no cleared skipped field appears in these
+snapshots. Do not invent names for the remaining reset bits or claim snapshots exclude a transient
+read-time reset; exact intervening timing was not observed.
+
+**Consumer distinction:** `DoorChainLock.root` resolves the controller member and restores/deletes
+the lock through its guarded Enter branch24→25→5. The shutter samples its saved value into
+`IsKeepState` on Enter4→97→96. Their later action/update paths are not a continuous subscription to
+these saved writes. Auto-data/keep-state gates also condition restoration.
+**Supported conclusion:** the six writes reached correct persistent storage; the reported locked
+actors are a live restore/consumption mismatch, not demonstrated loss of those saved values.
+**[INFERENCE]** late arrival writes after the restore read remain consistent with that evidence,
+but an Enter/cache timing cause is **not proved uniquely** over restore-gate/blackboard behavior.
+No runtime branch/blackboard trace was collected, so a pre-init fix is not established by this result.
+
+No pre-actor-window search, implementation, test, generation, staging, boot or gate was performed.
+Current empty-and-locked behavior remains accepted and unchanged. Further lifecycle work needs
+Claude's separate approval.
