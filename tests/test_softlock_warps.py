@@ -1,9 +1,9 @@
-"""Child song arrivals need an escape held before landing; indoors may use held songs."""
+"""Both-age song arrivals need a held escape; indoors may use held usable songs."""
 
 import pytest
 
 from clawshot.generate import FillError, Settings, generate
-from clawshot.world import CHILD, Search, build_world, load_spec
+from clawshot.world import ADULT, CHILD, Search, build_world, load_spec
 from clawshot.world.softlocks import reachable_traps
 
 ARRIVALS = [
@@ -29,15 +29,24 @@ def test_child_arrival_cannot_supply_its_own_escape(song, landing, other):
 
 @pytest.mark.parametrize("song,landing", ARRIVALS)
 @pytest.mark.parametrize("escape", SAFE_SONGS)
-def test_child_arrival_accepts_an_already_playable_safe_song(song, landing, escape):
+@pytest.mark.parametrize(
+    "age,instrument,expected",
+    [
+        (CHILD, "Fairy Ocarina", True),
+        (CHILD, "Ocarina of Time", True),
+        (ADULT, "Fairy Ocarina", False),
+        (ADULT, "Ocarina of Time", True),
+    ],
+)
+def test_arrival_accepts_an_already_age_playable_safe_song(song, landing, escape, age, instrument, expected):
     spec = load_spec()
     spec["settings"]["open_forest"] = "open"
     next(r for r in spec["regions"] if r["name"] == "Root")["exits"] = {f"{song} Warp": "True"}
     world = build_world(spec)
-    search = Search(world, ["Fairy Ocarina", escape])
-    assert search.can_reach(landing, CHILD)
-    assert not [t for t in reachable_traps(search, regions=[landing]) if t.age == CHILD]
-    assert not Search(world, [escape]).can_reach(landing, CHILD)
+    search = Search(world, [instrument, escape])
+    assert search.can_reach(landing, age) is expected
+    assert not [t for t in reachable_traps(search, regions=[landing]) if t.age == age]
+    assert not Search(world, [escape]).can_reach(landing, age)
 
 
 def arrival_fill_spec(song, landing):
@@ -128,3 +137,18 @@ def test_checker_does_not_credit_an_unheld_song_or_farore_without_a_point():
         ("child", room),
         ("adult", room),
     }
+
+
+@pytest.mark.parametrize("age", [CHILD, ADULT])
+@pytest.mark.parametrize("escape", [None, "Hookshot", "Longshot", "Hover Boots", "Requiem of Spirit", "Farores Wind"])
+def test_native_bolero_requires_a_verified_age_usable_return_before_any_reward(age, escape):
+    spec = load_spec()
+    spec["start"] = "Bolero of Fire Warp"
+    # Even the model's planted-bean capability is not a verified arrival certificate.
+    world = build_world(spec, {"plant_beans": True})
+    items = ["Ocarina of Time", "Bolero of Fire", *([escape] if escape else [])]
+    search = Search.child_only(world, items) if age == CHILD else Search.adult_after_pull(world, items)
+    search.collect_spheres({"Sheik in Crater": "Minuet of Forest", "DMC Child Red Rupee 1": "Minuet of Forest"})
+    expected = age == ADULT and escape in ("Hookshot", "Longshot")
+    assert search.can_reach("DMC Central Local", age) is expected, (age, items, search.inventory(age))
+    assert search.can_reach("Fire Temple Lower", age) is expected

@@ -1,11 +1,12 @@
 # Round 17, Kareem 2026-11-17: child Bolero landing has no walking exit; indoor songs work.
 # Round 18: Colossus is warp-exit-only at both ages (Kareem, 2026-11-18).
-# A destination reward cannot provide its own escape; Bolero retains its child-only guard.
+# Round 25, Kareem 2026-12-01: adult centre/Fire is also a trap without verified escape.
+# A destination reward cannot provide its own escape; this applies to every seed.
 
 [exits."Bolero of Fire Warp"."DMC Central Local"]
 was = "True"
-rule = "is_adult or can_play(Minuet_of_Forest) or can_play(Serenade_of_Water) or can_play(Nocturne_of_Shadow) or can_play(Prelude_of_Light)"
-source = "Kareem, played 2026-11-17: child cannot leave Bolero's crater landing by walking; held warp songs work indoors. No proven walking exit. Four other safe-destination songs retain native age/instrument permissions; Requiem is not an escape certificate. plans/rounds/r17-bugs.md."
+rule = "can_use(Hookshot) or can_play(Minuet_of_Forest) or can_play(Serenade_of_Water) or can_play(Nocturne_of_Shadow) or can_play(Prelude_of_Light)"
+source = "Kareem, played 2026-11-17 and play knowledge via Claude 2026-12-01: child cannot walk out; adult can only access centre/Fire without Hookshot or another held warp. Death opens the load-save menu; only an earlier safe save recovers it. Kareem selected this arrival tightening for EVERY seed. Native usable Hookshot is adult-only; the four safe songs retain age/instrument permissions. Requiem alone trades the trap for warp-only Colossus; Farore proves no saved point. Hover/bean returns remain unverified and are not arrival certificates; walking edges unchanged. plans/rounds/r25-entrances.md."
 
 [exits."Requiem of Spirit Warp"."Desert Colossus"]
 was = "True"
