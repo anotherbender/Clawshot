@@ -742,7 +742,7 @@ carpenter has been rescued; a save with one to four rescues done stays a normal 
 
 **Played by Kareem, Longshot 3.2.0, 2026-11-30:** one rescue (guard fight, key drop, cell and talk)
 gave the Gerudo Membership Card at once. The other three cells were empty and stayed locked.
-**Save → Continue for the card: NOT REPORTED.** This report does not establish shuffled-key mode,
+**Save → Continue: Kareem confirmed everything stayed as is and nothing repeated.** This report does not establish shuffled-key mode,
 other arrival paths or the patrol/bridge continuations.
 
 App: **Gerudo Fortress carpenters**, under World. The translated logic already models both modes: fast needs
@@ -772,7 +772,7 @@ unless it agrees with `--big-poe-count`.
 **Experimental. Played by Kareem, Longshot 3.2.0, 2026-11-30, at count 1:** one hunted/bottled Big Poe
 sale gave the bottle reward at 100 points; decline worked, the sale paid the native 30 rupees, and
 repeat talk gave no additional reward. Its 1000-point golden-reward line remains accurate.
-**Save → Continue: NOT REPORTED.** Other counts have no new play claim.
+**Save → Continue: Kareem confirmed everything stayed as is and nothing repeated.** Other counts have no new play claim.
 Evidence: [round 25 qol record](../plans/rounds/r25-qol.md).
 
 

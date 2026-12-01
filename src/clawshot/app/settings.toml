@@ -105,7 +105,7 @@ label = "Gerudo Fortress carpenters"
 kind = "choice"
 choices = ["normal", "fast"]
 group = "World"
-help = "Normal keeps all four jail rescues. Fast is Experimental: rescue only the carpenter in the yard-level cell, the first door on the left after dropping from the prison window. The other three cells are empty and stay locked, with no carpenter, guard or key. Logic needs one jail key and that one rescue. Played by Kareem, Longshot 3.2.0, 2026-11-30: one rescue (guard fight, key drop, cell and talk) gave the Gerudo Membership Card at once. Save -> Continue for the card is NOT REPORTED. The card is never a starting item. A save that already rescued a carpenter stays a normal four-rescue save."
+help = "Normal keeps all four jail rescues. Fast is Experimental: rescue only the carpenter in the yard-level cell, the first door on the left after dropping from the prison window. The other three cells are empty and stay locked, with no carpenter, guard or key. Logic needs one jail key and that one rescue. Played by Kareem, Longshot 3.2.0, 2026-11-30: one rescue (guard fight, key drop, cell and talk) gave the Gerudo Membership Card at once. After Save -> Continue, the card result stayed as is and nothing repeated. The card is never a starting item. A save that already rescued a carpenter stays a normal four-rescue save."
 clears = { logic = ["gerudo_fortress"] }
 [big_poe_count]
 label = "Big Poe count (experimental)"
@@ -113,7 +113,7 @@ kind = "integer"
 min = 1
 max = 9
 group = "World"
-help = "Five by default, the usual count. Experimental: choose how many Big Poes, from 1 to 9, the adult Poe Collector buys before giving his bottle reward, or the item shuffled there. Every sale still empties the bottle and pays the usual rupees and points; there is no free reward. Played by Kareem, Longshot 3.2.0, 2026-11-30, at count 1: one sale gave the bottle reward; repeat talk gave no additional reward. Save -> Continue is NOT REPORTED. Other counts have no new play claim. Zero and 10 are refused: 10 would collide with his separate 1000-point reward, which stays unchanged. Logic follows the selected count."
+help = "Five by default, the usual count. Experimental: choose how many Big Poes, from 1 to 9, the adult Poe Collector buys before giving his bottle reward, or the item shuffled there. Every sale still empties the bottle and pays the usual rupees and points; there is no free reward. Played by Kareem, Longshot 3.2.0, 2026-11-30, at count 1: one sale gave the bottle reward; repeat talk gave no additional reward. After Save -> Continue, the reward result stayed as is and nothing repeated. Other counts have no new play claim. Zero and 10 are refused: 10 would collide with his separate 1000-point reward, which stays unchanged. Logic follows the selected count."
 clears = { logic = ["big_poe_count"] }
 [free_time_travel]
 label = "Free time travel (experimental)"
@@ -328,7 +328,7 @@ song_only = "Meet Zelda and finish Impa's field send-off, then use the learned S
 open = "The Door stays shut until you meet Zelda as a child and finish Impa's field send-off, then opens without stones, an ocarina or songs. The send-off gate, early return and preserved escape/moat rewards passed on Longshot rc.7. This prevents new clock freezes, not repairs an old save."
 [gerudo_fortress.choice_help]
 normal = "Rescue all four jailed carpenters, each guarded and behind a jail key; the Gerudo Membership Card follows the last rescue."
-fast = "Experimental. Rescue only the carpenter in the yard-level cell, the first door on the left after dropping from the prison window. The other three cells are empty and stay locked, with no carpenter, guard or key; their three jail-key checks and keys are not in the seed, so Fortress jail key shuffle moves one key. Played by Kareem, Longshot 3.2.0, 2026-11-30: one rescue (guard fight, key drop, cell and talk) gave the Gerudo Membership Card at once. Save -> Continue for the card is NOT REPORTED. The card is never a starting item. A New Game changes on its first Fortress arrival; an older save changes only while no carpenter has been rescued."
+fast = "Experimental. Rescue only the carpenter in the yard-level cell, the first door on the left after dropping from the prison window. The other three cells are empty and stay locked, with no carpenter, guard or key; their three jail-key checks and keys are not in the seed, so Fortress jail key shuffle moves one key. Played by Kareem, Longshot 3.2.0, 2026-11-30: one rescue (guard fight, key drop, cell and talk) gave the Gerudo Membership Card at once. After Save -> Continue, the card result stayed as is and nothing repeated. The card is never a starting item. A New Game changes on its first Fortress arrival; an older save changes only while no carpenter has been rescued."
 [fast_start.choice_help]
 intro = "Remove the opening movie entirely. New-game setup and Navi waking Link still run. Movie removal passed a new-game check."
 saria = "Skip Saria's opening scene while keeping the forest visited so its pause map remains available. This does not give an item or change forest access."

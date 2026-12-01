@@ -14,7 +14,7 @@ Agent/model: `cs25d`, `openai-codex/gpt-6.1-sol`.
   natural rows, Poe≤8 minutes (hunt/bottle/sell one; closest ranch-road Poe and route specified), Fortress≤7
   minutes (natural0/4, final rescue/card/Continue plus skipped cells). **Zero save edits.**
 - Then **FROZEN**, ask Claude for a gate line. No full gate/sweep before assigned order/lock.
-  Played scope is limited to the2026-11-30 count1/one-rescue observations below; Save → Continue is NOT REPORTED.
+  Played scope is limited to the2026-11-30 count1/one-rescue observations and explicit Save → Continue confirmation below.
 - **HOLD later candidates:** Jabu mouth/arrival/shared-Water(J), Epona race/owned-horse/source(E),
   courtyard-only security/no-Zelda-skip(C). No product edits for these candidates.
 External research: `E:/OOTRemake/work/r25-qol/`; canonical dump and natural backups read-only.
@@ -297,7 +297,7 @@ External evidence: `poe-flow.txt`, `poe-gamedata.json`, `poe-findings.md`; repro
   reads`IsDoorKeepOpen`(96–102) into its kept state. Fresh canonical member SHA256s match decoded
   cache:`9574ffadf91ed15a4d8fea7d0ee3e643d9a2fc6872ee160c9000a4e188709c45` and
   `015f60a27a8ad6669cf0efe14f81ed823d4a65fabe0c2a2c0ad7992fb8e72166`.
-  Saved fields do not prove live opening; locked/empty is now the accepted result. Continue is NOT REPORTED.
+  Saved fields do not prove live opening; locked/empty is accepted. Kareem confirmed the played result persisted without repeats.
 - `key_families.prepare_spec` removes skipped key01–03 before world compilation. One source/copy
   remains under shuffled jail keys; absent checks also cannot appear in spheres/spoiler/hints/tracker.
   Normal-mode conservative rules and stable location definitions remain.
@@ -443,7 +443,7 @@ second +30 rupees, 100 points reward which was the bottle. No repeat, second tal
 **FORTRESS, verbatim:** “Perfect, one carpenter, guard procs, key dropped, Card given. Other cells
 were locked but empty.”
 
-**Save → Continue: NOT REPORTED for either row.** No inferred persistence acceptance. These are
+**At the initial relay, Save → Continue was NOT REPORTED for either row; the confirmation below supersedes that gap.** These are
 Claude's relayed human observations; no game or check was rerun to confirm them.
 
 - **Collector repeat:** `EventFlowMsg/Npc_Hylia_048_BottleShop:Talk_07`, used by Event105/111/160
@@ -465,7 +465,7 @@ Claude's relayed human observations; no game or check was rerun to confirm them.
   the shutter's root likewise samples`IsDoorKeepOpen` into`IsKeepState` on Enter (nodes4→97→96).
   Those saved writes are not a live OpenKey/door-animation request. **[INFERENCE]** arrival-versus-
   actor-initialization timing explains the stale locked actors; static graphs do not prove the
-  exact frame order, and no Continue/reload result is reported.
+  exact frame order; the later Continue confirmation does not establish those frame timings.
   **cs25d follow-up proposal, not applied:** establish the skipped cells' native open state before
   their actors initialize, retaining the zero-rescue guard and untouched retained cell. This would
   touch src and need approval, new consumer play and re-freeze; Claude explicitly deferred it this round.
@@ -480,11 +480,11 @@ Claude's relayed human observations; no game or check was rerun to confirm them.
   The native Enter-path evidence and unapplied follow-up proposal above are retained, not discarded.
 - **Experimental Fortress, played by Kareem, Longshot3.2.0,2026-11-30:** one rescue (guard fight,
   key drop, cell and talk) gave the Gerudo Membership Card at once. No added claim for shuffled keys,
-  alternate arrivals, patrols or bridge travel. **Save → Continue for the card: NOT REPORTED.**
+  alternate arrivals, patrols or bridge travel. **Save → Continue: result unchanged, nothing repeated (Kareem).**
 - **Experimental Big Poe count, played by Kareem, Longshot3.2.0,2026-11-30, count1 only:** one sale
   gave the bottle reward; repeat talk gave no additional reward. Decline worked, sale paid native30
   rupees and100 points. Native1000-point golden-milestone text remains unchanged and accurate for1–9.
-  **Save → Continue: NOT REPORTED.** No new play claim for other counts.
+  **Save → Continue: result unchanged, nothing repeated (Kareem).** No new play claim for other counts.
 - Change scope: only app field/choice help in`src/clawshot/app/settings.toml`, feature prose in
   `docs/settings.md`, and this round record. No patch code, logic, settings values, tests, fixtures,
   staged mods, launchers, saves or original build-head labels change.
@@ -496,7 +496,7 @@ Claude's relayed human observations; no game or check was rerun to confirm them.
   and`big_poe_count.help`, all strings; every other app value/table is identical.
   Receipt:`E:/OOTRemake/work/r25-qol/played-text-scope-proof.json`.
 - Actual Chromium settings surface visually checked for both features: Experimental, locked/empty,
-  exact Kareem/build/date/scope and both NOT REPORTED limitations render in the contextual help.
+  exact Kareem/build/date/scope and the then-NOT REPORTED limitations rendered at the f3265123 proof.
   Screenshots:`ui-played-fortress-help.webp`, `ui-played-poe-help.webp` in the work folder.
   Only an isolated UI preview was used; no seed/game launch from it. Owned tab/server stopped.
 - One focused set passed, run once sequentially with`-n2`/`CLAWSHOT_WORKERS=1`, BelowNormal/windowless:
@@ -505,7 +505,41 @@ Claude's relayed human observations; no game or check was rerun to confirm them.
  `played-text-synthetic-focus.log`, `played-text-native-focus.log`,
  `played-text-broad-registration-focus.log`, all under`E:/OOTRemake/work/r25-qol`.
 - Re-freeze contains help/docs text only relative to`32127cb3`; no behavior fix was applied.
-  Save → Continue remains NOT REPORTED for both features at this handoff. No gate was started.
+  At that handoff Continue was NOT REPORTED; Kareem's explicit confirmation below supersedes it. No gate was started.
+
+### Continue confirmation and combined-batch handoff — 2026-11-30
+
+**Kareem, verbatim, relayed by Claude:** “Yeah I saved and continued for POE and FORTRESS, everything
+stayed as is, nothing repeated.”
+
+This extends only the played count1 and one-rescue rows on Longshot3.2.0, staged product649c839e.
+It confirms their result persisted with no repeat after Save → Continue, not other count values,
+shuffled-key mode, alternate arrivals or a new route/bridge observation. Experimental remains.
+The three other cells remain described as empty/locked; the pre-init door proposal stays unapplied.
+
+- Text-only update over`f3265123`: the same three help strings and the two documentation files.
+  Prior focused results are recorded above. **All new tests/focused verification are HELD until
+  Claude posts LOADCHECK DONE**; none started for this update or the batch proposal.
+- Public additions: `gerudo_fortress=normal|fast`, defaultnormal;`big_poe_count=1..9`, default5.
+  No private keyword-only feature is added. Defaults and Recommended retain normal/5; Recommended
+  overrides shuffle kinds only. **[INFERENCE]** placements/spheres should be identical to main
+  `fdf03079` under these native defaults: no skipped-key filtering, no collector patch and no added
+  RNG draws. This is static reasoning, **not a measured paired comparison**; the combined sweep must check it.
+- Needed binding arm: the approved Broad recipe with fast + Poe1 + existing hideout-key shuffle on,
+  **200 seeds** (both new options enabled in every seed). Exact settings:
+
+```text
+CS1.eNpFkLFuwzAMRP-Fc5auHlugzd5uRUDIFiULdkSDktoGQf49JxdtJkp34LuTrjSmyJsKT9pypeHpQF7VWAPXdBYaSDfJBLXlKJo5VTkXyG5d2eXL9ywmsIMrlUt1BsYneVkaV5PupFxNMRcnm5rDqThLjk5YUpNSHxlRrHllyNgtPaVjYawa00TDlQKYezHQ3ZesNFRrcgNzsjbyZmmSfS_9iO9Rs24P1QWgvRtX2a0WAk6o-6ylHKV3P9DLLHvkK5LwnuxTjri-pdDV9x7TJ7gYH7qg-OkfxnPyoq3yIpfy2w2e5rin__3W7Q7ZvYI6
+```
+
+- Must hold: zero exhausted seeds, every seed beatable; exactly one Fortress key/source04, no skipped
+  sources01–03 in the active pool/placements/hints/tracker; physical and logic counts paired.
+  Standard Defaults50 + Recommended50 remain normal/5 and must retain placement/sphere maps vs
+  `fdf03079`. A placement-inert option needs a binding comparison rather than a counts-only conclusion.
+- Played proof: POE hunt/bottle/decline/one sale/+30/+100/bottle/no repeat/Continue; FORTRESS actual
+  guard/key/cell/talk/Card, three empty locked cells, and Continue/no repeat, as relayed verbatim above.
+- READY for Claude's combined gate on the text-only frozen head; the central load-check hold/GO still
+  applies. No sweep, generation batch, boot or gate is started by cs25d.
 
 ## Decisions and later candidates
 
