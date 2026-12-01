@@ -541,6 +541,79 @@ CS1.eNpFkLFuwzAMRP-Fc5auHlugzd5uRUDIFiULdkSDktoGQf49JxdtJkp34LuTrjSmyJsKT9pypeHp
 - READY for Claude's combined gate on the text-only frozen head; the central load-check hold/GO still
   applies. No sweep, generation batch, boot or gate is started by cs25d.
 
+### Merged disposition and static door follow-up — 2026-12-01
+
+- Claude merged QoL`a7a897b6` into main`6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`.
+  The public options/defaults and accepted locked/empty behavior are already in that main.
+  This follow-up adds **planning/evidence text only**, not a new option or behavior.
+- `git merge-tree --write-tree HEAD 6d19b058...` completed without conflict
+  (tree`efa179fe3c484c9d31caab883b52d4f3e095ef8f`). No rebase or integration merge is needed.
+  Original staged packet bytes, profiles and build-head labels remain untouched.
+- Claude's night receipts (`work/r25-batch1/`): before GC-HS1b, main→batch moved placements in0/300,
+  logic unchanged; after that rule, placements moved in300/300 and five checks entered every seed:
+  GC Deku Scrub Grotto Left/Center/Right, GC Grotto Beehive, and
+  `Goron City Chest (TBox_Rupee_Purple) #2`. The QoL200 cohort had zero exhausted seeds.
+  These are Claude's results, not new runs by cs25d; future comparisons use the moved main.
+- Literal reference scan covered tests, their inline fixtures, and source guards. The frozen snapshot's
+  shared references are in`test_world_remake_adult_goron_city.py` and`test_world_data.py`;
+  none are in the owned Poe/Fortress/key-family/prepare guards or QOL focused fixtures.
+  Updated shared expectations already live on main; no local test port or reintroduction of stale assertions.
+  Never rebuild a staged play row from its old seed number against this changed logic.
+
+#### Step-order failure: owned lesson, already fixed on main
+
+Appending the Fortress step, even an empty dictionary in normal mode, invalidated the shared
+`test_songs_dump.py` assumption that its own writer was globally`extra_changes[-1]`.
+My earlier focused composition checks did not catch that unrelated dump consumer.
+Claude's test-only`2fce7397` finds the song writer by`songs.ELINK`, then asserts no following writer
+touches its files. The nine song dump tests passed on that fix; the reported earlier988 dump passes
+are not a claim that a whole dump tier was rerun. No duplicate fix or failure-confirmation run here.
+
+Before adding **any** pipeline step, scan all`tests/*_dump.py` for positional assumptions and inspect
+the owning files, not only the new feature's dump tests. Static receipt:
+`E:/OOTRemake/work/r25-qol/step-order-static-scan.txt`.
+The old snapshot's raw tail assumptions are the two song assertions; the ocarina test's
+`touching[-1]` is instead a file-filtered last writer. QOL's focused production check already selects
+transforms by their flow paths/identity and composes every writer of each path.
+Main now appends private world pickups, then Fortress arrival transforms **last**.
+
+#### Door plan only — no authorization to change the accepted product
+
+1. **Keep the released contract first:** three skipped cells empty/locked, no carpenter/guard/key,
+   one actual016/key04 rescue and native card once. The opened-cell idea remains a follow-up that
+   needs Claude/Kareem's explicit product approval; nothing below is applied or scheduled.
+2. **Disambiguate the cause before choosing a fix.** Plan a read-only comparison of the played
+   profile's six saved door fields with its baseline and native rescued saves, plus their GDL
+   type/reset/struct-member identities and Banc controller links. False or reset fields would
+   require investigating the setter/path/reset contract rather than assuming a lifecycle race.
+   Native lock/shutter roots sample restore state on Enter, and arrival writes are not a live
+   OpenKey request. Late initialization remains **[INFERENCE]**, not a proved exact frame order.
+3. **Find a native pre-actor window, do not assume one.** Trace the actual first-visit, Valley,
+   Wasteland, Training Ground and load/Continue paths through Banc reservation/loading and actor
+   initialization. Determine whether a guarded EVFL hook can establish the three skipped controllers'
+   saved open state before their native restore read. If no native hook covers the required paths,
+   stop and return the limitation to maintainers; runtime hooks belong upstream in Longshot.
+   Do not substitute another after-load event or a forced key-consuming unlock animation.
+4. **Bound any future implementation:** fast only; preserve the zero-helped/idempotence guard and
+   existing partial-save1–4 behavior; never alter retained016/key04, key counters, card ownership,
+   quest completion or unrelated actors. Prefer extending the existing Fortress file-keyed transform
+   step, not adding a positional convention. Declare every new input, compose additively after its
+   earlier writers, and preserve the current requirement that Fortress owns the final arrival edits.
+5. **Future proof, only after approval:** inspect dump-step consumers before editing; keep normal
+   byte-identical, native registration and explicit whole-flow inverses; preserve earlier Door,
+   Sword, fast-start and scene-handoff nodes. Exercise existing targeted guard/identity/composition
+   coverage and a meaningful regression for the selected lifecycle boundary; no saved-flag-only
+   assertion may be called physical opening proof. No tests or fixtures are changed now.
+6. **New consumer play would be mandatory.** Stage a separately named new candidate/control only
+   after permission; never replace the played649c839e packets. A future row must see all three
+   skipped cells physically open/empty before the retained rescue, no phantom key/check or key spend,
+   retained guard/key/cell/talk/Card once, and Save→Continue with no repeat. Retain actual resource-load
+   lines plus the in-game result. A behavior change requires re-freeze and Claude's next assigned gate.
+
+No src, tests, fixtures, settings, mods or saves change in this follow-up. No test, generation batch,
+sweep, gate or boot was started. The earlier load-check hold is superseded by Claude's release, but
+the current next step is **static plan only**, not an instruction to run the previously deferred focus.
+
 ## Decisions and later candidates
 
 **Resolved provisionally by Claude:** Big Poe1–9/default5/0 and10 refused; fast residual policy above;
