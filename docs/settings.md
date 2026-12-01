@@ -892,11 +892,14 @@ skip or quest-precompletion patch is offered. The native-data trace is
 [section 46](../plans/03-game-data.md#46-round-14-child-story-and-field-music).
 Kareem passed the staged Longshot story controls on 2026-11-13, including Saria before Darunia and escape/reload.
 
-With the return guarantee enabled, this generator cannot build Chest-only seeds with
-`song_only` or `open`: its return-kit bound needs movable ocarinas and Saria's Song, but those
-remain at child gifts. Validation names the fixed checks and offers a closed door or Gift
-shuffle. This is a construction limitation, not proof that no physical route exists;
-in particular, the logic for the unshuffled Time-song gift already requires all three stones.
+With the return guarantee enabled, native-entrance Chest-only seeds with `song_only` or
+`open` are refused: the return-kit bound needs movable ocarinas and Saria's Song, but those
+remain at child gifts. Paired entrances check this bound on the **requested seed's map**;
+a different map can have a valid kit. Settings-only paired previews defer that check until
+a seed number is supplied. App generation, shared-seed import and tracker rebuilding use
+the same numbered map. A refusal names fixed checks and offers a closed door or Gift shuffle.
+This is a construction limitation, not proof that no physical route exists; the unshuffled
+Time-song gift's logic already requires all three stones.
 Free time travel replaces that return proof, so with it on all three door modes are accepted
 with Chest only. Early open-mode return, preserved moat rewards and the immediate-child-return
 clock clear passed on rc.7.
