@@ -1,8 +1,8 @@
 # Round 25 — entrance shuffle research (cs25f)
 
-**Current phase: FROZEN / PLAY-HELD; repaired head `3ba9ebb8b1` passed its authorized 196-case focused run.**
-EN-01 still awaits Kareem on its immutable boot-qualified product `9a6ae1b054` artifact.
-Target remains 0.3.2. Full gates/sweeps remain unauthorized; no staged packet or build label changed.
+**Current phase: EN-01 adult Forest/Fire PLAYED PASS; product code remains FROZEN.**
+The accepted play packet is still `9a6ae1b054`; later repaired head `3ba9ebb8b1` has196 focused passes.
+Next slice is a docs-only proposal for scheduling by Claude after tonight's gate; no build is authorized here.
 
 Research only, `r25/entrances`, `openai-codex/gpt-6.1-sol`, 2026-11-30. Base/main at staging:
 `0203456e40af39dbce0b59cefd177145ce978a0d`. No product, setting, world, fill or location changes;
@@ -830,4 +830,158 @@ This is code/native-data confirmation, **not a new played blue-warp result**.
 **Re-FROZEN / PLAY-HELD.** No generation, sweep, boot, gate, packet rebuild or relabel.
 Only this evidence record changes after the tested head; EN-01/Kareem and future gate authorization
 remain pending.
+
+
+## EN-01 PLAYED PASS — Kareem, 2026-11-30 ~18:55
+
+**Claude relayed Kareem's PASS**, Longshot **3.2.0**, original packet/product build
+**`9a6ae1b054`**, private seed6. Verbatim:
+
+> Wow worked great, entrances/spawns as described, full control after reload, the entrances are the natural animation/transition.
+
+Accepted scope is EN-01's **adult Forest/Fire front-mouth routing, reciprocal outside landings,
+ordinary animation/transition and control after Save/Continue**, as described in the staged checklist.
+This is Kareem's played result, not an agent-run game or a new-head build. The existing
+`work/rounds/r25/bootcheck-entrances-product.txt` remains the earlier title/load receipt;
+no additional per-Banc gameplay log lines or per-leg timing are invented from the quote.
+
+The result does **not** qualify Shadow/Spirit, child participation, first-entry story branches,
+death/void/cold process restart, native boss-clear rewards/blue warps, every seed/setting, or the
+post-MAIN integrated artifact in game. The old packet, profiles and build label remain immutable.
+The optional Deku/DC prototype WALK-01 remains a separate, unreported row, not a substitute product
+proof or a retroactively played check. Full gates and any next build still need Claude's schedule.
+
+## Next-slice proposal — finish the four-mouth contract before enlarging the pool
+
+**Proposal by cs25f, not an approved admission change or a build request.** Recommend the next
+scheduled slice qualify the already-built **Shadow/Spirit** pair at its supported ages, alongside
+the now-played Forest/Fire pair. This increases the *played* pool, not the implemented pool: there
+is no new dungeon, setting, cross-class pairing, actor gate or age-dependent map in this slice.
+EN-01 is not evidence for the unplayed pair merely because seed6's map also contains it.
+
+**Decision for Kareem/Claude: approve this qualification-only Shadow/Spirit slice before admitting
+additional dungeons?** It is the smallest useful next step under the fewer-concurrent-tracks decision.
+Do not silently describe it as broader/all-dungeon shuffle.
+
+### Pool and fixed boundaries
+
+| Dungeons/transitions | Proposed treatment | Reason/evidence boundary |
+|---|---|---|
+| Forest + Fire | Keep their separate adult-entry/adult-clear permutation class | EN-01 covers the adult front routes and reload on the original packet; no claim about every new-head build or boss clear. |
+| Shadow + Spirit | Next played target: keep their separate shared child/adult-lobby, adult-clear permutation class | Already defined/implemented; native age copies and static child-only lobby bounds exist, but neither age has a played routing result here. |
+| Deku + Dodongo | Keep fixed singletons | Different entry/clear-age classes; Gohma forces child while Dodongo has both-age completion. Do not resurrect the incompatible research swap. |
+| Jabu | Keep native | Fish/eating first entry and repeat actor entry are distinct callers; native escape forces child. |
+| Water | Keep native; first candidate for a *later* new-mouth admission design | Underwater/air/return contract and destination story admission are unresolved; being an adult dungeon is insufficient. |
+| Ice, Well, Training Ground, Ganon | Keep native | Additional/special entry, exit, quest or completion contracts were not qualified by EN-01; no incidental widening. |
+| Spirit hands; boss doors/arenas; all blue warps, songs, owls, grottos, ordinary interiors and time travel | Keep native and distinct from front-mouth slots | Hands remain real side routes, not extra shuffle slots; native clear/warp identity is not the shuffled front return. |
+
+Do **not** combine the two active classes into a four-way adult-named pool: Shadow/Spirit can admit
+a child lobby, whereas Forest/Fire cannot under the accepted matrix. No physical age blockers,
+forced-era repairs or separate child/adult permutations are proposed.
+
+Water is intentionally not a cheap fifth slot. Current `remake/adult_lake_hylia.toml:1-12` requires
+usable Hookshot, usable Iron Boots **and actual Ice Cavern end-chest access**, retaining the
+pre-Ice precaution regardless of shuffled Boots/Serenade ownership. Moving Water behind a dry
+mouth must not bypass that story admission or assume an arrival reward provides underwater escape.
+Any later Water proposal must trace *all* native entry/air starts, first/repeat arrival, front return,
+water-level/respawn and prefetch contracts, prove a usable pre-arrival escape kit at every admitted
+source, and separately qualify those physical seams. Do not loosen the precaution or add free gear
+as a shortcut. Existing facts: private `warp-findings.md` §6 and `save-time-findings.md` §§2–5;
+none establishes Water-shuffle play.
+
+### What the generator must guarantee
+
+1. **One deterministic age-stable map.** Choose once before fill, canonical IDs/order, inverse front
+   returns, no duplicate/missing destination or residual vanilla front edge. Retry fill without
+   redrawing topology; show fixed points honestly, never substitute identity on failure. Keep `off`
+   native relative to the *same* integrated source/version, not the old EN-01 output.
+2. **Age participation, not dungeon-name assumptions.** Both ages use the same physical connections;
+   child-only search may enter the admitted Shadow/Spirit lobbies but must not reach their adult-clear
+   bosses. Native transport/return must preserve the actual entering age. Keys, checks, dungeon clear,
+   side routes and reward identity remain with the interior dungeon.
+3. **Beatability plus first-pull/return certificates.** Recompute on the moved graph with actual held,
+   age-usable inventory and real access predicates, including Forest completion/child return while free
+   time travel is off. No assumed optional child pickup or granted starting equipment. Cover every
+   admitted front arrival/return and known one-way Spirit-hand/Colossus escape obligation: destination
+   items, newly learned arrival songs, Save/Continue, unestablished Farore points and debug travel
+   cannot supply their own first escape. Retain the existing Colossus warp-exit policy.
+4. **Preserve native access and temporal rules.** Source physical obstacles stay source-local;
+   dungeon traversal stays inside. No inherited OoTR shuffle shortcuts or undoing MAIN's DC, Shadow,
+   SFM or Din's Fire restrictions. Boss warps keep their native destination/era and verified first/
+   repeat story/clock contracts; do not invent repeat clock resets. The blue-warp guard accepts one
+   live rule alongside literal-False history, rejects multiple live rules, and retains source/clock
+   metadata. A front inverse is never substituted for a native blue warp.
+5. **Exact guarded writer, not arrival-flow suppression.** Validate every relevant child/adult/
+   alternative copy, native request bundle, named start/starter and era parameter. Move the whole
+   compatible bundle and only its front prefetch targets; preserve transforms, triggers, collision,
+   source blockers, boss/side preloads and unrelated resources. Fail before publishing for unknown
+   shapes, missing inputs or allocations. No shared arrival-flow edit without ownership review.
+6. **One topology across consumers.** Fill, spoiler/play note, app replay and tracker reconstruct the
+   same versioned map. Explicit reveal only, no OBS route leak; missing/altered metadata disables
+   in-logic, not inventory tracking. Same dump/seed/settings/version must produce identical bytes.
+
+These are in-logic beatability/return guarantees, not proof every optional check, out-of-logic action,
+unmodeled ordinary room, first-visit cinematic or native clock/restart behavior has been played.
+Do not erase the earlier product plan's still-unmet native-clear/respawn qualifications.
+
+### Smallest next play set — two short candidate sessions, no dungeon runs
+
+Build **one** fresh candidate with a genuine deterministic nonidentity Shadow/Spirit map after
+Claude schedules it; do not hand-edit a seed map. Forest/Fire stays in its existing class; no repeated
+EN-01 walk is requested unless the scheduled head actually changes those transport contracts.
+Pin the exact source/MAIN/recipe/runtime and retain separate natural profiles for each age and
+separate bootcheck users. Candidate gameplay is required; a matched native control is optional.
+
+Before offering anything, read back the **actual copied saves**: age, near-mouth start, usable
+ocarina, learned Nocturne/Requiem and Din's Fire with sufficient current magic, plus required story/
+door state. The songs/escape kit must already be owned before each arrival. No currently qualified
+child checkpoint is asserted by this proposal. If one is unavailable, budget an ordinary pedestal
+age change from a qualified natural adult copy, or reschedule; never edit age/items/story/position,
+use debug travel, or hide an acquisition detour inside the time estimate.
+
+| Proposed row | Required observations | Candidate budget |
+|---|---|---|
+| EN-02, adult Shadow/Spirit | At physical Shadow mouth, use the native flame-door requirement and enter **Spirit lobby**, move, Save → title → Continue there, exit to **Graveyard's Shadow-mouth landing**; use owned Requiem to physical Spirit mouth, enter **Shadow entryway**, move, Save/Continue there, exit to **Colossus's Spirit-mouth landing**. No hands, deeper rooms, fights or boss warps. | At most10 gameplay minutes, from a qualified nearby natural checkpoint; stop/report remaining legs at the cap. |
+| EN-03, child Shadow/Spirit | The same four front legs and both lobby Save/Continue checks as child, confirming child age/control at every arrival/reload; use only actually owned/usable songs and Din's Fire. Do not attempt adult traversal or completion. A normal pedestal change, if needed, is included in this row's budget. | At most10 gameplay minutes in a separate session; offer only once the natural-start route fits. |
+
+Expected front routes must be checked against the *new packet's* actual spoiler, not inferred from
+EN-01. Claude boot-checks the candidate first. Retain that session's actual changed Banc/prefetch
+load evidence and Kareem's observations; record blocked/unplayed legs separately. Neither a title
+boot nor another row's quote fills missing legs. No second control playthrough is requested.
+
+Passing these rows qualifies **four-mouth front routing at the stated ages and lobby reload**,
+not a full randomized playthrough. First-visit/clear, death/void, cold restart and native blue-warp
+play remain explicitly separate; use qualified natural checkpoints and a separately approved
+time budget for them, not extra work appended to these ten-minute rows. Propose leaving the
+unplayed, incompatible Deku/DC WALK-01 as nonblocking research, without changing its files or
+inventing a result. This does not waive any full-product acceptance item without maintainer approval.
+
+### What a scheduled gate needs
+
+- An approved scope/build and **Claude's assigned line + GO**, not merely a free lock or EN-01 PASS.
+  Work serially after tonight's gate; no new parallel track, automatic start, boot or sweep here.
+  Merge the then-current MAIN only on instruction, freeze the candidate, and pin the baseline
+  (at least audit `fdf03079`, or the newer actual MAIN if tonight's gate advances it).
+- The focused topology/age/return, writer/readback/sizing, settings/CLI/app replay, tracker/reveal
+  and OBS contracts on that exact shipped source. Include the literal-False warp regression and
+  negative ambiguous-live-edge case; do not prune consumers to hide a failure.
+- The repository's full format/lint/synthetic gate, native format/census dump tier, and declared
+  cache-only pack matrix/fixture closure. All native GameBancParam allocations must satisfy their
+  oracle; all input additions must resolve from packs, not an accidental folder fallback. Written
+  route/prefetch inverses and unchanged boss/side resources must match their native trees.
+- The already-planned **200 Broad +50 Defaults +50 Recommended paired-mode seeds**, zero exhausted,
+  paired against the same-source off/native baseline, same seed IDs and matched settings. Retain
+  full placement maps, sphere membership/counts and digests; report per-preset changes and any
+  lost/new collected checks, not hash-only guesses. Cover both nonidentity classes and every
+  existing four-mouth map, plus child-lobby/adult-clear safety bounds, so identity draws cannot
+  masquerade as coverage. No unapproved pool or unsupported areas recipe in a sweep.
+- Deterministic same-input output comparison, complete graph/spoiler/tracker agreement and no
+  self-rescuing progression placement. Automated model acceptance is not substituted for the
+  named play rows or the remaining broader product qualifications.
+- Follow the round caps and fresh player-runtime checks; no sweep while Kareem plays, no implicit
+  restart on game exit. Maintainers own the0.3.2 version/release and the final merge-readiness call.
+
+**Today: proposal/evidence only.** No source/settings changes, packet staging, build, generation,
+test run, sweep, boot or gate accompanies this section; Claude schedules any next work after
+tonight's gate and after the proposal's scope is approved.
 
