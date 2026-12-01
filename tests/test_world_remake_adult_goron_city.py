@@ -30,10 +30,10 @@ def test_goron_grotto_cannot_use_the_missing_time_block(damage):
 @pytest.mark.parametrize(
     "items",
     [
-        ["Hookshot", "Goron Tunic"],
-        ["Longshot", "Goron Tunic"],
+        [],
+        ["Goron Tunic"],
         ["Hover Boots", "Goron Tunic"],
-        ["Hookshot", "Longshot", "Hover Boots", "Goron Tunic", "Ocarina of Time", "Song of Time"],
+        ["Hover Boots", "Goron Tunic", "Ocarina of Time", "Song of Time"],
     ],
 )
 def test_unproved_goron_grotto_approaches_stay_out_of_progression_logic(items):
@@ -44,6 +44,23 @@ def test_unproved_goron_grotto_approaches_stay_out_of_progression_logic(items):
     assert not search.can_reach("GC Grotto Platform", ADULT)
     assert not search.can_reach("GC Grotto", ADULT)
     assert not search.can_access(world.locations["Goron City Chest (TBox_Rupee_Purple) #2"], ADULT)
+
+
+@pytest.mark.parametrize(
+    ("start", "destination"),
+    [("Goron City", "GC Grotto"), ("GC Grotto", "Goron City")],
+)
+@pytest.mark.parametrize("hook", ["Hookshot", "Longshot"])
+@pytest.mark.parametrize("damage", ["normal", "quadruple", "ohko"])
+def test_played_goron_grotto_hookshot_crossing_and_return_need_no_lava_defense(start, destination, hook, damage):
+    # GC-HS1b: jump to the middle platform, use the posts both ways; no lava-floor approach.
+    spec = load_spec()
+    spec["start"] = start
+    world = build_world(spec, {"damage_multiplier": damage, "shuffle_master_sword": True})
+    search = Search.adult_after_pull(world, [hook])
+    assert search.can_reach(destination, ADULT)
+    if start == "Goron City":
+        assert search.can_access(world.locations["Goron City Chest (TBox_Rupee_Purple) #2"], ADULT)
 
 
 def test_child_cannot_use_the_adult_goron_grotto_approach():
