@@ -1,8 +1,9 @@
-# Round 25 — world pickups (cs25a): private Boomerang slice
+# Round 25 — world pickups (cs25a): private fixed-major slices
 
-Branch `r25/world-pickups`, separate worktree `E:/OOTRemake/clawshot-r25/world-pickups`,
-created from main `89490a72c71a2a228cdd2d5d3dcd61a9dc823338`; now targets **0.3.2**
-after the FROZEN main/v0.3.1 merge recorded in section11.
+Branch `r25/world-pickups-hammer`, separate worktree `E:/OOTRemake/clawshot-r25/world-pickups`,
+starts from merged main `6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`; targets **0.3.2**.
+The original Boomerang branch started from `89490a72`; its staged artifacts and historical
+receipts below retain their original heads. Hammer authorization and scope are in section17.
 Model: `openai-codex/gpt-6.1-sol`. Requested by Claude,2026-11-30, relaying BBender.
 This new instruction supersedes the generic-pickup deferral in `r25-overview.md:31-33`;
 it does not authorize pot shuffle, runtime changes, a gate, or contacting BBender.
@@ -672,3 +673,192 @@ Stop for a missing body, bad grant, control loss, repeat, crash or exhausted tim
   Compare against the then-current approved main (currently audited `fdf03079`), with
   constrained workers/windowless BelowNormal and no overlap with Kareem's play. No gate
   acquisition, generation batch, sweep or boot now.
+
+## 17. Hammer GO — private follow-on from merged main
+
+Claude authorized this slice2026-12-01 after merging Boomerang in batch1:
+new branch **`r25/world-pickups-hammer`** starts directly from
+**`6d19b058c4fd8952d9c2b97f2344b52ce6047e8c`**, not from the old staged packet.
+The frozen Boomerang head's `git merge-tree` against that main completed without conflict;
+it was not rebased or rebuilt.
+
+Approved scope: **Megaton Hammer only** added alongside Boomerang behind the existing
+`make_seed(..., private_world_pickups=True)` keyword, default false. Only saved
+Freestanding heart-piece sources; no app/CLI option, public/default palette expansion,
+BossHeart/Rupee admission, boots, progressive families or Fairy lift.
+Reuse Hammer's canonical single Large grant, checked model/animation/pouch closure and
+sanitized Arrow mechanism; native rows/parents and the original source identity survive.
+
+Main now admits Hookshot access/return at GC Grotto Platform and its five checks:
+GC Deku Scrub Grotto Left/Center/Right, GC Grotto Beehive, and
+Goron City Chest (TBox_Rupee_Purple) #2. Claude reports300/300 placements changed versus
+`fdf03079`; new work uses the new main, never regenerates an old play row.
+Static scans covered these names in tests, fixtures and guards. Main's ocarina dump test
+already selects its own step by transform/file identity and composes later changes;
+no literal `extra_changes[-1]` remains in the scanned tests/delivery helpers. Native
+world-pickup changes and the last Fortress-arrival step must not be mistaken for another
+writer's own step.
+
+Delivery limit: **one new WP-H candidate, at most5min**, independent writable copies of
+an unedited natural adult save, Hammer absent, native Hookshot access, target unconsumed.
+No LLR adult shortcut, inventory/age/flag edits, or reuse/reset of a played profile.
+Staging requires typed prerequisites, focused proof and written-artifact/launcher checks.
+Claude performs the load check **before** Kareem sees the row; cs25a does not boot.
+No gate, sweep or generation batch is authorized; only the single scheduled play fixture.
+
+### Natural adult prerequisite and visual limits
+
+Read-only preflight found the unedited main Fire Temple backup used by PRODUCT-01:
+`work/save-backups/2026-11-10_1254-main-fire-temple`, slot05, progress digest
+`62dcbb17...cd68`. Typed state: adult, Hammer stock0/IsGet false/history false, native
+Hookshot1 with ownership/history, Impa source unset,7 full hearts and0 heart pieces.
+The OC adult source already owned Hammer and was not used. No save edits or kit.
+The prior PRODUCT-01 source manifest supplies provenance; this is not an independent
+claim about every historical action on Kareem's original main save.
+
+The Hammer model uses the common item animation graph and canonical Large single grant.
+Its checked native heap budgets are92488/7608, versus the Arrow body's145992/13136;
+the existing conservative sum/max rule reserves238480/13136 for its generated row.
+The wrapper still uses Arrow radii45/45/145 rather than Hammer's70/70/170, and Arrow
+get offsetY0.23 rather than Hammer's0.4. These differences are **visual risks, not
+observed runtime failures**. The play row checks approach/camera visibility and the
+full held get pose, records anomalies, and makes no guessed scaling or runtime fix.
+
+The five-minute row uses the inherited adult Hookshot route to Impa's roof; that route
+has no separate remake play receipt. Travel-only teleport to Kakariko is within the
+existing test rules, switched off before approach/get/use. No noclip fallback is
+authorized: stop if the Hookshot approach fails within90s, without weakening logic or
+calling a route failure a pickup failure. This risk goes to Claude with the load-check
+handoff; old WP-K's child-owl PASS does not establish the adult route.
+
+### Focused implementation proof before staging
+
+- Private catalogue now supports canonical `Item_Hammer` alongside Boomerang; no public
+  ceiling, setting, logic or location change. Synthetic/native tests cover each canonical
+  grant independently, palette intersection, source identity/copies, native-row retention,
+  heaps/resource sizes and public Freestanding/BossHeart/Rupee refusals.
+- Changed-file Ruff format/check passed,6 files. The16-file focus ran once with the native
+  dump, `-n2`, `CLAWSHOT_WORKERS=1`, observed BelowNormal0x4000 and no console window:
+  **683 passed;2 newly added tests failed solely on incidental palette tuple order**,
+  1215.58s. Exact mismatches were printed (item precedes Piece of Heart). No product
+  defect or production change resulted.
+- Removed the incidental ordering assertion, not the admission contract: the tests still
+  require the correct canonical body and reject palette-excluded rewards. Cause-directed
+  rerun of **only `test_private_world_pickups.py`:23 passed in2.18s**, same process caps.
+  The expensive focus was not repeated; no full gate or sweep.
+- Receipts: `work/r25-world-pickups-hammer/focused-tests-hammer.log` and
+  `focused-palette-cause-fix.log`. Native composed Hammer/ocarina output checks passed
+  in the initial focus; visibility, get pose and usable/persistent Hammer remain unplayed.
+
+### WP-H READY for Claude's load check — play-held
+
+Artifact code **`b45f3be8f410f79e2b8574ad8dde76a451616732`**, based on main
+`6d19b058`. One new seed9252103, existing private forest-open/Chest+Freestanding recipe,
+explicit floor palette Piece of Heart + Megaton Hammer. No old row was regenerated.
+Main's original map places Hammer in **Jabu Jabus Belly Compass Chest**; the candidate
+makes only its pool-preserving exchange with the Impa roof heart piece. Production
+admission/goal/tier checks passed,24 spheres, target sphere4, pool and fixed map preserved.
+One candidate mod,133 manifest files; no control mod/play row.
+
+- Written proof passed: every catalogued source copy retains its Hash/Phive/other fields,
+  with only Gyaml and the existing0.3m lift changed; canonical native Hammer rows are
+  untouched and the generated component/registry agree on the single Large grant.
+- **Before staging profiles/launchers**, an isolated same-head/same-seed scratch replay
+  passed: identical file manifests, placements, pool, fixed map, settings and sphere
+  digests, **0 differing files**. This did not replace the selected output or an old row.
+- Human and separate load-check scratch profiles are byte copies of the natural four
+  files plus INI. Actual no-write `r+b` opens, attributes, independent file identities and
+  one-link checks prove both are writable copies, not hardlinks or read-only saves.
+  Originals and dump inputs remain unchanged; no inventory/flag/position/age edit.
+- **14 real launcher dry scenarios passed**, never-launch guard active, no new game
+  process and no profile mutation. Closing a game starts nothing else; the used human
+  profile is never reset/recopied. **No runtime or game was launched by cs25a.**
+
+Load-check root:
+`E:/OOTRemake/work/r25-world-pickups-hammer/delivery/builds/WP-H/9252103-forest-open/candidate/mods`
+
+Claude-only scratch `--user`:
+`E:/OOTRemake/work/r25-world-pickups-hammer/delivery/rows/WP-H/candidate/bootcheck-profile`
+with its own `longshot_options.ini`, pinned Longshot3.2.0. Never use the human profile
+for the load check. Packet:
+`E:/OOTRemake/work/r25-world-pickups-hammer/PLAY.md`; future human entry `WP-H.bat --live`
+only after Claude's PASS and explicit offer.
+
+The **5min total** checklist records visible spinning body through camera motion,
+unclipped full get pose, one owned/assignable Hammer and swings before reload, numeric
+capacity/pieces/other stocks, explicit scene leave/return, Save/title/Continue, retained
+use and no repeat source. Ordinary travel damage is separated from a grant/capacity
+change. Required source/pack overlay-load lines and before/after capture are still
+**pending**, not inferred from files or a title screen. Adult Hookshot approach remains
+the disclosed route risk; stop within90s if blocked, no noclip fallback.
+
+Receipts under `work/r25-world-pickups-hammer`: `build-candidate.log`,
+`verify-and-stage.log`, `delivery/written-proof.json`,
+`replay/b45f3be8f4/determinism.json`, `delivery/rows/WP-H/candidate/profile.json`,
+and dated `delivery/dry-runs-*.json`. Code is FROZEN; this documentation tail does not
+relabel the artifact. **BATCH readiness: no, pending WP-H played acceptance (Claude
+load check first)**. Adds Hammer only under the existing default-false private keyword;
+public options, Defaults/Recommended ceilings and Fairy hold remain unchanged.
+No gate, sweep, generation batch or boot is started here; await Claude/Kareem.
+
+### Claude WP-H load-check PASS — Hammer still unplayed
+
+Claude reported the headless Longshot3.2.0 check using this packet's scratch-profile
+bytes and unchanged `b45f3be8f4` candidate. **LOADED in23.5s**: FireTemple, adult,
+7 hearts, Hookshot on X. His bridge teleport reached `KakarikoVillage_Adult` in
+282 frames at about(-119,97,59),60fps, with0 fatal/crash lines and130 candidate
+RomFS files. He confirmed all12 staged `.sav` files writable, none stuck.
+
+**Corrected route fact:** this teleport lands at the **village gate, Hyrule Field
+side**, not near Impa's house. PLAY.md step2 now says to turn travel tools off there
+and walk through the village toward Impa's house. The overall5min cap is unchanged.
+He did not visit the roof or see the pickup: this proves loading and the Kakariko
+scene, **not Hammer visibility, collection, use, persistence or the adult roof route**.
+
+Receipt: `work/r25-world-pickups-hammer/loadcheck/results.json`; scene image:
+`work/r25-world-pickups-hammer/loadcheck/kakariko-after-teleport.png`.
+PLAY.md now says **LOAD-CHECKED, KAREEM'S PLAY PENDING**; WP-H is on his page as
+the5min `--live` row. Source/mod/profile build labels remain unchanged. BATCH remains
+no pending his played acceptance, not pending another load check. This update is
+documentation only: no test, generation, rebuild, boot or gate; nothing else until
+Kareem plays it.
+
+### Kareem WP-H played PASS —2026-12-01
+
+Claude relayed **PLAYED PASS**, Longshot3.2.0, the unchanged seed9252103 artifact built
+on **`b45f3be8f410f79e2b8574ad8dde76a451616732`**. Kareem, verbatim:
+
+> WPH: Hammer spinning on roof, pretty cool, picks up with correct itemget/text, no return after reload, hammer still in inventory.
+
+Claude also reported Kareem's screenshot: the spinning Hammer on the cow-shed roof,
+Take prompt,7 hearts. This is actual pickup evidence, not the earlier scene-only
+load check. His capture is
+`work/r25-world-pickups-hammer/delivery/captures/20261201-093747-013023/capture.json`.
+Its saved-state evidence is combined with Kareem's report for the played verdict:
+
+| Snapshot | Hammer stock | IsGet / get history | Source consumed | Life / max life | Heart pieces |
+|---|---:|---|---|---|---:|
+| Natural start, slot05 | 0 | false / false | false | 28 / 28 | 0 |
+| Played saved slot01 | 1 | true / true | true | 28 / 28 | 0 |
+| Played saved slot02 | 1 | true / true | true | 28 / 28 | 0 |
+
+No other **captured** stock changed; the capture's source profile was unmodified by
+the copy and its copied bytes matched. The captured runtime log proves actual loads
+from the selected candidate mod: Kakariko adult Static at line3332 and generated
+`Obj_Clawshot_Item_Hammer.pack.zs` at line4057, with the adult Kakariko map entry.
+No Alternative-load claim is needed or made.
+
+The reported reload/source absence, inventory retention, visible model and correct
+item-get/text are now played PASS. Assigning/swinging, a distinct scene leave-and-return
+and the exact approach/latch method were **not separately reported**; do not infer
+those from stock flags or the screenshot. In particular this is not a new Hookshot
+route/logic receipt, all-camera culling proof, child-Hammer proof or another source-kind
+qualification. The reported PASS stands within these limits.
+
+PLAY.md now says **PLAYED PASS,1Dec**; preserve its used profiles, captures and frozen
+mod. No replay, reset, generation, test or boot accompanies this documentation update.
+**BATCH readiness is now yes for the private-only Hammer head**, subject to Claude's
+combined gate. The final handoff supplies that frozen head and its explicit merge-tree
+result against main `6d19b058`; no rebase or code change. Merging adds Hammer alongside
+Boomerang under the existing default-false `private_world_pickups` keyword only:
+no app/CLI/public option, default palette/logic change or Fairy exclusion lift.

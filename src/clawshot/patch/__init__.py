@@ -117,12 +117,13 @@ def make_seed(
     the event a runtime module requests to give an item with the game's own notice (``patch.receive_event``).
     A solo seed places neither custom item and sets neither switch, so none of this changes its output.
 
-    ``private_world_pickups`` enables only the approved Boomerang Freestanding experiment on private
-    seeds; default palettes and the app/CLI remain unchanged. It is recorded as an explicit patch step."""
+    ``private_world_pickups`` enables only the approved private Freestanding world pickups (``world_pickups``:
+    Boomerang, Megaton Hammer) on private seeds; default palettes and the app/CLI remain unchanged. It is recorded
+    as an explicit patch step."""
     spec = load_spec() if spec is None else spec
     validate_logic_overrides(spec, settings.logic)
     if private_world_pickups and freestanding.SHUFFLE not in settings.shuffle:
-        raise PatchError("private Boomerang pickups require Freestanding shuffle")
+        raise PatchError("private world pickups require Freestanding shuffle")
     definitions = census_definitions.load()
     if scrubs.SHUFFLE in settings.shuffle:
         spec, settings, step = scrubs.seed_setup(spec, settings)

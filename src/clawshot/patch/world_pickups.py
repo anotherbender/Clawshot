@@ -1,9 +1,10 @@
 """World pickups for logical items: generated Arrow-body floor actors (plans/rounds/r25-world-pickups.md).
 
-Approved first slice (Claude, 2026-11-30): one representation, ``Obj_Clawshot_Item_Boomerang``, built only for the
-private Freestanding experiment (``make_seed(..., private_world_pickups=True)``); no public kind admits it. Three
-identities stay distinct: the source (the placement's own Hash and completion contract), this world representation,
-and the grant (the canonical native ``Item_Boomerang``).
+Approved slices: ``Obj_Clawshot_Item_Boomerang`` (Claude, 2026-11-30) and ``Obj_Clawshot_Item_Hammer`` (Claude GO,
+2026-12-01), built only for the private Freestanding experiment (``make_seed(..., private_world_pickups=True)``); no
+public kind admits them. Three identities stay distinct: the source (the placement's own Hash and completion
+contract), this world representation, and the grant (the canonical native ``Item_Boomerang`` or ``Item_Hammer``).
+Each item has its own pack, rows and glow user; nothing one item's pickup writes names the other.
 
 - the pack (:func:`pickup_pack`): ``songs.arrow_pickup_pack`` on ``Obj_Arrow_Fire``, the native free-standing item
   pickup the song and ocarina floor actors use. Its item-base AI, physics and pickup body stay; its GameParameterTable,
@@ -13,17 +14,21 @@ and the grant (the canonical native ``Item_Boomerang``).
   arrow body's animation set and ASInfo stay: the item's native set must be the same (``AS/Item_Common``), so the
   floor spin the DropItem AI starts plays the item's own animations. The pack's closure must resolve to its members
   plus only the residents the arrow body and the item's own pack already use, and the only actor it names is the grant.
+  The item's weapon side (its GameParameterTable: Boomerang's weapon parameters, Hammer's equipment type) is not copied.
 - the glow (``ocarina_pickup.patch_glow``): the ocarina pickups' warm-white ``Wait`` floor light and none in the get
   pose, without the arrow's sparks or aura; ``static`` gets the light clone unless the seed's song or ocarina step
   adds it (``with_static``).
 - the rows: ``ActorInfo`` is the arrow's without its SLink user, with the item's model fields, ``ActorName`` and
   animations and the glow user; its instance heap is both natives' summed and its render-info heap the larger
   (``tokens``' upper reservation: Boomerang's native render-info budget exceeds the arrow's, so the arrow's alone is
-  short). ``GameActorInfo`` is the arrow's, ``PouchActorInfo`` the item's with ``PouchGetType: Large``.
+  short; Hammer's is below it, so its pickup keeps the arrow's). ``GameActorInfo`` is the arrow's,
+  ``PouchActorInfo`` the item's with ``PouchGetType: Large``.
 
 Both Large values, the pouch component's ``GetType`` and the registry's ``PouchGetType``, are separate contracts that
 must agree (rounds/r22-pr42-integration.md); each is written explicitly and must equal the native item's own. An item
-whose native get is not Large, a bundle, or a pouch granting another actor is refused. Native rows are unchanged.
+whose native get is not Large, a bundle, or a pouch granting another actor is refused. A native pouch naming no
+``PouchActor`` (Hammer's) grants its canonical ``ActorName``; the pickup's pouch names that grant explicitly, as the
+Boomerang's native pouch names itself. Native rows are unchanged.
 """
 
 import copy
@@ -40,10 +45,9 @@ from clawshot.patch.shops import actor_path
 from clawshot.patch.songs import PICKUP_DONOR, PICKUP_DROPPED, _insert, _need, _rows
 from clawshot.patch.write import FileChanges, NewFile
 
-ITEM = "Item_Boomerang"
-PICKUPS = {ITEM: "Obj_Clawshot_Item_Boomerang"}
+PICKUPS = {"Item_Boomerang": "Obj_Clawshot_Item_Boomerang", "Item_Hammer": "Obj_Clawshot_Item_Hammer"}
 """Native inventory item -> its generated world pickup."""
-LOGICAL_ITEMS = {"Boomerang": PICKUPS[ITEM]}
+LOGICAL_ITEMS = {"Boomerang": PICKUPS["Item_Boomerang"], "Megaton Hammer": PICKUPS["Item_Hammer"]}
 """Logical item -> its generated world pickup, for the private Freestanding experiment."""
 USERS = {item: pickup.removeprefix("Obj_") for item, pickup in PICKUPS.items()}  # the glows' ELink users
 ACTOR_INFO = getitem.ACTOR_INFO
