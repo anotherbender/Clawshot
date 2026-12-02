@@ -478,6 +478,9 @@ event-data evidence only, not played**; the six trials and finale still require 
 The castle collapse also needs the Longshot: the 3F grapple target is at least 17 m from the
 connected approach, beyond the short Hookshot's 10 m range. Logic checks this before the one-way
 Ganondorf fight and again for victory; this is a measured route, not a played short-versus-long test.
+In the Light trial, the six boxes already on the room-12 floor do not require a fight. The spawned
+chest and the shutter to room 13 require killing the Skulltula and all three Keese. This gates both
+room-13 rewards and the route to the boulder room; the one small-key lock is unchanged.
 
 The persistent `Met Child Zelda` event models the **whole courtyard/Impa lesson and accepted
 send-off through DoorOfTime Step02**, not first courtyard contact. Both moat rewards, Saria's

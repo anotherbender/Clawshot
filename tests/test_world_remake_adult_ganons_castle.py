@@ -79,3 +79,25 @@ def test_lullaby_rupee_does_not_invent_a_second_castle_key():
     search.collect_spheres(placement)
     assert search.counts["Small Key (Ganons Castle)"] == 1
     assert search.can_reach("Ganons Castle Light Trial Boulder Room", ADULT)
+
+
+def test_light_trial_clear_separates_placed_chests_from_spawn_and_onward_shutter():
+    spec = load_spec()
+    spec["start"] = "Ganons Castle Light Trial"
+    world = build_world(spec, {"shuffle_master_sword": True})
+    items = ["Lens of Truth", "Magic Meter", "Ocarina of Time", "Zeldas Lullaby", "Small Key (Ganons Castle)"]
+    search = Search(world, items)
+    for position in ("First Left", "Second Right", "Third Left"):
+        assert search.can_access(world.locations[f"Ganons Castle Light Trial {position} Chest"], ADULT)
+    rewards = (
+        "Inside Ganon Castle Room 12 Chest (TBox_Rupee_Red)",
+        "Ganons Castle Light Trial Invisible Enemies Chest",
+        "Ganons Castle Light Trial Lullaby Chest",
+    )
+    for name in rewards:
+        assert not search.can_access(world.locations[name], ADULT), name
+    assert not search.can_reach("Ganons Castle Light Trial Boulder Room", ADULT)
+    search.collect("Master Sword")
+    for name in rewards:
+        assert search.can_access(world.locations[name], ADULT), name
+    assert search.can_reach("Ganons Castle Light Trial Boulder Room", ADULT)

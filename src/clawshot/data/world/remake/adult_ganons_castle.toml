@@ -46,11 +46,23 @@ rule = "can_use(Longshot) or can_use(Bow)"
 was = "can_use(Longshot) or can_use(Fire_Arrows)"
 source = "Eurogamer section 5: shoot an ordinary arrow through the lit torch into the unlit torch to raise the platforms. No Fire Arrows are required for this documented route; the grapple-target Longshot alternative remains."
 
+# Build e0f3ccfa: InsideGanonCastle room 12's 6f15 module ANDs the Skulltula and three Keese Dead
+# outputs. It opens shutter 17308395020688077841 before both room-13 checks and the boulder-room door.
+[locations."Ganons Castle Light Trial Invisible Enemies Chest"]
+rule = "(logic_lens_castle or can_use(Lens_of_Truth)) and can_kill_skulltula and can_kill_keese"
+was = "logic_lens_castle or can_use(Lens_of_Truth)"
+source = "InsideGanonCastle_Static room 12 enemy shutter (6f15); InsideGanonCastle_Dynamic room 13 hidden key chest 15320975652699461295."
+
 [locations."Ganons Castle Light Trial Lullaby Chest"]
-rule = "can_play(Zeldas_Lullaby)"
+rule = "can_play(Zeldas_Lullaby) and can_kill_skulltula and can_kill_keese"
 was = "(Small_Key_Ganons_Castle, 1) and can_play(Zeldas_Lullaby)"
 vanilla = "Rupee (1)"
 source = "Eurogamer section 8: the Lens-only chest and Triforce chest are in the same room before the single locked boulder-room door; Lullaby spawns a Green Rupee, not a second small key. Banc room 13 holds both chests and the Triforce point. Keep the root key-count cap of one, but also remove the phantom second key from the vanilla pool."
+
+[exits."Ganons Castle Light Trial"."Ganons Castle Light Trial Boulder Room"]
+rule = "(Small_Key_Ganons_Castle, 1) and can_kill_skulltula and can_kill_keese"
+was = "(Small_Key_Ganons_Castle, 2)"
+source = "InsideGanonCastle_Static (e0f3ccfa): room 12 enemy shutter 17308395020688077841 precedes room 14's single key lock 2559901135200913892; remake.toml caps castle keys at one."
 
 # Great Fairy outside the castle (round 4 item 6, track A by the reviewer's leave; 03-game-data.md section 12).
 [locations."OGC Great Fairy Reward"]
