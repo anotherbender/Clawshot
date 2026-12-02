@@ -45,6 +45,11 @@ def test_reverse_direction_warns_when_adult_can_get_the_child_item_first(item):
     assert (warning.usable_age, warning.first_ages) == ("child", ("adult",))
 
 
+def test_adult_fairy_ocarina_pickup_is_not_an_unusable_item_warning():
+    seed = seed_with({"Adult chest": "Fairy Ocarina"}, {"Adult chest": "True"}, starting_age="adult")
+    assert age_locked_pickups(seed) == []
+
+
 def test_same_frontier_tie_is_not_silently_classified_as_safe():
     seed = seed_with({"Shared chest": "Bow"}, {"Shared chest": "True"}, events={"Time Travel": "True"})
     [warning] = age_locked_pickups(seed)

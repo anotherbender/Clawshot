@@ -17,8 +17,6 @@
 # A progressive copy gives its family's weapon first whenever that is missing (clawshot.progressive.next_tier), so
 # the family warns as its weapon does; bag-capacity tiers alone are not item-bar items.
 "Progressive Slingshot" = "Weapon_Range_SlingShot"
-# Separate ocarina shortcut; conservatively include its native age restriction.
-"Fairy Ocarina" = "Item_Ocarina_Fairy"
 
 [adult]
 "Bow" = "Weapon_Range_Bow"

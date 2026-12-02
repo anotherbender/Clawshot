@@ -2926,6 +2926,11 @@ The earlier door exposes an existing logic mismatch: translated `can_play` allow
 Ocarina as adult. **Source is the item-bar/PouchTable age metadata audited in section 37,
 NOT an in-game Fairy-as-adult test.** Fairy is child-only there; Time is both-age.
 Sourced helper overrides apply in EVERY door mode, requiring Ocarina2 for adult song use.
+**Historical, superseded in round 26:** those overrides (`remake/age_ocarina.toml`) were deleted after
+FAIRY-ADULT. Kareem played adult Sun's Song recognition with only Fairy, a played counterexample to the UI
+bit. Adult-Fairy song responses are now per-kind switches that Claude's 2026-12-02 ruling keeps on —
+Sun's, Epona's, Storms and Lullaby played, warps headless, the rest inferred; the closed
+Door keeps its own Time check ([adult Fairy record](rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)).
 The return kit's data-defined mandatory inventory/staged families follow each door mode:
 early pulls cannot assume optional child Saria, strength or Time ocarina. D20's actual
 first-pull proof remains strict; no silent free-travel/guarantee override or retry increase.

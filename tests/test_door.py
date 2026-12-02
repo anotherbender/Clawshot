@@ -171,6 +171,18 @@ def test_song_patch_refuses_changed_native_gate():
             },
             True,
         ),
+        (
+            "closed",
+            {
+                "Ocarina": 1,
+                "Song of Time": 1,
+                "Kokiri Emerald": 1,
+                "Goron Ruby": 1,
+                "Zora Sapphire": 1,
+                "Met Child Zelda": 1,
+            },
+            False,
+        ),
     ],
 )
 def test_world_door_modes_match_inventory_and_story_requirements(mode, items, expected):
@@ -198,11 +210,12 @@ def test_early_modes_can_construct_the_default_adult_return_guarantee(mode):
 
 
 @pytest.mark.parametrize("mode", door.MODES)
-def test_adult_fairy_ocarina_cannot_play_saria_in_any_door_mode(mode):
+def test_adult_can_play_saria_to_mido_with_either_ocarina_in_any_door_mode(mode):
     _, world = prepare(load_spec(), Settings(shuffle=GIFTS, door_of_time=mode))
     exit = next(exit for exit in world.regions["Lost Woods"].exits if exit.target == "LW Beyond Mido")
-    assert exit.rule({"Ocarina": 1, "Sarias Song": 1}, CHILD, 3)
-    assert not exit.rule({"Ocarina": 1, "Sarias Song": 1}, ADULT, 3)
+    assert not exit.rule({"Ocarina": 1}, ADULT, 3)
+    assert not exit.rule({"Sarias Song": 1}, ADULT, 3)
+    assert exit.rule({"Ocarina": 1, "Sarias Song": 1}, ADULT, 3)
     assert exit.rule({"Ocarina": 2, "Sarias Song": 1}, ADULT, 3)
 
 
@@ -225,7 +238,7 @@ def test_cli_explicit_door_mode_overrides_an_effective_settings_string(capsys):
         assert back_world.settings[name] == back.logic[name] == fresh_world.settings[name] == fresh.logic[name]
         assert back.logic[name] != resolved.logic[name], name
     closed_kit = back_world.settings["age_return_fill_inventory"]
-    # Closed's door needs the adult-capable Time ocarina, the Time song and the courtyard/Impa story.
+    # Closed requires the Time instrument separately from being able to play the Time song.
     assert (closed_kit["Ocarina"], closed_kit["Song of Time"], closed_kit["Met Child Zelda"]) == (2, 1, 1)
     with pytest.raises(FillError, match="must agree"):
         prepare(load_spec(), Settings(door_of_time="closed", logic={"door_of_time": "open"}))
