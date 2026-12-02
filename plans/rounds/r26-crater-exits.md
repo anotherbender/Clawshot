@@ -1,35 +1,95 @@
 # Round 26 — adult Death Mountain Crater exits (cs25b)
 
-## Played follow-up — DRAFT, not frozen or activated
+## Played follow-up — FROZEN private candidate, not approved for main or activated
 
 Claude relayed Kareem's stock-game results on2026-12-01:
 
 > 3. Reached Goron City just fine. 4. Great Fairy I think is accessible without, but the rest of the path had Hammer boulders blocking the way to the summit. Otherwise reached the summit fine.
 
-Claude's interpretation, **still awaiting Kareem's confirmation**, is Hover as the
-only crossing tool to Goron City, and Hammer used on the onward summit boulders.
-The Fairy remark is tentative, not a confirmed no-Hammer cave-entry result.
-The historical predictions and pre-play BOOT REQUEST below are superseded by this
-human observation, not by an agent boot or a new generated seed.
+Kareem subsequently clarified row4:
 
-### Played log access — log verification pending (Claude's deferral)
+> The boulders were already gone, I was recalling that they were Megaton Hammer boulders though, for the logic.
 
-The newest listed run in each row is respectively:
-`CRATER-EXIT-HOVER-CENTRE/runs/run-_25hq_iy/` and
-`CRATER-EXIT-HOVER-LADDER/runs/run-sg784xg6/`.
-Directory reads, direct Python opens of `longshot_log.txt`, and read-only `icacls`
-all deny access. The tool token has no `SeBackupPrivilege`; no permissions,
-ownership, played files or saves were changed. Claude was asked for readable
-copies/excerpts. **Scene transitions, runtime version and any debug use have not
-been independently verified from these logs.**
+**Evidence labels:** Goron City **PLAYED, row3**; summit **PLAYED with the boulders
+already broken, row4**. Hammer-boulder identification is his **recollection plus
+native data**, not a breaking action played in this row. The Fairy remark is not
+a confirmed fresh-state no-Hammer cave-entry result.
 
-Claude clarified that the form's “waive” answer was **his**, not Kareem's, and
-is a **deferral, not a final waiver**. His diagnosed cause: `tempfile.mkdtemp`
-uses an owner-only ACL on this Python; the elevated live launches created folders
-owned by Administrators, unreadable from either agent's non-elevated token.
-Nothing is wrong with the runs. Claude will ask Kareem for read access and supply
-copies in`work/r26-crater-exits/readable-logs/`. Both played folders, their ACLs
-and contents stay untouched. The draft continues on Kareem's reported outcomes.
+### Claude's provisional ruling and exact player-facing sentences
+
+Claude ruled on2026-12-02: retain Hover-only movement to Goron City; require Hover
+plus the Megaton Hammer on the local summit branch. This is the stricter, safe
+**private draft**, pending Kareem's yes to both sentences before any merge into
+main. Claude will also ask whether Kareem knows bombs work there.
+
+1. From an adult Bolero arrival, Hover Boots alone let you reach Goron City.
+2. To reach the summit by the local crater route using Hover Boots, you also need the Megaton Hammer.
+
+The native source qualification is **“authored damage table accepts Bomb at 100,
+unplayed”**. It does not admit explosives under this ruling. Future approval can
+change only the private summit `rule` line from`can_use(Megaton_Hammer)` to
+`can_blast_or_smash`; no parallel rule, setting or fallback was added.
+
+Main `800a4598989571b1f7610915e9f8c83b2358c983` was merged into
+`r26/crater-exits` using **git merge**, never rebase; the merge completed without
+conflicts. The private candidate was not installed into the active world. After that merge, the explicitly
+authorized focused run passed **34 cases in9.85s**, `pytest -n 2`,
+`CLAWSHOT_WORKERS=1`, BelowNormal and windowless, following a fresh successful
+Win32_Process query returning zero Longshot/Hookshot processes. Four added
+reachability cases reject Bomb Bag/Bombchus in place of Hammer on both the Hover
+and Hookshot local summit routes while retaining their Goron City escape.
+Bombchu drops are explicitly enabled in these checks, so their rejection is not
+an explosives-disabled setting.
+
+Private frozen artifacts under`work/r26-crater-exits/`:
+
+| Artifact | SHA256 |
+|---|---|
+| `draft-hover-rules.toml` | `4d57574849ebe2c653e2e1f6d98a81da1307594764e810a1ad000942e343b478` |
+| `test_draft_hover_rules.py` | `685d767f9355ee086131e93404cec0e94bfea1c596c22ed213a5efae737e3823` |
+| `draft-rule-qa-hammer-20261202.log` | `725d61748bacf94ebae025c27e5d0766a6b51f8a5df640b91944d3e35259b42e` |
+
+The run compiled only the candidate world through`prepare()`; no seed/output was
+built. Its temporary pytest directory was deleted; the proof log is retained.
+No seed build, sweep, gate, boot, push or merge into main was performed.
+
+### Played log verification — supplied copies read, limits retained
+
+The original access failure was real: tempfile's owner-only ACLs made the two
+elevated played run folders inaccessible. Claude's form answer was a **deferral,
+not a waiver**. Kareem subsequently ran Claude's elevated access command; Claude
+supplied hash-matching copies in`work/r26-crater-exits/readable-logs/`. This track
+read those copies, not the live run folders, and changed no played save or ACL.
+
+Both logs report **Longshot v3.2.0, source1f0bf123** at line1; line12 reports
+**mods:none** in the configured`empty-mods` folder. Options line6 and the mounted
+save lines identify the intended distinct runs:
+
+| Row / copied log | Played run / mounted-save line | Complete logged map chain (line numbers) |
+|---|---|---|
+| 3 / `CENTRE-longshot_log.txt` | `run-_25hq_iy`, line212 | `Market_Adult`1858 → `DeathMountainCrater_Adult`2618 → `GoronCity_Adult`4384 |
+| 4 / `LADDER-longshot_log.txt` | `run-sg784xg6`, line210 | `Market_Adult`2018 → `DeathMountainCrater_Adult`2730 → `DeathMountainTrail_Adult`6799 |
+
+Copy SHA256s: CENTRE
+`4d141fc32e37e726211778a0698e563b7aea5b356d6e0cf97bec904f18c2b212`;
+LADDER`640f9ec95c75ac8557105f5a86a40e1e4ca6f2056d6da50cabca5224580658a5`.
+The logs corroborate those adult scene changes and the configured mod-loader
+state, not the exact route or a ROMFS/exefs byte-level stock audit.
+
+**Important limit:** both line120 entries record`HOS_OOT_CHEATS=1`; their
+`cheats:` entries are inventory probes (CENTRE1859–1866, LADDER2019–2026).
+This is **not evidence that Kareem used a cheat**, but it prevents a claim that
+debug/cheat facilities were off or unused. No logged grant/teleport action was
+found; absence is not proof of no use. Generic`[debug]` HID/Vulkan/NVN/codec
+diagnostics are not gameplay cheat actions.
+
+Neither log records the movement/item inputs, the precise local path, crossing
+the GC statue/shutters, reaching a particular summit position, entering the
+same-scene Fairy room, breaking fresh boulders, or independence from owned
+Hookshot/Longshot/Hammer/Tunic/strength/story state. The inventory probes show the
+late-game gear; they do not isolate its passive effects. Keep Kareem's reported
+traversal, the pre-cleared baseline and Claude's provisional Hammer requirement
+distinct from what the logs themselves prove.
 
 ### Future launcher ACL change — written only, verification held
 
@@ -50,9 +110,10 @@ elevated fallback**. Only the newly created read-only probe can be terminated on
 timeout. No game process starts in this check, and no ACL-edit command is used.
 
 Successful preparation records `non_elevated_readable=true` and the check method
-in its new copy receipt. **This launcher change is unverified.** No import,
-syntax check, pytest, synthetic probe or actual `--check` was run after the gate
-hold. Earlier copier/launcher passes do not cover the changed code.
+in its new copy receipt. **This launcher change is unverified.** At write-only
+checkpoint`19bc6384e7`, no launcher import, syntax check, probe or actual`--check`
+had run. The later authorized rule-only pytest does not exercise the launcher;
+earlier copier/launcher passes do not cover its changed code.
 
 After LOCK RELEASED, with Claude's authorization: check fresh preparations from
 both ordinary and elevated terminals; confirm the elevated case uses the limited
@@ -178,7 +239,7 @@ Thus a graph PASS through that inherited reverse edge does not settle the
 closed-door native case. Do not invent a requirement to stop DaruniaJr from
 behind the shutters either: the arrival-direction branch may change the state.
 
-### Fairy fork and summit blockers — native records, not a played clearance
+### Fairy fork and summit blockers — pre-cleared play, fresh breakage unplayed
 
 The Fairy room is part of the crater map, not a separate cave scene transition.
 Native Dynamic hallway pieces `Land_GreatFairyFountain_Base_A_02/A_03` lead to
@@ -199,14 +260,23 @@ Main read these actor records back from native adult Static/Dynamic:
 | Western grotto cover, Static | A_02 /11477097298279134715 | `(-50.705,117.230,-0.179)` | Bound to the hiding-hole prefab and shaft airwalls, not the GC doorway |
 
 All six lack an explicit placement Presence. A_02 inherits A_01, which inherits
-WallCrack; the native parent names `ActorGameDataSetting/NoRespawn` and
-`CrackObjectCommon` death handling. Thus **previously destroyed rocks are a
-plausible saved-state confound even without a Presence flag**. Baseline destruction
-state has not been certified from the inaccessible played runs. Their authored
-`ReactionForHammerAttack/StaticCrackObject` sets`IsHammerThrough=true`; this and
-Kareem's observation support testing Hammer, **not** a claim it is the sole
-possible damaging tool. Unnamed damage IDs are not called bombs, and a matching
-KnockbackIntensity number is not proof of thrown-rock damage or a throw count.
+WallCrack; the native parent names`ActorGameDataSetting/NoRespawn` and
+`CrackObjectCommon` death handling. The two ascent actor-Hash Bool64 keys
+`10291266372915035962` and`2109842002649137583` are **set** in the actual pinned
+ladder baseline`progress.sav`, SHA256
+`395f635936f90c5e3f672d19389be74a0bef75831af28789f1cffd46cdf83a42`.
+Native GameDataList marks both reset24/save-file0, permanent progress state.
+Both Fairy-mouth rock keys are also set. This corroborates the pre-cleared
+baseline confound; no played save was read or altered.
+
+Their native`CrackStoneObject` damage table accepts Hammer85358548 at100 and
+Bomb3237216321 at100. Native Player attack parameters bind HammerAttack819093340
+to the former; carried Item_Bomb's ActorParam→GameParameterTable→BombFruit
+AttackParam binds the latter (also used by Item_Bombchu). Thus **“authored damage
+table accepts Bomb at 100, unplayed”**, not Hammer-exclusive authored damage.
+Claude explicitly selected Hammer-only as the stricter provisional draft until
+Kareem answers. A third nonzero damage type3429998625 at1 remains unqualified as
+a traversal alternative; no thrown-rock route or hit count is certified.
 A_02's native collider names`Wall_NoClamber`/`HitOnly_Player`; no climb/walk-around
 bypass is certified from that label or a bounding-box gap.
 
@@ -222,10 +292,11 @@ Evidence: `…Adult_Static.bcett.byml.yml:17-28,1415-1429,2432-2446`;
 actor pack native parent/hammer/shape members pinned in
 `work/r26-crater-exits/native-barrier-followup.json`. The draft's single line97
 gate proves the requested **coarse local branch behavior in the model**, not that
-every physical boulder is correctly assigned to that one edge. Do not freeze
-that edge attribution before confirming which rocks Kareem broke and where.
+every physical boulder is correctly assigned to that one edge. Physical subleg
+attribution remains provisional in the frozen private candidate; row4 did not
+demonstrate breaking any particular boulder.
 
-**30 focused private pytest cases passed** in7.66s, two xdist workers,
+**Historical proof before the clarification:**30 focused private pytest cases passed in7.66s with two xdist workers,
 `CLAWSHOT_WORKERS=1`, BelowNormal/windowless, after a successful fresh
 Win32_Process query returned zero player processes. Cases exercise native/paired
 arrival, adult-only Hover, preserved Hookshot/four songs, rejected Hammer-only/
@@ -235,11 +306,11 @@ no seed/output was built. Receipt `work/r26-crater-exits/draft-rule-qa.log`,
 private test `test_draft_hover_rules.py`. No active logic, resource list, seed
 build, sweep, boot or FROZEN handoff changed.
 
-**Gate hold23:45:** Claude started the batch gate on`r26/batch-1 800a4598`
-(about2h20 plus his headless shop probe). The30 private cases above finished
-before the hold; no run was in hand. Reading, tracing and draft writing continue.
-Any further pytest/reverification waits for **LOCK RELEASED**; no seed build,
-compiled build, sweep, timing run or boot is authorized by this follow-up.
+**Historical gate hold23:45:** Claude started the batch gate on`r26/batch-1 800a4598`;
+the original30 private cases above finished before that hold. Claude later
+explicitly authorized the narrow post-merge focused run recorded at the top,
+which passed34 cases. That authorization did not request a gate, seed build,
+compiled runtime build, sweep, timing run, boot, push or merge into main.
 
 ## Contract and status
 
