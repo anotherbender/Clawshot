@@ -481,8 +481,8 @@ Prepared 2026-12-01 (Claude, on BBender's "start on the play seeds"); nothing pl
 | Row | Result | Evidence |
 |---|---|---|
 | WP-R1 Boomerang at KF Kokiri Shop Back Corner Rupee (Hash 14381003020707329822) | PASS | BBender, Longshot 3.2.0, 2026-12-01, seed WP1 (base 7101, QA table), new game: "all passes" on the 6.1 checklist (model and glow, one Large get, use, leave and return, save and continue). Log: `mods: Pack/Actor/Obj_Clawshot_Item_Boomerang.pack.zs` 23:23:48. Save readback (slot 00): `IsGet.Item_Boomerang` set, source flag set. |
-| WP-R2 Fairy Ocarina at KF Training Enclosure Northeast Rupee (Hash 6618764049130440222) | PASS | same run and statement. Log: `Obj_Clawshot_Ocarina_Fairy.pack.zs` 23:23:26. Save: `IsGet.Item_Ocarina_Fairy` set, source flag set. First Fairy Ocarina row at a Rupee (W21), with the Large get (W34). |
-| WP-R3 Sun's Song at KF Training Enclosure Southwest Rupee (Hash 16647730239269178270) | PASS | same run and statement. Log: `Obj_Clawshot_Melody_SunSong.pack.zs` 23:25:15. Save: `IsGet.Item_Melody_SunSong` set, source flag set. First song row with the Large get (W34). |
+| WP-R2 Fairy Ocarina at KF Training Enclosure Northeast Rupee (Hash 6618764049130440222) | PASS | same run and statement. Log: `Obj_Clawshot_Ocarina_Fairy.pack.zs` 23:23:26. Save: `IsGet.Item_Ocarina_Fairy` set, source flag set. First Fairy Ocarina row at a Rupee (W21): pickup and ownership passed; the Large get was not demonstrated (played before W35; shown later by WP-R7). |
+| WP-R3 Sun's Song at KF Training Enclosure Southwest Rupee (Hash 16647730239269178270) | PASS | same run and statement. Log: `Obj_Clawshot_Melody_SunSong.pack.zs` 23:25:15. Save: `IsGet.Item_Melody_SunSong` set, source flag set. First song row at a Rupee: pickup and ownership passed; the Large get was not demonstrated (played before W35; shown later by WP-R5). |
 | WP-B1 Megaton Hammer at Forest Temple Phantom Ganon Heart (Hash 18379569660496940670) | PASS | BBender, Longshot 3.2.0, 2026-12-01, seed WP2 (base 7201, QA table), save adult-forest-temple-phantom-ganon-beaten: "all passes" (model and glow at the heart's spot, one Large get, swing, blue warp and reward scene, save and continue). Log: `mods: Pack/Actor/Obj_Clawshot_Item_Hammer.pack.zs` 23:32:31; bridge `IsGet.Item_Hammer` 0 to 1 at 23:32:43. Save readback (slots 00 and 03): `IsGet.Item_Hammer` set, heart source flag set. First launch of this row started the game's opening (launcher put the save where v3.2.0 does not read it; `launch.sh` fixed, row replayed from the save). |
 
 Note (Claude): the bridge showed the ocarina and the song becoming owned within 16 s of each other (23:25:26 to
@@ -549,7 +549,9 @@ Kareem's) confirmation.
   `Item_Ocarina_Fairy` and the twelve songs' rows; `Item_Melody_ScarecrowSong` and `Pouch_Ocarina_Fairy` stay Small
   (not in the table; the fanfare passed without them). **Pending:** applied in every seed, also with every
   floor shuffle off (so criterion 5.5 "shuffles off = byte-identical to the release" no longer holds for
-  `RSDB/PouchActorInfo` and the resource size table; BBender asked for the fanfare at every check type). Chest and
+  `RSDB/PouchActorInfo`; BBender asked for the fanfare at every check type). W35 by itself does not change the
+  resource size table: 13 of the 395 rows change, `PouchGetType` only, and the file's required size stays 49672
+  (corrected after Kareem's review, 2026-12-02; values printed from the 1.1.1 dump by Claude). Chest and
   gift gets of these items with Large are not played yet (seed WP8 is built for it: Mido's top-left chest Fairy
   Ocarina, top-right chest Zelda's Lullaby, Saria's gift Epona's Song).
 - **Admitted (9.1, 8.5, 8.7):** Boomerang and Megaton Hammer at Freestanding, Rupee and BossHeart; Fairy Ocarina also
@@ -602,11 +604,11 @@ in the rebase; all **pending** BBender's confirmation:
 BBender, asked point by point: "i agree to your picks. For things that just havent be tested yet, lets do another
 run before opening this pr for review". So:
 
-- Confirmed: W35 in every seed (the spec's 5.5 "shuffles off = byte-identical" gives way for `RSDB/PouchActorInfo`
-  and the size table); the private keyword's removal; Kareem's Hammer test cases covered by the byte comparison and
+- Confirmed: W35 in every seed (the spec's 5.5 "shuffles off = byte-identical" gives way for `RSDB/PouchActorInfo`;
+  the size table is not changed by W35, see the correction above); the private keyword's removal; Kareem's Hammer test cases covered by the byte comparison and
   ported only if he asks; this branch's docs wording; save, title, load as the leave-and-return check.
 - **The `trial` category is removed** from the table reader, the builder and the tests (a `trial` key is now an
-  unknown key).
+  unknown key). Undone the same day after Kareem's review, see the last section.
 - **Another run before review** (the pull request is a draft until then): seed WP9 (new game, built from head
   `1c00380`, no QA change): Fairy Ocarina and Zelda's Lullaby in Mido's chests and Epona's Song from Saria (the
   Large get at a chest and a gift), Megaton Hammer at the Kokiri Shop rupee (the inferred Rupee pairing), Sun's
@@ -653,3 +655,49 @@ Seeds built from head `ea94ce9`, no QA change; BBender, Longshot 3.2.0. Every ru
 With this the Large get of W35 is played at every delivery kind phase 1 touches: boss heart, floor heart piece,
 rupee spot, Skulltula drop, chest, three gifts with a get pose, and an unshuffled lesson (unchanged). The gifts
 played are songs; an ocarina at a gift stays out of this phase (W33).
+
+### Kareem's review of pull request 44, 2026-12-02
+
+Kareem's review (prepared by Claude for him, posted 15:57 UTC on head `1c00380`) and his later comment (20:58 UTC)
+are on the pull request. He takes phase 1 by merge and asks for no rebase. What it asked and what was done, in a
+worktree of `feature/world-pickups` (Claude, on BBender's "go ahead, do the fixes"):
+
+- **Hold Boomerang at BossHeart and Megaton Hammer at Rupee as `trial` until he plays them.** Overtaken on both
+  sides: BBender played both after the review (WP-B4, WP-R4 above), and Kareem played both the same day on Longshot
+  3.2.0. His words, from his comment: Hammer at a rupee: "Hammer was fine visually spinning on the ground, picked up
+  with itemget, immediately usable, drop doesn't return on reload" (his saves: adult, owned, source collected, with
+  autosave and manual save; other rupee spots not covered). Boomerang at a boss heart: "Spinning boomerang, full
+  itemget, correct model/text, immediately usable." (his autosave: owned, source collected, still child in Dodongo's
+  Cavern; reload and blue warp not verified by him). Both table entries now cite his play next to BBender's row.
+  **The `trial` category is back** (BBender, 2026-12-02, after the review: "you can add it again, we might use it
+  in the future"): the removal of `0d0998a` is undone, as Kareem's point 9 recommends. A `trial.<Kind>` entry notes a
+  pairing that is built but not yet played; no seed builds or places it until it moves to `admitted`. No item has
+  one at present: both rows above are `admitted`, so there is nothing to move "from trial to played".
+- **The W35 claim went further than what was played.** Covered by the second and third runs above (chests, gifts
+  with a get pose, an unshuffled lesson, the Fairy Ocarina at a rupee) and the wording of `docs/settings.md`, both
+  from after the reviewed head. No further change.
+- **The evidence record:** WP-R2 and WP-R3 are relabelled (pickup and ownership passed, Large get not demonstrated
+  there; shown by WP-R7 and WP-R5). The size-table claim is corrected: W35 changes 13 of the 395 `PouchActorInfo`
+  rows, `PouchGetType` only, the decompressed file stays 49380 bytes and its required size 49672 (printed from the
+  1.1.1 dump by Claude, 2026-12-02; now a dump test). The Hammer's Freestanding entry names both commits: the played
+  seed was built on `b45f3be8`, `58d122ed` is the source head of his Hammer batch on main. The docstring of
+  `patch/rupees.py` no longer says the Fairy Ocarina is not admitted.
+- **Test coverage lost in the port** (BBender's answer of 2026-12-02 was "ported only if he asks"; he asked):
+  - `tests/test_pickup_builder.py`: the Hammer has its own synthetic shape again, as in main's retired
+    `tests/test_world_pickups.py` (no `PouchActor` in its pouch, two animation resources, a weapon table, a render
+    heap below the arrow's), and the pack, grant, refusal, row, glow and step cases run for both items; the dump
+    test covers both items.
+  - `tests/test_world_pickup_items.py`: forced placements, missing world membership and restrictive palettes run
+    for both items, plus the unadmitted `Obj_Clawshot_Item_HeavyBoot` at both floor writers.
+  - `tests/test_ocarina_song_drops_dump.py`: its docstring says the fixture composes the pickup steps alone; two
+    new dump tests show W35 as a seed writes it (a default Chest-only seed: exactly those 13 rows change, only
+    `PouchGetType`) and that the change alone leaves the size entry as it is.
+  - `tests/test_drops_seed_dump.py`: the Chest + BossHeart seed 7 accepts every item the table admits at a boss
+    heart and checks a generated pickup's lift.
+- **His other recommendations** (points 4 to 8: the private keyword removed with no shim, the Hammer fixture kept,
+  the docs wording, WP-R2/WP-R3 as collection evidence, save, title, load as the persistence proof) match what the
+  branch has; they are his review's recommendations, not yet his rulings.
+
+Checks (Claude, 2026-12-02, worktree on `c4f5e05` plus these changes): the dump tests of the three changed test
+files, 16 passed with `OOT_ROMFS` set (run before the `trial` category was restored); ruff format and lint clean;
+the synthetic suite passed after it. The whole dump suite was not rerun.

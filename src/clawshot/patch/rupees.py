@@ -38,9 +38,9 @@ from clawshot.world.model import World
 
 SHUFFLE = "Rupee"
 PICKUPS = TABLE.actors(SHUFFLE)
-"""The compatibility table's Rupee actors: the native floor palette, the rupee colours, generated Time and songs;
-Fairy and raw major items are not admitted. A seed's item palette and any explicit world exclusions narrow it per
-source."""
+"""The compatibility table's Rupee actors: the native floor palette, the rupee colours and the generated pickups it
+admits there (both ocarinas, the songs, the Boomerang and the Megaton Hammer). A major item's own native actor is
+never written. A seed's item palette and any explicit world exclusions narrow it per source."""
 _NATIVE = {item: actor for item, actor in TABLE.palette(SHUFFLE).items() if not TABLE.items[item].generated}
 ITEMS = {**{item: actor for item, actor in sorted(_NATIVE.items()) if actor in RUPEE_ACTORS}, **_NATIVE}
 """Logic item -> the native actor a rupee source shows (the table's native Rupee palette): the source colours first,
