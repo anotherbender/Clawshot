@@ -1,6 +1,184 @@
 # Round 26 — adult Death Mountain Crater exits (cs25b)
 
-## Played follow-up — FROZEN private candidate, not approved for main or activated
+## RELEASED-LOGIC BUG — missing adult Hammer gate on the local crater ascent
+
+**Source fact, both main`800a4598` and tag`v0.3.2`:** the same lower-to-summit
+chain admits Hammerless adults, including adults **without Hover Boots**:
+
+| Leg | Released rule |
+|---|---|
+| `GC Darunias Chamber→DMC Lower Local` | `is_adult` |
+| `DMC Lower Nearby→DMC Lower Local` | `can_use(Goron_Tunic)` |
+| `DMC Lower Local→DMC Ladder Area Nearby` | `True` |
+| `DMC Ladder Area Nearby→DMC Upper Nearby` | `is_adult` |
+| `DMC Upper Nearby→Death Mountain Summit` | `True` |
+
+No remake override changes these ascent edges at either ref. From an already
+reached lower-local region, an adult needs **neither Hammer, Hover nor bombs**.
+The GC chamber entry also bypasses the separate lower-nearby Tunic requirement.
+Thus a released search can certify this local path with Bomb Bag and no Hammer;
+the error under Claude's Hammer-only ruling is a **missing gate**, not a
+`can_blast_or_smash` rule explicitly placed on those boulders.
+
+For a **child**, `Ladder→Upper` is false regardless of bombs; the lower-nearby
+Tunic gate is also adult-usable, and the GC chamber→lower entry is adult-only.
+There is no child Bomb-based certificate on **this lower-crater ascent**.
+
+Do not conflate it with the separate external
+`Death Mountain→Death Mountain Summit` rule at both refs:
+`here(can_blast_or_smash) or (is_adult and (here(can_plant_bean and Progressive_Strength_Upgrade) or plant_beans)) or (logic_dmt_climb_hovers and can_use(Hover_Boots))`.
+That external DMT route remains unchanged. No failing released seed was built,
+and no unavoidable seed softlock is claimed: a Bomb-equipped inventory can also
+have a separate DMT approach. The released **local traversal false-positive**
+and a demonstrated seed-level failure are different claims.
+
+## Current Hammer-only branch correction and narrow proof
+
+Latest ruling: Kareem calls them Hammer rocks and recalls a blocked child
+summit attempt; **he did not say he tried bombs**. Claude selects **usable
+Megaton Hammer only** for the local summit ascent. Hover remains the central
+crossing tool to GC; it does not become an additional requirement for somebody
+already at lower via another approach.
+
+`remake/adult_death_mountain_crater.toml` now guards the shared
+`DMC Lower Local→DMC Ladder Area Nearby` edge with`can_use(Megaton_Hammer)`,
+preserving inherited`was="True"`. This closes the no-Hover/Hookshot adult hole
+as well as the Hover ascent. No GC movement edge, reverse descent, bean path or
+external DMT edge was changed. The private overlay's duplicate gate was removed;
+it now proposes only the separately owned Bolero arrival change.
+
+Permanent reachability regression cases in`test_world_remake_adult_crater.py`
+cover adults with no tools, Bomb Bag, Bombchus, Hover or Hookshot but no Hammer;
+adult usable Hammer with or without Hover/Hookshot; and child possession of
+unusable adult tools. They isolate the local path to avoid counting the external
+DMT detour as a local ascent, and retain the GC escape in every case.
+
+**46 focused cases passed in15.78s**, `-n 2`, `CLAWSHOT_WORKERS=1`,
+BelowNormal/windowless. All verification commands used UV`--no-sync --no-build`;
+dump inputs were unset and a fresh successful process query found zero players.
+The tracked test's Ruff format/check also passed. The initial format check,
+before any pytest ran, requested one collapsed comprehension; that exact printed
+cause was fixed and checked once. Receipts:
+`work/r26-crater-exits/hammer-ascent-qa-20261202.log` (format refusal),
+`hammer-ascent-qa-final-20261202.log` (successful proof). Owned scratch was deleted.
+No boots, builds, seed generation or gate ran.
+
+## Recalled child summit test — exact December1 run remains unidentified
+
+**Missing evidence, not a rejection of Kareem's recollection:** no matching child
+summit-ascent row/run could be identified in the searched r25/r26 play pages,
+played-result records and row folders. The Dec1 r26 page records adult crater
+rows3/4; its child entrance-swap and ocarina rows do not ask for this ascent.
+The separate DC-HAMMER-START packet is an adult staircase proposal, explicitly
+closed without human staging, not a child summit run.
+
+The nearest documented **child + summit** instruction is **WP-K**,
+`work/r25-world-pickups/PLAY.md:82-85`: teleport to the summit, turn noclip off,
+then ride the owl to Impa's roof. Its page records a Nov30 PASS, not a Dec1
+blocked climb. The preserved candidate run is
+`delivery/rows/WP-K/candidate/runs/20261130-185913-902261/`.
+
+Parent readback of this **candidate only**, not an attribution to the recalled
+test:
+
+| WP-K evidence | Observed |
+|---|---|
+| Pinned baseline `d82bbafc23ea0c0f6a4f2fcfe53799c08116b1959a4374b3de2bdc205e5e248d` | Child, Kokiri Forest, Bomb30, Bombchu5, small Bomb Bag stock1 |
+| Surviving saved slots00/01/02 | Child, Kakariko Village, Bomb30, Bombchu5 |
+| Slot04 | Unchanged baseline bytes |
+| Log11841–11842 | Kokiri Forest, child; initial inventory Bomb30/Bombchu5 |
+| Log14153,14451–14452 | Explicit debug teleport directly to Kakariko, then Kakariko map |
+| Crater / DMT scenes in that run | None logged |
+| Shared ascent / neck flags and child-seal flag | All unset in baseline and surviving saves |
+
+The profile's published`save/` and mounted`save-work/` snapshots have matching
+hashes. Candidate log SHA256:
+`95e92569b8c7ad388098d4444f646daec4d2c35b5a43963dbf020a28fc8bfd7b`.
+**Net ammunition change is zero**, not proof that no bombs were spent and
+refilled. This record cannot be silently relabelled as the recalled Dec1 failed
+child attempt. Its exact row/run identity is still needed to answer **that
+test's** inventory and spending.
+
+For completeness, the independently identified **adult** crater rows3/4 retain
+Bomb13/Bombchu7 in the pinned slot05 and both new slots00/01: also net-zero, not
+a target-hit history. Their logs do not record individual bomb throws or rock
+hits. No new play or inventory edit was performed to manufacture the missing
+child evidence.
+
+## Native reconciliation — correct table values, over-broad breakage inference
+
+**DUMP FACT:** child and adult have the same two ascent`Obj_BrokenRock_A_01`
+placements, hashes and poses:
+`10291266372915035962` at`(-13.5,122.358,26.95)` and
+`2109842002649137583` at`(8.5,128.279,38.51)`. There is no age-specific actor or
+placement-property substitution on that pair.
+
+**DUMP FACT:** the child map additionally places`Obj_BrokenRock_A_02`
+`17444962966713158176` at`(-27.500,119.415,31.416)`, surrounded by five
+`FldObj_AirWall_Player` placements absent in the adult map:
+`6518886728612942142`, `12438949030886131199`, `4298001071502358553`,
+`2609622488684989217`, `3577224295294702642`. None has a placement Presence
+flag. The shared A_02`8679993994356197333`, previously inventoried near the
+Fairy fork, is also near the lower-side neck. **INFERENCE:** these are a
+different child seal / possible shared neck barrier, not the two A_01 ascent
+rocks. Exact mandatory path intersection is not established by actor origins or
+a sampled terrain heightfield.
+
+The decisive inherited component distinction, read back from the native packs:
+
+| Class | Life / nominal damage | Chemical component |
+|---|---|---|
+| Ascent A_01 | `WallCrack`, MaxLife6; Hammer100, Bomb100 | Inherited `SimpleStone`, with a stone chemical object |
+| Neck / child-seal / Fairy A_02 | Same life and nominal damage table | Overrides `ChemicalRef` with empty`Dummy` (`{}`) |
+
+**DUMP FACT:** the carried Bomb's GameParameterTable actually references the
+BombFruit attack with Bomb damage type3237216321, base power2. Its blast is a
+chemical element with authored size4.3. The damage table uses a WallCrack-specific
+calculator extension; its executable hit-delivery logic is not exposed by the
+table. No alternate MaxLife or explicit authored minimum hit-count gate was
+found on the shared ascent pair.
+
+**Correction to the earlier claim:** “authored damage table accepts Bomb at 100,
+unplayed” is true. **“Bombs therefore break every such rock in this route” is
+not established.** A damage-rate entry does not prove that a blast is delivered
+to an A_02 with no chemical object. Chemistry/hit delivery is a plausible
+mechanism for the class difference, **INFERENCE, not a proved runtime cause**.
+The multiplier/percentage interpretation is likewise not a played hit-count
+oracle. No bomb strike's range, occlusion, damage or remaining rock life was
+observed here.
+
+Therefore: **different child-only authoring is established; a numeric age
+variant on the shared A_01 pair is not; a damage-size/hit-count explanation is
+unresolved; the prior unconditional breakability inference was too strong.**
+Without the recalled child run or an observed strike, it would be fabricated to
+select the exact cause of that failure. No fresh bomb clearance is labelled
+PLAYED. The Hammer-only rule follows Claude's explicit conservative ruling,
+not a fabricated bomb-immunity result.
+
+Read-only trace used the native child/adult Static/Dynamic bancs and A_01/A_02,
+WallCrack, Item_Bomb and Player actor components. The parent independently
+confirmed the age-matched placements, child seal/walls, empty Dummy chemical
+component and life/blast bindings. The native tracer disclosed one temporary
+token-list file written and deleted under TEMP despite its no-write
+instructions; this was reported as a tool-contract issue. No game, save, ACL,
+romfs or game-folder content was written by the research.
+
+## Frozen correction handoff — Hammer only, child-row evidence still blocked
+
+The branch correction and its46-case proof are ready for FROZEN handoff.
+The unresolved child-run identity is an evidence limit, not a licence to admit
+explosives or invent a failed bombing test. The separate Bolero Hover-arrival
+proposal remains private and was not installed into the entrances owner's file.
+
+| Frozen artifact | SHA256 |
+|---|---|
+| `remake/adult_death_mountain_crater.toml` | `f6265c346982ba05904e0ac5e8a216fe21a33b4c7b1efc2da51eb307168ed412` |
+| `tests/test_world_remake_adult_crater.py` | `5ed7338b9507755984c536a47bbc37c266889b35f997f1c7d09e5ab4465d6af4` |
+| Private `draft-hover-rules.toml` | `a504a07d04bb71ca50dc55b406aac93d1af2c09c8057b2466c514cf776a72dd2` |
+| Private `test_draft_hover_rules.py` | `ea24eb531b3c33bf0c26c2fe6c27229ec8cc7c108931300c08f349ef1d9d003c` |
+| Private `hammer-ascent-qa-final-20261202.log` | `6d2442aa94ffe6c18aa42c28d73b144cbbe750634309676421b990ed167db79e` |
+
+## History — earlier private candidate and played-log qualification (superseded above)
 
 Claude relayed Kareem's stock-game results on2026-12-01:
 
