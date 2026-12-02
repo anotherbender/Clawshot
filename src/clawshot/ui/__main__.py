@@ -13,9 +13,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-open", action="store_true", help="print a local URL; never open a window/browser")
     args = parser.parse_args(argv)
+    __import__("clawshot.formats.byml", fromlist=("report_backend",)).report_backend()
     server = LocalServer(Application(preferences=Preferences(user_preferences_path())))
     print(f"Clawshot UI: {server.url}", flush=True)
-    print("Local only. Keep this terminal running; Ctrl+C stops it and cancels its worker.", flush=True)
+    print("Local UI. Keep this terminal running; Ctrl+C stops it and cancels its worker.", flush=True)
     try:
         if args.no_open:
             server.serve_forever()

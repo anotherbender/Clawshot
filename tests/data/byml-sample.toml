@@ -1,0 +1,86 @@
+# Path-only supported-build oracle sample; never decoded game fixtures.
+loose = [
+  "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+  "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+  "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+  "Banc/KokiriForest/KokiriForest_Adult_Static.bcett.byml.zs",
+  "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+  "Banc/KokiriForest/KokiriForest_Child_Static.bcett.byml.zs",
+  "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+  "Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs",
+  "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+  "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+  "GameData/GameDataList.Product.110.byml.zs",
+  "RSDB/ActorInfo.Product.111.rstbl.byml.zs",
+  "RSDB/EventSetting.Product.111.rstbl.byml.zs",
+  "RSDB/GameActorInfo.Product.111.rstbl.byml.zs",
+  "RSDB/GameAnalyzedEventInfo.Product.111.rstbl.byml.zs",
+  "RSDB/PouchActorInfo.Product.111.rstbl.byml.zs",
+  "Effect/static.Nin_Ounce_NVN2.vsetb.byml.zs",
+  "Component/AIScheduleParam/Npc_Kokiri_Mido_Child.game__component__AIScheduleParam.bgyml",
+]
+packs = [
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack.zs",
+  "Pack/Actor/Item_Ocarina_Time.pack.zs",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack.zs",
+  "Pack/Actor/Item_Melody_SunSong.pack.zs",
+]
+
+[[rejected]]
+path = "AI/NodeDefinition/Node.Product.111.aidefn.byml.zs"
+version = 4
+[[rejected]]
+path = "Logic/NodeDefinition/Node.Product.111.aidefn.byml.zs"
+version = 4
+[[rejected]]
+path = "Sequence/NodeDefinition/Node.Product.111.aidefn.byml.zs"
+version = 4
+[[rejected]]
+path = "RSDB/Tag.Product.111.rstbl.byml.zs"
+tag = 0xa1
+container = 0x4fcc8
+[[rejected]]
+path = "Sound/Bgm/bgm.Product.111.byml.zs"
+tag = 0xa1
+container = 0x151f8
+
+[members]
+"Pack/Actor/Npc_Kokiri_001_Shop_Child.pack.zs" = [
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!Actor/Npc_Kokiri_001_Shop_Child.engine__actor__ActorParam.bgyml",
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!Actor/Npc_Kokiri_MC_Default.engine__actor__ActorParam.bgyml",
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!Attention/ClientParam/NpcShop_LockOn.game__attention__ClientParam.bgyml",
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!Attention/ClientParam/NpcShop_LockOn_NoAction.game__attention__ClientParam.bgyml",
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!Attention/ClientParam/NpcShop_Talk.game__attention__ClientParam.bgyml",
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!BSA/BrainVerbAttributesSetting/NpcCommon.game__bsa__BrainVerbAttributesSetting.bgyml",
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!BSA/InterruptSeqParam/NpcCommon.game__bsa__InterruptSeqParam.bgyml",
+  "Pack/Actor/Npc_Kokiri_001_Shop_Child.pack!BSA/SchedulerParam/NpcCommon.game__bsa__SchedulerParam.bgyml",
+]
+"Pack/Actor/Item_Ocarina_Time.pack.zs" = [
+  "Pack/Actor/Item_Ocarina_Time.pack!Actor/Item_Ocarina_Time.engine__actor__ActorParam.bgyml",
+  "Pack/Actor/Item_Ocarina_Time.pack!Component/AccessoryParam/Default.game__component__AccessoryParam.bgyml",
+  "Pack/Actor/Item_Ocarina_Time.pack!Component/AccessoryParam/Item_Ocarina_Time.game__component__AccessoryParam.bgyml",
+  "Pack/Actor/Item_Ocarina_Time.pack!Component/Blackboard/BlackboardInfo/EquipmentCommon.engine__component__BlackboardInfo.bgyml",
+  "Pack/Actor/Item_Ocarina_Time.pack!Component/Blackboard/BlackboardParamTable/Accessory.engine__component__BlackboardParamTable.bgyml",
+  "Pack/Actor/Item_Ocarina_Time.pack!Component/Blackboard/BlackboardParamTable/Graphics_EquipmentCommon.engine__component__BlackboardParamTable.bgyml",
+  "Pack/Actor/Item_Ocarina_Time.pack!Component/CaptureParam/CaptureLight/Default.game__capture__CaptureLight.bgyml",
+  "Pack/Actor/Item_Ocarina_Time.pack!Component/CaptureParam/CaptureTarget/UIIcon.game__capture__CaptureTarget.bgyml",
+]
+"Pack/Actor/Obj_Ocarina_Time_A_01.pack.zs" = [
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!AI/AIInfo/Obj_Ocarina_Time_A_01.engine__actor__AIInfo.bgyml",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!Actor/Obj_Ocarina_Time_A_01.engine__actor__ActorParam.bgyml",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!Attention/ClientParam/LookOnly_High_Medium.game__attention__ClientParam.bgyml",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!Attention/ClientParam/Obj_Ocarina_Time_Check.game__attention__ClientParam.bgyml",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!Attention/ClientParam/Obj_Ocarina_Time_LockOn.game__attention__ClientParam.bgyml",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!Component/ActorPositionCalculatorParam/Obj_Ocarina_Time_A_01.game__component__ActorPositionCalculatorParam.bgyml",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!Component/AttentionSenderParam/Obj_Ocarina_Time_A_01.game__component__AttentionSenderParam.bgyml",
+  "Pack/Actor/Obj_Ocarina_Time_A_01.pack!Component/ELink/Obj_Ocarina_Time_A_01.engine__component__ELinkParam.bgyml",
+]
+"Pack/Actor/Item_Melody_SunSong.pack.zs" = [
+  "Pack/Actor/Item_Melody_SunSong.pack!Actor/Item_EventObject_Base.engine__actor__ActorParam.bgyml",
+  "Pack/Actor/Item_Melody_SunSong.pack!Actor/Item_Melody_SunSong.engine__actor__ActorParam.bgyml",
+  "Pack/Actor/Item_Melody_SunSong.pack!Component/EventPerformerParam/PouchContent.engine__component__EventPerformerParam.bgyml",
+  "Pack/Actor/Item_Melody_SunSong.pack!Component/ModelInfo/Item_Melody_SunSong.engine__component__ModelInfo.bgyml",
+  "Pack/Actor/Item_Melody_SunSong.pack!Component/Physics/Dummy.engine__component__PhysicsParam.bgyml",
+  "Pack/Actor/Item_Melody_SunSong.pack!Component/PouchContentParam/KeyItemMelody.game__component__PouchContentParam.bgyml",
+  "Pack/Actor/Item_Melody_SunSong.pack!Phive/ControllerSetParam/Dummy.phive__ControllerSetParam.bgyml",
+]

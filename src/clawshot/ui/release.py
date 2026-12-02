@@ -17,6 +17,7 @@ EXTRA = (
     "docs/tracker.md",
     "src/clawshot/ui/static/index.html",
     "src/clawshot/ui/static/app.js",
+    "src/clawshot/ui/static/updates.js",
     "src/clawshot/ui/static/style.css",
     "src/clawshot/ui/static/tracker.html",
     "src/clawshot/ui/static/tracker.js",

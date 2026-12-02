@@ -1,0 +1,16 @@
+[package]
+name = "clawshot-byml-spike"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "=0.23.5", default-features = false, features = ["extension-module", "abi3-py312"] }
+[profile.release]
+codegen-units = 1
+lto = "thin"
