@@ -263,8 +263,9 @@ a swap even though a dungeon entrance won't work in game.
 
 The URL includes a private, random per-run token. Do not publish it or paste it into a public
 chat. Closing/restarting Clawshot invalidates it; copy the new URL into OBS. Nothing is exposed
-on the network: the server binds only `127.0.0.1` on a random port, keeps its Host/Origin checks,
-and makes no external requests. OBS must run on the same computer.
+on the network: the server binds only `127.0.0.1` on a random port and keeps its Host/Origin checks, and
+neither the tracker nor the OBS view makes external requests. The OBS page never starts the app's opt-in
+[update check](ui.md#update-check). OBS must run on the same computer.
 
 The URL fragment defaults to
 `labels=0&icons=1&transparent=0&names=short&sections=dungeons,collection,items,rewards`; `labels=1`
@@ -330,8 +331,9 @@ The optional `ui` extra includes [texture2ddecoder 1.0.6](https://pypi.org/proje
 ([MIT licence](https://github.com/K0lb3/texture2ddecoder/blob/master/LICENSE)); compatible wheels exist
 for Windows, Linux and macOS. Use `uv run --extra ui python -m clawshot.ui` from source.
 Windows's starter installs the extra; the current Linux/macOS starter omits it and uses text fallback
-unless you install the extra yourself. Dependency installation may need internet; the running
-interface and icon extraction make no network requests. Linux/macOS icon execution is not certified here.
+unless you install the extra yourself. Dependency installation may need internet; the tracker and icon
+extraction make no network requests (the app's only one is its opt-in [update check](ui.md#update-check)).
+Linux/macOS icon execution is not certified here.
 
 Decoded PNGs are private game-derived data, never shipped in this repository or a seed pack.
 Cache folders: Windows `%LOCALAPPDATA%/Clawshot/Cache/icons`; macOS

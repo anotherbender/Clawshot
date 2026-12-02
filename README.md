@@ -28,6 +28,10 @@ that output. Clawshot is not affiliated with or endorsed by Nintendo.
    **macOS (untested):** right-click **Clawshot.command** and choose **Open** the first time
    because the download is unsigned; later, double-click it.
    The first start may download the checked app-local uv tool, Python and locked dependencies; no administrator access.
+   The app then asks **May Clawshot check for new versions when it starts?** Yes or No: either is remembered,
+   and nothing is checked until you answer. Yes means at most one request a day to GitHub for the latest release;
+   no player, game or seed data is sent, and nothing is downloaded or installed
+   ([update check](docs/ui.md#update-check)).
 3. On **Game**, Browse to your own supported **romfs folder, .nup or .nx** and Check it.
    Hookshot or Longshot is optional: one of them is only needed for the Play button.
 4. Go to **Generate**. Recommended settings, a random seed and a new Documents folder are ready;
@@ -423,7 +427,7 @@ same seed, settings, generator source and world data, not just the same version 
 
 The output has `romfs/`, `play-note.md` (directions, warnings and item-location spoilers) and `spoiler.json` (all placements).
 Load it using the [seed-pack guide's runtime instructions](docs/seed-pack.md); generation does not
-start the game. More options: [settings](https://github.com/hiKareeem/Clawshot/blob/main/docs/settings.md).
+start the game or check for new Clawshot versions. More options: [settings](https://github.com/hiKareeem/Clawshot/blob/main/docs/settings.md).
 For logic ports and trackers: [logic reference](https://github.com/hiKareeem/Clawshot/blob/main/docs/logic.md).
 
 ## Development and contributions
