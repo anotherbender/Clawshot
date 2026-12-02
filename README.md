@@ -334,16 +334,18 @@ Kareem reported these played checks:
   ([song evidence](plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)).
 - **Crater paths:** Hover Boots reached Goron City from the Bolero island. The summit route worked with
   its rocks already broken. A later check passed the left grey rock with Hover Boots in both directions;
-  the separate Great Fairy rock needed the Hammer. New-seed logic still requires the Hammer across the
-  summit cut and does not count that Hover bypass yet ([logic and limits](docs/logic.md)).
+  the separate Great Fairy rock needed the Hammer. New-seed logic now counts adult usable Hover Boots
+  past the left rock both ways; summit-side Hammer descent also needs the damage-survival check
+  ([logic and limits](docs/logic.md)).
 
 Story-dialogue skipping is not available yet; it is withdrawn for 0.2.3.
 
 ### Known issues
 
-- **Crater logic is stricter than the game.** It requires the Megaton Hammer between Goron City's crater
-  door or the Bolero pad and the summit in either direction, and for the Great Fairy. Hover Boots passed
-  the left rock both ways in game but are not counted there yet. Bean exits remain unplayed.
+- **Crater safety limits:** new-seed logic counts adult usable Hover Boots past the left rock both ways;
+  the Great Fairy still needs the Hammer. Summit-side Hammer descent requires modeled survival of the
+  played jump's void-out damage; OHKO protection and bean exits remain unplayed. Bolero's separate
+  arrival guard is unchanged ([logic and limits](docs/logic.md)).
 - **Older seed outputs can skip Dampé's first prize.** The former item-based selector always chose the second
   race with a Hookshot/Longshot owned. New seeds repair this, but do not rewrite an older seed's overlay.
   Seeds from 0.2.3 to 0.2.6 can need that missing item: look up `Graveyard Dampe Race Hookshot Chest` in their

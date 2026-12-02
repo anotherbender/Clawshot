@@ -3,13 +3,23 @@
 ## DESCENT — played Hover both ways and jumping Hammer with a void-out
 
 **Branch `r26/crater-descent`; NOT for 0.3.3.** Claude directed this change on
-2026-12-02 after Kareem played CRATER-ROCKS. Version0.3.3 ships STRICT2 today;
+2026-12-02 after Kareem played CRATER-ROCKS. Version0.3.3 shipped STRICT2;
 this branch waits for Claude's separate evening gate GO. No version bump,
 seed build, game boot or gate is part of this work.
 
 The requested main`a0df47eb009ac27c271408bf9ae87ce27ac0fff1` was merged
 into the previously empty descent branch with `git merge --ff-only` (fast-forward
 from`800a4598`), not rebased. Frozen`r26/crater-exits` remains unchanged.
+
+After the initial frozen logic head`a065481b09dd7f4f3beb3ff3eda478b539e36a4d`,
+Claude reported0.3.3 published and directed another **merge, never rebase**.
+Main`d530e8403cb05baa45b2a53125f70912ef3a09f6` was merged normally.
+The follow-up documentation commit replaces the new release's stale "Hover not
+counted yet" wording in README's recent checks **and known issues**, and in
+`docs/logic.md`, with the actual adult-Hover-both-ways and damage-guarded reverse
+Hammer rules. It preserves the separate Bolero arrival guard and unplayed bean/
+OHKO protection limits. Wording was checked against the existing crater rules;
+no logic/test file changed and the56-file proof below was not rerun for prose.
 
 ### Played report and explicit policy boundary
 
