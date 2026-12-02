@@ -476,7 +476,7 @@ def test_megaton_hammer_is_a_generated_single_table_entry_admitted_at_the_floor_
     entry = TABLE.items["Megaton Hammer"]
     assert (entry.actor, entry.grant, entry.representation) == (HAMMER, "single", "generated")
     assert entry.world_actor == "Obj_Clawshot_Item_Hammer" and entry.builder == "item"
-    assert set(entry.admitted) == set(TABLE.location_types) and entry.trial == {}
+    assert set(entry.admitted) == set(TABLE.location_types)
     assert pickup_builder.glow_user(HAMMER) == "Clawshot_Item_Hammer"
 
 
@@ -885,30 +885,26 @@ def test_dump_boomerang_pickup_writes_with_the_ocarina_pickups(romfs, tmp_path):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# W18 for single items: their packs follow the settings, where the table admits (or trials) them
+# W18 for single items: their packs follow the settings, where the table admits them
 
 
-def test_other_items_are_built_by_settings_where_the_table_admits_or_trials_them(monkeypatch):
+def test_other_items_are_built_by_settings_where_the_table_admits_them(monkeypatch):
     every = tuple(TABLE.location_types)
     assert pickup_builder.items_for(("Chest", "Freestanding")) == [BOOMERANG, HAMMER]
     assert pickup_builder.items_for(("Chest", "Rupee", "BossHeart")) == [BOOMERANG, HAMMER]
     assert pickup_builder.items_for(("Chest", "Token", "Gift")) == []
     assert not {FAIRY, TIME, *getitem.SONG_MODELS} & set(pickup_builder.items_for(every))  # own rules
-    # The parser still understands a trial: a synthetic table with the Boomerang on trial at Freestanding only and
-    # the Hammer admitted at Rupee only.
+    # A synthetic table with the Boomerang admitted at Freestanding only and the Hammer at Rupee only.
     data = tomllib.loads(pickup_table.TABLE_TOML.read_text(encoding="utf-8"))
     boomerang, hammer = data["items"]["Boomerang"], data["items"]["Megaton Hammer"]
-    boomerang["trial"] = {"Freestanding": "a trial row (synthetic evidence for a test)"}
-    boomerang["admitted"] = {}
+    boomerang["admitted"] = {"Freestanding": "a played row (synthetic evidence for a test)"}
     hammer["admitted"] = {"Rupee": "a played row (synthetic evidence for a test)"}
     synthetic = pickup_table.parse(data, source="<test>")
     monkeypatch.setattr(pickup_table, "table", lambda: synthetic)
-    assert pickup_builder.items_for(("Chest", "Freestanding")) == []  # a trial is not built for a public seed
-    assert pickup_builder.items_for(("Chest", "Freestanding"), trial=True) == [BOOMERANG]
-    assert pickup_builder.items_for(("Chest", "Rupee", "BossHeart", "Token", "Gift"), trial=True) == [HAMMER]
-    assert pickup_builder.items_for(("Chest", "Rupee")) == [HAMMER]
+    assert pickup_builder.items_for(("Chest", "Freestanding")) == [BOOMERANG]
+    assert pickup_builder.items_for(("Chest", "Rupee", "BossHeart", "Token", "Gift")) == [HAMMER]
     assert pickup_builder.items_for(("Chest", "BossHeart")) == []
-    assert pickup_builder.items_for(("Chest", "Freestanding", "Rupee"), trial=True) == [BOOMERANG, HAMMER]
+    assert pickup_builder.items_for(("Chest", "Freestanding", "Rupee")) == [BOOMERANG, HAMMER]
 
 
 def test_the_songs_and_ocarinas_own_rows_get_the_large_get_and_nothing_else_changes():

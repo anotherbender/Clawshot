@@ -16,8 +16,6 @@
 #   source         where the grant type was read: the actor's PouchActorInfo shape, as data/token_rewards.toml cites it
 #   admitted       { <Kind> = "<evidence>" }: who played it, which build, which row; or, for a pairing without its
 #                  own play, "inferred from <played rows>" (W8, spec 6.5). Every entry must cite evidence.
-#   trial          { <Kind> = "<evidence>" }: played in part; no seed builds or places it there until the entry moves
-#                  to admitted. No item has one at present.
 #   builder        a generated item only: the [builders.<name>] options its pickup is built with (default "item").
 #
 # [builders.<name>]: the options of the shared pickup builder (clawshot.patch.pickup_builder), each a declared

@@ -41,7 +41,7 @@ table never copies game values."""
 _SHORT_FAMILIES = ("Item_Melody_", "Item_Ocarina_")
 _SECTIONS = frozenset({"location_types", "items", "builders"})
 _LOCATION_KEYS = frozenset({"provides"})
-_ITEM_KEYS = frozenset({"actor", "grant", "representation", "world_actor", "source", "admitted", "trial", "builder"})
+_ITEM_KEYS = frozenset({"actor", "grant", "representation", "world_actor", "source", "admitted", "builder"})
 DEFAULT_BUILDER = "item"
 """The builder options a generated item without a ``builder`` key is built with."""
 BUILDER_CHOICES: dict[str, tuple[str, ...]] = {
@@ -95,7 +95,7 @@ class LocationType:
 
 @dataclass(frozen=True)
 class ItemEntry:
-    """One item: its grant (``actor``, ``grant``), representation and per-kind evidence (``admitted``, ``trial``)."""
+    """One item: its grant (``actor``, ``grant``), representation and per-kind evidence (``admitted``)."""
 
     name: str
     actor: str
@@ -105,7 +105,6 @@ class ItemEntry:
     """The actor a source shows: the native floor actor, or :func:`generated_name` of :attr:`actor`."""
     source: str = ""
     admitted: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
-    trial: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
     builder: str | None = None
     """A generated item's builder options (``[builders.<name>]``, default :data:`DEFAULT_BUILDER`); None if native."""
 
@@ -142,11 +141,9 @@ class ItemEntry:
         their dependencies from it (resolved by the builder at build time, never listed here)."""
         return getitem.pack_path(self.actor)
 
-    def kinds(self, *, trial: bool = False) -> tuple[str, ...]:
-        """The location types admitting this item (with ``trial``, also its private-trial ones), in file order."""
-        if not trial:
-            return tuple(self.admitted)
-        return (*self.admitted, *(kind for kind in self.trial if kind not in self.admitted))
+    def kinds(self) -> tuple[str, ...]:
+        """The location types admitting this item, in file order."""
+        return tuple(self.admitted)
 
 
 @dataclass(frozen=True)
@@ -163,39 +160,39 @@ class Table:
             raise PatchError(f"{entry.name!r}: no [builders.{entry.builder}] options are declared")
         return self.builders[entry.builder]
 
-    def palette(self, kind: str, *, trial: bool = False) -> dict[str, str]:
-        """Logic item -> world actor for every item admitted at ``kind`` (with ``trial``, also its private-trial
-        items), in file order: the technical ceiling before any policy."""
+    def palette(self, kind: str) -> dict[str, str]:
+        """Logic item -> world actor for every item admitted at ``kind``, in file order: the technical ceiling before
+        any policy."""
         self._kind(kind)
-        return {name: e.world_actor for name, e in self.items.items() if kind in e.kinds(trial=trial)}
+        return {name: e.world_actor for name, e in self.items.items() if kind in e.kinds()}
 
-    def actors(self, kind: str, *, trial: bool = False) -> frozenset[str]:
+    def actors(self, kind: str) -> frozenset[str]:
         """Every world actor a raw writer for ``kind`` may write."""
-        return frozenset(self.palette(kind, trial=trial).values())
+        return frozenset(self.palette(kind).values())
 
     def lifted_actors(self) -> frozenset[str]:
         """Every world actor that needs the floor lift (generated), admitted anywhere or not."""
         return frozenset(e.world_actor for e in self.items.values() if e.lifted)
 
-    def require(self, item: str, kind: str, *, trial: bool = False) -> ItemEntry:
+    def require(self, item: str, kind: str) -> ItemEntry:
         """``item``'s entry if the table admits it at ``kind``; else :class:`PatchError` naming the item, the location
         type and the missing capability."""
         entry = self.items.get(item)
         if entry is None:
             raise PatchError(f"{item!r} at {kind}: not in the compatibility table (unknown item)")
-        return self._admit(entry, repr(item), kind, trial)
+        return self._admit(entry, repr(item), kind)
 
-    def require_actor(self, actor: str, kind: str, *, trial: bool = False) -> ItemEntry:
+    def require_actor(self, actor: str, kind: str) -> ItemEntry:
         """The entry whose world actor is ``actor`` if the table admits it at ``kind`` (a raw writer's check)."""
         found = [e for e in self.items.values() if e.world_actor == actor]
         if not found:
             raise PatchError(f"{actor!r} at {kind}: no table item has this world actor")
-        return self._admit(found[0], f"{actor!r} ({found[0].name!r})", kind, trial)
+        return self._admit(found[0], f"{actor!r} ({found[0].name!r})", kind)
 
-    def check_writer(self, actor: str, kind: str, refused: str, *, trial: bool = False) -> ItemEntry:
+    def check_writer(self, actor: str, kind: str, refused: str) -> ItemEntry:
         """:meth:`require_actor` for a raw writer: a refusal reads ``refused``, then the 1.4 reason."""
         try:
-            return self.require_actor(actor, kind, trial=trial)
+            return self.require_actor(actor, kind)
         except PatchError as reason:
             raise PatchError(f"{refused}: {reason}") from None
 
@@ -211,15 +208,13 @@ class Table:
             raise PatchError(f"{kind!r}: unknown location type; the table knows {list(self.location_types)}")
         return self.location_types[kind]
 
-    def _admit(self, entry: ItemEntry, label: str, kind: str, trial: bool) -> ItemEntry:
+    def _admit(self, entry: ItemEntry, label: str, kind: str) -> ItemEntry:
         if kind not in self.location_types:
             raise PatchError(f"{label} at {kind}: unknown location type; the table knows {list(self.location_types)}")
         if entry.grant not in self.location_types[kind].provides:
             raise PatchError(f"{label} at {kind}: {kind} does not provide grant type {entry.grant!r}")
-        if kind in entry.kinds(trial=trial):
+        if kind in entry.kinds():
             return entry
-        if kind in entry.trial:
-            raise PatchError(f"{label} at {kind}: on trial only (played in part; no seed builds it until admitted)")
         raise PatchError(f"{label} at {kind}: no evidence (played row) admits it there")
 
 
@@ -316,8 +311,7 @@ def parse(data: Mapping[str, Any], *, source: str = "<data>") -> Table:
             _refuse(source, f"{where}: world actor {world_actor!r} is already {owners[world_actor]!r}'s")
         owners[world_actor] = name
         admitted = _evidence(source, f"{where}.admitted", info.get("admitted", {}), kinds)
-        trial = _evidence(source, f"{where}.trial", info.get("trial", {}), kinds)
-        for kind in (*admitted, *trial):
+        for kind in admitted:
             if grant not in kinds[kind].provides:
                 _refuse(source, f"{where} at {kind}: {kind} does not provide grant type {grant!r}")
         source_text = info.get("source", "")
@@ -338,7 +332,6 @@ def parse(data: Mapping[str, Any], *, source: str = "<data>") -> Table:
             world_actor,
             source_text,
             MappingProxyType(admitted),
-            MappingProxyType(trial),
             builder,
         )
     return Table(MappingProxyType(entries), MappingProxyType(kinds), MappingProxyType(builders))

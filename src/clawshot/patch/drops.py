@@ -52,15 +52,13 @@ def place(path: str, actor: dict, pickup: str) -> None:
     translate[1] = type(translate[1])(float(translate[1]) + FLOOR_LIFT)
 
 
-def floor_items(
-    world: World, settings: Settings, actors: ItemActors, *, kind: str, trial: bool = False
-) -> dict[str, str]:
-    """Logic item -> the actor for this floor kind: the compatibility table's palette (with ``trial``, also its
-    private-trial items), narrowed by policy only (spec 1.3). Native pickups always stay; a generated one needs its
+def floor_items(world: World, settings: Settings, actors: ItemActors, *, kind: str) -> dict[str, str]:
+    """Logic item -> the actor for this floor kind: the compatibility table's palette, narrowed by policy only
+    (spec 1.3). Native pickups always stay; a generated one needs its
     item in the world, an ocarina a kind of ``ocarina_pickup.KINDS`` (the table's, plus Token) and a song
     ``songs = anywhere``."""
     out = {}
-    for item, actor in TABLE.palette(kind, trial=trial).items():
+    for item, actor in TABLE.palette(kind).items():
         if TABLE.items[item].generated:
             native = actors.actors.get(item, "")
             if (
