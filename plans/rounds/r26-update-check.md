@@ -135,3 +135,11 @@ only, regenerate the three headless captures. Prompt/location remain provisional
 **FROZEN after this receipt commit** for Claude's later integration gate. This is a focused post-merge
 refresh, not a full gate or a real-service connectivity check; Linux/macOS and final product wording stay
 unverified/provisional as above.
+
+## Kareem's approval — 2026-12-01, relayed 22:58
+
+Claude showed Kareem the prompt/banner screenshots and asked whether check-and-notify was what he meant
+by auto-updates. Kareem: **“Looks perfect.”** Source: `work/rounds/r26/answers-1201-2258.txt`, cs25d section.
+The wording and design are **approved, no longer provisional**; this supersedes the provisional labels above.
+No wording, design or product change requested or made. Frozen product head **`8c3157df75`** is selected
+for tonight's batch; this entry records approval only. No tests, seed builds, sweeps, gates or boots.
