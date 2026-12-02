@@ -18,9 +18,9 @@ was = "True"
 source = "Kareem via Claude, 2026-12-02, final: 'Sorry, the left boulder in the picture blocks the way to the summit from the Goron City/Warp pad, the right boulder is blocking the entrance to the Fairy Fountain.' Usable Hammer, not explosives, crosses the local summit cut. The Fairy is on the GC side with its own Hammer entrance; no free upper-side edge. Hover/Hookshot still serve the lower-side bridge. plans/rounds/r26-crater-exits.md."
 
 [exits."DMC Ladder Area Nearby"."DMC Lower Nearby"]
-rule = "can_use(Megaton_Hammer)"
+rule = "can_use(Megaton_Hammer) and (is_adult and (Hover_Boots or at('DMC Lower Nearby', can_use(Megaton_Hammer)) or ((logic_crater_boulder_jumpslash or logic_crater_boulder_skip) and Megaton_Hammer) or (logic_crater_boulder_skip and Goron_Tunic)))"
 was = "is_adult and (Hover_Boots or at('DMC Lower Nearby', can_use(Megaton_Hammer)) or ((logic_crater_boulder_jumpslash or logic_crater_boulder_skip) and Megaton_Hammer) or (logic_crater_boulder_skip and Goron_Tunic))"
-source = "Kareem via Claude, 2026-12-02, screenshot and audit Q6: the same grey rocks block descent toward Goron City/Bolero. Hover alone is not a rock bypass; Hammer must work from this side without the inherited circular at(lower, Hammer) witness."
+source = "Claude, 2026-12-02 STRICT2: require usable Hammer AND the original main rule verbatim. Hammering the rock from the summit side is UNPLAYED and a question for Kareem; do not admit Hammer-only descent from above or discard the inherited approach/trick conditions. Hover alone still cannot bypass the Hammer rock."
 
 [exits."DMC Upper Local"."DMC Central Nearby"]
 rule = "can_use(Megaton_Hammer) and can_use(Goron_Tunic) and can_use(Longshot) and ((damage_multiplier != 'ohko' and damage_multiplier != 'quadruple') or can_use(Nayrus_Love))"
