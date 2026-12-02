@@ -466,8 +466,12 @@ Ocarinas remain separate fixed items, **not progressive copies**. Newly generate
 Fairy Ocarina when found, but keep the Ocarina of Time selected if it is already owned, at either age.
 Kareem passed the child and adult checks on Longshot rc.7 on 2026-11-19: adult Sun's Song worked,
 and Time stayed selected after Continue. In the unchanged adult check, Sun's Song also worked while
-holding Fairy. On 2026-12-01 Kareem played Sun's Song as adult with **only Fairy** and no equip step.
-Ordinary songs and lessons count either instrument at either age; the closed Door still requires Time itself.
+holding Fairy, with Time also owned. On 2026-12-01 Kareem played adult Sun's Song with **only Fairy**,
+already selected on the D-pad, in Hyrule Field: the song was recognized without an equip step. He used a
+private edited copy of an adult save; an adult with only Fairy happens only in a seed. Logic counts either
+instrument for lessons and, provisionally, for every other adult song use: time of day, warps, escapes,
+Mido, puzzles and the rest are the solver's inference, not play ([adult Fairy record](../plans/rounds/r26-adult-fairy-ocarina.md)).
+The closed Door still requires the Ocarina of Time itself.
 The separate [scene handoff](#scene-handoffs-experimental) handles zero stock of both instruments.
 Existing seed folders and saves are not repaired.
 
@@ -925,8 +929,10 @@ Free travel keeps Temple Sheik through both first-arrival scenes, then hides him
 completion. Forest completion, not its medallion, controls Prelude even when rewards are shuffled.
 Early return, repeated age changes, the post-Forest Prelude and the fixed first adult arrival have
 recorded in-game acceptance (R9-FREE-TRAVEL, R9-PRELUDE-PATCHED, R10-FIRST-PULL-FIXED). Default stays off.
-Early travel can leave adult Link with only Fairy. He can play a known song without equipping Time;
-free travel does not teach songs, grant an instrument or remove the closed Door's Time ownership check.
+Early travel can leave adult Link with only Fairy. He can play a known song on it without equipping Time;
+Kareem played Sun's Song recognition that way. That each song's effect then works at its site is the
+solver's provisional inference, not play. Free travel does not teach songs, grant an instrument or remove
+the closed Door's Time ownership check.
 
 The app shows this override as the **Free time travel (experimental)** switch under World, not as a
 separate generator setting. On writes the same settings string as `--logic free_time_travel=true`;
@@ -1080,6 +1086,9 @@ New games initialize the native small Nut Bag and zero Deku Nuts (0/20); Kareem 
 Bow-first pickup followed by working Boomerang use without reloading on 2026-11-12.
 Existing saves are unchanged: in saves started with older builds, Save and Continue before using
 other items after an age-unusable reward. Changing areas does not clear that older item-bar jam.
+Only the child Bow → Boomerang case above is game-confirmed; it does not show that every other wrong-age lock
+is gone in new saves. Adult Sticks, Slingshot or Boomerang jamming is Kareem's expectation, not played,
+so those warnings are precautions.
 
 Changed rewards omit the old item's acquisition-only Navi reaction. Where that reaction
 shares a wrapper with room or quest progress, a source-bound clone removes only the stale

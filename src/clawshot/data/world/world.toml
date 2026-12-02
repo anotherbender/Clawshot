@@ -202,6 +202,39 @@ destinations = ["Chest"]
 # master_sword). In a pool only with Master Sword shuffle, from the pedestal check clawshot.generate.swords adds.
 "Master Sword" = { class = "progression" }
 
+[helpers]
+# Provisional solver policy (Claude, 2026-12-02), not player settings. FAIRY-ADULT proved Sun recognition
+# in Hyrule Field, not the resulting clock change or any site response. Set one line to "False" to require
+# Time for that kind as adult. See plans/rounds/r26-adult-fairy-ocarina.md; lessons do not use these gates.
+adult_fairy_clock = "True"
+adult_fairy_warp = "True"
+adult_fairy_mido = "True"
+adult_fairy_time_block = "True"
+adult_fairy_lullaby = "True"
+adult_fairy_scarecrow = "True"
+adult_fairy_storms = "True"
+adult_fairy_epona = "True"
+adult_fairy_gossip = "True"
+
+# The port's can_play calls use these melodies for the corresponding actions. Compare the *name* at
+# compile time, not songs held at runtime. A new, unclassified tune does not grant an adult Fairy route.
+# Gossip stones have their own reaction to several of the same tunes; they bypass this dispatch.
+"adult_fairy_at_site(song)" = """
+    (song == Suns_Song and adult_fairy_clock) or
+    (song == Sarias_Song and adult_fairy_mido) or
+    (song == Song_of_Time and adult_fairy_time_block) or
+    (song == Zeldas_Lullaby and adult_fairy_lullaby) or
+    (song == Scarecrow_Song and adult_fairy_scarecrow) or
+    (song == Song_of_Storms and adult_fairy_storms) or
+    (song == Eponas_Song and adult_fairy_epona) or
+    ((song == Minuet_of_Forest or song == Bolero_of_Fire or song == Serenade_of_Water or
+      song == Requiem_of_Spirit or song == Nocturne_of_Shadow or song == Prelude_of_Light) and adult_fairy_warp)
+"""
+"site_ocarina(song)" = "Ocarina and (adult_fairy_at_site(song) or is_child or (Ocarina, 2))"
+free_play_ocarina = "Ocarina and (adult_fairy_clock or is_child or (Ocarina, 2))"
+"knows_melody(song)" = "song and (not shuffle_individual_ocarina_notes or has_all_notes_for_song(song))"
+"gossip_melody(song)" = "((Ocarina and (adult_fairy_gossip or is_child or (Ocarina, 2))) or can_oi) and knows_melody(song)"
+
 [helpers.Progressive_Strength_Upgrade]
 # The quoted counted form reads the raw counter, not this age-aware helper.
 rule = "(progressive_copies_only and is_child and 'Goron Bracelet') or ((not progressive_copies_only or not is_child) and ('Progressive Strength Upgrade', 1))"

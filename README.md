@@ -224,8 +224,10 @@ Kareem reported these played checks:
 - **Owned-Stones Door:** opens with all three Stones while Dodongo/Jabu are unfinished, stays open,
   and triggers no escape/moat scene.
 - **Taking the Fairy Ocarina after the Ocarina of Time keeps Time selected in new seeds.** Child and adult checks
-  passed, including adult Sun's Song and Continue. Adult Sun's Song also worked with Fairy in the control;
-  that does not establish every adult song. The separate lesson-handoff checks are recorded below.
+  passed, including adult Sun's Song and Continue. Adult Sun's Song also worked with Fairy in the control,
+  with Time also owned. On 2026-12-01 Kareem had adult Sun's Song recognized with **only** the Fairy Ocarina
+  (a private edited save; that state happens only in a seed). Logic assumes that adult's song effects
+  (time of day, warps, puzzles) work too; they are not yet played. The separate lesson-handoff checks are recorded below.
 - **Mido still checks sword and shield after an early Zelda visit.** The repaired passage and Deku Tree mouth
   stayed open after reloading in Kareem's check.
 - **Dampé will not start a race without Hookshot or Longshot.** The no-Hookshot check faded back in front of

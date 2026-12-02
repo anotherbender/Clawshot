@@ -1,0 +1,38 @@
+# FAIRY-ADULT, reviewed 2026-12-02. Claude provisionally admits all nine uses while awaiting per-kind checks.
+# Only ordinary Sun's Song recognition in Hyrule Field was PLAYED by Kareem on the Fairy-only adult control.
+# world.toml owns the switches. Keep the port's note, trick and instrument branches; change no lesson or item grant.
+
+[helpers."can_play(song)"]
+was = "(Ocarina or can_oi) and song and (not shuffle_individual_ocarina_notes or has_all_notes_for_song(song))"
+rule = "(site_ocarina(song) or can_oi) and knows_melody(song)"
+source = "FAIRY-ADULT review, inventory A: ordinary site rules, warp dispatch, indoor escapes and arrival guards must use the same policy for a given response. Sun here supplies free play/clock, not a gossip reaction. The closed Door still checks tier 2 separately."
+
+[helpers."can_play_ocarina(song)"]
+was = "Ocarina and song and (not shuffle_individual_ocarina_notes or has_all_notes_for_song(song))"
+rule = "free_play_ocarina and knows_melody(song)"
+source = "Free play with an actual held instrument; recognition alone does not imply a response. Epona riding has its own instrument check below."
+
+[helpers."can_play_item(song)"]
+was = "(Ocarina or can_oi_with_item) and song and (not shuffle_individual_ocarina_notes or has_all_notes_for_song(song))"
+rule = "(free_play_ocarina or can_oi_with_item) and knows_melody(song)"
+source = "Free play; preserve the distinct ported trick condition. No live remake site uses this helper."
+
+[helpers.can_ride_epona]
+was = "is_adult and Epona and (can_play_ocarina(Eponas_Song) or (can_hover and not shuffle_overworld_entrances))"
+rule = "is_adult and Epona and ((site_ocarina(Eponas_Song) and knows_melody(Eponas_Song)) or (can_hover and not shuffle_overworld_entrances))"
+source = "Calling/riding Epona requires the horse response, not just recognition. Preserve the port's actual-instrument path (no can_oi) and separate hover alternative."
+
+[helpers.can_summon_gossip_fairy_without_suns]
+was = "can_play(Zeldas_Lullaby) or can_play(Eponas_Song) or can_play(Song_of_Time)"
+rule = "gossip_melody(Zeldas_Lullaby) or gossip_melody(Eponas_Song) or gossip_melody(Song_of_Time)"
+source = "GossipStoneWithFairySpirit_d931 reacts to music at the stone. These are not Lullaby puzzles, Epona calls or Time blocks."
+
+[helpers.can_summon_gossip_fairy]
+was = "can_play(Zeldas_Lullaby) or can_play(Eponas_Song) or can_play(Song_of_Time) or can_play(Suns_Song)"
+rule = "can_summon_gossip_fairy_without_suns or gossip_melody(Suns_Song)"
+source = "Only this variant adds Sun's Song. Preserve the distinct song sets and the callers' bottle/area/age checks."
+
+[events."ToT Entrance".Fairy]
+was = "(can_summon_gossip_fairy_without_suns or (is_adult and can_play(Suns_Song))) and has_bottle"
+rule = "(can_summon_gossip_fairy_without_suns or (is_adult and gossip_melody(Suns_Song))) and has_bottle"
+source = "The port's ToT Entrance stone adds a separate adult-only Sun option. Its response is summoning a fairy, not changing the clock."

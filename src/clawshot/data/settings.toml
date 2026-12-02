@@ -12,8 +12,10 @@
 # Door passed. On Longshot 3.0.0 stable (2026-11-19/20), refusal with only Emerald and Ruby
 # and the Field/summit/Lake owl checks passed; owl skips remain experimental.
 # Story-dialogue skipping is withdrawn for 0.2.3.
-# Fairy after Time keeps Time selected. Independently, FAIRY-ADULT (PLAYED by Kareem 2026-12-01)
-# confirmed an adult plays Sun's Song with only Fairy, without equipping it. No setting is needed.
+# Fairy after Time keeps Time selected. Independently, FAIRY-ADULT (PLAYED by Kareem 2026-12-01, private
+# edited adult save, Fairy preselected, no Time) showed Sun's Song recognized in Hyrule Field without an
+# equip step. Other adult-Fairy song effects are provisional solver inferences (world.toml adult_fairy_*;
+# plans/rounds/r26-adult-fairy-ocarina.md). No setting is needed.
 [defaults]
 shuffle = ["Chest"]
 dungeon_items = "own_dungeon"

@@ -510,10 +510,11 @@ woken adult Talon stays until Epona is freed from Ingo. Sources: `remake/child_m
 `Dm_MelodyGet_*` checks: either instrument at either age. Kareem reproduced the old no-ocarina Minuet
 softlock and passed its Ocarina control on
 2026-11-18. On 2026-11-20 his [Minuet control](../plans/rounds/r19-scenes.md) (adult, Fairy Ocarina
-only, main build) played the native lesson and granted its Boomerang; the earlier issue #34 adult-Fairy control
-had already played Sun's Song
-([check13](../plans/rounds/r18-equipment.md#check13-acceptance-and-combined-integration)). Both lessons and
-ordinary song rules accept either instrument at either age. Age, story, source and weapon prerequisites stay.
+only, main build) played the native lesson and granted its Boomerang; the earlier issue #34 control had
+already played adult Sun's Song with Fairy selected and Time also owned
+([check13](../plans/rounds/r18-equipment.md#check13-acceptance-and-combined-integration)). Lessons therefore
+accept either instrument at either age. That dated lesson receipt stands on its own, apart from the ordinary
+song rules below. Age, story, source and weapon prerequisites stay.
 Shuffled gifts retain the native lesson when either instrument has pouch stock.
 The post-lesson Impa send-off and Ice Cavern Water-quest event share the requirement; the moat Ocarina
 and Iron Boots chest rewards are given before their lessons, so those reward rules are not gated.
@@ -533,12 +534,21 @@ copies. Issue #34 showed that a later Fairy receipt can overwrite the native sel
 logic retains tier2. New outputs preserve Time selection after the genuine Fairy grant when Time is
 owned; stock, `IsGet` and source flags remain native. Kareem passed the child and adult checks on
 Longshot rc.7 on 2026-11-19: adult Sun's Song worked and Time remained selected after Continue.
-**FAIRY-ADULT — PLAYED by Kareem, 2026-12-01.** On the unmodified game, using a private copy of his
-17 November adult Market save with only Time ownership removed: “Plays the Fairy fine without needing to equip,
-Sun Song works”. The screenshot shows adult Link playing the tan Fairy Ocarina and “You played the Sun's Song!”.
-Fairy was already selected in the private copy; this does not establish menu re-equipping from an empty slot.
-An adult with only Fairy is not reachable through unmodified progression; it can occur in a seed. Logic
-generalizes the played result to ordinary songs, not to every song-specific puzzle or scene trigger.
+**FAIRY-ADULT — PLAYED by Kareem, 2026-12-01.** Unmodified game, no mod or seed. A private copy of his
+17 November adult Market save had four fields edited: Time stock 0, Time ownership and get-history false, and
+the D-pad selection changed from Time to Fairy. Adult Link took out the preselected tan Fairy Ocarina in Hyrule
+Field and got the recognition banner “You played the Sun's Song!”. His words: “Plays the Fairy fine without
+needing to equip, Sun Song works”. That recognition is the whole played result: no menu equip from an empty
+slot, warp, puzzle or scene response, first adult return, or clock transition was verified.
+An adult with only Fairy is not reachable through unmodified progression; only a seed can create it.
+
+**What the solver counts is an inference.** The current solver counts a learned song on Fairy for an adult
+wherever the song predicates decide a check, including song-specific puzzles, scene triggers, warps and safe
+escapes. Claude provisionally kept all nine [response switches](../plans/rounds/r26-adult-fairy-ocarina.md#provisional-policy-nine-response-switches)
+on pending his per-kind checks. Requiring Time for one response does not change the others: a gossip stone
+can still respond to Lullaby even if an adult needs Time at a Lullaby puzzle. Children, lessons and the
+closed Door's tier-2 check are unaffected. The escape and first-return proofs share the warp switch:
+an early-Door seed can currently rely on an adult-Fairy warp that nobody has played.
 Older outputs can still select Fairy after Time; this does not remove owned Time from the closed Door's item check.
 
 The independent adult-return proof retains compulsory child story events using the same

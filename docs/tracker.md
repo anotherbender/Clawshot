@@ -92,8 +92,11 @@ can be marked.
 - **What counts as held.** Only what your save holds: items, upgrades, songs, stones and medallions,
   hearts, Gold Skulltula tokens, bottles, magic and dungeon items, plus the seed's starting items.
   The spoiler's placements are never used, so in-logic gives nothing away.
-  An adult with the Fairy Ocarina can use a learned song. Fairy stock is not ownership of the Ocarina of
-  Time: the tracker still distinguishes the two for the closed Door of Time.
+  An adult holding only the Fairy Ocarina (possible only in a seed) counts as able to use a learned song,
+  as the seed logic does. Kareem played Sun's Song recognition that way; the tracker's in-logic marks for
+  warps, Mido, puzzles and other song effects rest on the solver's provisional inference, not play
+  ([adult Fairy record](../plans/rounds/r26-adult-fairy-ocarina.md)). Fairy stock is not ownership of the
+  Ocarina of Time: the tracker still distinguishes the two for the closed Door of Time.
 - **Used-up items.** A trade item, Ruto's Letter or a shield counts once the save shows you got it,
   even after you traded it on, delivered it, or lost the shield. Bombchus count once found, even when
   used, but only with a held Bomb Bag. Bought Bombchus without the bag are not explosives.

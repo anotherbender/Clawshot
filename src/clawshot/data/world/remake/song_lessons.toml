@@ -1,9 +1,11 @@
 # Interim song-lesson rule (Round 18, Kareem via Main, 2026-11-18; revised 2026-11-20): every Dm_MelodyGet_*
 # lesson needs an Ocarina, either instrument at either age (the Ocarina alias). Kareem's 2026-11-20 round-19
 # Minuet control (adult, Fairy Ocarina only, main build) played the native lesson and granted its reward,
-# and round 18's issue #34 adult-Fairy control played Sun's Song, so no lesson asks an adult for the Ocarina of
-# Time. Keep the port's ordinary either-instrument playing rules too: FAIRY-ADULT, PLAYED by Kareem
-# 2026-12-01 (adult Sun's Song with only Fairy). The closed Door checks Time ownership separately.
+# and round 18's issue #34 control played adult Sun's Song with Fairy selected (Time also owned), so no lesson
+# asks an adult for the Ocarina of Time. This lesson admission rests on those dated receipts alone. It is
+# independent of FAIRY-ADULT (Kareem 2026-12-01: adult Sun's Song recognition with only Fairy) and of the
+# provisional adult_fairy_* switches for ordinary site responses (world.toml, adult_fairy_ocarina.toml).
+# The closed Door checks Time ownership separately.
 # Native (build e0f3ccfa, read-only trace in E:/OOTRemake/work/r18-logic/song-lessons): each lesson runs
 # Dm_SY_Ocarina LearningOcarinaPlayExample, LearningOcarinaFollowExample (EventWaitOcarinaInputForLearning with
 # EventPlayerPlayOcarinaFree: Link plays it himself) and LearningOcarinaPlayAuto(ForSeek) before its song step.

@@ -350,14 +350,18 @@ The data-defined return kit's lower-bound inventory and staged families vary wit
 Both early-mode minima retain compulsory `Met Child Zelda` and `Field Owl Arrival`, matching the
 clock-ready gate; earlier pulls still cannot assume optional child Saria/strength/Time-ocarina finds.
 The independent first-pull oracle remains mandatory and may refuse combinations with unshuffled child-only
-prerequisites. No automatic free-travel or guarantee override. Either instrument can play a learned
-song at either age, including Saria's Song for adult Mido. The closed Door checks Time ownership
-separately. See [FAIRY-ADULT, PLAYED by Kareem 2026-12-01](rounds/r26-adult-fairy-ocarina.md).
+prerequisites. No automatic free-travel or guarantee override. The solver counts either instrument for a
+learned song at either age, including Saria's Song for adult Mido. For an adult with only Fairy each response
+kind is a provisional switch (`adult_fairy_*` in `world.toml`, consumed by `remake/adult_fairy_ocarina.toml`),
+an inference pending Claude's per-kind tests: FAIRY-ADULT (Kareem, 2026-12-01) played only Sun's Song
+recognition in Hyrule Field. The closed Door checks Time ownership separately.
+See [the adult Fairy record](rounds/r26-adult-fairy-ocarina.md).
 
 **Time of day.** Without entrance shuffle OoT Randomizer assumes any time of day can be reached from wherever the
 player stands, and `at_day`/`at_night` are `True` (`RuleParser.at_day`: unless `world.ensure_tod_access`). Clawshot
 keeps that: `ensure_tod_access` is `false` in `[flags]`. With it `true`, the rules test the time the region was
-reached at, and Sun's Song (Ocarina and `Suns Song`) turns day to night and back; `at_dampe_time` is night (OoT
+reached at, and playable Sun's Song (`can_play(Suns_Song)`; adult Fairy only while `adult_fairy_clock` is on)
+turns day to night and back; `at_dampe_time` is night (OoT
 Randomizer's `TimeOfDay.DAMPE` bit, which `provides_time = "dampe"` names).
 
 **Goal.** `world.toml`'s `goal` is a rule over items and events, without age: `Triforce`, the event of beating
@@ -416,8 +420,9 @@ audit questions are in `rounds/r18-logic.md`.
 
 All twelve song-lesson checks conservatively require either Ocarina at either age. Kareem's
 2026-11-20 adult-Fairy Minuet control played the native lesson and gave its shuffled reward;
-r18 issue34 also observed adult Fairy playing Sun's Song. The former adult Time-only lesson
-restriction was therefore removed; source/age/story/combat prerequisites stay intact.
+r18 issue34 also observed adult Fairy playing Sun's Song, with Time also owned. The former adult Time-only
+lesson restriction was therefore removed; source/age/story/combat prerequisites stay intact. This lesson
+admission is independent of the ordinary-song `adult_fairy_*` switches.
 The post-lesson `Met Child Zelda` send-off and `Ice Cavern End Chest Access` event match the lesson guard.
 The moat Ocarina item and Iron Boots chest reward precede their lessons and remain ungated by it.
 The Door's item requirements are independent of lesson admission. Lesson evidence: `rounds/r19-scenes.md`.
