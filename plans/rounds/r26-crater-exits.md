@@ -1,5 +1,209 @@
 # Round 26 — adult Death Mountain Crater exits (cs25b)
 
+## Played follow-up — DRAFT, not frozen or activated
+
+Claude relayed Kareem's stock-game results on2026-12-01:
+
+> 3. Reached Goron City just fine. 4. Great Fairy I think is accessible without, but the rest of the path had Hammer boulders blocking the way to the summit. Otherwise reached the summit fine.
+
+Claude's interpretation, **still awaiting Kareem's confirmation**, is Hover as the
+only crossing tool to Goron City, and Hammer used on the onward summit boulders.
+The Fairy remark is tentative, not a confirmed no-Hammer cave-entry result.
+The historical predictions and pre-play BOOT REQUEST below are superseded by this
+human observation, not by an agent boot or a new generated seed.
+
+### Played log access — blocked, no scene-log claim
+
+The newest listed run in each row is respectively:
+`CRATER-EXIT-HOVER-CENTRE/runs/run-_25hq_iy/` and
+`CRATER-EXIT-HOVER-LADDER/runs/run-sg784xg6/`.
+Directory reads, direct Python opens of `longshot_log.txt`, and read-only `icacls`
+all deny access. The tool token has no `SeBackupPrivilege`; no permissions,
+ownership, played files or saves were changed. Claude was asked for readable
+copies/excerpts. **Scene transitions, runtime version and any debug use have not
+been independently verified from these logs.**
+
+### Private candidate and focused model proof
+
+`work/r26-crater-exits/draft-hover-rules.toml` is a **private post-load test
+overlay**, not registered in the product world. Proposed eventual changes:
+
+1. Amend the existing Bolero→central block in
+   `src/clawshot/data/world/remake/child_warp_returns.toml:6-9`: add
+   `(is_adult and can_use(Hover_Boots))` alongside the existing usable Hookshot
+   and four safe-song alternatives. Retain the production block's inherited
+   `was="True"`; do not install this private overlay as a duplicate override.
+   No bean, death, Requiem-only or destination-reward escape is admitted.
+2. Provisionally override
+   `DMC Lower Local→DMC Ladder Area Nearby` (`death_mountain_crater.toml:97`)
+   from`True` to`can_use(Megaton_Hammer)`. Physical subleg attribution remains
+   subject to the native barrier audit. The central Hover route then needs
+   Hover+Hammer for this **local summit branch**, not for the Goron City exit.
+   Another approach to lower may use Hookshot instead of Hover; the ordinary
+   Goron City→DMT→summit overworld route is not globally Hammer-gated.
+
+The inherited central→lower Hover arm already exists at line140; no change is
+needed there. Reverse ladder descent(line67), direct bean→upper(line141), and
+Great Fairy entry/reward are deliberately unchanged in this candidate.
+The Bolero file belongs to the entrances track; this is a proposed edit for its
+owner, not an unapproved cross-track mutation.
+
+**Heat qualification remains separate.** The played checklist equips Goron Tunic
+and the baseline has9/12 hearts. Native Player ConditionParam enables scorching,
+with authored StartDelayFrame240 and DamageInterval60; native Goron armor has
+its own ArmorEffect entries. A movement-tool-only success does not prove no-Tunic
+survival. The candidate presently admits adult Hover without Tunic; its model
+tests are not a played safety certificate for that broader inventory.
+Native receipts: `native-heat-followup.json`, `native-route-followup-census.json`.
+
+### Native dependency audit scope
+
+Main read the native adult Static(**245 actors**) and Dynamic(**1310 actors**),
+not just the Static landmarks. Every explicit actor Presence in those two files
+is in these families: `GossipStoneDisappear.GOSSIP_DEATH_MOUNTAIN_CRATER_{01,02}`,
+`Sequence_IsChildhood`, `Appear_SCARECROW_DEATH_MOUNTAIN_CRATER_{01,02}`, or
+`FairyFountain_OcarinaEventOff`. No explicit actor Presence there names Hookshot
+ownership or Fire-clear state. This **does not exclude AI-controlled bodies,
+save-backed destruction or native player-code effects**.
+
+The private native census additionally retains45 Static and418 Dynamic records
+in the broad western corridor rectangle, plus all Static AI groups. A centre-point
+rectangle is a candidate inventory, not a complete volume/path intersection:
+large volumes and terrain origins outside it still require semantic inspection.
+Nearby items/interactions to distinguish from route gates include two western
+Hookshot targets, the bean plot/leaf, Sheik's song request, pots, lift rocks, and
+the western grotto's rock/airwall. The no-enemy observation in that rectangle
+does not certify a whole-scene enemy-free route.
+
+Native GC request actor Hash13433325421747661191 has no Presence and names
+`DeathMountainCrater_ToGoronCity`, destination`GoronCity_Adult` (child alternative
+also authored), arrival`GoronCity_CraterSide`. Native placement/request data and
+the read-only AI-cache audit are now recorded below. Actor Presence absence is
+not an unrestricted safe-onward-exit certificate; the Goron City statue/shutter
+and heat dependencies remain open.
+
+### Island→Goron City: late-game/other-item candidate ledger
+
+This is the authored dependency inventory, **not** proof that every candidate is
+mandatory or that untraced native code cannot consult other ownership/state.
+All native actor/parameter/flag reads were read-only; AI-cache node/string lists
+do not expose complete Boolean wiring.
+
+| Candidate | Evidence | Effect on the proposed escape certificate |
+|---|---|---|
+| Adult, instrument and Bolero | Adult banc; existing warp dispatch; Hover arm explicitly adult-only | Setup remains required; owning a song is not its native cutscene-history flag |
+| Tunic, current/max life, damage mitigation | Native Player scorching parameters; played instructions equip Goron Tunic; baseline9/12 hearts | No-Tunic/low-life survival is unqualified; no claim bottles/Nayru/damage boosting are unnecessary |
+| Passive Hookshot/Longshot | Western targets3979833549528558512/9018269636571544593 have no placement gate; native A_01 target ActorParam uses SimpleActor/ConstPassive, no AI members | No authored ownership gate found on those targets; this is narrower than proving every native player-code item dependency absent |
+| Lesson/quest history on the island | Request13416397632384752550 + Area8547915031111282055; e63c contains `HavePlayedEvent.Dm_MelodyGet_Fire`/`EnterTemple`; a0e2 on Area17029609943278035348 contains `MeetSheik` | Baseline lesson flag is true. A shuffled/starting Bolero may lack it and activate story content; do not infer inertness merely from owning Bolero |
+| Scene-change story branch | `DeathMountainCrater_ToGoronCity` dispatches into `Dm_SY_BancChangeGo`, whose completion query may subcall `SageOfFire_CityInFromCrater` | Entry is not just an empty trigger: completion/clear-talk and `SageOfFire_FromCrater` state must be distinguished from this late-game run |
+| Statue between arrival and town | Native statue13522164356793321429 at`(-0.15,98.623,-44)`; arrival around`(-0.15,98.5,-47.35)`; answer anchor11222165340560426074 at Z−39.03 | Potential push/side-clearance confound. Native ActorLogicGoronStatue and numeric grab/movability types remain unqualified; no no-strength/no-reset claim |
+| Darunia shutters | Native9505177316986819735 at Z−29.25 and3066135931501246204 at`(-9.75,97.8,-20)`; 118a contains OnOff state nodes, `SageOfFire_Step02_DoorOpen` and `SageOfFire_FromCrater` | Baseline DoorOpen is true. Neither “off-path” nor “closed gate is unavoidable” is proved; arrival-side/controller behavior may matter |
+| Other city exit/bed history | Native DMT request7262138330538454915; Lost Woods requests12357059807983303051/6625613146128635810; bed16428737788097010501 | All lack placement Presence, but walking from the crater arrival to them is not certified. Lost Woods broken-wall and bed story/Prelude flags are true on the baseline, not guaranteed by new-seed item ownership |
+| City NPC / quest stage | Cache118a/d9d1, adult NPC Presence `SageOfFire_IsCompleted_Exp`, DaruniaJr bomb-hit/arrival-direction fields | Changes actor/story state. Do not count an open late-game city as proof of an uncleared-city route |
+| Breakables, lifting, grottos | Native barriers in the next table; lift rocks; grotto rock11477097298279134715, hole prefab, player airwalls/underground enemies | Prior destruction and possible strength/tool use must be separated from ordinary traversal. No mandatory rock-lifting/combat requirement is established; grotto content is not automatically a surface-route gate |
+| Fixed terrain, room/ability volumes, lava/restart handling | Native terrain actors, SimpleActor lava; Common4204 room nodes; ability-change strip10847584763636196647; invalid-restart areas | No authored temporary bridge or Hookshot-ownership switch found in this audit. These still affect collision/abilities/hazards; death/reload is not a walking escape |
+| Bean/scarecrow/gossip/Fairy state | Whole-file Presence families above and native bean flag trace | Keep separate alternate branches; none becomes a new Hover arrival certificate merely because it exists on the late-game map |
+
+Pinned baseline Bool readback: **true** for
+`HavePlayedEvent.Dm_MelodyGet_Fire`, `SageOfFire_Step02_DoorOpen`,
+`HavePlayedEvent.Dm_Goron_0000`,
+`HavePlayedEvent.HyruleCastle_Goto_HyruleCastle_MeetZelda`,
+`Market_Adult_GetLightPrelude`, and`GoronCity_LostWood_WallCrack_Broke`;
+`FairyFountain_OcarinaEventOff` is **false**. `SageOfFire_IsCompleted_Exp`
+and`SageOfFire_Step01_DaruniaJr_BombHit` return **null** through the saved-Bool
+reader: that is **not false**, and no completion state is inferred from it.
+Receipt:`baseline-route-story.json`, using the existing pinned census copy, not
+an inaccessible played save or a new copy from the player's game.
+
+Primary/native receipts:`native-city-followup.json`, `native-passage-params.json`,
+`native-logic-literals-followup.json`. City cache citations:
+`Banc/GoronCity/GoronCity_Adult_Static.bcett.byml.yml:216-241,543-600,2602-2680,3239-3276`;
+`Banc/BancBasedResource/StartPos.byml.yml:1303-1309`.
+AI evidence:`Logic/DeathMountainCrater_Adult_Prefab_e63c.logic.module.ainb.yml:5-95`,
+`…a0e2.logic.module.ainb.yml:5-68`,
+`Logic/GoronCity_Adult_Prefab_118a.logic.module.ainb.yml:5-228`.
+Departure registry/flow evidence:
+`RSDB/EventSetting.Product.111.rstbl.byml.yml:3648-3662`;
+`Event/EventFlow/Dm_SY_BancChangeGo.bfevfl.yml:285-290,551-569`;
+`Event/EventFlow/SageOfFire.bfevfl.yml:510-511,1528-1553`.
+
+**Do not activate the literal no-Hookshot Hover arrival draft yet.** Confirm that
+Kareem reached the main city beyond the statue/chamber shutters, not only the
+scene's crater-side arrival; distinguish closed/uncleared state from this open-door
+baseline, and resolve the Tunic/low-life scope. No new DoorOpen/strength term is
+invented from the audit: the native arrival branch could change those conditions.
+
+The model currently exits `GC Darunias Chamber→Goron City` unconditionally
+(`world/goron_city.toml:81`), while the forward city→chamber edge at line46
+requires the adult Rolling Goron event. The native gift trace in
+`remake/gifts.toml:15-18` separately records post-grant DoorOpen/MoveStatue calls.
+Thus a graph PASS through that inherited reverse edge does not settle the
+closed-door native case. Do not invent a requirement to stop DaruniaJr from
+behind the shutters either: the arrival-direction branch may change the state.
+
+### Fairy fork and summit blockers — native records, not a played clearance
+
+The Fairy room is part of the crater map, not a separate cave scene transition.
+Native Dynamic hallway pieces `Land_GreatFairyFountain_Base_A_02/A_03` lead to
+the north-west room; A_03 is placed around`(-37.243,121.112,25.950)`.
+Matching floor-piece origins do **not** prove a gap-free approach or a no-Hover
+route. Kareem's “without” is being treated as **without Hammer**, pending his
+confirmation, not reinterpreted as proof of another equipment restriction.
+
+Main read these actor records back from native adult Static/Dynamic:
+
+| Candidate | Actor / stable Hash | XYZ, metres | Consequence |
+|---|---|---|---|
+| Fairy-mouth rock, Static | A_02 /12575210264974120106 | `(-35.914,121.112,25.536)` | At the hallway approach; whether walk-around clearance exists is unqualified |
+| Fairy-mouth rock, Dynamic | A_02 /8679993994356197333 | `(-30.348,121.397,26.516)` | Second nearby blocker candidate, not a proven mandatory obstacle |
+| Lower ascent rock, Dynamic | A_01 /10291266372915035962 | `(-13.500,122.358,26.950)` | Candidate lower→ladder gate after the Fairy turnoff |
+| Higher ascent rock, Dynamic | A_01 /2109842002649137583 | `(8.500,128.279,38.510)` | Candidate ladder→upper gate; exact graph subleg still needs route confirmation |
+| East-rim crack, Static | WallCrack /18030667990041421780 | `(42.909,131.693,37.024)` | Side-pocket/possible detour, not established as required on the summit route |
+| Western grotto cover, Static | A_02 /11477097298279134715 | `(-50.705,117.230,-0.179)` | Bound to the hiding-hole prefab and shaft airwalls, not the GC doorway |
+
+All six lack an explicit placement Presence. A_02 inherits A_01, which inherits
+WallCrack; the native parent names `ActorGameDataSetting/NoRespawn` and
+`CrackObjectCommon` death handling. Thus **previously destroyed rocks are a
+plausible saved-state confound even without a Presence flag**. Baseline destruction
+state has not been certified from the inaccessible played runs. Their authored
+`ReactionForHammerAttack/StaticCrackObject` sets`IsHammerThrough=true`; this and
+Kareem's observation support testing Hammer, **not** a claim it is the sole
+possible damaging tool. Unnamed damage IDs are not called bombs, and a matching
+KnockbackIntensity number is not proof of thrown-rock damage or a throw count.
+A_02's native collider names`Wall_NoClamber`/`HitOnly_Player`; no climb/walk-around
+bypass is certified from that label or a bounding-box gap.
+
+Consequently the Fairy remark cannot yet remove the inherited Hammer gate
+(`death_mountain_crater.toml:85`). The two mouth rocks must be distinguished from
+the onward ascent pair. Cave access is also separate from its reward:
+native `Obj_TriForcePoint_A_04`, Hash10790201113834074371, is present only while
+`FairyFountain_OcarinaEventOff` is false. The existing remake reward additionally
+requires Lullaby and Din's Fire, with the native200-rupee fee documented separately.
+
+Evidence: `…Adult_Static.bcett.byml.yml:17-28,1415-1429,2432-2446`;
+`…Adult_Dynamic.bcett.byml.yml:14-52,298-313,376-418,1684-1698`;
+actor pack native parent/hammer/shape members pinned in
+`work/r26-crater-exits/native-barrier-followup.json`. The draft's single line97
+gate proves the requested **coarse local branch behavior in the model**, not that
+every physical boulder is correctly assigned to that one edge. Do not freeze
+that edge attribution before confirming which rocks Kareem broke and where.
+
+**30 focused private pytest cases passed** in7.66s, two xdist workers,
+`CLAWSHOT_WORKERS=1`, BelowNormal/windowless, after a successful fresh
+Win32_Process query returned zero player processes. Cases exercise native/paired
+arrival, adult-only Hover, preserved Hookshot/four songs, rejected Hammer-only/
+Requiem/Farore/bean/self-reward bootstraps, and the isolated local GC/summit
+branch with and without Hammer. `prepare()` only compiles the candidate world;
+no seed/output was built. Receipt `work/r26-crater-exits/draft-rule-qa.log`,
+private test `test_draft_hover_rules.py`. No active logic, resource list, seed
+build, sweep, boot or FROZEN handoff changed.
+
+**Gate hold23:45:** Claude started the batch gate on`r26/batch-1 800a4598`
+(about2h20 plus his headless shop probe). The30 private cases above finished
+before the hold; no run was in hand. Reading, tracing and draft writing continue.
+Any further pytest/reverification waits for **LOCK RELEASED**; no seed build,
+compiled build, sweep, timing run or boot is authorized by this follow-up.
+
 ## Contract and status
 
 - Branch `r26/crater-exits`, base `4c4d92dc931541dd3e87bb6f5dd0473cd5ec2bd7`
