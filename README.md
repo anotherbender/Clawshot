@@ -196,9 +196,9 @@ not every collection order or pickup combination has been played.
 Experimental [paired dungeon mouths](docs/settings.md#dungeon-entrances-experimental) are off by default:
 **only Forest and Fire can swap**. Their adult front routes, spawns and Save/Continue passed on Longshot 3.2.0;
 this is not a full shuffled playthrough. Other entrance shuffle and Archipelago are unsupported.
-Use a complete, unmodified supported dump: an actual swap can accept altered arrival/preload values
-and write broken routes. The revealed Forest blue-warp landing says “outside the Deku Tree” while native
-logic says Kokiri Forest; the precise landing is not played. Neither limit changes the physical blue warp.
+Use a complete, unmodified game dump. With changed or missing game data, Clawshot may finish generating
+a swap even though a dungeon entrance won't work in game. Paired logic and its spoiler use Outside the
+Deku Tree; entrances-off logic uses Kokiri Forest. Adult Link can walk between them. The game's warp is unchanged.
 See [settings and restrictions](https://github.com/hiKareeem/Clawshot/blob/main/docs/settings.md) for the detailed reference.
 Evidence: [the roadmap index](https://github.com/hiKareeem/Clawshot/blob/main/plans/00-roadmap.md)
 plus the linked play records, and [playtest answers](https://github.com/hiKareeem/Clawshot/blob/main/plans/playtest/answers.md).

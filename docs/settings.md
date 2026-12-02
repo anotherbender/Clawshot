@@ -96,12 +96,10 @@ settings and generator; a missing/mismatched map disables in-logic, not ordinary
 The Checks tab shows connections only after **Show locations and entrances (spoilers)** is confirmed.
 OBS never receives this map. [Implementation and pending play](../plans/rounds/r25-entrances.md).
 
-Known limits: an actual swap can accept unfamiliar arrival events, incomplete intro fields or altered
-preload paths and write broken routes from an incomplete or locally changed dump. This was not observed
-on the intact supported dump; use a complete, unmodified dump. The revealed Forest blue-warp landing
-says **KF Outside Deku Tree**, while native logic says **Kokiri Forest**, even for an identity paired map.
-Those adult regions connect freely; no lost check is demonstrated, and the precise landing still needs play.
-No physical blue warp is patched.
+Use a complete, unmodified game dump. With changed or missing game data, Clawshot may finish generating
+a swap even though a dungeon entrance won't work in game.
+Paired logic and its spoiler use Outside the Deku Tree; entrances-off logic uses Kokiri Forest.
+Adult Link can walk between them. The game's warp is unchanged; the exact landing hasn't been checked in play.
 
 ## Excluded locations
 
@@ -962,11 +960,11 @@ returning and Continue. This proves the checked Well pickup, not every scripted 
 Own-dungeon mode leaves it untouched. The Shadow Temple floor key stays in its usual place
 under every setting ([floor-key record](../plans/rounds/r19-keys.md)).
 
-`--shuffle-hideout-keys` (UI: **Fortress jail keys (experimental)**) separately releases the four
-Fortress guard floor keys into supported shuffled chests. Default **off** in both presets;
-`--no-shuffle-hideout-keys` overrides a settings string. Chest shuffle is required. Each guard's
-drop, staged event pickup and resting pickup remain one check. Replacement rewards are red rupees
-with the native key-shaped floor display and the key's get-event/window, not silent rupee collection.
+`--shuffle-hideout-keys` (UI: **Fortress jail keys (experimental)**) is off by default in both presets;
+`--no-shuffle-hideout-keys` overrides a settings string. Chest shuffle is required.
+Normally four jail keys take part; Rescue one has one. A key can move to a shuffled chest or stay at its guard.
+A replacement on the floor is a red rupee that still looks like a key and keeps the key's get-event/window,
+not silent rupee collection. Each guard's drop, staged event pickup and resting pickup remain one check.
 That completion writes the source's native once-only Bool; the initial silent candidate repeated
 after re-entry and is superseded. Kareem passed one guard/rescue and the repaired 20-rupee drop,
 including leaving/returning and Continue, on Longshot rc.7 on 2026-11-19. Chest keys credit only
@@ -977,9 +975,9 @@ four chests, the guards' 20-rupee drops, all four rescues, the captain's unchang
 Training Ground entry with its 30-rupee fee ([Fortress play record](../plans/rounds/r20-cows.md)).
 That is a bounded check, not a full playthrough, so it stays experimental. The card alone does not clear guards.
 
-The four jail sources use stable native actor/Hash identities, not a guessed torch-room match.
-Until that correspondence is verified, logic conservatively requires access to all four guard
-fights before relying on any shuffled jail-floor reward. Native jail-door spending remains unchanged.
+The jail sources use stable native actor/Hash identities. The four-fight logic applies only in normal
+Fortress; Rescue one needs only its one-torch guard fight before relying on that shuffled jail-floor reward.
+Native jail-door spending remains unchanged.
 
 The experimental `--dungeon-items all_anywhere` (UI: **All dungeon items anywhere**) also
 releases maps, compasses and boss keys, including Ganon's Castle's boss key, into supported

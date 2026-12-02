@@ -63,9 +63,9 @@ remain; no Hammer startup or disabled movement trick is newly admitted.
 
 **Gerudo Training Ground lobby eye:** Kareem's short Hookshot activated the entrance eye and
 spawned its Blue Rupee chest (GTG-LOBBY-EYE-HS, Longshot3.2.0, reported2026-12-01). Only
-`Gerudo Training Ground Lobby Left Chest` (native Hash2436665354602612279) gains the usable
-Hookshot alternative alongside Bow/Slingshot. Its existing Lens guard and the other lobby chest
-remain unchanged; no timed-statue or hidden-eye Hookshot method is inferred.
+`Gerudo Training Ground Lobby Left Chest` (native Hash2436665354602612279) gains the Hookshot alternative.
+In supported seeds adult Link can use the Bow or Hookshot for this chest; logic still requires the Lens and magic.
+The other lobby chest remains unchanged; no timed-statue or hidden-eye Hookshot method is inferred.
 [Played result and scope](../plans/rounds/r25-audit.md#gtg-lobby-eye-hs-played-pass-and-dc-closed--2026-12-01).
 
 **Shadow Temple's absent Time Blocks:** the reverse Before Boss→SoT Block edge and two
@@ -557,11 +557,9 @@ the map, but only Forest/Fire's adult-entry/adult-clear class can move. Deku/Dod
 Shadow, Spirit and all other mouths remain native. No physical age blocker, boss door or warp is changed.
 
 Source access rules remain at the outer mouth; dungeon traversal, locations and key ownership remain
-inside. Native Spirit hand routes remain separate. The on-mode graph uses native blue-warp final
-landings, not inverse shuffled returns. Forest ends in Kokiri Forest in native logic.
-Paired metadata instead names **KF Outside Deku Tree**, even on an identity map. These adult regions
-connect freely, so no lost check is demonstrated; the exact landing remains unplayed.
-No blue-warp game resource is patched here.
+inside. Native Spirit hand routes remain separate. Blue warps do not use the inverse shuffled returns.
+Paired logic and its spoiler use Outside the Deku Tree; entrances-off logic uses Kokiri Forest.
+Adult Link can walk between them. The game's warp is unchanged; the exact landing hasn't been checked in play.
 Existing first-clear clock metadata is retained; it is not a claim that repeat warps reset the clock.
 
 On mode enables actual time-access predicates without enabling inherited OoTR entrance shortcuts.
@@ -584,9 +582,8 @@ whole compatible arrival bundles in both directions. It changes front prefetch r
 preserving source bounds/radii/gates and native boss/side preloads. Resource-size support for loose
 GameBancParam files was checked against all 80 native allocations; shapes, not guessed padding, determine
 their size. Pack inputs include the destination/start registries and those parameter files.
-Known input limit: on an actual swap, unfamiliar arrival events, an incomplete intro-field pair or an
-altered preload path can pass validation and produce broken routes from an incomplete or changed dump.
-This was not observed on the intact supported dump; use a complete, unmodified dump.
+Use a complete, unmodified game dump. With changed or missing game data, Clawshot may finish generating
+a swap even though a dungeon entrance won't work in game.
 [Contracts, evidence and pending play](../plans/rounds/r25-entrances.md).
 
 ## Spoiler contract
