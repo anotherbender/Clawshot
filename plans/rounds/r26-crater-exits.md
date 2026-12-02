@@ -12,7 +12,7 @@ The Fairy remark is tentative, not a confirmed no-Hammer cave-entry result.
 The historical predictions and pre-play BOOT REQUEST below are superseded by this
 human observation, not by an agent boot or a new generated seed.
 
-### Played log access — blocked, no scene-log claim
+### Played log access — log verification pending (Claude's deferral)
 
 The newest listed run in each row is respectively:
 `CRATER-EXIT-HOVER-CENTRE/runs/run-_25hq_iy/` and
@@ -22,6 +22,43 @@ all deny access. The tool token has no `SeBackupPrivilege`; no permissions,
 ownership, played files or saves were changed. Claude was asked for readable
 copies/excerpts. **Scene transitions, runtime version and any debug use have not
 been independently verified from these logs.**
+
+Claude clarified that the form's “waive” answer was **his**, not Kareem's, and
+is a **deferral, not a final waiver**. His diagnosed cause: `tempfile.mkdtemp`
+uses an owner-only ACL on this Python; the elevated live launches created folders
+owned by Administrators, unreadable from either agent's non-elevated token.
+Nothing is wrong with the runs. Claude will ask Kareem for read access and supply
+copies in`work/r26-crater-exits/readable-logs/`. Both played folders, their ACLs
+and contents stay untouched. The draft continues on Kareem's reported outcomes.
+
+### Future launcher ACL change — written only, verification held
+
+At Claude's explicit request, private`start_row.py` now creates an exclusive
+`run-<uuid>` /`check-<uuid>` directory with ordinary`Path.mkdir()` under the
+existing parent, so it inherits that parent's permissions instead of requesting
+tempfile's restrictive0o700 mode. Every existing .bat uses this shared script;
+no staged save, old check or played run was rewritten.
+
+Both future `--check` and live preparation additionally require a real
+non-elevated child to list the new directory tree and read its copied files.
+An ordinary launcher spawns an ordinary read-only child. An elevated UAC launcher
+uses its linked non-elevated token with
+[CreateProcessWithTokenW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw);
+the child checks its own TokenElevation before reading. No linked token, process
+creation failure, read failure or timeout refuses preparation; there is **no
+elevated fallback**. Only the newly created read-only probe can be terminated on
+timeout. No game process starts in this check, and no ACL-edit command is used.
+
+Successful preparation records `non_elevated_readable=true` and the check method
+in its new copy receipt. **This launcher change is unverified.** No import,
+syntax check, pytest, synthetic probe or actual `--check` was run after the gate
+hold. Earlier copier/launcher passes do not cover the changed code.
+
+After LOCK RELEASED, with Claude's authorization: check fresh preparations from
+both ordinary and elevated terminals; confirm the elevated case uses the limited
+child and the result is readable ordinarily. Exercise an owner-only **synthetic**
+fixture refusal and two distinct fresh preparations. Never use the two played
+folders as fixtures or alter their permissions. No live start is needed for QA.
 
 ### Private candidate and focused model proof
 
