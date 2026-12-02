@@ -466,8 +466,8 @@ Ocarinas remain separate fixed items, **not progressive copies**. Newly generate
 Fairy Ocarina when found, but keep the Ocarina of Time selected if it is already owned, at either age.
 Kareem passed the child and adult checks on Longshot rc.7 on 2026-11-19: adult Sun's Song worked,
 and Time stayed selected after Continue. In the unchanged adult check, Sun's Song also worked while
-holding Fairy. That result covers Sun's Song, not every adult song or the automatic song lessons.
-Ordinary adult song-playing logic still requires Time; lesson logic accepts either ocarina at either age.
+holding Fairy. On 2026-12-01 Kareem played Sun's Song as adult with **only Fairy** and no equip step.
+Ordinary songs and lessons count either instrument at either age; the closed Door still requires Time itself.
 The separate [scene handoff](#scene-handoffs-experimental) handles zero stock of both instruments.
 Existing seed folders and saves are not repaired.
 
@@ -925,10 +925,8 @@ Free travel keeps Temple Sheik through both first-arrival scenes, then hides him
 completion. Forest completion, not its medallion, controls Prelude even when rewards are shuffled.
 Early return, repeated age changes, the post-Forest Prelude and the fixed first adult arrival have
 recorded in-game acceptance (R9-FREE-TRAVEL, R9-PRELUDE-PATCHED, R10-FIRST-PULL-FIXED). Default stays off.
-Ordinary adult song-playing logic still requires the Ocarina of Time. Adult Sun's Song worked with Fairy
-in the 2026-11-19 check; the separate adult-Fairy Minuet lesson passed on 2026-11-20
-([Minuet play record](../plans/rounds/r19-scenes.md#minuet-v2-played-pass-and-accepted-logger-gap)).
-Neither result certifies every adult song.
+Early travel can leave adult Link with only Fairy. He can play a known song without equipping Time;
+free travel does not teach songs, grant an instrument or remove the closed Door's Time ownership check.
 
 The app shows this override as the **Free time travel (experimental)** switch under World, not as a
 separate generator setting. On writes the same settings string as `--logic free_time_travel=true`;

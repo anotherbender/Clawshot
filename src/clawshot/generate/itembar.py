@@ -1,7 +1,7 @@
 """Seed-specific wrong-age pickup warnings, not changes to native item permissions.
 
 Only child Bow locking/reload recovery is game-confirmed. Other age-locked buttons and the
-separate ocarina/boot shortcuts are precautionary warnings from native PouchTable metadata.
+separate boot shortcuts are precautionary warnings from native PouchTable metadata.
 """
 
 import tomllib

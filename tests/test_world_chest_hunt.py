@@ -206,7 +206,7 @@ def test_child_planted_lake_bean_opens_the_adult_gravestone_route():
         (ADULT, [], False),
         (ADULT, ["Song of Storms"], False),
         (ADULT, ["Ocarina"], False),
-        (ADULT, ["Fairy Ocarina", "Song of Storms"], False),
+        (ADULT, ["Fairy Ocarina", "Song of Storms"], True),
         (ADULT, ["Ocarina of Time", "Song of Storms"], True),
     ],
 )

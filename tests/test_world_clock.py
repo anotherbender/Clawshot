@@ -119,6 +119,7 @@ def test_clock_shortcuts_obey_native_age_playable_song_policy(song_clock, age, n
     assert not rule({}, age, opposite)
     fairy = {"Ocarina": 1, "Suns Song": 1}
     time = {"Ocarina": 2, "Suns Song": 1}
-    assert rule(fairy, age, opposite) is (age == CHILD and name != "at_dampe_time"), (age, name, fairy)
+    assert rule(fairy, age, opposite) is (name != "at_dampe_time"), (age, name, fairy)
     assert rule(time, age, opposite) is (name != "at_dampe_time"), (age, name, time)
     assert not rule({"Ocarina": 2}, age, opposite)
+    assert not rule({"Suns Song": 1}, age, opposite)

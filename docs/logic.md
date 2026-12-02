@@ -498,10 +498,9 @@ softlock and passed its Ocarina control on
 2026-11-18. On 2026-11-20 his [Minuet control](../plans/rounds/r19-scenes.md) (adult, Fairy Ocarina
 only, main build) played the native lesson and granted its Boomerang; the earlier issue #34 adult-Fairy control
 had already played Sun's Song
-([check13](../plans/rounds/r18-equipment.md#check13-acceptance-and-combined-integration)). Lessons therefore no
-longer ask an adult for the Ocarina of Time. Generic song playing (`remake/age_ocarina.toml`) keeps its
-Time-only adult rule, and existing age, story, source and weapon prerequisites stay. Shuffled gifts
-retain the native lesson when either instrument has pouch stock.
+([check13](../plans/rounds/r18-equipment.md#check13-acceptance-and-combined-integration)). Both lessons and
+ordinary song rules accept either instrument at either age. Age, story, source and weapon prerequisites stay.
+Shuffled gifts retain the native lesson when either instrument has pouch stock.
 The post-lesson Impa send-off and Ice Cavern Water-quest event share the requirement; the moat Ocarina
 and Iron Boots chest rewards are given before their lessons, so those reward rules are not gated.
 The physical guard now replaces the lesson with a normal get only when **both instruments have zero
@@ -520,9 +519,13 @@ copies. Issue #34 showed that a later Fairy receipt can overwrite the native sel
 logic retains tier2. New outputs preserve Time selection after the genuine Fairy grant when Time is
 owned; stock, `IsGet` and source flags remain native. Kareem passed the child and adult checks on
 Longshot rc.7 on 2026-11-19: adult Sun's Song worked and Time remained selected after Continue.
-Adult Sun's Song also worked with Fairy in the control; adult-Fairy Minuet has the separate
-lesson acceptance above. Neither proves every adult melody; ordinary adult song-playing logic keeps Time.
-Older outputs can still select Fairy after Time; ownership history alone does not prove the active instrument.
+**FAIRY-ADULT — PLAYED by Kareem, 2026-12-01.** On the unmodified game, using a private copy of his
+17 November adult Market save with only Time ownership removed: “Plays the Fairy fine without needing to equip,
+Sun Song works”. The screenshot shows adult Link playing the tan Fairy Ocarina and “You played the Sun's Song!”.
+Fairy was already selected in the private copy; this does not establish menu re-equipping from an empty slot.
+An adult with only Fairy is not reachable through unmodified progression; it can occur in a seed. Logic
+generalizes the played result to ordinary songs, not to every song-specific puzzle or scene trigger.
+Older outputs can still select Fairy after Time; this does not remove owned Time from the closed Door's item check.
 
 The independent adult-return proof retains compulsory child story events using the same
 count-cap test as items; optional history is excluded. Both early-door construction bounds include

@@ -29,22 +29,15 @@ def test_child_arrival_cannot_supply_its_own_escape(song, landing, other):
 
 @pytest.mark.parametrize("song,landing", ARRIVALS)
 @pytest.mark.parametrize("escape", SAFE_SONGS)
-@pytest.mark.parametrize(
-    "age,instrument,expected",
-    [
-        (CHILD, "Fairy Ocarina", True),
-        (CHILD, "Ocarina of Time", True),
-        (ADULT, "Fairy Ocarina", False),
-        (ADULT, "Ocarina of Time", True),
-    ],
-)
-def test_arrival_accepts_an_already_age_playable_safe_song(song, landing, escape, age, instrument, expected):
+@pytest.mark.parametrize("age", [CHILD, ADULT])
+@pytest.mark.parametrize("instrument", ["Fairy Ocarina", "Ocarina of Time"])
+def test_arrival_accepts_an_already_playable_safe_song(song, landing, escape, age, instrument):
     spec = load_spec()
     spec["settings"]["open_forest"] = "open"
     next(r for r in spec["regions"] if r["name"] == "Root")["exits"] = {f"{song} Warp": "True"}
     world = build_world(spec)
     search = Search(world, [instrument, escape])
-    assert search.can_reach(landing, age) is expected
+    assert search.can_reach(landing, age)
     assert not [t for t in reachable_traps(search, regions=[landing]) if t.age == age]
     assert not Search(world, [escape]).can_reach(landing, age)
 
@@ -112,11 +105,9 @@ def test_fill_refuses_escape_song_locked_at_its_own_child_destination(song, land
 
 
 @pytest.mark.parametrize("room", ["KF Kokiri Shop", "Deku Tree Slingshot Room"])
-@pytest.mark.parametrize(
-    "instrument,age,safe",
-    [("Fairy Ocarina", "child", True), ("Fairy Ocarina", "adult", False), ("Ocarina of Time", "adult", True)],
-)
-def test_checker_credits_only_age_usable_songs_from_indoors(room, instrument, age, safe):
+@pytest.mark.parametrize("age", [CHILD, ADULT])
+@pytest.mark.parametrize("instrument", ["Fairy Ocarina", "Ocarina of Time"])
+def test_checker_credits_warp_songs_from_indoors_with_either_ocarina(room, instrument, age):
     spec = load_spec()
     spec["settings"]["open_forest"] = "open"
     next(r for r in spec["regions"] if r["name"] == "Root")["exits"] = {room: "True"}
@@ -125,7 +116,7 @@ def test_checker_credits_only_age_usable_songs_from_indoors(room, instrument, ag
     search = Search(world, [instrument, "Prelude of Light"])
     findings = reachable_traps(search, regions=[room])
     actual = [t for t in findings if t.age == age]
-    assert (actual == []) == safe, {"room": room, "instrument": instrument, "age": age, "findings": actual}
+    assert not actual, (room, instrument, age, actual)
 
 
 def test_checker_does_not_credit_an_unheld_song_or_farore_without_a_point():

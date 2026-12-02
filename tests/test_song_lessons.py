@@ -2,9 +2,8 @@
 
 The lessons always run their play-along (Dm_SY_Ocarina LearningOcarinaFollowExample waits for Link's own playing)
 before the song step, even when Gift shuffle changes the reward. Kareem's 2026-11-20 adult Minuet control played the
-native lesson with only the Fairy Ocarina, so adult lessons accept it too; generic song playing keeps its own
-instrument ages (remake/age_ocarina.toml). Events that the game writes only after a lesson ('Met Child Zelda' after
-Impa's, the Ice Cavern Water-quest step after Sheik's) must match; rewards given before a lesson must not.
+native lesson with only the Fairy Ocarina. Events written only after a lesson ('Met Child Zelda' after Impa's,
+the Ice Cavern Water-quest step after Sheik's) must match; rewards given before a lesson must not.
 """
 
 import pytest

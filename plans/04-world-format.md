@@ -350,9 +350,9 @@ The data-defined return kit's lower-bound inventory and staged families vary wit
 Both early-mode minima retain compulsory `Met Child Zelda` and `Field Owl Arrival`, matching the
 clock-ready gate; earlier pulls still cannot assume optional child Saria/strength/Time-ocarina finds.
 The independent first-pull oracle remains mandatory and may refuse combinations with unshuffled child-only
-prerequisites. No automatic free-travel or guarantee override. Native Fairy Ocarina is child-only
-(section 37), so the sourced `age_ocarina.toml` helpers require Ocarina2 for adult song use;
-otherwise the new Fairy-only first-pull route would incorrectly pass adult Mido.
+prerequisites. No automatic free-travel or guarantee override. Either instrument can play a learned
+song at either age, including Saria's Song for adult Mido. The closed Door checks Time ownership
+separately. See [FAIRY-ADULT, PLAYED by Kareem 2026-12-01](rounds/r26-adult-fairy-ocarina.md).
 
 **Time of day.** Without entrance shuffle OoT Randomizer assumes any time of day can be reached from wherever the
 player stands, and `at_day`/`at_night` are `True` (`RuleParser.at_day`: unless `world.ensure_tod_access`). Clawshot
@@ -420,7 +420,7 @@ r18 issue34 also observed adult Fairy playing Sun's Song. The former adult Time-
 restriction was therefore removed; source/age/story/combat prerequisites stay intact.
 The post-lesson `Met Child Zelda` send-off and `Ice Cavern End Chest Access` event match the lesson guard.
 The moat Ocarina item and Iron Boots chest reward precede their lessons and remain ungated by it.
-Ordinary song-playing helpers and Door item requirements are unchanged. Evidence: `rounds/r19-scenes.md`.
+The Door's item requirements are independent of lesson admission. Lesson evidence: `rounds/r19-scenes.md`.
 
 Every solo goal proof also refuses failures in the native verified-region scope. External placements,
 which still skip the solo goal/first-pull proofs, run that same scoped physical-trap refusal. This changes
