@@ -410,7 +410,7 @@ was = "(is_adult or Kokiri_Sword) and (Boss_Key_Ganons_Castle or (shuffle_pots !
 source = "Bosses.json:226. Round 19 Master Sword shuffle (cs19c; plans/rounds/r18-master-sword-design.md section 7): the tower's fights: the adult branch was OoT Randomizer's always-held Master Sword: adult_sword; child weapons gated to the child; the any-age alternatives it names kept."
 
 # Build e0f3ccfa: the collapse's 3F target 10694743699672567069 must register IsHookShot to advance
-# Step08. Nearest connected approach is 17.01 m horizontally; native Hookshot/Longshot ranges are 10/20 m.
+# Step08. Connected approach to target centre: 17.01 m horizontally; native Hookshot/Longshot ranges: 10/20 m.
 # Second-hand (Kareem, 2026-12-01): he saw a streamer fail with short Hookshot; he has not tried it himself.
 # Require the escape equipment before committing to the one-way arena, not just at victory.
 [exits."Ganons Castle Tower Below Boss"."Ganondorf Boss Room"]
