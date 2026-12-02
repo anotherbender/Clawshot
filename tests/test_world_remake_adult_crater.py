@@ -1,4 +1,4 @@
-"""Crater heat access, the two-sided Hammer cut, and the summit-side Fairy room."""
+"""Crater heat access, the two-sided Hammer cut, and strict Hammer-only Fairy access."""
 
 import pytest
 
@@ -82,7 +82,6 @@ def test_local_lower_crater_ascent_needs_usable_hammer_without_gating_gc(age, it
         "DMC Upper Local",
         "DMC Upper Nearby",
         "DMC Ladder Area Nearby",
-        "DMC Great Fairy Fountain",
     ],
 )
 @pytest.mark.parametrize("hammer", [False, True])
@@ -93,12 +92,13 @@ def test_crater_cut_blocks_both_directions_even_with_other_movement_tools(start,
         items.append("Megaton Hammer")
     search = Search(world, items)
     lower = {"DMC Lower Local", "DMC Lower Nearby", "DMC Central Local", "DMC Central Nearby", "GC Darunias Chamber"}
-    upper = {"DMC Upper Nearby", "Death Mountain Summit", "DMC Great Fairy Fountain"}
+    upper = {"DMC Upper Nearby", "Death Mountain Summit"}
     own_side, other_side = (lower, upper) if start in lower else (upper, lower)
     for target in own_side:
         assert search.can_reach(target, ADULT), (start, hammer, target)
     for target in other_side:
         assert search.can_reach(target, ADULT) is hammer, (start, hammer, target)
+    assert search.can_reach("DMC Great Fairy Fountain", ADULT) is hammer, (start, hammer)
 
 
 @pytest.mark.parametrize("start", ["Death Mountain Summit", "DMC Great Fairy Fountain", "DMC Ladder Area Nearby"])
@@ -109,16 +109,22 @@ def test_hammer_descent_does_not_need_hover_or_a_circular_lower_side_witness(sta
 
 
 @pytest.mark.parametrize("age", [ADULT, CHILD])
-@pytest.mark.parametrize("start", ["Death Mountain Summit", "DMC Great Fairy Fountain"])
-def test_fairy_and_summit_share_a_side_without_bypassing_the_reward_or_rocks(age, start):
-    world = build_world(_local_crater_spec(start))
-    search = Search(world)
-    assert search.can_reach("DMC Great Fairy Fountain", age)
-    assert search.can_reach("Death Mountain Summit", age)
-    assert not search.can_reach("GC Darunias Chamber", age)
+def test_strict_head_needs_usable_hammer_for_fairy_even_with_the_reward_prerequisites(age):
+    world = build_world(_local_crater_spec("Death Mountain Summit"), {"plant_beans": True})
+    items = [
+        "Goron Tunic",
+        "Hover Boots",
+        "Progressive Hookshot",
+        "Progressive Hookshot",
+        "Bombchus",
+        "Ocarina of Time",
+        "Zeldas Lullaby",
+        "Dins Fire",
+    ]
+    search = Search(world, items)
     reward = world.locations["DMC Great Fairy Reward"]
+    assert not search.can_reach("DMC Great Fairy Fountain", age)
     assert not search.can_access(reward, age)
-    for item in ["Ocarina of Time", "Zeldas Lullaby", "Dins Fire"]:
-        search.collect(item)
-    assert search.can_access(reward, age)
-    assert not search.can_reach("DMC Lower Local", age)
+    search.collect("Megaton Hammer")
+    assert search.can_reach("DMC Great Fairy Fountain", age) is (age == ADULT)
+    assert search.can_access(reward, age) is (age == ADULT)

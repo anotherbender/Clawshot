@@ -32,39 +32,45 @@ and no unavoidable seed softlock is claimed: a Bomb-equipped inventory can also
 have a separate DMT approach. The released **local traversal false-positive**
 and a demonstrated seed-level failure are different claims.
 
-## Current two-sided grey-rock cut — Kareem's screenshot and audit Q6
+## Final STRICT HEAD — summit cut and independent Fairy entrance rock
 
-**2026-12-02 ruling:** the TRAIL is closed: its rocks are bombable and a child
-can reach the summit. No trail change. In the CRATER, the two grey Hammer rocks
-separate **Bolero pad / Goron City door** from **Great Fairy / summit door** in
-both directions. Evidence: Kareem via Claude, screenshot
-`work/r26-crater-exits/kareem-shots/20261202-1048-crater-two-grey-boulders.png`,
-plus audit Q6's explicit summit-to-Bolero obstruction. This replaces the earlier
-ascent-only interpretation and the unresolved child-test speculation below.
+**Kareem via Claude, 2026-12-02, final answer about the screenshot:**
+
+> Sorry, the left boulder in the picture blocks the way to the summit from the Goron City/Warp pad, the right boulder is blocking the entrance to the Fairy Fountain. So C I guess
+
+Option C was **the Fairy has its own Hammer rock and needs Hammer from
+anywhere**. The left grey rock is the GC/Bolero-to-summit cut; the right grey rock
+is the Fairy's independent entrance on the **Goron City side**. This is final,
+not a provisional placement of the Fairy. The two free Fairy/Upper Nearby edges
+are **dropped permanently**, with no pending follow-up branch or commit.
+The TRAIL remains closed as a question: bombable rocks, child summit access,
+no trail change. Screenshot:
+`work/r26-crater-exits/kareem-shots/20261202-1048-crater-two-grey-boulders.png`.
 
 **`e3d4740b` was not exact.** It gated only Lower Local to Ladder. Reverse
 Ladder-to-Lower still admitted Hover, Upper-to-Central admitted Longshot, the
 bean shortcut admitted Central-to-Upper, and the Fairy returned to Lower Local
-for free. The existing Lower Nearby-to-Fairy Hammer edge alone did not put the
-Fairy on the correct side for a summit arrival.
+for free. `8917b7e0` closed those cut leaks but also added two unsupported free
+Fairy/Upper Nearby edges. This strict commit removes that loosening without
+rewriting either earlier head or changing the remaining cut rules.
 
 The correction keeps the translated base untouched and changes only the remake
-overlay. Complete local cross-cut edge ledger:
+overlay. Local cut and independent Fairy access ledger:
 
 | Edge | Corrected rule |
 |---|---|
 | Lower Local -> Ladder Area Nearby | usable Hammer (retained) |
 | Ladder Area Nearby -> Lower Nearby | usable Hammer; no Hover-only descent or circular lower-side witness |
-| Lower Nearby -> Great Fairy Fountain | usable Hammer (existing edge retained) |
+| Lower Nearby -> Great Fairy Fountain | usable Hammer (existing independent entrance retained) |
 | Great Fairy Fountain -> Lower Local | usable Hammer, not free lower-side return |
 | Upper Local -> Central Nearby | usable Hammer **and** inherited Tunic / Longshot / damage conditions |
 | Central Local -> Upper Nearby | usable Hammer **and** inherited adult bean clause |
 
-New **Upper Nearby <-> Great Fairy Fountain** edges are free same-side walks.
-Thus a summit arrival can visit and leave the Fairy room without Hammer, but
-cannot use it to reach Bolero or GC without Hammer. The reward's existing
-Lullaby / Din's Fire condition is unchanged; room reachability does not award
-the reward. Existing heat rules are otherwise unchanged.
+**No free Upper Nearby <-> Great Fairy Fountain edges.** The Fairy keeps its
+existing Hammer entrance from Lower Nearby and the Hammer-gated return to Lower
+Local. A child cannot use Hammer; neither a child nor a Hammerless adult coming
+from the summit can reach the Fairy reward through an invented free connection.
+The reward's Lullaby / Din's Fire condition and other heat rules are unchanged.
 
 **Qualified bypasses:** Hover Boots' Bolero-to-GC bridge leg is player-confirmed;
 the Hookshot/Longshot central-to-lower return is prior played knowledge. Those
@@ -86,6 +92,12 @@ Hash telemetry, so this is not claimed as an instrumented identity capture.
 The A_01 ascent records **10291266372915035962** and **2109842002649137583**
 are distinct, farther-apart placements, not this close pair.
 
+**READ:** native hallway and rock records place the fountain west of the A_02
+pair. **DERIVED:** actor origins alone do not prove either a rock-free walkable
+path or its absence; no complete collision/path proof deciding the side is held.
+The final role/side attribution comes from Kareem's explicit left-path /
+right-Fairy answer above, not an invented geometric certificate.
+
 The numeric inherited **Hammer100 / Bomb100** reading is still correct for
 A_02 too. What was wrong was promoting that entry to a bomb-clearance claim.
 Unlike A_01's SimpleStone chemistry, A_02 overrides ChemicalRef with empty
@@ -96,20 +108,20 @@ new failed bomb test is invented.
 
 ### Focused proof and seed-contract impact
 
-**67 focused cases passed in19.46s**, including all seven local start regions
-with and without Hammer, other movement tools plus enabled bean shortcuts,
-Hammer descent without Hover/circular witnesses, and child/adult summit-side
-Fairy access without bypassing its reward condition. The private Hover-arrival
-checks also pass unchanged. Scoped Ruff format and lint pass.
+**63 focused cases passed in18.10s**, including six bidirectional local starts
+with and without Hammer, rich movement tools and bean shortcuts, Hammer descent
+without Hover/circular witnesses, and child/adult Fairy-reward denial without a
+usable Hammer even when reward prerequisites are held. The previous four free
+same-side Fairy cases are removed. Private Hover-arrival checks pass unchanged.
+Scoped Ruff format and lint pass.
 
 Fresh process query succeeded with zero game processes. Checks used
 `uv run --no-sync --no-build`, BelowNormal/windowless, `-n 2`,
 `CLAWSHOT_WORKERS=1`, dump inputs unset. No boot, seed build or gate ran.
-**Defaults and Recommended can move further:** reverse/alternate cut traversal
-is tightened and summit-side Fairy access is corrected. No seed was built to
-measure a particular placement change. Proposed by Kareem via Claude;
-implemented by cs25b. The prior frozen commit is retained as history, not
-rewritten.
+**Defaults and Recommended can move further versus8917b7e0:** the unsupported
+free Fairy route is removed; no seed was built to measure placements. Strict
+behavior was selected by Claude and then confirmed final by Kareem. Implemented
+by cs25b; prior commits are retained, not rewritten.
 
 ## Historical ascent-only correction — superseded by the two-sided cut above
 
