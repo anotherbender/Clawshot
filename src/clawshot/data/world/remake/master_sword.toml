@@ -409,13 +409,17 @@ rule = "(adult_weapon or (is_child and Kokiri_Sword)) and (Boss_Key_Ganons_Castl
 was = "(is_adult or Kokiri_Sword) and (Boss_Key_Ganons_Castle or (shuffle_pots != 'off'))"
 source = "Bosses.json:226. Round 19 Master Sword shuffle (cs19c; plans/rounds/r18-master-sword-design.md section 7): the tower's fights: the adult branch was OoT Randomizer's always-held Master Sword: adult_sword; child weapons gated to the child; the any-age alternatives it names kept."
 
+# Build e0f3ccfa: the collapse's 3F target 10694743699672567069 must register IsHookShot to advance
+# Step08. Nearest connected approach is 17.01 m horizontally; native Hookshot/Longshot ranges are 10/20 m.
+# Second-hand (Kareem, 2026-12-01): he saw a streamer fail with short Hookshot; he has not tried it himself.
+# Require the escape equipment before committing to the one-way arena, not just at victory.
 [exits."Ganons Castle Tower Below Boss"."Ganondorf Boss Room"]
-rule = "Boss_Key_Ganons_Castle and (not shuffle_master_sword or Master_Sword)"
+rule = "Boss_Key_Ganons_Castle and can_use(Longshot) and (not shuffle_master_sword or Master_Sword)"
 was = "Boss_Key_Ganons_Castle"
 source = "Bosses.json:258. Round 19 Master Sword shuffle (cs19c; plans/rounds/r18-master-sword-design.md section 7): r18-master-sword-design.md section 9.4 with the cs19c finale guard (Defeat_Ganon BossAppear_1 before Event43 and BossAppear_2, dream branches kept): an owned Master Sword before Ganondorf's arena, never Biggoron alone. Off the added term is True."
 
 [events."Ganondorf Boss Room"."Triforce"]
-rule = "can_use(Light_Arrows) and (not shuffle_master_sword or Master_Sword)"
+rule = "can_use(Light_Arrows) and can_use(Longshot) and (not shuffle_master_sword or Master_Sword)"
 was = "can_use(Light_Arrows)"
 source = "Bosses.json:267. Round 19 Master Sword shuffle (cs19c; plans/rounds/r18-master-sword-design.md section 7): r18-master-sword-design.md sections 6, 7 and 9.4: Defeat_Ganon BossAppear_2 Event33/Event66 waits on an equipped Master Sword; ownership is required at the arena's admission and here. Off the added term is True."
 

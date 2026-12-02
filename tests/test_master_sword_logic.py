@@ -131,7 +131,11 @@ def _entries(spec):
         for region, table in data[kind].items():
             for name, fields in table.items():
                 assert current(kind, region, name) == fields["rule"], (region, name)
-                out.append((f"{region} -> {name}", fields["rule"], fields["was"], False))
+                before = fields["was"]
+                if name in ("Ganondorf Boss Room", "Triforce"):
+                    # The collapse range applies independently of the sword setting.
+                    before = f"({before}) and can_use(Longshot)"
+                out.append((f"{region} -> {name}", fields["rule"], before, False))
     for (kind, region, name), before in BEFORE.items():
         rule = current(kind, region, name)
         assert any(word in rule for word in ("adult_sword", "adult_weapon", "can_kill_")), (region, name, rule)
@@ -297,8 +301,8 @@ def _finale(world):
 
 def test_ganondorf_admits_only_an_owned_master_sword(spec, on_world):
     entrance, triforce = _finale(on_world)
-    key = {"Boss Key (Ganons Castle)": 1}
-    arrows = {"Bow": 1, "Light Arrows": 1, "Magic Meter": 1}
+    key = {"Boss Key (Ganons Castle)": 1, "Progressive Hookshot": 2}
+    arrows = {"Bow": 1, "Light Arrows": 1, "Magic Meter": 1, "Progressive Hookshot": 2}
     for blade in ("Biggoron Sword", KNIFE):
         assert not entrance({**key, blade: 1}, ADULT, DAY)
         assert not triforce({**arrows, blade: 1}, ADULT, DAY)
@@ -306,6 +310,14 @@ def test_ganondorf_admits_only_an_owned_master_sword(spec, on_world):
     assert triforce({**arrows, "Master Sword": 1}, ADULT, DAY)
     entrance, triforce = _finale(build_world(spec))
     assert entrance(key, ADULT, DAY) and triforce(arrows, ADULT, DAY)  # off: the native, always-armed finale
+
+
+def test_short_hookshot_cannot_commit_to_the_collapse_or_win(spec):
+    entrance, triforce = _finale(build_world(spec))
+    inventory = {"Boss Key (Ganons Castle)": 1, "Bow": 1, "Light Arrows": 1, "Magic Meter": 1}
+    for rule in (entrance, triforce):
+        assert not rule({**inventory, "Progressive Hookshot": 1}, ADULT, DAY)
+        assert rule({**inventory, "Progressive Hookshot": 2}, ADULT, DAY)
 
 
 def _pool(world, blade=None):

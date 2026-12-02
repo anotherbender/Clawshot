@@ -475,6 +475,9 @@ The Light Arrows scene (LACS) and vanilla bridge follow completion of the Shadow
 not owned medallions, including with default settings. This is a logic correction based on **static
 event-data evidence only, not played**; the six trials and finale still require usable Light Arrows
 ([Light Arrows scene research](../plans/rounds/r19-lacs.md)).
+The castle collapse also needs the Longshot: the 3F grapple target is at least 17 m from the
+connected approach, beyond the short Hookshot's 10 m range. Logic checks this before the one-way
+Ganondorf fight and again for victory; this is a measured route, not a played short-versus-long test.
 
 The persistent `Met Child Zelda` event models the **whole courtyard/Impa lesson and accepted
 send-off through DoorOfTime Step02**, not first courtyard contact. Both moat rewards, Saria's
