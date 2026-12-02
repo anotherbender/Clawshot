@@ -99,3 +99,39 @@ Version comparison supports numeric releases plus a/b/rc/dev versions; post/loca
 not used by this project and is refused rather than guessed. Downloading/installing a release remains
 explicitly outside this track. No dependency/version bump or `pack/resources.toml` change.
 No game play row is required/requested (0 minutes); no gate, sweep, seed build, game boot or timing run.
+
+## Overnight refresh after 0.3.2 — 2026-12-01
+
+Claude's `work/rounds/r26/overnight.txt`, RULES and cs25d assignment: merge released main, focused tests
+only, regenerate the three headless captures. Prompt/location remain provisional; check/link notice only.
+
+- Merged **`109d8cbc2b055dea871a9948a1e9eb21677edf37`** (released v0.3.2) into
+  `r26/update-check`, **no rebase**, with merge commit **`2d1fc7b9425132e3a7fe2e4d6496517a0da93272`**.
+  Git reported a clean merge, including `ui/server.py`; no hand resolution or new product fix.
+- Reused the previous focused scope: `tests/test_settings.py`, all `tests/test_app*.py` and
+  all `tests/test_ui*.py`. **403 passed in 90.11 s** on that merge; command wall 93.90 s.
+  Log: `E:/OOTRemake/work/r26-update-check/overnight-focused.log`.
+- Before launch, the successful player-process query reported **0** non-bootcheck games.
+  Windowless BelowNormal PowerShell, `-n 2`, `CLAWSHOT_WORKERS=1`, OOT variables unset,
+  isolated overnight APPDATA/LOCALAPPDATA and pinned existing uv cache. These focused limits were
+  retained regardless of whether a player game subsequently started. No seed build, sweep, gate or boot.
+- Refreshed **`prompt.png`**, **`toggle.png`**, **`banner.png`** under
+  `E:/OOTRemake/work/r26-update-check/`, using native Chrome `--headless=new`, 1280×860.
+  All three images were opened and inspected; the app header is **0.3.2**.
+- Actual page controls: the exact provisional question appeared with **No focused**; No persisted after
+  reload and left the Settings toggle Off with no banner. On displayed a synthetic **0.3.10** release
+  link; Off hid it, On restored its cache, and Dismiss remained hidden after reload while consent stayed On.
+  The final JavaScript error collection was empty.
+- The isolated preview injected the existing synthetic release fetcher, not DOM/app-state changes:
+  its service reported **`SYNTHETIC_FETCH count=1`** across the live toggles/reloads/capture pages.
+  No live GitHub check, release-link navigation, asset download, installer or seed operation occurred.
+- One immediate On click after optimistic Off was not confirmed by the browser driver. Printed
+  enabled/checked/status values, then waited explicitly for the toggle to be enabled before the next
+  action; the remaining page sequence passed. **[INFERENCE]** the first click overlapped the in-flight
+  consent write. No product change, test retry or DOM repair was made.
+- Owned preview server/tab/headless Chrome processes were stopped; the external throwaway preview script
+  was removed. No played-row `runs/` folder, game folder, source dump or player profile was touched.
+
+**FROZEN after this receipt commit** for Claude's later integration gate. This is a focused post-merge
+refresh, not a full gate or a real-service connectivity check; Linux/macOS and final product wording stay
+unverified/provisional as above.
