@@ -98,7 +98,7 @@ label = "Song placement"
 kind = "choice"
 choices = ["song", "anywhere"]
 group = "Items"
-help = "Keep songs at song rewards or mix them into other shuffled checks. Logic counts either ocarina at lessons. For an adult with only Fairy, Kareem played Sun’s Song, Epona’s Song, Song of Storms and Zelda’s Lullaby; warp arrivals are headless-verified, and the remaining uses, including puzzles and warp escapes, are counted by ruling rather than play. If Link reaches a guarded lesson without an instrument, the game skips the performance and gives the reward."
+help = "With Gift shuffle on, keep songs at song rewards or allow them at other eligible shuffled checks, including Gold Skulltulas and floor Heart Pieces. Without Gift shuffle, songs stay at their usual sources. Logic counts either ocarina at lessons and for adult song use; no extra setting is needed. With only Fairy, Kareem got Sun’s Song recognition, Epona’s Song’s effect, Storms opening a hole and Lullaby calling a Great Fairy on Longshot 3.2.0. Automated checks reached the Prelude and Minuet destinations. Time blocks, Mido, Scarecrow summons, gossip-stone fairies and other warp escapes still count without individual play checks. If Link reaches a guarded lesson without an instrument, the game skips the performance and gives the reward."
 [forest]
 label = "Kokiri Forest"
 kind = "choice"
@@ -330,7 +330,7 @@ anywhere = "Small keys can be in any shuffled chest, including the Well floor ke
 all_anywhere = "Experimental: small keys (including the Well floor key), boss keys (Ganon's Castle's too), maps and compasses can be in any shuffled chest. Map/compass display and the Well replacement's recovery and once-only pickup passed in game; not every combination has been played. Shadow's floor key stays in its usual place until it has been tested in game. Fortress jail keys have a separate switch. Pickup messages name the target dungeon. Needs Chest shuffle."
 [songs.choice_help]
 song = "Find songs only at the usual song rewards."
-anywhere = "Songs can appear in the other places you shuffle, Gold Skulltulas and floor hearts included (not shops). Several songs have individual chest receipts. Prelude of Light and Zelda's Lullaby were played from Skulltulas. At freestanding pickups, Prelude and Bolero have played-use evidence; Lullaby has pickup evidence. At Queen Gohma's heart, Prelude was learned and later warped, including after Continue; Lullaby has pickup/no-respawn evidence. Other song/destination pairs are accepted by analogy, not individually played."
+anywhere = "With Gift shuffle on, keep songs at song rewards or allow them at other eligible shuffled checks, including Gold Skulltulas and floor Heart Pieces. Without Gift shuffle, songs stay at their usual sources. Shops never sell songs. Several songs have individual chest receipts. Prelude of Light and Zelda's Lullaby were played from Skulltulas. At freestanding pickups, Prelude and Bolero have played-use evidence; Lullaby has pickup evidence. At Queen Gohma's heart, Prelude was learned and later warped, including after Continue; Lullaby has pickup/no-respawn evidence. Other song/destination pairs are accepted by analogy, not individually played."
 [forest.choice_help]
 closed = "Mido needs your sword and shield, and the forest bridge opens after Gohma, like the usual route."
 closed_deku = "Open the forest bridge immediately. Mido still needs your sword and shield before you enter the Deku Tree, including after an early Zelda visit. The passage and tree mouth stayed open after reload in the repaired check."

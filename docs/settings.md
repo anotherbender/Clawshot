@@ -134,7 +134,7 @@ in chests only; see [Progressive items](#progressive-items).
 | `BossHeart` | Eight boss-heart checks, off by default. Limited to the floor palette below (five native pickups, both ocarinas, songs with `--songs anywhere`). King Dodongo's Hylian Shield grant/no-respawn was observed; not every combination. |
 | `Freestanding` | Fourteen anchored floor Heart Pieces, off by default; the native five, Ocarina of Time and songs with `--songs anywhere`. Fairy Ocarina is excluded after the empty original-child roof failure; BossHeart/chest/NPC delivery stays admitted. Ranch tower Hylian Shield collected/equipped with its saved Hash set; other surfaces, underwater pickup and complete reload coverage are not all verified. |
 | `Token` | All 100 native Gold Skulltulas, off in both presets; needs `Chest` (Token alone is refused). Admitted rewards: native tokens, fixed Boomerang/Hammer, shields/swords/boots/tunics, new empty/Milk bottles, all rupee colours, Heart Pieces/Containers, fixed Nut/Stick capacity, ordinary arrow/bomb/nut/stick bundles, Bombchus, magic jars/spells/arrows, Lens, Echo Gem, Double Defense, Scrub Business Seed, both ocarinas and (with `--songs anywhere`) the twelve songs. Core, packets 1–3 and the separate first-Time-ocarina part passed on rc.3; each catalogue member still needs its own native structural check, not every member/boundary was played. See `src/clawshot/data/token_rewards.toml`. Tokens spill only into shuffled chests; non-token grants add no token. The Field tree works by day, the ranch tower needs night/retrieval, and wetlands needs the child wall kill before the adult crate. |
-| `Rupee` | **Freestanding rupees (experimental)**: off by default and in both presets. All 109 ordinary green/blue/red/purple sources keep their saved `Hash` across all 167 child/adult/Alternative copies; completion is the source, never `IsGet.<reward>`. Pots, crates, enemy/scrub drops and silver rupees stay unchanged. The full delivery palette is native hearts, both shields and rupee colours, generated Ocarina of Time and (with `--songs anywhere`) song pickups; **not Fairy Ocarina or raw major items such as Hookshot**. Every source admits that whole palette on every surface class (dry, shallow and deep water, river current, Dampé's race, the scripted Lake letter pair) by Claude/Kareem's authorization after Kareem's five body-family sessions; this is not a played pass of every source/reward pair. “Native rupee colours only” means rupee rewards only, not a rupee model secretly granting another item. Missing/held/uncatalogued sources block global admission before native I/O; area slices may contain fewer checks only after global admission. [Evidence and session limits](../plans/rounds/r24-rupees.md). |
+| `Rupee` | **Freestanding rupees (experimental)**: off by default and in both presets. All 109 ordinary green/blue/red/purple sources keep their saved `Hash` across all 167 child/adult/Alternative copies; completion is the source, never `IsGet.<reward>`. Pots, crates, enemy/scrub drops and silver rupees stay unchanged. The full delivery palette is native hearts, both shields and rupee colours, generated Ocarina of Time and (with `--songs anywhere`) song pickups; **not Fairy Ocarina or raw major items such as Hookshot**. Every source admits that whole palette on every surface class (dry, shallow and deep water, river current, Dampé's race, the scripted Lake letter pair) after Kareem's five body-family sessions; this is not a played pass of every source/reward pair. “Native rupee colours only” means rupee rewards only, not a rupee model secretly granting another item. Missing/held/uncatalogued sources block global admission before native I/O; area slices may contain fewer checks only after global admission. [Evidence and session limits](../plans/rounds/r24-rupees.md). |
 
 **Dampé's race:** rupees you take stay gone, so you can rerun the race to collect the rest.
 
@@ -339,7 +339,7 @@ granted inside one chest event read stale ownership, so that is not supported.
 `Gift` includes five frog song prizes contributing **Rupees (20)** each, the Storms prize and the
 bug game. All seven passed the frog experiment. The two deterministic Bombchu Bowling
 prizes (first win, second win, then the usual rupees) and both normal shooting-gallery prizes
-are confirmed in game (`R10-MINIGAMES-CHILD-JABU`, `R10-MINIGAMES-ADULT`).
+are confirmed in game ([minigame play records](../plans/playtest/answers.md)).
 Rental weapons do not become inventory rewards. Both expert galleries remain unshuffled:
 native expert wins pay repeatable wallet rupees, with no separate first-win prize.
 
@@ -354,7 +354,7 @@ Heart Piece case was not played separately ([played results](../plans/rounds/r22
 
 With `Gift` selected, the child Market Potion Shop bottle tutorial and Dampé's graveyard
 digging prize give shuffled rewards. Both passed their in-game checks on 2026-11-10
-(`R10-MARKET-BOTTLE-FIX`, `R10-DIGGING`). Accept the shop owner's offer by day; the shuffled
+([play records](../plans/playtest/answers.md)). Accept the shop owner's offer by day; the shuffled
 gift skips the bug-catching lesson. Without `Gift`, the free bottle and lesson stay unchanged,
 and logic still counts that bottle. Digging still shows a heart prize but awards the shuffled item.
 Market expert wins pay 30 rupees and Kakariko expert wins 70, including the first win. Clawshot's
@@ -381,9 +381,8 @@ not make Granny's shuffled reward a fixed five rupees; she can sell another item
 Without `Gift`, these merchants keep their normal sales.
 
 Medigoron needs **no wallet upgrade**: the starting wallet holds his 200-rupee price. His adult
-room-access requirement remains. To reach the carpet seller, come from the **Gerudo Fortress
-side of the Wasteland** and cross with **Hover Boots or Longshot**, or enable the existing opt-in
-Wasteland crossing trick. The trick is off by default; it is not a new merchant shortcut.
+room-access requirement remains. Approach the carpet seller from the Gerudo Fortress side.
+Clawshot counts Hover Boots or the Longshot for the sand crossing.
 
 Kareem played the shuffled purchases, saved returns and normal repeat sales on Longshot 3.2.0
 (2026-11-27), including Blue Potion refills without extra bottles and Medigoron's replacement
@@ -466,14 +465,14 @@ Ocarinas remain separate fixed items, **not progressive copies**. Newly generate
 Fairy Ocarina when found, but keep the Ocarina of Time selected if it is already owned, at either age.
 Kareem passed the child and adult checks on Longshot rc.7 on 2026-11-19: adult Sun's Song worked,
 and Time stayed selected after Continue. In the unchanged adult check, Sun's Song also worked while
-holding Fairy, with Time also owned. On 2026-12-01 Kareem played adult Sun's Song with **only Fairy**,
-already selected on the D-pad, in Hyrule Field: the song was recognized without an equip step. He used a
-private edited copy of an adult save; an adult with only Fairy happens only in a seed. On 2026-12-02, on a
-fresh copy of the same pin, he played Epona's Song, Song of Storms and Zelda's Lullaby with their expected
-effects. Logic counts either instrument for lessons and for every other adult song use: those four responses
-are played, warp arrivals are headless-verified, and the remaining responses (Song of Time blocks, Mido,
-Scarecrow, gossip stones) stay inferred under Claude's ruling that keeps all nine switches on
-([adult Fairy record](../plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)).
+holding Fairy, with Time also owned. On Longshot 3.2.0 (2026-12-01/02), using a private edited adult save
+with only Fairy preselected, Kareem got Sun's Song recognition in Hyrule Field, then the expected effects
+from Epona's Song, Song of Storms at an unopened hole and Zelda's Lullaby at a Great Fairy.
+Logic counts either instrument for lessons and every other adult song use, without an extra setting.
+Automated checks reached the Prelude and Minuet destinations, not every warp escape. Song of Time blocks,
+Saria's Song at Mido, Scarecrow summons, gossip-stone fairies and choosing a newly acquired Fairy from
+an empty instrument slot remain unplayed. A controlled day/night change was not separately checked
+([song evidence](../plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)).
 The closed Door still requires the Ocarina of Time itself.
 The separate [scene handoff](#scene-handoffs-experimental) handles zero stock of both instruments.
 Existing seed folders and saves are not repaired.
@@ -931,12 +930,12 @@ explains when no child-only opening guide exists instead of rejecting the beatab
 Free travel keeps Temple Sheik through both first-arrival scenes, then hides him until Forest quest
 completion. Forest completion, not its medallion, controls Prelude even when rewards are shuffled.
 Early return, repeated age changes, the post-Forest Prelude and the fixed first adult arrival have
-recorded in-game acceptance (R9-FREE-TRAVEL, R9-PRELUDE-PATCHED, R10-FIRST-PULL-FIXED). Default stays off.
-Early travel can leave adult Link with only Fairy. He can play a known song on it without equipping Time;
-Kareem played Sun's Song recognition that way, then Epona's Song, Song of Storms and Zelda's Lullaby with
-their site effects; warp arrivals are headless-verified and the remaining site responses stay inferred
-under the ruling that keeps all nine switches on. Free travel does not teach songs, grant an instrument
-or remove the closed Door's Time ownership check.
+recorded in-game acceptance ([time-travel records](../plans/playtest/answers.md)). Default stays off.
+Early travel can leave adult Link with only Fairy. Kareem played Sun's Song recognition that way,
+then Epona's Song, Song of Storms and Zelda's Lullaby at the sites described above. Automated checks
+reached the Prelude and Minuet destinations; other responses and escape situations remain inferred.
+The logic already counts either ocarina, without a separate song-response option. Free travel does
+not teach songs, grant an instrument or remove the closed Door's Time ownership check.
 
 The app shows this override as the **Free time travel (experimental)** switch under World, not as a
 separate generator setting. On writes the same settings string as `--logic free_time_travel=true`;
