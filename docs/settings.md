@@ -933,9 +933,10 @@ completion. Forest completion, not its medallion, controls Prelude even when rew
 Early return, repeated age changes, the post-Forest Prelude and the fixed first adult arrival have
 recorded in-game acceptance (R9-FREE-TRAVEL, R9-PRELUDE-PATCHED, R10-FIRST-PULL-FIXED). Default stays off.
 Early travel can leave adult Link with only Fairy. He can play a known song on it without equipping Time;
-Kareem played Sun's Song recognition that way. That each song's effect then works at its site is the
-solver's provisional inference, not play. Free travel does not teach songs, grant an instrument or remove
-the closed Door's Time ownership check.
+Kareem played Sun's Song recognition that way, then Epona's Song, Song of Storms and Zelda's Lullaby with
+their site effects; warp arrivals are headless-verified and the remaining site responses stay inferred
+under the ruling that keeps all nine switches on. Free travel does not teach songs, grant an instrument
+or remove the closed Door's Time ownership check.
 
 The app shows this override as the **Free time travel (experimental)** switch under World, not as a
 separate generator setting. On writes the same settings string as `--logic free_time_travel=true`;
