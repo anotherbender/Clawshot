@@ -214,3 +214,66 @@ No additional corpus, seed timing, A/B, builds, wheels, pushes, enabled workflow
 The earlier byte-identical seed proof remains the codec evidence; this additive commit changes logging only.
 Play rows: none, 0 minutes. Branch remains unmerged until 0.3.2 is released.
 
+## Overnight: merged released 0.3.2 main
+
+Per Claude's overnight assignment, merged main `109d8cbc2b055dea871a9948a1e9eb21677edf37`
+into `r26/rust-phase1` without rebasing. Git merged the CLI/job shared files automatically; no manual
+production-code edits were needed. The prior startup addition remains additive.
+0.3.2 is released; this branch still requires Claude's explicit integration GO, not an automatic merge.
+
+All three focused runs below passed after the merge. Each had a fresh successful CIM player query
+(`players=[]` each time), confirmed Claude's 20:54 `LOCK RELEASED`, and used BelowNormal/windowless
+processes, `-n 2`, `CLAWSHOT_WORKERS=1`, and one pytest process tree at a time.
+The existing API-1 private native DLL/adapter was required; no native build or wheel was produced.
+
+| Focused correctness run | Result |
+|---|---|
+| Python facade; BYML/v5, backend policy, native safety/equality and CLI refusal tests; `-m 'not dump'` | 63 passed |
+| Native facade; existing BYML/v5 contracts | 35 passed |
+| Fixed dump sample only | 1 passed; 49 supported documents / 60,335,656 decoded bytes, five common unsupported controls, zero mismatches |
+
+These are correctness results, not timing measurements. Scoped Ruff format/check across the eight
+affected Python files passed. `uv` refreshed the pure-Python editable Clawshot package for the merged
+0.3.2 version; no cargo, maturin, seed generator, game, sweep or boot command ran.
+Private run receipt: `E:/OOTRemake/work/r26-rust-phase1/overnight-focus.json`.
+The throwaway runner was removed.
+
+### Exact additions for a gate containing this track
+
+- **New working-set inputs: none.** No change to `src/clawshot/pack/resources.toml`; no new pack/cache
+  fixture generation is needed. Do not add format-oracle files to the production working set.
+- **New checked-in fixture file: `tests/data/byml-sample.toml` only.** It contains paths/member IDs and
+  unsupported-version/tag expectations, not game data. All other new safety fixtures are synthetic,
+  constructed by the tests; no private generated fixture file is required.
+- **Exactly one new dump-dependent test:**
+  `tests/test_byml_native.py::test_dump_fixed_native_sample` (`@pytest.mark.dump`).
+  It needs the existing full `OOT_ROMFS` source, **not** just the layered working-set subset.
+  Read-only sources are `Pack/ZsDic.pack.zs` plus all 18 loose paths, four actor-pack paths and five rejected
+  paths enumerated in `tests/data/byml-sample.toml`; the 31 selected archive member IDs are pinned there.
+  No `OOT_NUP` or `OOT_DUMP` access is needed by this test.
+- **Require the native proof rather than silently accepting skips.** Stage a matching API-1 native binary
+  with the current `rust/byml/python/clawshot_byml` adapter in a private development package directory.
+  Add it and this checkout's `src` to `PYTHONPATH`; set `CLAWSHOT_TEST_NATIVE_REQUIRED=1`.
+  The fixture fails if that binary is absent/incompatible. This is a gate/lab prerequisite, not a release
+  dependency, published wheel or enabled CI workflow.
+- Keep the ordinary gate Python-default. Add these focused qualification cells using `uv run --with
+  pytest-xdist pytest -n 2 -q` and `CLAWSHOT_WORKERS=1`, with player checks and permitted scheduling:
+  1. `CLAWSHOT_BYML_BACKEND=python`, dump variables unset, `-m 'not dump'`,
+     `tests/test_byml.py tests/test_byml_v5.py tests/test_byml_backend.py tests/test_byml_native.py
+     tests/test_cli_romfs.py` (63 cases).
+  2. `CLAWSHOT_BYML_BACKEND=native`, dump variables unset,
+     `tests/test_byml.py tests/test_byml_v5.py` (35 cases).
+  3. `CLAWSHOT_BYML_BACKEND=python`, `OOT_ROMFS` set to the full dump,
+     `-m dump tests/test_byml_native.py::test_dump_fixed_native_sample -rP` (one bounded sample test).
+  All three cells use the required native development package; do not globally switch the normal gate
+  to native or rely on an unrelated old installed spike wheel.
+
+**Default backend remains pure Python.** Native is opt-in through `CLAWSHOT_BYML_BACKEND=native`
+(required) or `auto` (import-boundary fallback only). Releases still include no native dependency;
+ordinary default starts remain silent. No event-flow implementation was added.
+
+Not rerun tonight: corpus timings, whole-corpus native requalification, full project gate or seed A/B.
+The original 208-file seed proof is pre-merge evidence, not a new post-merge A/B claim.
+No player-run folder was touched. Play rows: none, 0 minutes. Final head is in the one-line FROZEN post.
+
+
