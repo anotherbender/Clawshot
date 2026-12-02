@@ -1,5 +1,152 @@
 # Round 26 — adult Death Mountain Crater exits (cs25b)
 
+## DESCENT — played Hover both ways and jumping Hammer with a void-out
+
+**Branch `r26/crater-descent`; NOT for 0.3.3.** Claude directed this change on
+2026-12-02 after Kareem played CRATER-ROCKS. Version0.3.3 ships STRICT2 today;
+this branch waits for Claude's separate evening gate GO. No version bump,
+seed build, game boot or gate is part of this work.
+
+The requested main`a0df47eb009ac27c271408bf9ae87ce27ac0fff1` was merged
+into the previously empty descent branch with `git merge --ff-only` (fast-forward
+from`800a4598`), not rebased. Frozen`r26/crater-exits` remains unchanged.
+
+### Played report and explicit policy boundary
+
+Kareem via Claude, **2026-12-02**, **PLAYED on the unmodified game,
+Longshot3.2.0, restored rocks**:
+
+> 2. Hover Boots works around the boulder in both directions. Yes, you need to void out but you can jump and hit the boulder, and get respawned where you were, I think it counts. Hammer for Fairy entrance.
+
+**Claude's interpretation, not additional words attributed to Kareem:**
+
+- **(c) PLAYED PASS:** adult Hover, GC side to summit, left rock standing.
+- **(b) PLAYED PASS:** adult Hover, summit to GC side, left rock standing.
+- **(a) PLAYED PASS WITH A VOID-OUT:** jumping Hammer hit from the summit side
+  breaks the left rock; Link falls, voids out and respawns on the summit side.
+  **Plain walk-down is not stated and the surviving saves do not establish it.**
+- **Fairy:** Hammer breaks the right entrance rock; standing side not stated.
+  Its independent Hammer entrance/return and reward rule are unchanged.
+
+**INFERENCE (Claude):** accept (a)'s break and same-side respawn as permitting
+the reverse traversal after clearing the rock. This explicitly supersedes the
+external proposal's requirement for a separately stated plain walk-down;
+it is not a newly invented played walk or an escape by dying/reloading a save.
+**INFERENCE (Claude):** guard that Hammer alternative with the existing
+`can_take_damage` helper to model surviving one unavoidable hit.
+The helper is `damage_multiplier != 'ohko' or Fairy or can_use(Nayrus_Love)`
+(`world/helpers.toml:54`, already used by this crater file's wall-heart rule).
+Bare Hammer is therefore rejected at one-hit-KO. Fairy or usable Nayru passes
+the existing abstraction; neither was played as void-out protection here.
+Non-OHKO uses the helper's existing abstraction, not a new current-health counter.
+**INFERENCE (Claude):** both new Hover alternatives are adult **usable**
+Hover Boots only, no child possession or trick credit, and do not require damage.
+Both changed source strings contain the full dated report and label these inferences.
+
+### Read-back — no boot, no save writes
+
+Played run:
+`work/r26-crater-exits/rows/CRATER-ROCKS/runs/run-74f70507f4b64ccfb309c5902cfc9b3e`.
+Claude's killed`run-144632` was ignored. Only initial`slot_05` and final`slot_00`
+survive; `save` and`save-work` progress copies match by SHA256.
+
+| Actor flag | Initial slot05 | Final slot00 |
+|---|---|---|
+| A_02 Static12575210264974120106 | unset | set |
+| A_02 Dynamic8679993994356197333 | unset | set |
+| A_01 Dynamic10291266372915035962 | unset | unset |
+| A_01 Dynamic2109842002649137583 | unset | unset |
+
+Initial slot05: adult`Market_Adult`, Temple of Time, saved at
+`(84.751,104.081,-34.000)`, life36/48 (9/12hearts), unchanged pinned progress
+SHA256`e276c5fffb9ccb33003ba1e002b3560d21ea75d3bd91ea61b055a7bddfbe1a8e`.
+Final slot00: adult`DeathMountainCrater_Adult`, saved beside the western Fairy
+mouth at`(-34.500,120.979,24.738)`, life32/48 (8/12hearts), progress
+SHA256`56b2cb4cedbb1b88f606478a0662d55e04c71b80d1e43e1a084e2d04fc38bc32`.
+Its published progress mtime is2026-12-02T20:06:21.568552Z.
+There is **no intermediate one-rock save**: per-break order and the individual
+LEFT/RIGHT A_02 hash assignment are not recoverable. Combined with the two-rock
+player report, both pictured rocks are the **A_02 pair**, not the A_01 pair.
+The net one-heart loss fits the reported void-out, but immediate pre/post-jump
+life and precise damage attribution are not captured. A final Fairy-side position
+does not prove a normal no-Hover walk down.
+
+The run log: line1 Longshot3.2.0/source`1f0bf123`; line12 **mods: none**;
+line226 mounts this run's isolated save-work; line2802 adult Market;
+line3209 prep teleport to`Crater_GoronCitySide`; line3344 adult Crater;
+lines7482/7484 publish two/one save files; lines10331/10332 orderly window close.
+**No crash event**: line5 is the startup crash-window watcher notice only.
+External read-only receipt:
+`work/r26-crater-exits/crater-rocks-readback-74f70507f4b6.json`.
+No baseline or played save/log was edited.
+
+### Edge ledger — only the local ascent and descent change
+
+Here **H** =`can_use(Megaton_Hammer)`, **V** =`is_adult and can_use(Hover_Boots)`,
+**D** =`can_take_damage`, and **R** is the original main approach/trick expression
+retained **verbatim** in edge2's`was`.
+
+| Edge | STRICT2 | DESCENT | Evidence / decision |
+|---|---|---|---|
+| 1 Lower Local → Ladder Area Nearby | H | H OR V | (c), adult Hover with rock standing |
+| 2 Ladder Area Nearby → Lower Nearby | H AND R | (H AND D) OR V | (a), jumping Hammer + void-out; Claude's traversal/survival inferences; (b), adult Hover with rock standing |
+| 3 Lower Nearby → Fairy | H | H, unchanged | independent right entrance |
+| 4 Fairy → Lower Local | H | H, unchanged | independent right return |
+| 5 Upper Local → Central Nearby | H AND inherited Tunic/Longshot/damage | unchanged | no new direct Longshot bypass |
+| 6 Central Local → Upper Nearby | H AND inherited adult bean clause | unchanged | no played bean bypass |
+
+All`was` strings, Bolero arrival, GC/central bridge legs, heat, trail and warp
+rules stay unchanged. No free Upper/Fairy edges or bomb alternative is added.
+Edge2 is deliberately looser than the pre-STRICT2 main approach under the accepted
+(a) interpretation; the old "never looser than main" claim is historical, not current.
+Defaults/Recommended placement can change; no seed was built to measure it.
+
+Only the named Goron City test changes in that file:
+`test_arrows_do_not_stop_the_adult_goron_or_open_his_doors`, Hammer inventory
+formerly`[items2]` now`[items2-True]`, admits the crater-side chamber backdoor
+under normal damage. Its gift/Stop/shop denials and the two non-Hammer chamber
+denials are retained. Crater coverage distinguishes Hover from Hammer, child from
+adult, OHKO protection from bare Hammer, and the unchanged Fairy return.
+
+### First-proof fixture correction
+
+The first complete requested56-file run returned **1105 passed,12 skipped,
+1 failed in382.30s**. The sole failure was the new positive OHKO/Fairy fixture,
+not a changed production rule or an existing Goron City assertion.
+Printed state: counts contained`Bottle with Fairy:1`, but logical
+`Fairy=False` and`Bottle=False`. The existing helper consumes the reachable
+Fairy resource event, not that raw starting-item name.
+The upper crater gossip event actually requires`can_blast_or_smash`,
+`can_summon_gossip_fairy_without_suns` and`has_bottle`.
+Only the positive fixture was corrected to give Hammer, Goron Tunic, Bottle,
+Ocarina of Time and Zelda's Lullaby, supplying that real reachable source.
+No rule/helper or expected protection result was weakened. A single
+cause-directed rerun uses the same complete56-file scope and process limits.
+Full Ruff format/check passed before that failure; the changed fixture is
+format/lint checked separately on the rerun.
+
+### DESCENT requested integration proof
+
+**1106 passed,12 skipped,0 failed in418.12s**, exit0, across the complete
+**56 requested files**:
+`tests/test_world*.py tests/test_softlock*.py tests/test_tracker*.py
+tests/test_age_travel.py tests/test_master_sword_logic.py`.
+This is the single cause-directed rerun after the printed fixture diagnosis.
+
+Invocation: `uv run --no-sync --no-build --with pytest-xdist pytest -n 2 -q`
+with the complete sorted expanded file list, `CLAWSHOT_WORKERS=1`,
+`PYTHONDONTWRITEBYTECODE=1`; `OOT_ROMFS`, `OOT_NUP`, `OOT_DUMP` unset.
+Subprocess flags: `CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS`;
+stdin was DEVNULL. No dump validation is claimed.
+Full Ruff format/check passed (713 files already formatted); after the fixture change,
+its scoped format/check passed again. No production helper was changed.
+No seed build, boot, game/save write, gate, push or merge into main ran.
+Claude retains the gate lock and the evening GO; this branch is excluded
+from0.3.3, whose shipped logic remains STRICT2.
+
+**Everything below is retained historical STRICT2/pre-play evidence.** Its
+UNPLAYED/denied-Hover statements describe those earlier heads, not DESCENT.
+
 ## RELEASED-LOGIC BUG — missing adult Hammer gate on the local crater ascent
 
 **Source fact, both main`800a4598` and tag`v0.3.2`:** the same lower-to-summit
