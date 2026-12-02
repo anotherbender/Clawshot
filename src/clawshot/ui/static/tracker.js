@@ -179,9 +179,9 @@ function parseDungeonNames(fragment) {
     actions.append(apply, useSelected, slotLabel);
     controls.append(actions);
     const flags = node("div", "tracker-options");
-    reveal = checkbox(flags, "Show locations (spoilers)", false);
+    reveal = checkbox(flags, "Show locations and entrances (spoilers)", false);
     reveal.addEventListener("change", async () => {
-      if (reveal.checked && !window.confirm("Reveal every seed location and its item? This spoils unvisited checks. OBS remains spoiler-free.")) {
+      if (reveal.checked && !window.confirm("Reveal every seed location, its item and entrance connections? This spoils unvisited checks and routes. OBS remains spoiler-free.")) {
         reveal.checked = false;
         return;
       }
@@ -240,6 +240,8 @@ function parseDungeonNames(fragment) {
   const checksStatus = node("p", "tracker-checks-status");
   const checksNotes = node("div", "tracker-checks-notes");
   const checksList = node("div", "tracker-areas");
+  const entranceList = node("section", "tracker-entrances");
+  entranceList.hidden = true;
   let legend = null, lastAreas = [];
   if (checksRoot) {
     checksHeading.append(node("h1", "", "Checks"), node("p", "", "Choose a seed on the Tracker tab."));
@@ -280,7 +282,7 @@ function parseDungeonNames(fragment) {
     tools.append(clearMarks);
     legend = node("div", "tracker-legend");
     legend.setAttribute("aria-label", "What the marks mean");
-    checksRoot.append(checksHeading, bar, tools, legend, checksStatus, checksNotes, checksList);
+    checksRoot.append(checksHeading, bar, tools, legend, checksStatus, checksNotes, entranceList, checksList);
   }
   function updateObs() {
     const fragment = new URLSearchParams({
@@ -765,11 +767,34 @@ function parseDungeonNames(fragment) {
     card.append(node("p", "", "Longshot and Hookshot Play saves inside the seed's folder; emulator players choose their emulator's save folder above. Saves are only read, never changed."));
     content.append(card);
   }
+  function renderEntrances(state) {
+    entranceList.replaceChildren();
+    const connections = state?.entrances?.connections;
+    entranceList.hidden = standalone || !state?.show_locations || !Array.isArray(connections);
+    if (entranceList.hidden) return;
+    entranceList.append(node("h2", "", "Entrance connections (spoilers)"),
+      node("p", "", "Front returns are reciprocal. Blue warps stay native, not at the shuffled mouth. No discovered-route status is inferred from your save."));
+    const table = node("table", "tracker-dungeons"), head = node("thead"), titles = node("tr");
+    for (const title of ["Outer mouth", "Dungeon / front return", "Entry / clear ages", "Native blue warp"]) titles.append(node("th", "", title));
+    head.append(titles);
+    const body = node("tbody");
+    for (const connection of connections) {
+      const row = node("tr");
+      const values = [connection.outer, connection.dungeon + " → " + connection.outer,
+        connection.entry_ages.join("/") + " / " + connection.clear_ages.join("/"), connection.native_blue_warp];
+      for (const value of values) row.append(node("td", "", value));
+      body.append(row);
+    }
+    table.append(head, body);
+    entranceList.append(table);
+  }
+
   function render(data) {
     lastData = data;
     const idle = data.status === "idle" || data.status === "unconfigured";
     initialized = initialized || !idle;
     const state = data.state;
+    renderEntrances(state);
     const noSave = data.status === "waiting" || data.status === "no_save_folder";
     const labels = {ok: "Following saved progress", ready: "Following saved progress", waiting: "No save loaded yet", stale: "Waiting for a complete save", no_save_folder: "Choose a save folder", error: "Unable to read this seed"};
     status.textContent = idle ? "Choose a seed to begin. Reads saves only; never changes them." :

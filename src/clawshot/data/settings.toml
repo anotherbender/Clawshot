@@ -26,6 +26,7 @@ excluded_locations = [] # Round 20: player-selected locations never hold progres
 bridge = "vanilla"
 bridge_count = 0 # stones 0..3, medallions 0..6, rewards 0..9, tokens 0..100; vanilla uses 0
 trials_count = 6 # Round20: native default; 0..6 remaining trials, selected from a dedicated seeded stream
+dungeon_entrances = "off" # Round 25: experimental Forest/Fire only; adult front routes/reload played
 fast_start = ["intro"]
 skippable_story = false # reserved for old off-valued settings; enabling it is refused
 skip_saria_farewell = false # Round 19, Kareem: bridge timeline and animated grant become a plain item get

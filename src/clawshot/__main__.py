@@ -127,6 +127,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--trials-count", type=int, help="remaining Ganon trials 0..6; default 6, native")
     parser.add_argument(
+        "--dungeon-entrances",
+        choices=("off", "paired"),
+        help=(
+            "experimental, default off: only Forest/Fire front mouths can swap (adult routing/reload played); "
+            "same map for both ages, reciprocal front returns; all other entrances and blue warps stay native"
+        ),
+    )
+    parser.add_argument(
         "--forest",
         choices=("closed", "closed_deku", "open"),
         help="closed: vanilla; closed_deku: exit only; open: exit and Mido",
@@ -243,6 +251,7 @@ def main(argv: list[str] | None = None) -> int:
             ("bridge", "bridge"),
             ("bridge_count", "bridge_count"),
             ("trials_count", "trials_count"),
+            ("dungeon_entrances", "dungeon_entrances"),
             ("areas", "areas"),
             ("goal", "goal"),
             ("skip", "fast_start"),
@@ -292,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
         if settings.excluded_locations:
             from clawshot.app.schema import validate
 
-            validate(settings.as_dict())
+            validate(settings.as_dict(), seed=args.seed)
     except ValueError as e:
         parser.error(str(e))
     if args.print_settings:

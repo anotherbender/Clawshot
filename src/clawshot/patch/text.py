@@ -58,6 +58,12 @@ SHEIK_MESSAGES = "EventFlowMsg/Npc_Hylia_Sheik_Adult.msbt"
 SHEIK_TOOL_LABELS = ("Talk_01", "Talk_03")
 ALTAR_MESSAGES = "EventFlowMsg/SignboardWood.msbt"
 ALTAR_LABEL = "TempleOfTime_000"
+DIARY_MESSAGES = "EventFlowMsg/Diary_Hylia_Dampe_Adult.msbt"
+DIARY_LABELS = ("Talk_02", "Talk_03")
+MALON_MESSAGES = "EventFlowMsg/Npc_Hylia_Malon_Child.msbt"
+MALON_LABELS = ("Talk_12", "Talk_04", "Talk_05", "Talk_06")
+FROG_MESSAGES = "EventFlowMsg/MiniGame_FrogTenors.msbt"
+FROG_LABEL = "Talk_23"  # not PR43's marked Talk_19 or repeat-prize lines
 GANONDORF_MESSAGES = "EventFlowMsg/Dm_InsideGanonCastle_BossIn.msbt"
 GANONDORF_LABEL = "Dm_InsideGanonCastle_BossIn_Text_013_b"
 FAIRY_MESSAGES = "EventFlowMsg/Dm_FairyFountain_Power.msbt"
@@ -560,6 +566,92 @@ def static_hint_changes(romfs: str | Path, seed: "Seed", table: ItemActors) -> F
                 label: _altar_line(originals[label], line.splitlines())
                 if file == ALTAR_MESSAGES
                 else stone_line(originals[label], line, width=width, rows=2)
+                for label, line in labels.items()
+            }
+        return edit_messages(edits)(data)
+
+    return {archive_path(language): transform for language in languages(romfs)}
+
+
+def _giver_style(original: Sequence[Part]) -> list[Part]:
+    """Keep leading voice/style, not ruby attached to replaced Japanese words."""
+    return [
+        part
+        for part in keep_style(original, [])
+        if not isinstance(part, (Tag, msbt.TagEnd)) or (part.group, part.type) != (0, 0)
+    ]
+
+
+def _giver_line(original: Sequence[Part], line: str) -> list[Part]:
+    """English pages bounded by the observed NPC envelope."""
+    rows = _rows(line, 40)
+    return _paged_line(_giver_style(original), ["\n".join(rows[i : i + 2]) for i in range(0, len(rows), 2)], 40)
+
+
+def giver_hint_changes(romfs: str | Path, seed: "Seed", table: ItemActors) -> FileChanges:
+    """Diary, ranch invitation and first frog-game preview; only the uncovered Door-only altar case.
+
+    Round 25's native paths/envelopes and Claude's provisional picks are in r25-hints.md.
+    Source-bound reward previews name even junk, like the Skulltula House; D29 still
+    filters location hints. Existing writers, PR43's marked frog labels and every flow stay intact.
+    """
+    lines: dict[str, dict[str, str]] = {}
+    tools = {"Hookshot", "Longshot", "Progressive Hookshot"}
+    if tools.intersection(seed.world.start_items):
+        clue = "You begin this seed with a Hookshot upgrade."
+    else:
+        sources = sorted(name for name, item in seed.placements.items() if item in tools)
+        if sources:
+            location = seed.world.locations[sources[0]]
+            area = stone_hints.hint_area(seed.world, location.region)
+            if area is None:
+                raise PatchError(f"{sources[0]}: no region-level hint area for the diary")
+            clue = f"A Hookshot upgrade rests in {FIELD_START}{stone_hints.area_name(area)}{FIELD_END}."
+        elif seed.settings.areas:
+            clue = "No Hookshot upgrade is placed in the shuffled areas."
+        else:
+            clue = "No Hookshot upgrade is placed in this seed."
+    lines[DIARY_MESSAGES] = dict.fromkeys(DIARY_LABELS, clue)
+
+    selected = {
+        name: seed.placements[name] for name in ("Song from Malon", "ZR Frogs Ocarina Game") if name in seed.shuffled
+    }
+    names = item_names(romfs, selected.values(), table)
+    if "Song from Malon" in selected:
+        reward = names[selected["Song from Malon"]]
+        invitation = f"Play along with me on your ocarina. My reward is {FIELD_START}{reward}{FIELD_END}."
+        lines[MALON_MESSAGES] = dict.fromkeys(MALON_LABELS, invitation)
+    if "ZR Frogs Ocarina Game" in selected:
+        reward = names[selected["ZR Frogs Ocarina Game"]]
+        lines[FROG_MESSAGES] = {FROG_LABEL: f"Our first game prize is {FIELD_START}{reward}{FIELD_END}."}
+
+    door_only = (
+        not seed.settings.dungeon_rewards
+        and seed.settings.bridge == "vanilla"
+        and seed.settings.door_of_time in ("song_only", "open")
+    )
+    if door_only:
+        door = ["To open the Door of Time, finish", "Impa's send-off and reach"]
+        door.extend(
+            ["Hyrule Field. Then play the", "Song of Time with an ocarina."]
+            if seed.settings.door_of_time == "song_only"
+            else ["Hyrule Field. No items are needed."]
+        )
+        lines[ALTAR_MESSAGES] = {ALTAR_LABEL: "\n".join(door)}
+
+    def transform(data: bytes) -> bytes:
+        archive = sarc.read(data)
+        edits = {}
+        for file, labels in lines.items():
+            if file not in archive:
+                raise PatchError(f"no message file {file} in the archive")
+            originals = msbt.read(archive[file]).messages
+            if missing := sorted(labels.keys() - originals.keys()):
+                raise PatchError(f"{file}: no messages labelled {missing}")
+            edits[file] = {
+                label: _altar_line(_giver_style(originals[label]), line.splitlines())
+                if file == ALTAR_MESSAGES
+                else _giver_line(originals[label], line)
                 for label, line in labels.items()
             }
         return edit_messages(edits)(data)

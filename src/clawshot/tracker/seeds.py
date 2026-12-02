@@ -163,6 +163,8 @@ class Seed:
     compasses: Mapping[str, int] = field(default_factory=dict)
     added_flags: tuple[tuple[str, ...], ...] = ()
     warnings: tuple[str, ...] = ()
+    entrances: Any = None
+    """Untrusted entrance spoiler metadata; never part of the spoiler-free identity."""
 
     @property
     def settings_string(self) -> str | None:
@@ -595,4 +597,5 @@ def load_seed(path: str | Path, *, index: Callable[[], Mapping[str, Place]] | No
         compasses=counts["Compass"],
         added_flags=tuple(added),
         warnings=tuple(warnings),
+        entrances=spoiler.get("entrances"),
     )

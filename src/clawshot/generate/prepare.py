@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 from typing import Any
 
-from clawshot.generate import key_families, rewards, swords, tokens, trials
+from clawshot.generate import entrances, key_families, rewards, swords, tokens, trials
 from clawshot.generate import start as starting_inventory
 from clawshot.generate.fill import SHOP_ONLY_PREFIX, FillError, Settings
 from clawshot.generate.progressive import prepare_spec, restrict_settings
@@ -83,7 +83,8 @@ def prepare(spec: Mapping[str, Any], settings: Settings, *, seed: int = 0) -> tu
         spec = with_shop_slots(spec, settings.shop_slots)
     spec = with_shop_prices(spec, settings.shuffle, settings.shop_prices, settings.cheap_deku_shield)
     settings = _hold_shop_goods(spec, settings)
-    world = build_world(world_spec(spec, settings), settings.logic)
+    spec, connections = entrances.prepare_spec(spec, settings, seed)
+    world = entrances.attach(build_world(world_spec(spec, settings), settings.logic), connections)
     if settings.excluded_locations:
         world = _exclude_locations(world, settings)
     settings, world = starting_inventory.prepare(world, settings)

@@ -61,6 +61,13 @@ upper-Lizalfos/timed-eye approaches remain. Din's is not admitted as staircase B
 startup (T3): its ignition-to-manager timing is unproved. Normal explosives and carried flowers
 remain; no Hammer startup or disabled movement trick is newly admitted.
 
+**Gerudo Training Ground lobby eye:** Kareem's short Hookshot activated the entrance eye and
+spawned its Blue Rupee chest (GTG-LOBBY-EYE-HS, Longshot3.2.0, reported2026-12-01). Only
+`Gerudo Training Ground Lobby Left Chest` (native Hash2436665354602612279) gains the usable
+Hookshot alternative alongside Bow/Slingshot. Its existing Lens guard and the other lobby chest
+remain unchanged; no timed-statue or hidden-eye Hookshot method is inferred.
+[Played result and scope](../plans/rounds/r25-audit.md#gtg-lobby-eye-hs-played-pass-and-dc-closed--2026-12-01).
+
 **Shadow Temple's absent Time Blocks:** the reverse Before Boss→SoT Block edge and two
 Invisible Blades recovery-heart rules are closed (R25 T5/T6). The remake places no Time Blocks
 in this dungeon. Its forward block-to-boss bypass was already closed; neither that guard,
@@ -387,7 +394,8 @@ may still be there when another usable exit tool is already available.
 age-specific inventory and arrival time. Targets are physical safe anchors: child Link's House or Kokiri
 Forest, adult Temple of Time, never the abstract `Root`. Generated and external placements are refused
 when the data's `softlock_verified_regions` certificate fails. Its evidenced scope covers the played
-Slingshot Room and Dampé traps and Kareem's warp-only Colossus policy, not the whole world.
+Slingshot Room and Dampé traps, warp-only Colossus and the Crater centre/Fire-front component in
+**every seed** (Kareem, 2026-12-01), not the whole world.
 Unscoped `audit(world, placements)` reports unresolved graph returns for triage; an absent ordinary
 edge is not physical-trap proof. Held warp songs count as returns indoors too (Kareem, played 2026-11-17),
 through the same age/instrument rules as normal travel. Farore's Wind ownership proves no saved escape point.
@@ -406,12 +414,19 @@ After collection the native second race and its timed prize resume. Kareem playe
 Without either tool, Dampé explains the requirement before race setup, then returns Link to the surface.
 [Native trigger chain and played evidence](../plans/rounds/r22-dampe.md).
 
-Child Bolero and both-age Requiem arrivals require an already playable Minuet, Serenade, Nocturne or
-Prelude. The final Wasteland leg into Colossus has the same guard, before its one-way boundary.
-Kareem ruled Colossus warp-exit-only at either age: reverse desert walking is impractical. Neither
-hazardous arrival rescues the other and a destination reward cannot provide its own first escape song.
-This affects all new seeds, including Defaults, without changing settings.
-[Evidence and unresolved audit questions](../plans/rounds/r18-logic.md).
+**Bolero without the Hookshot or another warp song strands you; load an earlier save.**
+Requiem alone is **not** a way out: it only takes you to warp-only Desert Colossus. Death opens
+the load-save menu, not a safe respawn; keep an earlier safe save outside the Crater.
+
+For every seed, adult Bolero arrival requires usable Hookshot or an already adult-playable Minuet,
+Serenade, Nocturne or Prelude. Child Link still needs one of those four playable songs; he cannot
+use Hookshot. Farore's Wind ownership proves no saved point; Hover Boots and bean escapes remain
+unverified. This tightens logic, not the game's warp menu or a physical blocker.
+Both-age Requiem and the final one-way Wasteland leg require one of those four playable songs.
+Kareem ruled Colossus warp-exit-only: reverse desert walking is impractical. Neither hazardous
+arrival rescues the other, and a destination reward cannot provide its own first escape.
+The generator and tracker compile this same native rule for all new seeds, including Defaults.
+[Evidence and remaining audit questions](../plans/rounds/r18-logic.md).
 
 New seeds also validate the incoming native era-change Kokiri Sword equipment candidate against pouch
 ownership before equipping it. An absent sword clears only that candidate; no item is granted and logic
@@ -532,6 +547,39 @@ N64/remake mismatch; player answers remain essential. Sources: `AGENTS.md` rule 
 `plans/04-world-format.md`, Generating a seed; [early mini-seed result](../plans/rounds/r3-overview.md);
 `plans/playtest/answers.md`, DT01/DT02.
 
+## Paired dungeon topology (experimental)
+
+**Experimental, off by default; Forest/Fire only.** Adult front routing/spawns and Save/Continue
+passed in EN-01; no full shuffled playthrough is claimed. `generate/entrances.py` compiles
+`data/dungeon_entrances.toml` before fill and tracker search. Canonical `World.entrances` pairs bind
+outer mouth IDs to inner dungeon IDs; their inverse binds front returns. Every age copy shares
+the map, but only Forest/Fire's adult-entry/adult-clear class can move. Deku/Dodongo stay fixed;
+Shadow, Spirit and all other mouths remain native. No physical age blocker, boss door or warp is changed.
+
+Source access rules remain at the outer mouth; dungeon traversal, locations and key ownership remain
+inside. Native Spirit hand routes remain separate. The on-mode graph uses native blue-warp final
+landings, not inverse shuffled returns. Forest ends in Kokiri Forest; MAIN now agrees after
+cs25c's separate BW1 audit, integrated at `fdf03079`. No blue-warp game resource is patched here.
+Existing first-clear clock metadata is retained; it is not a claim that repeat warps reset the clock.
+
+On mode enables actual time-access predicates without enabling inherited OoTR entrance shortcuts.
+First-pull and return-kit searches see the moved graph; Forest behind Fire also stages the Bomb Bag
+and Goron Tunic approach families, never assumes they are already held. The no-save-warp certificate
+adds admitted front-arrival/return components to the native scope, including identity maps;
+it does not certify every unmodeled ordinary room. The Crater centre/Fire-front certificate and
+verified-return Bolero arrival rule now belong to the native world for **all seeds**, not to paired
+mode. This preserves paired behavior from `6dca38b2`; there is no second override or shortcut.
+The inherited walking edges stay unchanged; Hover Boots and bean returns still need play checks
+in both directions. Arrival rewards cannot supply their own first escape, and pooled sphere
+checks are not an exhaustive certificate for every optional pickup order.
+
+The writer validates native actor Hash/type/routes, destination starts and era layers, then transplants
+whole compatible arrival bundles in both directions. It changes front prefetch resource pointers while
+preserving source bounds/radii/gates and native boss/side preloads. Resource-size support for loose
+GameBancParam files was checked against all 80 native allocations; shapes, not guessed padding, determine
+their size. Pack inputs include the destination/start registries and those parameter files.
+[Contracts, evidence and pending play](../plans/rounds/r25-entrances.md).
+
 ## Spoiler contract
 
 The JSON is local generated output: **do not upload or distribute it**. The producer is
@@ -554,6 +602,7 @@ The JSON is local generated output: **do not upload or distribute it**. The prod
 | `hints` | Stone, where, message label, kind, rendered text, area, location and item; some target fields can be null. |
 | `item_names` | Logic item → the name the player sees, for placed items (and the tiers of placed progressive families) whose name differs. A progressive family always keeps its own label. |
 | `progressive_grants` | `note` (the route disclaimer) and `locations`: world key → `family`, `possible_tiers` (in order), `canonical_sphere`, `given_in_canonical_sphere_replay` and `leftover_in_canonical_replay` (that tier was already owned); the last three are null where the search never collects it. |
+| `entrances` | Paired mode only: schema `version` and canonical `connections` (mouth/dungeon IDs and names, entry/clear ages, fixed reasons and native blue-warp landings). Front returns are the map's inverse. Missing or mismatched metadata disables tracker in-logic. |
 
 Age-usability source: `src/clawshot/generate/itembar.py`, `plans/03-game-data.md`, Item-bar assignment.
 Older-save child Bow failure/recovery: `plans/playtest/answers.md`, R8-SEED8-BOWLOCK/R9-LICHII.

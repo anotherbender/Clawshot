@@ -117,12 +117,13 @@ def make_seed(
     the event a runtime module requests to give an item with the game's own notice (``patch.receive_event``).
     A solo seed places neither custom item and sets neither switch, so none of this changes its output.
 
-    ``private_world_pickups`` enables only the approved Boomerang Freestanding experiment on private
-    seeds; default palettes and the app/CLI remain unchanged. It is recorded as an explicit patch step."""
+    ``private_world_pickups`` enables only the approved private Freestanding world pickups (``world_pickups``:
+    Boomerang, Megaton Hammer) on private seeds; default palettes and the app/CLI remain unchanged. It is recorded
+    as an explicit patch step."""
     spec = load_spec() if spec is None else spec
     validate_logic_overrides(spec, settings.logic)
     if private_world_pickups and freestanding.SHUFFLE not in settings.shuffle:
-        raise PatchError("private Boomerang pickups require Freestanding shuffle")
+        raise PatchError("private world pickups require Freestanding shuffle")
     definitions = census_definitions.load()
     if scrubs.SHUFFLE in settings.shuffle:
         spec, settings, step = scrubs.seed_setup(spec, settings)
@@ -219,6 +220,10 @@ def make_seed(
     custom = custom_step(romfs, out, links, table, foreign or {}, possessive_text=possessive_text)
     changes = tuple(step(out.placements) for step in extra_steps)
     changes += (longshot_vines.changes(),)
+    if out.world.entrances:
+        from clawshot.patch import entrances as entrance_patch
+
+        changes += (entrance_patch.changes(romfs, out.world),)
     flags = list(custom.flags)
     new_files = dict(custom.new_files)
     token_rows: tuple[tokens.SourceChange, ...] = ()
@@ -330,6 +335,7 @@ def make_seed(
     scrub_previews = {name: out.placements[name] for name in out.shuffled if name in scrubs.SALES}
     changes += (text.scrub_hint_changes(romfs, scrub_previews, table, scrubs.sale_prices(settings)),)
     changes += (text.static_hint_changes(romfs, out, table),)
+    changes += (text.giver_hint_changes(romfs, out, table),)
     # Prize lines name a moved gift's item (event-items 1.4), whatever event_item_models says (1.5).
     from clawshot.patch import event_lines
 

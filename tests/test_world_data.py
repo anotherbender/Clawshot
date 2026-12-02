@@ -15,7 +15,9 @@ from clawshot.generate import FillError, Settings, generate
 from clawshot.generate.fill import check_beatable
 from clawshot.world import ADULT, CHILD, DATA_DIR, Search, load_spec, load_world, reachable
 
-SEEDS = 200
+# The quick tier checks a few default-settings seeds; the nightly gate's sweep generates hundreds per preset and
+# keeps their placement maps. Set CLAWSHOT_BEATABLE_SEEDS to run more here.
+SEEDS = int(os.environ.get("CLAWSHOT_BEATABLE_SEEDS", "25"))
 
 
 @pytest.fixture(scope="module")

@@ -117,3 +117,20 @@ def test_dump_elink_parameter_formula_fits_every_member(romfs, table_bytes):
     print(f"ELinkParam: {len(members) - len(misfits)} of {len(members)} fit")
     assert len(members) > 1300
     assert misfits == [], f"first misfit (member, size, entry, formula): {misfits[0]}"
+
+
+@pytest.mark.dump
+def test_dump_game_banc_parameter_formula_fits_every_file(romfs, table_bytes):
+    _, data = table_bytes
+    table = rstb.read(data)
+    paths = sorted((romfs / "Banc/GameBancParam").glob(f"*{rstb.BANC_PARAM}"))
+    assert paths
+    misfits = []
+    for path in paths:
+        data = path.read_bytes()
+        actual = table.get(path.relative_to(romfs).as_posix())
+        needed = rstb.game_banc_param_size(len(data), byml.read(data))
+        if actual != needed:
+            misfits.append((path.name, len(data), actual, needed))
+    print(f"GameBancParam: {len(paths) - len(misfits)} of {len(paths)} exact allocations")
+    assert not misfits, misfits

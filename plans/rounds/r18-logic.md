@@ -130,9 +130,17 @@ Braced lists expand the common region prefix; ages are explicit. None blocks the
 - **Bottom of the Well (child): which ordinary doors/ladders return Main Area, Behind Fake Walls,
   Behind Locked Doors and Left Side to the entrance after a drop?** Native key/door presence does not establish
   back-side opening; no broad Lens/key entry union is invented.
-- **Crater: can child climb out from `DMC Ladder Area Nearby` or either-age `DMC Pierre Platform`, and can adult
-  leave `DMC Central Nearby` without Tunic after arriving from Central Local?** Child Central Local/Nearby
-  warp arrivals are already guarded by round 17; ladder/Pierre drops are separate unresolved entries.
+- **Crater: can child climb out from `DMC Ladder Area Nearby` or either-age `DMC Pierre Platform`?**
+  Those child/drop questions remain open. **Adult Central Local/Nearby escape answered by Kareem's
+  play knowledge, 2026-12-01 (via Claude):** without Hookshot or another held warp, only the centre
+  and Fire are available; death opens the load-save menu, so recovery requires an earlier save.
+  Saving all six manual slots there can remove that recovery. Hover Boots and planted-bean escape
+  are **not verified**, need a play check in both directions, and the inherited walking edges are
+  unchanged. See [verbatim ruling and scope](r25-entrances.md#kareems-physical-crater-ruling--2026-12-01).
+  Child Central Local/Nearby arrivals retain their held-safe-song guard. **Kareem chose the native
+  verified-return arrival rule for every seed, option OFF included**, 2026-12-01: adult usable
+  Hookshot or already playable Minuet/Serenade/Nocturne/Prelude. Requiem alone is not a safe exit.
+  The centre/Fire-front certificate now also covers every seed; no walking edge is loosened.
 - **Dodongo (both ages): what reopens the return from `Dodongos Cavern {Lower Right Side, Torch Room}` and the
   eye/bridge route `{Before Upper Lizalfos, Climb, Staircase Room, Bomb Bag Ledge, Upper Lizalfos, Lobby}`?
   Adult `Far Bridge` is also retained from round 16.** Frontier rescues include adult Bow and child Bombchus;

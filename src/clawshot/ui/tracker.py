@@ -29,7 +29,7 @@ class TrackerController:
     def configure(self, app, body):
         show_locations = body.get("show_locations", False)
         if type(show_locations) is not bool or (show_locations and body.get("confirmed") is not True):
-            raise ValueError("Confirm that showing locations reveals unvisited rewards.")
+            raise ValueError("Confirm that showing spoilers reveals unvisited rewards and entrance connections.")
         seed = body.get("seed")
         if seed is None:
             result = app.result_for({})
@@ -82,6 +82,7 @@ class TrackerController:
                     state["show_locations"] = False
                     state.pop("logic", None)  # in-logic and manual marks stay in the app tab (D13)
                     state.pop("vanilla_areas", None)  # so do the vanilla pick-ups (D19, 8.7)
+                    state.pop("entrances", None)
                 for area in (state or {}).get("areas", []):
                     area.pop("checks", None)
                     area.pop("marked", None)

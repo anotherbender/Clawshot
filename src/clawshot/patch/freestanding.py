@@ -58,7 +58,7 @@ def _saved_heart(loc: Location) -> bool:
 def changes(
     placements: Mapping[int, str], census: Sequence[Location], *, private_world_pickups: bool = False
 ) -> FileChanges:
-    """Replace only saved heart-piece bodies; unplayed Boomerang requires explicit private opt-in."""
+    """Replace only saved heart-piece bodies; the unplayed world pickups require the explicit private opt-in."""
     locations = {loc.id: loc for loc in census}
     files: dict[str, dict[int, tuple[str, str]]] = {}
     accepted = PICKUPS | frozenset(world_pickups.PICKUPS.values()) if private_world_pickups else PICKUPS
@@ -115,7 +115,7 @@ def seed_setup(
     *,
     private_world_pickups: bool = False,
 ):
-    """Restrict saved hearts to the public ceiling, or the approved private Boomerang experiment.
+    """Restrict saved hearts to the public ceiling, or add the approved private world pickups the world holds.
 
     The opt-in is not a user setting or public admission; explicit palettes still intersect this ceiling.
     """

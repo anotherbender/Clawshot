@@ -202,6 +202,9 @@ const context = {
     legend: all().filter((el) => el.classList.contains('tracker-legend')).map((el) => ({
       text: el.textContent, shown: shown(el),
     })),
+    entrances: all().filter((el) => el.classList.contains('tracker-entrances')).map((el) => ({
+      text: el.textContent, shown: shown(el),
+    })),
     details: obs ? null : {
       title: panel['description-title'].textContent, text: panel['description-text'].textContent,
       body: panel['check-details'].textContent, shown: !panel['check-details'].hidden,

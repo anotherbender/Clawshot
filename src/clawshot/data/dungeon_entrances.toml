@@ -1,0 +1,87 @@
+# Physical identifiers and logic only; native route bundles are read from the player's dump.
+# cs25f, remake e0f3ccfa, 2026-11-30: plans/rounds/r25-entrances.md.
+# Match entry AND clear ages. No destination age changes or new physical blockers.
+version = 1
+
+[[mouth]]
+id = "deku"
+name = "Deku Tree"
+group = "child"
+entry_ages = ["child"]
+clear_ages = ["child"]
+fixed_reason = "Child-only completion; Gohma's native return forces child."
+outer_region = "KF Outside Deku Tree"
+lobby = "Deku Tree Lobby"
+return_region = "KF Outside Deku Tree"
+banc = "InsideTheDekuTree"
+blue_warp = "Queen Gohma Blue Warp"
+blue_warp_target = "KF Outside Deku Tree"
+source = "Native Deku arrival/escape; Dm_SY_BancChange_EscapeDungeon Event7/Event10."
+outer = [
+  { file = "Banc/KokiriForest/KokiriForest_Child_Static.bcett.byml.zs", hash = 5055470052273839817 },
+  { file = "Banc/KokiriForest/KokiriForest_Adult_Static.bcett.byml.zs", hash = 11591212048579065524 },
+]
+inner = { file = "Banc/InsideTheDekuTree/InsideTheDekuTree_Static.bcett.byml.zs", hash = 7202597688446125475 }
+
+[[mouth]]
+id = "dodongo"
+name = "Dodongo's Cavern"
+group = "both_clear"
+entry_ages = ["child", "adult"]
+clear_ages = ["child", "adult"]
+fixed_reason = "Only first-pool dungeon with verified both-age completion and age-selected blue warp."
+outer_region = "Death Mountain"
+lobby = "Dodongos Cavern Beginning"
+return_region = "Death Mountain"
+banc = "DodongoCavern"
+blue_warp = "King Dodongo Blue Warp"
+blue_warp_target = "Death Mountain"
+source = "remake/child_dodongos_cavern.toml, adult_dodongos_cavern.toml; native escape Event58/Event53/Event57."
+outer = [
+  { file = "Banc/DeathMountainTrail/DeathMountainTrail_Child_Static.bcett.byml.zs", hash = 14899609633248452346 },
+  { file = "Banc/DeathMountainTrail/DeathMountainTrail_Adult_Static.bcett.byml.zs", hash = 7450436466790279046 },
+]
+inner = { file = "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs", hash = 13182986850363170417 }
+
+[[mouth]]
+id = "forest"
+name = "Forest Temple"
+group = "adult"
+entry_ages = ["adult"]
+clear_ages = ["adult"]
+outer_region = "SFM Forest Temple Entrance Ledge"
+lobby = "Forest Temple Lobby"
+return_region = "SFM Forest Temple Entrance Ledge"
+banc = "ForestTemple"
+blue_warp = "Phantom Ganon Blue Warp"
+# On-mode only. MAIN's inherited SFM landing is separately owned by cs25c's audit.
+blue_warp_target = "KF Outside Deku Tree"
+source = "SFM ledge requires usable Hookshot; native escape Event209/Event212 ends KokiriForest_Adult."
+outer = [
+  { file = "Banc/SacredForestMeadow/SacredForestMeadow_Child_Static.bcett.byml.zs", hash = 16062333584792453828 },
+  { file = "Banc/SacredForestMeadow/SacredForestMeadow_Adult_Static.bcett.byml.zs", hash = 12111229406165987984 },
+]
+inner = { file = "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs", hash = 6424309957238316552 }
+
+[[mouth]]
+id = "fire"
+name = "Fire Temple"
+group = "adult"
+entry_ages = ["adult"]
+clear_ages = ["adult"]
+outer_region = "DMC Fire Temple Entrance"
+lobby = "Fire Temple Lower"
+return_region = "DMC Fire Temple Entrance"
+banc = "FireTemple"
+blue_warp = "Volvagia Blue Warp"
+blue_warp_target = "DMC Central Local"
+# Forest may now need the Crater approach. Stage these before ordinary assumed fill;
+# the exact first-pull certificate still searches the moved graph, never assumes them.
+return_families = ["Bomb Bag", "Goron Tunic"]
+source = "DMC native approach is adult-only with shuffle_dungeon_entrances=false; Volvagia requires usable Hammer/Tunic; escape Event24/Event25."
+outer = [
+  { file = "Banc/DeathMountainCrater/DeathMountainCrater_Child_Static.bcett.byml.zs", hash = 7902523242437326635 },
+  { file = "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Static.bcett.byml.zs", hash = 5610205918630370402 },
+]
+inner = { file = "Banc/FireTemple/FireTemple_Static.bcett.byml.zs", hash = 15777142521042929903 }
+

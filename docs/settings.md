@@ -65,6 +65,37 @@ location the spoiler names exists in this version's world, since one version lab
 data. Otherwise in-logic is off with the reason shown and item tracking continues
 ([logic reference](logic.md#tracker-in-logic-contract)).
 
+## Dungeon entrances (experimental)
+
+`--dungeon-entrances off|paired` (app: **Dungeon entrances (experimental)**) defaults to `off`
+in both presets. **Experimental, Forest/Fire only.** Adult front routing, spawns and Save/Continue
+passed on Longshot 3.2.0 ([EN-01](../plans/rounds/r25-entrances.md));
+this is not a full shuffled playthrough or a boss-clear/blue-warp check.
+
+`paired` selects one deterministic, reciprocal front-mouth map shared by both ages:
+
+- Only Forest and Fire mouths can swap; both require supported adult entry and clear.
+- Deku and Dodongo stay fixed because their entry/clear age contracts differ.
+- Shadow, Spirit, Jabu, Water, Ice, Well, Training Ground, Ganon and all other mouths stay native.
+
+Fixed points are possible and listed. The inside front return leads to the paired outside mouth;
+it is not an independently randomized one-way exit. Source blockers stay at the source; keys, checks
+and dungeon completion stay with their dungeon. Spirit's hand routes stay native.
+Boss doors, blue warps, songs, owls, grottos, interiors and time-travel mechanics are not shuffled.
+**A blue warp still lands at its native location, not the shuffled outside.** No new age gates,
+forced era changes, starting equipment or free time travel are added.
+
+Complete supported worlds only: playtest `--areas` recipes are refused. Real time-of-day access and
+the moved graph drive fill, first-pull/adult-return and arrival/front-return certificates.
+The legacy OoTR entrance flags are not a substitute for this setting; do not enable them or override
+its derived `ensure_tod_access`. Native/off settings strings and output metadata omit this option.
+
+On-mode spoilers and play notes include a versioned complete map, including reciprocal returns,
+supported ages and native blue-warp landings. Tracker reconstruction validates it against the seed,
+settings and generator; a missing/mismatched map disables in-logic, not ordinary item tracking.
+The Checks tab shows connections only after **Show locations and entrances (spoilers)** is confirmed.
+OBS never receives this map. [Implementation and pending play](../plans/rounds/r25-entrances.md).
+
 ## Excluded locations
 
 In the app, **Excluded locations** groups checks by area and supports search. Permanently held
@@ -861,11 +892,14 @@ skip or quest-precompletion patch is offered. The native-data trace is
 [section 46](../plans/03-game-data.md#46-round-14-child-story-and-field-music).
 Kareem passed the staged Longshot story controls on 2026-11-13, including Saria before Darunia and escape/reload.
 
-With the return guarantee enabled, this generator cannot build Chest-only seeds with
-`song_only` or `open`: its return-kit bound needs movable ocarinas and Saria's Song, but those
-remain at child gifts. Validation names the fixed checks and offers a closed door or Gift
-shuffle. This is a construction limitation, not proof that no physical route exists;
-in particular, the logic for the unshuffled Time-song gift already requires all three stones.
+With the return guarantee enabled, native-entrance Chest-only seeds with `song_only` or
+`open` are refused: the return-kit bound needs movable ocarinas and Saria's Song, but those
+remain at child gifts. Paired entrances check this bound on the **requested seed's map**;
+a different map can have a valid kit. Settings-only paired previews defer that check until
+a seed number is supplied. App generation, shared-seed import and tracker rebuilding use
+the same numbered map. A refusal names fixed checks and offers a closed door or Gift shuffle.
+This is a construction limitation, not proof that no physical route exists; the unshuffled
+Time-song gift's logic already requires all three stones.
 Free time travel replaces that return proof, so with it on all three door modes are accepted
 with Chest only. Early open-mode return, preserved moat rewards and the immediate-child-return
 clock clear passed on rc.7.
@@ -1012,6 +1046,16 @@ Crater ledge) also named their real items, and the revised altar passed: one rew
 the Door of Time as one sentence and the Rainbow Bridge line. Ganondorf's subtitle shows during
 his skippable voiced line ([hints play record](../plans/rounds/r20-hints.md)). Other Door and
 bridge modes and languages are not each played.
+
+**Additional static hints (built, not played):** Dampé's adult diary points to an area
+holding a Hookshot upgrade, or says when you start with one. With the respective checks
+shuffled, child ranch Malon's invitation and pre-lesson repeats name her seed reward,
+and the frogs' first-game offer names its first prize. Like the House previews, these
+source-bound previews may name junk; D29 still filters location hints. Malon keeps the
+play-along cue and PR43's frog explanation/repeat-prize text stays with its existing writer.
+The altar also explains standalone `song_only`/`open` Door settings without requiring
+reward shuffle or a count bridge. All use English in every language archive; native
+access, choices, grants and timing stay unchanged. Saria and warp confirmations are unchanged.
 
 **Wrong-age pickups:** the note lists shuffled age-locked rewards reachable by the wrong age at their
 first search frontier, including ties. Optional later pickups can differ from that order. Progressive
