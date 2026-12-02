@@ -135,6 +135,10 @@ Longshot 3.2.0, 0.2.6); only Beamos-kill predicates gain that alternative, not c
 extending that kill to Spirit Anubis Room → Beyond Anubis, GTG Beamos Chest and GTG Lobby → Lava Room Front
 (2026-11-25); their other fight and heat requirements stay, and no high Beamos or unidentified target gains it
 ([Mirror Shield evidence](../plans/rounds/r22-logic.md)).
+The Spirit Temple's Silver Gauntlets chest and the exit onto the right hand both require a way to
+defeat the Iron Knuckle. Five Spirit keys can open the doors but cannot clear the fight.
+In the Spirit Temple's adult boulder hall, one of the five diamonds starts inside a Song of Time
+block. The chest waits for the playable song; individual diamond sphere entries do not identify the blocked one.
 King Dodongo (bombs, or Bomb Flowers with the Bracelet), the Shadow Temple skull pots and webs
 (Hammer rate 0), eye switches, in-place Bomb Flower chains, high-Beamos Hammer reach and boss
 fights keep their prior requirements. [Hammer evidence](../plans/rounds/r21-hammer.md).
@@ -246,6 +250,8 @@ selected; there is no added local item requirement and no rupee-only entrance wo
 requires the Boomerang. On Longshot 3.2.0 (2026-11-26), on a test seed, the room-12 chest opened both with Ruto
 left in the entryway and with her carried into the room. That is one played purple-rupee reward, not every
 reward or save state.
+The room-9 Boomerang chest is a different reward: all four Stingers must die before it appears.
+The Boomerang opens the entrance switch but does no damage to them; the Slingshot works.
 
 ## Freestanding rupee routes (experimental)
 
@@ -469,6 +475,14 @@ The Light Arrows scene (LACS) and vanilla bridge follow completion of the Shadow
 not owned medallions, including with default settings. This is a logic correction based on **static
 event-data evidence only, not played**; the six trials and finale still require usable Light Arrows
 ([Light Arrows scene research](../plans/rounds/r19-lacs.md)).
+The castle collapse needs the Longshot for the 3F grapple. The nearest measured point on the connected
+approach is 17.01 m horizontally from the target centre, beyond the short Hookshot’s 10 m range.
+Logic checks this before the one-way Ganondorf fight and again for victory. This is a route measurement,
+not a played short-versus-long test.
+In the Light trial, the six boxes already on the room-12 floor do not require a fight. The spawned
+chest and the shutter to room 13 require killing the Skulltula and all three Keese. This gates both
+room-13 rewards and the route to the boulder room; the one small-key lock is unchanged.
+A swordless adult can use the Bow with an active Lens to aim at the invisible enemies.
 
 The persistent `Met Child Zelda` event models the **whole courtyard/Impa lesson and accepted
 send-off through DoorOfTime Step02**, not first courtyard contact. Both moat rewards, Saria's
