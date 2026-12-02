@@ -622,7 +622,11 @@ run before opening this pr for review". So:
 | WP-R6 Song of Storms at KF Training Enclosure Southwest Rupee | Large get PASS | same run and statement. Log: `Obj_Clawshot_Melody_StormSong.pack.zs`. `IsGet.Item_Melody_StormSong` 1. |
 | WP-G1 Epona's Song as LW Gift from Saria | PASS, no Large get by design | BBender: "6 didnt have a big fanfare but sarias gift never has the standard pickup animation. When playing the cutscene its an in scene text box and when skip is enabled its similar, no special pickup animation. I consider this passing". `IsGet.Item_Melody_EponaSong` 1. So W35 does not change this gift's presentation; other gifts (ones that do show a get pose) are not played with it. |
 
-Not reported for this run: save, title, load for the three rupee spots.
+Leave and return for this run (BBender, 2026-12-02, asked afterwards): "rupee spots stayed empty, in that run i went
+to hyrule field and returned, then did save and title screen check". So WP-R4, WP-R5 and WP-R6 have both a real
+map change (Kokiri Forest to Hyrule Field and back) and save, title, load, each with the spots empty. Claude reads
+"that run" as this one (WP9); for the first run's rupee rows (WP-R1..R3) the check stays save, title, load as
+recorded above.
 
 | Row | Result | Evidence |
 |---|---|---|
