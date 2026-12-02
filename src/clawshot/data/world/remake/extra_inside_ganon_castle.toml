@@ -8,5 +8,6 @@ new = true
 region = "Ganons Castle Light Trial"
 type = "Chest"
 vanilla = "Rupees (20)"
-rule = "can_use(Lens_of_Truth)"
+# Build e0f3ccfa: Room_12_Prefab_6f15 combines all four Dead outputs before spawning the reward.
+rule = "can_use(Lens_of_Truth) and can_clear_light_trial_room_12"
 source = "https://www.eurogamer.net/inside-ganondorfs-castle-walkthrough-zelda-ocarina-of-time (section 8): locked in the first Light-trial room, use the Lenses to see the Skulltula, defeat it, and open the chest that spawns for a Red Rupee. Banc InsideGanonCastle_Static room 12 Obj_TBox_A_01_NoBake Hash 14962432460641118089 (TBox_Rupee_Red) shown by EventRequestActor 3777237189487284015 InsideGanonCastle_Dungeon_AppaerTreasureBox_12; the room's two Obj_EnemyCounter_A_01 count Enemy_Skulltula_Truth 2728970570046451540 and three Enemy_Keese_Truth (Lens-visible enemies). Lens as the translated Invisible Enemies rule asks, without its trick term; a lensless kill is unverified."

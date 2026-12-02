@@ -112,6 +112,11 @@ function updateHints() {
     span.append(document.createTextNode(label));
     hints.append(span);
   };
+  if ($("release-consent-dialog").open) {
+    add(["Tab"], "Move");
+    add(["Enter"], "Choose");
+    return;
+  }
   if (document.querySelector("dialog[open]")) {
     add(["Esc"], "Back");
     return;
@@ -1443,6 +1448,7 @@ window.addEventListener("beforeunload", (event) => {
     if ($("game-folder").value) await detect("game", !hadDump);
     if (hadDump) await detect("dump");
     document.documentElement.dataset.ready = "true";
+    ClawshotUpdates.start(data.updates, api);
   } catch (e) {
     error(e.message);
   }

@@ -301,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
         if settings.excluded_locations:
             from clawshot.app.schema import validate
 
-            validate(settings.as_dict())
+            validate(settings.as_dict(), seed=args.seed)
     except ValueError as e:
         parser.error(str(e))
     if args.print_settings:
@@ -309,6 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.romfs is None or args.seed is None or args.out is None:
         parser.error("generation needs --romfs, --seed and --out")
+    __import__("clawshot.formats.byml", fromlist=("report_backend",)).report_backend()
     try:
         check_output_folder(args.romfs, args.out)
         if not args.romfs.exists():

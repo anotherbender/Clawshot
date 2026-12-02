@@ -10,6 +10,11 @@
 # coordinates in metres, y up; room = DefaultDungeonRoomIndex (2 Ruto's room with the holes, 3 the basement below
 # it, 14 the water-switch room, 6 Big Octo).
 
+[locations."Jabu Jabus Belly Boomerang Chest"]
+rule = "can_kill_stinger"
+was = "True"
+source = "Build e0f3ccfa: InsideJabuJabuBelly_Static room 9 counter 7088926762940876198 tracks four Stingers. Room graph 32ab waits for AllDestroyed to spawn chest 5527401621172639818. Enemy_Stinger damage parameters give Boomerang zero damage."
+
 [locations."Jabu Jabus Belly Map Chest"]
 region = "Jabu Jabus Belly Main"
 source = "the map is before the Boomerang in the remake: Nintendo Life, in the basement room where Ruto is thrown across and the switch raises the water, an alcove holds the Dungeon Map chest; IGN: step on the switch to raise the water, then reach the chest on the east side holding the Dungeon Map. Data: Obj_TBox_A_02 14933854942830098290 (Item_Dungeon_Map, census-linked) in room 14 at (38,78,-57), with the two water switches Obj_InsideJabu_Jabu_StepSwitch_A_04 and the Water Switch Room Gold Skulltula (11513774157335944149, OoT Randomizer's region Main)"

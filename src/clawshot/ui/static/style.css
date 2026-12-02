@@ -718,6 +718,32 @@ kbd {
   margin-bottom: 16px;
   font-size: 13px;
 }
+.release-banner {
+  border-left: 3px solid var(--amber);
+  background: var(--description);
+  padding: 10px 13px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.release-banner a {
+  color: var(--amber);
+  margin: 0 12px;
+}
+.release-banner p {
+  margin: 6px 0 0;
+}
+#release-update-toggle {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  margin: 10px;
+  accent-color: var(--amber);
+}
+#release-update-status {
+  padding: 7px 10px 7px 0;
+  font-size: 13px;
+}
 .muted {
   color: var(--muted);
 }
