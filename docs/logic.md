@@ -250,6 +250,8 @@ selected; there is no added local item requirement and no rupee-only entrance wo
 requires the Boomerang. On Longshot 3.2.0 (2026-11-26), on a test seed, the room-12 chest opened both with Ruto
 left in the entryway and with her carried into the room. That is one played purple-rupee reward, not every
 reward or save state.
+The room-9 Boomerang chest is a different reward: all four Stingers must die before it appears.
+The Boomerang opens the entrance switch but does no damage to them; the Slingshot works.
 
 ## Freestanding rupee routes (experimental)
 
