@@ -237,8 +237,9 @@ every source/pair was played ([played rows](../plans/world-pickups.md)). Other m
 Heart Containers from chests have no recorded in-game acceptance.
 
 **Item-get fanfare.** The Fairy Ocarina and the twelve songs give the full item-get fanfare (the "Large" get
-the Ocarina of Time always had) wherever they are found, in every seed. Played so far at boss hearts, a
-freestanding Heart Piece spot and a Gold Skulltula drop; chests and gifts are not yet played with this change.
+the Ocarina of Time always had) wherever they are found, in every seed. Played at boss hearts, a
+freestanding Heart Piece spot, freestanding rupee spots, a Gold Skulltula drop and chests. Saria's farewell gift
+shows its in-scene text box as before; other gifts are not yet played with this change.
 
 ### Starting inventory (experimental)
 

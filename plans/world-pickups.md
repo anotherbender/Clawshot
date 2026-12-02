@@ -612,3 +612,23 @@ run before opening this pr for review". So:
   Large get at a chest and a gift), Megaton Hammer at the Kokiri Shop rupee (the inferred Rupee pairing), Sun's
   Song and Song of Storms at the training enclosure rupees (the Large get at a rupee). Seed WP10 (save
   child-deku-tree-gohma-beaten): Boomerang at Gohma's heart (the inferred BossHeart pairing). Results follow below.
+
+| Row | Result | Evidence |
+|---|---|---|
+| WP-C1 Fairy Ocarina in KF Midos Top Left Chest, seed WP9 (base 7903, head `1c00380`, no QA change), new game | Large get PASS | BBender, Longshot 3.2.0, 2026-12-02: "1-5 passes". Bridge: `IsGet.Item_Ocarina_Fairy` 1. First chest get with the item's own row Large (W35). |
+| WP-C2 Zelda's Lullaby in KF Midos Top Right Chest | Large get PASS | same run and statement. `IsGet.Item_Melody_ZeldaLullaby` 1. |
+| WP-R4 Megaton Hammer at KF Kokiri Shop Back Corner Rupee | PASS | same run and statement. Log: `mods: Pack/Actor/Obj_Clawshot_Item_Hammer.pack.zs`. `IsGet.Item_Hammer` 1. The Hammer's Rupee pairing now has its own row (was inferred). Not swung (child). |
+| WP-R5 Sun's Song at KF Training Enclosure Northeast Rupee | Large get PASS | same run and statement. Log: `Obj_Clawshot_Melody_SunSong.pack.zs`. `IsGet.Item_Melody_SunSong` 1. The Large get at a rupee (WP-R3 was played before W35). |
+| WP-R6 Song of Storms at KF Training Enclosure Southwest Rupee | Large get PASS | same run and statement. Log: `Obj_Clawshot_Melody_StormSong.pack.zs`. `IsGet.Item_Melody_StormSong` 1. |
+| WP-G1 Epona's Song as LW Gift from Saria | PASS, no Large get by design | BBender: "6 didnt have a big fanfare but sarias gift never has the standard pickup animation. When playing the cutscene its an in scene text box and when skip is enabled its similar, no special pickup animation. I consider this passing". `IsGet.Item_Melody_EponaSong` 1. So W35 does not change this gift's presentation; other gifts (ones that do show a get pose) are not played with it. |
+
+Not reported for this run: save, title, load for the three rupee spots.
+
+| Row | Result | Evidence |
+|---|---|---|
+| WP-B4a Boomerang at Deku Tree Queen Gohma Heart, seed WP10 (base 8001, head `1c00380`), save child-deku-tree-gohma-beaten, **Boomerang already owned** | PASS as a repeat pickup | BBender, Longshot 3.2.0, 2026-12-02: model and glow pass; "no fanfare, simple ui over link like when he picks up ammo he already picked up before, but i think this is normal behavior if the item is already owned"; throw passes. The library's walk saves all own a Boomerang (`IsGet.Item_Boomerang` 1 in the save file; found when BBender asked). |
+| WP-B4 the same seed, save child-deku-tree-gohma-beaten-no-boomerang (copy edited by Claude, `ootr/work/world-pickups/tools/save_unown.py`: `IsGet`, `HavePlayedGetEvent` and `PouchData...StockNum` of `Item_Boomerang` set to 0; bridge at start: both flags 0) | PASS | BBender: "all passes" (not owned at start, model at the heart's spot, Large get with text, throw, save, title, load: spot empty, still owned). Log: `mods: Pack/Actor/Obj_Clawshot_Item_Boomerang.pack.zs`. Bridge after: `IsGet.Item_Boomerang` 1, `HavePlayedGetEvent.Item_Boomerang` 1. The Boomerang's BossHeart pairing now has its own row (was inferred). |
+
+After this run no admitted pairing of phase 1 is inferred: the table's entries for Boomerang at BossHeart (WP-B4)
+and Megaton Hammer at Rupee (WP-R4) cite their own rows. Still unplayed with W35: gifts that show a get pose, and
+the Fairy Ocarina's Large get at a rupee spot (its row WP-R2 predates W35; songs at rupees are shown by WP-R5, WP-R6).
