@@ -32,6 +32,51 @@ and no unavoidable seed softlock is claimed: a Bomb-equipped inventory can also
 have a separate DMT approach. The released **local traversal false-positive**
 and a demonstrated seed-level failure are different claims.
 
+## STRICT2 — reverse descent must also retain the original approach rule
+
+Claude's gate on batch`65ca334f` stopped at the fast tier: **1 failed of6014**,
+`test_arrows_do_not_stop_the_adult_goron_or_open_his_doors[items2]`.
+The Quiver / Bomb Bag / Hammer inventory starting in Goron City incorrectly
+reached Darunia's chamber. This is an actual loosening introduced by replacing
+the reverse edge's original approach conditions with Hammer alone, not a
+problem with the Goron City test. That test is unchanged.
+
+**Correction:** Ladder Area Nearby -> Lower Nearby is now
+`can_use(Megaton_Hammer) and (`**the original `was` string verbatim**`)`.
+The `was` value is unchanged. Hammering the rock **from the summit side is
+UNPLAYED**, and remains a question for Kareem; no new from-above capability is
+credited. The crater regression now denies Hammer-only descent from summit or
+ladder while preserving the inherited Hover-plus-Hammer approach and the
+independently gated Fairy return.
+
+Every local rule is no looser than its original main rule:
+
+1. Lower Local -> Ladder: main`True` AND usable Hammer.
+2. Ladder -> Lower Nearby: original main approach/trick rule AND usable Hammer.
+3. Lower Nearby -> Fairy: main usable Hammer AND`True` (unchanged).
+4. Fairy -> Lower Local: main`True` AND usable Hammer.
+5. Upper Local -> Central Nearby: main Tunic/Longshot/damage rule AND usable Hammer.
+6. Central Local -> Upper Nearby: main adult bean rule AND usable Hammer.
+
+All other cut, bridge, Fairy entrance/reward and trail rules are unchanged.
+No free Upper Nearby/Fairy edges or pending follow-up are restored.
+Defaults/Recommended can move relative to STRICT1 because the unintended
+Hammer-only reverse route is removed; no seed was built.
+
+### STRICT2 requested integration proof
+
+**1081 passed,12 skipped in414.90s**, exit0, across all **56 requested files**:
+`tests/test_world*.py tests/test_softlock*.py tests/test_tracker*.py
+tests/test_age_travel.py tests/test_master_sword_logic.py`.
+The existing Goron City regression is included and was not edited.
+
+Invocation: `uv run --no-sync --no-build --with pytest-xdist pytest -n 2 -q`
+with the complete expanded file list. `CLAWSHOT_WORKERS=1`,
+`PYTHONDONTWRITEBYTECODE=1`, BelowNormal/windowless, dump inputs unset.
+No extra checks, boots, seed builds or gate were run for this fix; Claude
+retains the gate lock. This proof supersedes the narrower STRICT1 proof below.
+
+
 ## Final STRICT HEAD — summit cut and independent Fairy entrance rock
 
 **Kareem via Claude, 2026-12-02, final answer about the screenshot:**
@@ -60,7 +105,7 @@ overlay. Local cut and independent Fairy access ledger:
 | Edge | Corrected rule |
 |---|---|
 | Lower Local -> Ladder Area Nearby | usable Hammer (retained) |
-| Ladder Area Nearby -> Lower Nearby | usable Hammer; no Hover-only descent or circular lower-side witness |
+| Ladder Area Nearby -> Lower Nearby | original main approach/trick rule AND usable Hammer (STRICT2) |
 | Lower Nearby -> Great Fairy Fountain | usable Hammer (existing independent entrance retained) |
 | Great Fairy Fountain -> Lower Local | usable Hammer, not free lower-side return |
 | Upper Local -> Central Nearby | usable Hammer **and** inherited Tunic / Longshot / damage conditions |
@@ -106,7 +151,7 @@ mechanistic lead, not a fabricated executable trace. **Kareem's Hammer-only
 confirmation is the route oracle.** No bomb alternative is admitted and no
 new failed bomb test is invented.
 
-### Focused proof and seed-contract impact
+### Historical STRICT1 focused proof — superseded by STRICT2
 
 **63 focused cases passed in18.10s**, including six bidirectional local starts
 with and without Hammer, rich movement tools and bean shortcuts, Hammer descent

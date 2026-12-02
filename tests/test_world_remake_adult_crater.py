@@ -101,11 +101,21 @@ def test_crater_cut_blocks_both_directions_even_with_other_movement_tools(start,
     assert search.can_reach("DMC Great Fairy Fountain", ADULT) is hammer, (start, hammer)
 
 
-@pytest.mark.parametrize("start", ["Death Mountain Summit", "DMC Great Fairy Fountain", "DMC Ladder Area Nearby"])
-def test_hammer_descent_does_not_need_hover_or_a_circular_lower_side_witness(start):
+@pytest.mark.parametrize(
+    "start,without_hover",
+    [
+        ("Death Mountain Summit", False),
+        ("DMC Ladder Area Nearby", False),
+        ("DMC Great Fairy Fountain", True),
+    ],
+)
+def test_reverse_crater_descent_retains_main_approach_requirements(start, without_hover):
     search = Search(build_world(_local_crater_spec(start)), ["Goron Tunic", "Megaton Hammer"])
-    assert search.can_reach("GC Darunias Chamber", ADULT)
+    assert search.can_reach("GC Darunias Chamber", ADULT) is without_hover
     assert not search.can_reach("DMC Central Local", ADULT)
+    search.collect("Hover Boots")
+    assert search.can_reach("GC Darunias Chamber", ADULT)
+    assert search.can_reach("DMC Central Local", ADULT)
 
 
 @pytest.mark.parametrize("age", [ADULT, CHILD])
