@@ -3,13 +3,29 @@
 The real steps build both ocarinas' world actors, a Skulltula drop for each admitted new item group, both ocarinas
 at boss hearts, and both ocarinas and the songs at Freestanding hearts. The common writer
 writes them all, and every written file reads back with the expected contents and size entry.
+
+The ``written`` fixture composes the pickup steps alone (W34: Large on each pickup's own pouch and row), without
+``make_seed``'s Large get on the granted items' own rows (W35), so there the native ocarina rows stay as the dump's.
+W35 as a seed writes it is checked by the two tests at the end of this module.
 """
 
 import pytest
 
 from clawshot.census.scan import FREESTANDING, GOLD_SKULLTULA, HEART_CONTAINER, scan
 from clawshot.formats import byml, rstb, sarc, zsdic
-from clawshot.patch import drops, freestanding, getitem, ocarina_pickup, pickup_builder, songs, tokens
+from clawshot.generate import Settings
+from clawshot.patch import (
+    WORLD_PICKUPS,
+    drops,
+    freestanding,
+    getitem,
+    make_seed,
+    ocarina_pickup,
+    pickup_builder,
+    songs,
+    tokens,
+    write_seed,
+)
 from clawshot.patch.actor_packs import closure, resolve_node
 from clawshot.patch.plan import Plan
 from clawshot.patch.write import write
@@ -170,3 +186,36 @@ def test_dump_a_floor_heart_per_group_is_swapped_and_keeps_its_wiring(written, r
             assert byml.same(after["AiGroups"], before["AiGroups"])
             for key in ("SimultaneousGroups", "FarDeleteGroups"):
                 assert byml.same(after.get(key), before.get(key))
+
+
+def test_dump_a_seed_without_pickup_steps_writes_the_large_get_on_the_granted_items_own_rows(romfs, tmp_path):
+    """W35 as ``make_seed`` composes it: a default seed (Chest only, no pickup step) writes ``PouchGetType`` Large on
+    the Fairy Ocarina's and the twelve songs' own ``PouchActorInfo`` rows and changes no other field or native row."""
+    output = make_seed(romfs, 1, Settings())
+    assert WORLD_PICKUPS not in output.steps
+    write_seed(output, romfs, tmp_path / "seed")
+    dictionaries = zsdic.Dictionaries.from_romfs(romfs)
+    path = pickup_builder.POUCH_ACTOR_INFO
+    originals = {row["__RowId"]: row for row in byml.read(dictionaries.decompress(path, (romfs / path).read_bytes()))}
+    written_file = tmp_path / "seed" / "romfs" / path
+    rows = {row["__RowId"]: row for row in byml.read(dictionaries.decompress(path, written_file.read_bytes()))}
+    large = pickup_builder.large_get_actors()
+    assert set(large) == {getitem.FAIRY, getitem.TIME, *getitem.SONG_MODELS}
+    changed = sorted(name for name, row in originals.items() if not byml.same(rows[name], row))
+    print("PouchActorInfo rows:", len(originals), "changed:", changed)
+    assert changed == sorted(actor for actor in large if originals[actor]["PouchGetType"] != pickup_builder.LARGE)
+    assert len(changed) == 13  # the Ocarina of Time's row is Large natively
+    for name in changed:
+        assert byml.same(rows[name], {**originals[name], "PouchGetType": pickup_builder.LARGE})
+
+
+def test_dump_the_large_get_rows_alone_leave_the_tables_size_entry_as_it_is(romfs):
+    """W35 by itself changes no size entry: the rows keep their length, so the file's required size stays the dump's."""
+    dictionaries = zsdic.Dictionaries.from_romfs(romfs)
+    path = pickup_builder.POUCH_ACTOR_INFO
+    before = dictionaries.decompress(path, (romfs / path).read_bytes())
+    after = pickup_builder.patch_large_gets(before)
+    table = rstb.read(dictionaries.decompress(rstb.TABLE_PATH, (romfs / rstb.TABLE_PATH).read_bytes()))
+    print("lengths:", len(before), len(after), "entry:", table.get(path))
+    assert after != before and len(after) == len(before)
+    assert rstb.required_size(path, len(after)) == rstb.required_size(path, len(before)) == table.get(path)

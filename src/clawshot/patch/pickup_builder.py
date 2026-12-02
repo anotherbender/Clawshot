@@ -116,9 +116,9 @@ def generated_actors() -> list[str]:
     return [e.actor for e in pickup_table.table().items.values() if e.generated]
 
 
-def items_for(shuffle: Iterable[str]) -> list[str]:
+def items_for(shuffle: Iterable[str], *, trial: bool = False) -> list[str]:
     """The generated items outside the song and ocarina families whose pickups the settings can need (W18): the table
-    admits them at a shuffled location type, in table order. Songs
+    admits them at a shuffled location type (with ``trial``, also their private-trial types), in table order. Songs
     and ocarinas keep their own settings rules (``songs.pickups_possible``, ``ocarina_pickup.pickups_for``)."""
     shuffle = set(shuffle)
     return [
@@ -127,7 +127,7 @@ def items_for(shuffle: Iterable[str]) -> list[str]:
         if e.generated
         and e.actor not in getitem.SONG_MODELS
         and e.actor not in (getitem.FAIRY, getitem.TIME)
-        and shuffle.intersection(e.kinds())
+        and shuffle.intersection(e.kinds(trial=trial))
     ]
 
 

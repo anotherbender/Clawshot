@@ -122,7 +122,7 @@ def test_every_location_type_declares_the_grant_types_its_adapter_provides():
 
 def test_every_admitted_entry_cites_its_evidence():
     for entry in TABLE.items.values():
-        for kind, evidence in entry.admitted.items():
+        for kind, evidence in {**entry.admitted, **entry.trial}.items():
             assert kind in TABLE.location_types
             assert isinstance(evidence, str) and len(evidence.strip()) > 20, (entry.name, kind, evidence)
 
@@ -155,11 +155,19 @@ def test_each_kind_accepts_todays_writer_actors(kind):
     assert TABLE.actors(kind) == TODAY_ACTORS[kind]
 
 
+def test_no_entry_is_on_trial_any_more():
+    assert not [e.name for e in TABLE.items.values() if e.trial]
+    for kind in FLOOR_KINDS:
+        assert TABLE.palette(kind, trial=True) == TABLE.palette(kind)
+        assert TABLE.actors(kind, trial=True) == TABLE.actors(kind)
+
+
 def test_the_boomerang_is_admitted_at_all_three_floor_kinds():
     for kind in FLOOR_KINDS:
         assert "Boomerang" in TABLE.palette(kind)
         assert BOOMERANG["Boomerang"] in TABLE.actors(kind)
     assert set(TABLE.items["Boomerang"].admitted) == set(FLOOR_KINDS)
+    assert TABLE.items["Boomerang"].trial == {}
 
 
 def test_lifted_actors_are_todays():
@@ -181,7 +189,7 @@ def test_megaton_hammer_is_a_generated_single_entry_admitted_at_the_floor_kinds(
         "item",
     )
     assert entry.world_actor == HAMMER["Megaton Hammer"]
-    assert set(entry.admitted) == set(FLOOR_KINDS)
+    assert set(entry.admitted) == set(FLOOR_KINDS) and entry.trial == {}
     for kind in FLOOR_KINDS:
         assert "Megaton Hammer" in TABLE.palette(kind)
         assert HAMMER["Megaton Hammer"] in TABLE.actors(kind)
@@ -342,7 +350,7 @@ def base():
                 "actor": "Item_Boomerang",
                 "grant": "single",
                 "representation": "generated",
-                "admitted": {"Freestanding": "synthetic evidence for a test, a generated boomerang"},
+                "trial": {"Freestanding": "synthetic evidence for a test, a private trial"},
             },
         },
     }
@@ -351,7 +359,7 @@ def base():
 def test_the_synthetic_base_table_loads():
     table = pickup_table.parse(base())
     assert isinstance(table, Table)
-    assert table.palette("Freestanding") == {
+    assert table.palette("Freestanding", trial=True) == {
         "Piece of Heart": "Obj_Heart_Piece",
         "Boomerang": "Obj_Clawshot_Item_Boomerang",
     }
@@ -382,15 +390,12 @@ REFUSALS = {
         _set(("items", "Piece of Heart", "admitted", "Pot"), "synthetic evidence for a test"),
         "unknown location type 'Pot'",
     ),
-    "unknown location type in a second item": (
-        _set(("items", "Boomerang", "admitted", "BossHeart"), "synthetic evidence for a test"),
+    "unknown location type in trial": (
+        _set(("items", "Boomerang", "trial", "BossHeart"), "synthetic evidence for a test"),
         "unknown location type 'BossHeart'",
     ),
     "admitted without evidence": (_set(("items", "Piece of Heart", "admitted", "Freestanding"), "  "), "evidence"),
-    "trial key (the category is gone)": (
-        _set(("items", "Boomerang", "trial"), {"Freestanding": "synthetic evidence for a test"}),
-        "unknown key 'trial'",
-    ),
+    "trial without evidence": (_set(("items", "Boomerang", "trial", "Freestanding"), ""), "evidence"),
     "evidence not text": (_set(("items", "Piece of Heart", "admitted", "Freestanding"), True), "evidence"),
     "world actor for a generated item": (
         _set(("items", "Boomerang", "world_actor"), "Obj_Clawshot_Item_Boomerang"),
