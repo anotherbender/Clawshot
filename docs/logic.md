@@ -481,6 +481,7 @@ Ganondorf fight and again for victory; this is a measured route, not a played sh
 In the Light trial, the six boxes already on the room-12 floor do not require a fight. The spawned
 chest and the shutter to room 13 require killing the Skulltula and all three Keese. This gates both
 room-13 rewards and the route to the boulder room; the one small-key lock is unchanged.
+A swordless adult can use the Bow with an active Lens to aim at the invisible enemies.
 
 The persistent `Met Child Zelda` event models the **whole courtyard/Impa lesson and accepted
 send-off through DoorOfTime Step02**, not first courtyard contact. Both moat rewards, Saria's
