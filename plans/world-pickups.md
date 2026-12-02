@@ -566,3 +566,33 @@ Kareem's) confirmation.
 - **Fill batch (9.4):** seeds 1..200, shuffle Chest, Gift, Token, BossHeart, Freestanding, Rupee, songs anywhere, on
   the working tree with the admissions (base `6d19b05`, before the rebase): 200 successes, 0 failures
   (`ootr/work/wp-fill-baseline/p1-admitted.json`); main's baseline was 0 of 200.
+
+### Rebase onto main `109d8cb` (release 0.3.2), 2026-12-02 night
+
+Kareem's batch landed (`8d45321` Megaton Hammer private slice, head `58d122e`; `4c4d92d` his section 18 on this
+spec in `plans/rounds/r25-world-pickups.md`). The three phase 1 commits were rebased onto it. Decisions Claude made
+in the rebase; all **pending** BBender's confirmation:
+
+- **`patch/world_pickups.py` stays deleted**, his Hammer additions with it; the Hammer is built by
+  `pickup_builder` from its table entry. Oracle (`ootr/work/wp-output-oracle/hammer_compare.py`, dump read only):
+  main `109d8cb`'s `world_pickups.build` and this branch's `pickup_builder.build` for Boomerang and Hammer give the
+  same bytes for both packs and for all five changed files (ActorInfo, GameActorInfo, PouchActorInfo, ELink,
+  static); heaps Hammer 238480/13136, Boomerang 260840/29192, as his record states. So WP-H's played pack is the
+  pack this branch builds.
+- **`tests/test_world_pickups.py` stays deleted** (its cases were ported to `tests/test_pickup_builder.py` before
+  the rebase; his new Hammer cases are covered by the byte comparison above, not ported one by one).
+  `tests/test_private_world_pickups.py` became `tests/test_world_pickup_items.py`; his two-items-in-one-file case
+  is kept there without the private keyword.
+- **`make_seed(private_world_pickups=...)` removed** although his merge keeps it as the only switch ("private
+  keyword only: no app/CLI/public option"). Kareem agreed to W7 (no setting); his section 18 says the removal still
+  needs "the scheduled implementation/gate". This pull request is that implementation; the gate is his review.
+- **His section 18 holds new world-pickups code commits "until Claude says otherwise"** and calls implementation
+  ownership unconfirmed (plan 19.5 is still open). BBender asked for this pull request so Kareem can look; nothing
+  is merged by it.
+- **His section 18 notes** that the Large get for every generated pickup is a deliberate output change (agrees with
+  W35 above, which goes further: the item's own row, every seed), that WP-L/WP-K/WP-H did not report every 6.1
+  subcheck (the table cites them as they were reported; nothing was backfilled), and that the ocarina floor receipt
+  must survive the old module's retirement (it does: `ocarina_pickup.receipt_changes`, unchanged tests).
+- **Docs conflicts** (`docs/settings.md`, `app/settings.toml`): this branch's wording for the floor kinds was kept
+  over 0.3.2's "Fairy at a freestanding roof remains excluded" and "never the Fairy Ocarina".
+- The Hammer's Freestanding entry now cites a record that is on main (his section 17); that pending point is closed.
