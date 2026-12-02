@@ -203,9 +203,9 @@ destinations = ["Chest"]
 "Master Sword" = { class = "progression" }
 
 [helpers]
-# Provisional solver policy (Claude, 2026-12-02), not player settings. FAIRY-ADULT proved Sun recognition
-# in Hyrule Field, not the resulting clock change or any site response. Set one line to "False" to require
-# Time for that kind as adult. See plans/rounds/r26-adult-fairy-ocarina.md; lessons do not use these gates.
+# Claude's row 8 ruling (2026-12-02): keep all nine on, including unplayed responses. These are solver
+# rules, not player settings. Set a single line to "False" to require Time for that kind as adult.
+# Per-kind evidence: plans/rounds/r26-adult-fairy-ocarina.md. Lessons and closed-Door ownership are separate.
 adult_fairy_clock = "True"
 adult_fairy_warp = "True"
 adult_fairy_mido = "True"

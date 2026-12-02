@@ -352,10 +352,11 @@ clock-ready gate; earlier pulls still cannot assume optional child Saria/strengt
 The independent first-pull oracle remains mandatory and may refuse combinations with unshuffled child-only
 prerequisites. No automatic free-travel or guarantee override. The solver counts either instrument for a
 learned song at either age, including Saria's Song for adult Mido. For an adult with only Fairy each response
-kind is a provisional switch (`adult_fairy_*` in `world.toml`, consumed by `remake/adult_fairy_ocarina.toml`),
-an inference pending Claude's per-kind tests: FAIRY-ADULT (Kareem, 2026-12-01) played only Sun's Song
-recognition in Hyrule Field. The closed Door checks Time ownership separately.
-See [the adult Fairy record](rounds/r26-adult-fairy-ocarina.md).
+kind is a switch (`adult_fairy_*` in `world.toml`, consumed by `remake/adult_fairy_ocarina.toml`):
+FAIRY-ADULT (Kareem) played Sun's Song recognition and then Epona's Song, Song of Storms and Zelda's Lullaby
+with their effects; warp arrivals are headless-verified; the rest stay inferred. Claude's 2026-12-02 ruling
+keeps all nine on. The closed Door checks Time ownership separately.
+See [the adult Fairy record](rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches).
 
 **Time of day.** Without entrance shuffle OoT Randomizer assumes any time of day can be reached from wherever the
 player stands, and `at_day`/`at_night` are `True` (`RuleParser.at_day`: unless `world.ensure_tod_access`). Clawshot

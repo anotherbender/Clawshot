@@ -1394,7 +1394,8 @@ S3/S4 now; S1/S2 stay deferred to a distinct r26 hardening slice, not this relea
   does not supply the opposite time. Existing reached time bits still work without a
   song; Dampé time still has no song shortcut. No instrument policy or world data changed.
   *Then-current rule, not today's contract:* round 26 lets adult Fairy supply this shortcut while the
-  provisional `adult_fairy_clock` switch is on ([adult Fairy record](r26-adult-fairy-ocarina.md)); the
+  `adult_fairy_clock` switch is on, with Sun's Song recognition played
+  ([adult Fairy record](r26-adult-fairy-ocarina.md#policy-nine-response-switches)); the
   "adult Fairy-only" expectation below likewise describes this round's rule.
 - **S4:** schema accepts an optional seed number and prepares that actual map before
   return validation. Paired settings-only previews defer the map-dependent veto; native

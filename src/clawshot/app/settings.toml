@@ -98,7 +98,7 @@ label = "Song placement"
 kind = "choice"
 choices = ["song", "anywhere"]
 group = "Items"
-help = "Keep songs at song rewards or mix them into other shuffled checks. Logic counts either ocarina at lessons. For an adult with only Fairy, Kareem saw Sun’s Song recognized in Hyrule Field; the solver provisionally counts other uses, including puzzles and warp escapes. If Link reaches a guarded lesson without an instrument, the game skips the performance and gives the reward."
+help = "Keep songs at song rewards or mix them into other shuffled checks. Logic counts either ocarina at lessons. For an adult with only Fairy, Kareem played Sun’s Song, Epona’s Song, Song of Storms and Zelda’s Lullaby; warp arrivals are headless-verified, and the remaining uses, including puzzles and warp escapes, are counted by ruling rather than play. If Link reaches a guarded lesson without an instrument, the game skips the performance and gives the reward."
 [forest]
 label = "Kokiri Forest"
 kind = "choice"

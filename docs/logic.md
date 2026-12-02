@@ -534,21 +534,23 @@ copies. Issue #34 showed that a later Fairy receipt can overwrite the native sel
 logic retains tier2. New outputs preserve Time selection after the genuine Fairy grant when Time is
 owned; stock, `IsGet` and source flags remain native. Kareem passed the child and adult checks on
 Longshot rc.7 on 2026-11-19: adult Sun's Song worked and Time remained selected after Continue.
-**FAIRY-ADULT — PLAYED by Kareem, 2026-12-01.** Unmodified game, no mod or seed. A private copy of his
+**FAIRY-ADULT — PLAYED by Kareem, 2026-12-01 and 2026-12-02.** Unmodified game, no mod or seed. A private copy of his
 17 November adult Market save had four fields edited: Time stock 0, Time ownership and get-history false, and
 the D-pad selection changed from Time to Fairy. Adult Link took out the preselected tan Fairy Ocarina in Hyrule
 Field and got the recognition banner “You played the Sun's Song!”. His words: “Plays the Fairy fine without
-needing to equip, Sun Song works”. That recognition is the whole played result: no menu equip from an empty
-slot, warp, puzzle or scene response, first adult return, or clock transition was verified.
+needing to equip, Sun Song works”. A fresh copy of the same pin then played Epona's Song in Hyrule Field,
+Song of Storms at an unopened hole and Zelda's Lullaby at a Great Fairy, each with its expected effect.
+No menu equip from an empty slot, first adult return or clock transition was played; warp arrivals are
+headless evidence, not play.
 An adult with only Fairy is not reachable through unmodified progression; only a seed can create it.
 
-**What the solver counts is an inference.** The current solver counts a learned song on Fairy for an adult
+**What the solver counts vs what was played.** The current solver counts a learned song on Fairy for an adult
 wherever the song predicates decide a check, including song-specific puzzles, scene triggers, warps and safe
-escapes. Claude provisionally kept all nine [response switches](../plans/rounds/r26-adult-fairy-ocarina.md#provisional-policy-nine-response-switches)
-on pending his per-kind checks. Requiring Time for one response does not change the others: a gossip stone
+escapes. Claude's 2026-12-02 ruling keeps all nine [response switches](../plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)
+on, including responses not played. Requiring Time for one response does not change the others: a gossip stone
 can still respond to Lullaby even if an adult needs Time at a Lullaby puzzle. Children, lessons and the
 closed Door's tier-2 check are unaffected. The escape and first-return proofs share the warp switch:
-an early-Door seed can currently rely on an adult-Fairy warp that nobody has played.
+an early-Door seed can currently rely on an adult-Fairy warp that is headless-verified, not played.
 Older outputs can still select Fairy after Time; this does not remove owned Time from the closed Door's item check.
 
 The independent adult-return proof retains compulsory child story events using the same

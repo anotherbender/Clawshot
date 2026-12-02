@@ -1,5 +1,5 @@
-# FAIRY-ADULT, reviewed 2026-12-02. Claude provisionally admits all nine uses while awaiting per-kind checks.
-# Only ordinary Sun's Song recognition in Hyrule Field was PLAYED by Kareem on the Fairy-only adult control.
+# Claude's row 8 ruling (2026-12-02) admits all nine responses. Played, headless and inferred cases
+# are distinguished in plans/rounds/r26-adult-fairy-ocarina.md; no other age-equipment rule is relaxed.
 # world.toml owns the switches. Keep the port's note, trick and instrument branches; change no lesson or item grant.
 
 [helpers."can_play(song)"]

@@ -3,8 +3,9 @@
 # Minuet control (adult, Fairy Ocarina only, main build) played the native lesson and granted its reward,
 # and round 18's issue #34 control played adult Sun's Song with Fairy selected (Time also owned), so no lesson
 # asks an adult for the Ocarina of Time. This lesson admission rests on those dated receipts alone. It is
-# independent of FAIRY-ADULT (Kareem 2026-12-01: adult Sun's Song recognition with only Fairy) and of the
-# provisional adult_fairy_* switches for ordinary site responses (world.toml, adult_fairy_ocarina.toml).
+# independent of FAIRY-ADULT (Kareem 2026-12-01/02: adult Sun's Song recognition with only Fairy, then
+# Epona's Song, Song of Storms and Zelda's Lullaby with their effects) and of the adult_fairy_* switches for
+# ordinary site responses (world.toml, adult_fairy_ocarina.toml), which Claude's 2026-12-02 ruling keeps on.
 # The closed Door checks Time ownership separately.
 # Native (build e0f3ccfa, read-only trace in E:/OOTRemake/work/r18-logic/song-lessons): each lesson runs
 # Dm_SY_Ocarina LearningOcarinaPlayExample, LearningOcarinaFollowExample (EventWaitOcarinaInputForLearning with

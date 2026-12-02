@@ -1,14 +1,16 @@
 # Adult Fairy Ocarina — FAIRY-ADULT
 
-**Provisional decision — Claude, 2026-12-02:** keep all nine adult-Fairy responses on until his per-kind headless checks, before any gate. **Kareem reported the play; he did not make this decision.** The review of `dd462aac` identified 144 local clauses affected by this inference, including checks that certify a safe escape. Each [response switch](#provisional-policy-nine-response-switches) changes one kind without granting a song or altering the game.
+**Ruling — Claude, 2026-12-02:** keep all nine [adult-Fairy response switches](#policy-nine-response-switches) **ON**, including responses not played. This is Claude's reading of Kareem's row 8 report, relayed back to Kareem so he can object. It is not a claim that Kareem tested every site. The closed Door of Time still requires the Ocarina of Time; no other age-equipment permission changes.
 
-## Played evidence: recognition only
+## Played evidence
 
 **PLAYED by Kareem, 2026-12-01:** “Plays the Fairy fine without needing to equip, Sun Song works”. Unmodified game, Longshot 3.2.0, no mod or randomizer seed. Adult Link took out the **preselected** tan Fairy Ocarina in **Hyrule Field**, outdoors, with no Ocarina of Time, and played Sun's Song. The screenshot shows him holding the Fairy Ocarina and the recognition banner “You played the Sun's Song!”.
 
 The save was a private copy of his natural 17 November adult Market backup, which originally owned both instruments. **Four fields were edited:** Time stock → 0, Time ownership → false, Time get-history → false, and the D-pad selection Time → Fairy. Fairy stock, ownership and history, Sun's Song and all other save bytes were untouched (`work/r26-ocarina-handover/rows/FAIRY-ADULT/PLAY.md`, `BOOT.md`, `baseline.json`). This is not a naturally never-owned-Time adult. An adult with Fairy but no Time is not reachable in unmodified progression; only a seed with early age access can create it. cs25a's readback of `20261201-233912-889806` (log lines 13, 2238, 2240, 2244; selected slot 05 and newer autosave 00) found no mods, adult Market, Fairy stock 1, Time stock 0, Sun owned. A boot readback establishes the starting state, not a successful use.
 
-The whole played result is Sun's Song **recognition** in free play in Hyrule Field. It does not record a menu equip from an empty selector (Fairy was preselected), a controlled clock reading, a warp, a puzzle or scene response, Mido, a successful first adult return, or Sun changing the time at every location. Rows elsewhere that name Sun's Song are site responses, not this play.
+Row 7 establishes Sun's Song **recognition** in free play in Hyrule Field. It did not measure the clock or test equipping from an empty selector.
+
+**Row 8 — PLAYED by Kareem, 2026-12-02, stock game, fresh private copy of the FAIRY-ADULT pin.** Claude requested Epona's Song in Hyrule Field, Song of Storms at an unopened hole, and Zelda's Lullaby at a Great Fairy. Kareem reported: “All songs played with their expected effects, perfect. Song of Time blocks have been pared down in the remake, not sure any remain to test. Fairy ocarina is working anyway.” The three requested responses count as played on his report. It does not establish that no Time blocks remain or that one moved.
 
 Separate evidence, not FAIRY-ADULT:
 
@@ -16,35 +18,37 @@ Separate evidence, not FAIRY-ADULT:
 - **Issue #34 check13.** Adult Sun's Song with Fairy selected after a repeated Fairy receipt, with **Time also owned** ([check13](r18-equipment.md#check13-acceptance-and-combined-integration)).
 - A first-ever adult Fairy pickup with an empty selector followed by play is not FAIRY-ADULT either. Native grant selection and the earlier adult chest receipt with Time owned support it; neither is that exact play (`r18-equipment.md` check13; `work/r18-issue34/findings.md:80–81`).
 
-## Provisional policy: nine response switches
+## Policy: nine response switches
 
 The solver splits an adult's use of a learned song on Fairy by **response kind**. Nine one-line helpers in `data/world/world.toml`, all `"True"`, feed the overrides in `data/world/remake/adult_fairy_ocarina.toml`: the translated `can_play`, `can_play_ocarina`, `can_play_item`, `can_ride_epona` and gossip-fairy helpers, and the `ToT Entrance` Fairy event. Setting a helper to `"False"` requires the Ocarina of Time for that response as adult. Children, lesson admission and the closed Door's ordinary Time guard are unchanged either way.
 
-`can_play(song)` selects the usual site response by melody name at compile time. An unclassified melody does not grant an adult-Fairy site response. Free play (`can_play_ocarina`, `can_play_item`) and clock share a switch; only Sun recognition in Hyrule Field was played. Riding uses the Epona switch. Gossip stones use `gossip_melody`, so disabling a Lullaby site leaves Lullaby at a gossip stone available, and vice versa.
+`can_play(song)` selects the usual site response by melody name at compile time. An unclassified melody does not grant an adult-Fairy site response. Free play and the clock share a switch; riding uses the Epona switch. Gossip stones use `gossip_melody`: switching off a Lullaby puzzle need not switch off Lullaby at a gossip stone, or vice versa.
 
-| Helper | Adult-Fairy response the solver currently counts | Played with adult Fairy |
+| Enabled switch | Evidence label | What was observed with an adult holding only Fairy |
 |---|---|---|
-| `adult_fairy_clock` | General free-play recognition, and every `can_play(Suns_Song)` site: the opposite-time shortcut with its village, castle, shop, Skulltula and blue-warp clock edges | Recognition in Hyrule Field only; no clock reading |
-| `adult_fairy_warp` | The six warp songs: warp dispatch, safe arrivals, indoor escapes and the first-return proof | No |
-| `adult_fairy_mido` | Saria's Song sites: Mido, both directions | No |
-| `adult_fairy_time_block` | Song of Time site responses: blocks, the checks behind them and the adult song-only altar (`Beyond Door of Time`). Not the child's opening or the closed Door's tier-2 guard | No |
-| `adult_fairy_lullaby` | Zelda's Lullaby sites: Great Fairies, Water Temple levels, Zora's waterfall, Shadow boat, Royal Tomb, Spirit and Castle checks | No |
-| `adult_fairy_scarecrow` | Scarecrow and Distant Scarecrow, still with the correct grapple tier; the Spirit hand also needs Lullaby | No |
-| `adult_fairy_storms` | Song of Storms sites: grotto covers and the Colossus oasis Storms option | No |
-| `adult_fairy_epona` | Epona's Song sites (Epona, Link's Cow) and `can_ride_epona`: riding, archery, valley crossings, Big Poe | No |
-| `adult_fairy_gossip` | Gossip-stone fairies by any accepted tune, including the `ToT Entrance` adult Sun option | No |
+| `adult_fairy_clock` | PLAYED | Row 7: Sun's Song recognized in Hyrule Field. No controlled clock reading; the solver also credits the day/night shortcut. |
+| `adult_fairy_epona` | PLAYED | Row 8: Epona's Song in Hyrule Field, expected effect reported. Not a separate test of a race, cow or valley crossing. |
+| `adult_fairy_storms` | PLAYED | Row 8: Song of Storms at an unopened grotto cover, expected effect reported. The Colossus oasis was not tested. |
+| `adult_fairy_lullaby` | PLAYED | Row 8: Zelda's Lullaby at a Great Fairy, expected effect reported. Not a test of the waterfall, boat or other puzzles. |
+| `adult_fairy_warp` | HEADLESS | PASS: Prelude from Hyrule Field arrived at the Temple pad; Minuet from **inside** the Temple arrived at the Meadow pad. `work/r26-fairy-probe/F-warp/log.txt:1–25` records both arrivals and Fairy stock 1 / Time stock 0. Not a playthrough of every escape. |
+| `adult_fairy_time_block` | INFERRED, NOT PLAYED | Song of Time **recognition** was HEADLESS; no block response tested. Recognition is not a block moving or an altar opening. |
+| `adult_fairy_scarecrow` | INFERRED, NOT PLAYED | Pierre's summon was not testable on the pin. The required grapple tier remains. |
+| `adult_fairy_mido` | INFERRED, NOT PLAYED | Saria's Song moving adult Mido was not testable on the pin. |
+| `adult_fairy_gossip` | INFERRED, NOT PLAYED | No gossip-stone fairy response reported. The row 8 Great Fairy fountain is a Lullaby site, not a gossip stone. |
 
 The release review (`work/r26-review/adult-fairy-ocarina-review.md`) traces a shared melody input path. It found no second Time-ownership check in the native site flows. The generated owned-stones Door has its own explicit guard. In particular, the native warp dispatcher asks `EventQueryPlayerIsAbleWarp`; its implementation is opaque. Recognizing the right tune is not evidence that the engine permits the warp.
 
-**Safety.** The forward solver, the escape checks (`world/softlocks.py`) and the independent first-return proof (`world/search.py`) read the same switches. With `adult_fairy_warp` on, a refused warp would mislead both for the same reason. For example, Fairy + Requiem + Prelude without Hookshot qualifies the Colossus with Prelude as its exit, and Fairy + Bolero + a safe song qualifies the Crater. That is a risk in early-Door seeds, not an observed broken seed. Defaults and Recommended keep the closed Door, whose first pull requires Time.
+**Safety.** Warp dispatch, the escape checker and the first-return proof share `adult_fairy_warp`. Prelude and Minuet have headless arrival receipts, including one indoor departure. Other origins, destinations and restrictive game states remain inferred. For instance, an early-Door seed can count Prelude as the way out of the Colossus; that particular return was not tested. Defaults and Recommended require Time on the normal first pull.
 
 Per-kind negative regressions: `tests/test_adult_fairy_policy.py`.
 
 ## What changed
 
+**Branch versus main `800a4598`: 144 changed adult local rules** for a Fairy-only adult: 66 checks, 29 region-qualified events, 48 exits and one hint stone. Counted by distinct region and rule in Inventory A of `work/r26-review/adult-fairy-ocarina-review.md`. The nine switches preserve that reviewed behavior when all are on; row 8 changed the evidence, not a predicate. This is not a count of changed placements, downstream reachable checks or individually played sites.
+
 - Removed the three remake overrides in `data/world/remake/age_ocarina.toml`; the pinned port in `data/world/helpers.toml` counts either instrument in `can_play`, `can_play_ocarina` and `can_play_item`. The review response routes those helpers through the nine switches above; all on keeps the either-instrument rule for every classified melody. Notes, disabled trick settings, lesson admission, age travel, item grants and native equip selection are unchanged.
 - The tracker already reads each ocarina's **stock** (`tracker/state.py`), maps its fixed tier to a specific item (`data/tracker_logic.toml`), then searches the same compiled world (`tracker/logic.py`), switches included. Fairy supplies tier 1, never tier 2. No tracker-only rule or save migration. Removed the separate false Fairy entry in the first-frontier wrong-age pickup warning; it never controlled fill or permissions. Other items' warnings are unchanged.
-- Player help, logic, settings and tracker docs attribute the played result to Kareem and label the other responses as the solver's provisional inference. Added or changed discriminating regressions for adult Mido, Storms, Sun's day/night shortcut, safe warp arrivals, indoor escape, tracker save inventory and wrong-age pickup reporting. No game data or new public settings.
+- Player help, logic, settings and tracker docs distinguish Kareem's plays from headless evidence and inferred site responses. Focused regressions cover adult Mido, Storms, the clock shortcut, safe warp arrivals, indoor escape, tracker inventory and wrong-age pickup reporting.
 
 ## What the native fields mean — and what not to change
 
@@ -74,7 +78,7 @@ These are UI variants, not twelve gameplay tests. Only child Bow item-bar lock/r
 | Early Door modes | Safe: Song-only's child opening already allows either ocarina with learned Time song. Adult Fairy at the song-only altar (`Beyond Door of Time`) counts only while `adult_fairy_time_block` is on. Open does not require music. Both keep the Impa send-off and Field Owl Arrival clock latch. Playing does not synthesize those events or a route back to child. |
 | Song of Time | Instrument ownership is not song ownership, lesson completion, moat access or the Door event. While `adult_fairy_time_block` is on, adult Song of Time sites count **held Fairy + learned song**; room, age, notes and other prerequisites still apply. This is an inference, not an adult-Fairy play of any block or altar. |
 | Day/night fix `6d3c0030` | Keep `Compiler._time_of_day`: with `ensure_tod_access` enabled it compiles `can_play(Suns_Song)`, not raw possession. Reached time still suffices; opposite time needs playable Sun (including notes), and `adult_fairy_clock` decides whether adult Fairy supplies it. Dampé's special window still requires reached night. With enforcement off, the existing time shortcuts remain unconditional. The separate actual-seed entrance validation is untouched. |
-| Warp escape | Bolero's safe arrival still needs a usable Hookshot or one of Minuet/Serenade/Nocturne/Prelude already playable. Colossus needs one of those four. An indoor escape still needs a verified route home with current gear. No self-rescue by the landing's reward, no assumed Farore point, new walking edge or new safe destination. The newly credited case, a held safe song with Fairy as adult, exists only while `adult_fairy_warp` is on; no warp was played in that state. |
+| Warp escape | Bolero's arrival still needs a usable Hookshot or a safe song already playable; Colossus needs one of the four safe songs. No self-rescue with the landing's reward or an assumed Farore point. The two demonstrated warps support, but do not exhaustively verify, that escape policy. |
 | Mido, Storms grottos and other song checks | While their switch is on they open for the learned melody and either instrument, not a bare instrument. Their non-musical requirements and native story checks stay intact. |
 
 `patch/door.py`'s owned-stone Door checks `IsGet.Item_Ocarina_Time` independently; the port's `oot_sot` / `stones_oot_sot` predicates also require tier 2. `patch/door_stage.py` keeps the early-mode story latch, and the fill/search still prove the first adult return without borrowing optional child items. The moat song remains a child story/lesson check; Dampé's race still requires Hookshot for the windmill exit, not Song of Time. Scarecrow and Distant Scarecrow still need the song and the correct grapple tier. None is a grant made by the new instrument rule.
@@ -103,4 +107,4 @@ Compare identical recipe and seed against **`800a4598`**, the actual merge base,
 
 No new exhausted seeds or permanent lost checks expected from the instrument relaxation. This is not a sweep result, an entrance qualification or a promise that every former refusal becomes constructible.
 
-**Focused verification (2026-12-02):** 51 passed, two pytest collection deprecation warnings. Each of the nine switches was turned off alone in a compiled test world: an adult then needed Time for precisely that response; Time and child controls retained their routes. Cases include recognizing Minuet versus dispatching it, a Colossus arrival relying on Prelude, and the same melody at a gossip stone versus a puzzle. Separate controls cover the closed Door, lessons, reached time, the tracker and indoor escape. No seed build, sweep, gate or boot; these results verify the solver, not the unplayed engine responses.
+**Focused rerun after row 8:** 51 passed in 11.64s, with two pytest collection deprecation warnings. The rollback tests disable each response separately, preserving child and Time controls; other cases cover the closed Door, lessons, reached time, tracker inventory and indoor escape. This verifies the solver, not additional native responses. No seed build, sweep, gate or boot by this track.

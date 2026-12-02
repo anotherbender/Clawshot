@@ -468,9 +468,12 @@ Kareem passed the child and adult checks on Longshot rc.7 on 2026-11-19: adult S
 and Time stayed selected after Continue. In the unchanged adult check, Sun's Song also worked while
 holding Fairy, with Time also owned. On 2026-12-01 Kareem played adult Sun's Song with **only Fairy**,
 already selected on the D-pad, in Hyrule Field: the song was recognized without an equip step. He used a
-private edited copy of an adult save; an adult with only Fairy happens only in a seed. Logic counts either
-instrument for lessons and, provisionally, for every other adult song use: time of day, warps, escapes,
-Mido, puzzles and the rest are the solver's inference, not play ([adult Fairy record](../plans/rounds/r26-adult-fairy-ocarina.md)).
+private edited copy of an adult save; an adult with only Fairy happens only in a seed. On 2026-12-02, on a
+fresh copy of the same pin, he played Epona's Song, Song of Storms and Zelda's Lullaby with their expected
+effects. Logic counts either instrument for lessons and for every other adult song use: those four responses
+are played, warp arrivals are headless-verified, and the remaining responses (Song of Time blocks, Mido,
+Scarecrow, gossip stones) stay inferred under Claude's ruling that keeps all nine switches on
+([adult Fairy record](../plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)).
 The closed Door still requires the Ocarina of Time itself.
 The separate [scene handoff](#scene-handoffs-experimental) handles zero stock of both instruments.
 Existing seed folders and saves are not repaired.
