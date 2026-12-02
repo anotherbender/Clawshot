@@ -137,8 +137,8 @@ extending that kill to Spirit Anubis Room → Beyond Anubis, GTG Beamos Chest an
 ([Mirror Shield evidence](../plans/rounds/r22-logic.md)).
 The Spirit Temple's Silver Gauntlets chest and the exit onto the right hand both require a way to
 defeat the Iron Knuckle. Five Spirit keys can open the doors but cannot clear the fight.
-In the adult boulder hall, one of the five diamonds starts inside a Song of Time block. The chest
-beyond the hall needs all five and a playable Song of Time; the other four do not require the song.
+In the Spirit Temple's adult boulder hall, one of the five diamonds starts inside a Song of Time
+block. The chest waits for the playable song; individual diamond sphere entries do not identify the blocked one.
 King Dodongo (bombs, or Bomb Flowers with the Bracelet), the Shadow Temple skull pots and webs
 (Hammer rate 0), eye switches, in-place Bomb Flower chains, high-Beamos Hammer reach and boss
 fights keep their prior requirements. [Hammer evidence](../plans/rounds/r21-hammer.md).
