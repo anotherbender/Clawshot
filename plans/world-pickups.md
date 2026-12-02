@@ -596,3 +596,19 @@ in the rebase; all **pending** BBender's confirmation:
 - **Docs conflicts** (`docs/settings.md`, `app/settings.toml`): this branch's wording for the floor kinds was kept
   over 0.3.2's "Fairy at a freestanding roof remains excluded" and "never the Fairy Ocarina".
 - The Hammer's Freestanding entry now cites a record that is on main (his section 17); that pending point is closed.
+
+### BBender's answers to the pending points, 2026-12-02
+
+BBender, asked point by point: "i agree to your picks. For things that just havent be tested yet, lets do another
+run before opening this pr for review". So:
+
+- Confirmed: W35 in every seed (the spec's 5.5 "shuffles off = byte-identical" gives way for `RSDB/PouchActorInfo`
+  and the size table); the private keyword's removal; Kareem's Hammer test cases covered by the byte comparison and
+  ported only if he asks; this branch's docs wording; save, title, load as the leave-and-return check.
+- **The `trial` category is removed** from the table reader, the builder and the tests (a `trial` key is now an
+  unknown key).
+- **Another run before review** (the pull request is a draft until then): seed WP9 (new game, built from head
+  `1c00380`, no QA change): Fairy Ocarina and Zelda's Lullaby in Mido's chests and Epona's Song from Saria (the
+  Large get at a chest and a gift), Megaton Hammer at the Kokiri Shop rupee (the inferred Rupee pairing), Sun's
+  Song and Song of Storms at the training enclosure rupees (the Large get at a rupee). Seed WP10 (save
+  child-deku-tree-gohma-beaten): Boomerang at Gohma's heart (the inferred BossHeart pairing). Results follow below.
