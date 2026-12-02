@@ -131,10 +131,11 @@ Kareem checked each one's model, text and use from a chest on Longshot 3.2.0 (20
 to Scrubs. Fixed Deku Stick (20) and Nut (30) capacity upgrades may go to Scrubs, chests and, with Token shuffle,
 Skulltulas: both were played from chests, and both from Skulltulas (the Nut upgrade earlier, on Longshot rc.3).
 
-**Confirmed with Gift shuffle:** the first two Bombchu Bowling wins and both normal
-shooting-gallery prizes give the seed's rewards (`R10-MINIGAMES-CHILD-JABU`,
-`R10-MINIGAMES-ADULT`). Later wins give the game's usual rupees. Expert galleries stay unshuffled:
-their native rewards are repeatable wallet rupees (Market 30, Kakariko 70), not unique first prizes.
+**Confirmed with Gift shuffle:** Kareem confirmed the first two Bowling rewards and the normal first
+prize at both galleries. He also saw the repeat rupee at the child gallery and the third Bowling win.
+Later wins retain the usual rupee payouts; the adult gallery repeat was not part of that check
+([minigame play records](plans/playtest/answers.md)). Expert galleries stay unshuffled: each perfect
+expert win, including the first, pays the usual wallet rupees: Market 30, Kakariko 70.
 
 **In every seed, the Lost Woods ocarina memory game's first won round gives its prize once**, whether
 shuffled or the vanilla Heart Piece; later sessions retain native payouts. The separate **Bag bombs without the
@@ -142,9 +143,9 @@ Bracelet** option is experimental and off by default; it keeps the Bomb Bag requ
 unchanged. Kareem played both on Longshot 3.2.0 (2026-11-25), including after a reload
 ([recent checks](#recent-in-game-checks), [play record](plans/rounds/r22-games.md)).
 
-**New with Gift shuffle:** the child Market Potion Shop bottle tutorial and Dampé's graveyard
-digging prize now give shuffled rewards. Both passed their in-game checks on 2026-11-10
-(`R10-MARKET-BOTTLE-FIX`, `R10-DIGGING`). The shop's corrected swap passed re-entry and shopping;
+**With Gift shuffle:** the child Market Potion Shop bottle tutorial and Dampé's graveyard
+digging prize give shuffled rewards. Both passed their in-game checks on 2026-11-10
+([play records](plans/playtest/answers.md)). The shop's corrected swap passed re-entry and shopping;
 Dampé still shows a heart prize but gives the shuffled item.
 
 With **Gift** on, **Medigoron, Granny and the Wasteland carpet seller** each sell one shuffled
@@ -225,11 +226,7 @@ Kareem reported these played checks:
   and triggers no escape/moat scene.
 - **Taking the Fairy Ocarina after the Ocarina of Time keeps Time selected in new seeds.** Child and adult checks
   passed, including adult Sun's Song and Continue. Adult Sun's Song also worked with Fairy in the control,
-  with Time also owned. On the stock game, Kareem played Sun's Song recognition and then Epona's Song, Song
-  of Storms and Zelda's Lullaby with their expected effects, all with **only** the Fairy Ocarina (a private
-  edited save; that state happens only in a seed). Warp arrivals are headless-verified and the remaining
-  responses stay inferred; Claude's ruling keeps all nine per-kind switches on
-  ([adult Fairy record](plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)). The separate lesson-handoff checks are recorded below.
+  with Time also owned. The separate lesson-handoff checks are recorded below.
 - **Mido still checks sword and shield after an early Zelda visit.** The repaired passage and Deku Tree mouth
   stayed open after reloading in Kareem's check.
 - **Dampé will not start a race without Hookshot or Longshot.** The no-Hookshot check faded back in front of
@@ -327,10 +324,26 @@ Kareem reported these played checks:
   first-prize offer were read without reported clipping. This does not qualify every branch or language
   ([reading receipt](plans/rounds/r25-hints.md)).
 
+**Longshot 3.2.0 (2026-12-01/02):**
+
+- **Adult Fairy Ocarina:** on the unmodified game with a private edited save, Kareem took out the
+  preselected Fairy without owning Time. Sun's Song was recognized; Epona's Song, Song of Storms at an
+  unopened hole and Zelda's Lullaby at a Great Fairy gave their expected effects. Automated checks reached
+  the Prelude and Minuet destinations; these were not human play checks. Other song responses and
+  choosing a newly acquired Fairy from an empty instrument slot remain unplayed
+  ([song evidence](plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)).
+- **Crater paths:** Hover Boots reached Goron City from the Bolero island. The summit route worked with
+  its rocks already broken. A later check passed the left grey rock with Hover Boots in both directions;
+  the separate Great Fairy rock needed the Hammer. New-seed logic still requires the Hammer across the
+  summit cut and does not count that Hover bypass yet ([logic and limits](docs/logic.md)).
+
 Story-dialogue skipping is not available yet; it is withdrawn for 0.2.3.
 
 ### Known issues
 
+- **Crater logic is stricter than the game.** It requires the Megaton Hammer between Goron City's crater
+  door or the Bolero pad and the summit in either direction, and for the Great Fairy. Hover Boots passed
+  the left rock both ways in game but are not counted there yet. Bean exits remain unplayed.
 - **Older seed outputs can skip Dampé's first prize.** The former item-based selector always chose the second
   race with a Hookshot/Longshot owned. New seeds repair this, but do not rewrite an older seed's overlay.
   Seeds from 0.2.3 to 0.2.6 can need that missing item: look up `Graveyard Dampe Race Hookshot Chest` in their

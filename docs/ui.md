@@ -308,6 +308,9 @@ on 2026-11-10. This does not confirm its NUP file picker or browser/Tk picker.
 
 Update-check tests replace the GitHub request with invented replies; they never contact GitHub. A live
 check against GitHub has not been verified by the maintainers.
+Kareem approved screenshots of the update prompt and notice, but the first-launch question in a real
+app window is still unverified. Screenshot approval does not establish a live check or opened release link
+([update-check evidence](../plans/rounds/r26-update-check.md)).
 
 Not implemented in the current checkout:
 - gamepad/Steam Deck controller navigation (keyboard/mouse only);
