@@ -11,11 +11,11 @@ The opening movie is removed by default (fast start ``intro``); ``--skip`` alone
 playtest: ``--areas KokiriForest LostWood InsideTheDekuTree --goal "'Defeat Queen Gohma'"``). ``--shuffle Gift`` also
 moves the event gifts that can be changed (``clawshot.patch.gifts``); the others keep their items.
 ``--shuffle Scrub`` adds the four saved one-time scrub families; repeat vendors stay vanilla.
-``--shuffle BossHeart`` adds native-only boss-heart pickups (off; in-game acceptance pending).
-``--shuffle Freestanding`` adds the fourteen saved heart-piece floor checks (native palette only; off).
+``--shuffle BossHeart`` adds the boss-heart pickups (off).
+``--shuffle Freestanding`` adds the fourteen saved heart-piece floor checks (off).
 ``--shuffle Token`` (off) shuffles all 100 native Gold Skulltulas across explicitly played reward families
 (``clawshot.generate.tokens``); tokens may also go to chests. Token without Chest is refused.
-``--shuffle Rupee`` (experimental, off; built, not played) shuffles admitted ordinary native floor rupees.
+``--shuffle Rupee`` (experimental, off) shuffles admitted ordinary native floor rupees.
 Each keeps its saved Hash on every age copy and takes only rewards already proven as floor pickups.
 ``--shuffle-master-sword`` (experimental, off) makes the Temple of Time pedestal's first pull a check and the Master
 Sword a shuffled chest item; the pedestal still moves Link between ages. It needs Chest, and generation refuses it
@@ -72,8 +72,8 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help=(
             "types; Shop: native displays; Gift: supported; Scrub: once sales; "
-            "BossHeart/Freestanding: native pickups; Token: Gold Skulltulas, with Chest; "
-            "Rupee: experimental, built not played: admitted native floor rupees, proven floor rewards only"
+            "BossHeart/Freestanding: floor pickups; Token: Gold Skulltulas, with Chest; "
+            "Rupee: experimental: admitted native floor rupees, proven floor rewards only"
         ),
     )
     parser.add_argument(
