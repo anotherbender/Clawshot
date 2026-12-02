@@ -636,3 +636,20 @@ recorded above.
 After this run no admitted pairing of phase 1 is inferred: the table's entries for Boomerang at BossHeart (WP-B4)
 and Megaton Hammer at Rupee (WP-R4) cite their own rows. Still unplayed with W35: gifts that show a get pose, and
 the Fairy Ocarina's Large get at a rupee spot (its row WP-R2 predates W35; songs at rupees are shown by WP-R5, WP-R6).
+
+### Third run, 2026-12-02: gifts with a get pose, an unshuffled lesson, the Fairy Ocarina at a rupee
+
+Seeds built from head `ea94ce9`, no QA change; BBender, Longshot 3.2.0. Every run's log shows
+`mods: RSDB/PouchActorInfo.Product.111.rstbl.byml.zs` (the file W35 changes).
+
+| Row | Result | Evidence |
+|---|---|---|
+| WP-L1 Zelda's Lullaby taught by Impa, **unshuffled** (seed WP12, base 8201, shuffle Chest only, songs at their lessons), save child-castle-courtyard-impa | PASS, lesson unchanged | "lesson looked the same". Bridge: `IsGet.Item_Melody_ZeldaLullaby` 0 before, 1 after. So the Large row does not change a native lesson scene. |
+| WP-R7 Fairy Ocarina at KF Training Enclosure Northeast Rupee (seed WP11, base 8103, shuffle Chest, Gift, Rupee), new game | Large get PASS | "fanfare played". Log: `Obj_Clawshot_Ocarina_Fairy.pack.zs`. Bridge: `IsGet.Item_Ocarina_Fairy` 1. Closes WP-R2's open fanfare. |
+| WP-G2 Song of Storms as LW Target in Woods, seed WP11, save child-lost-woods-target-stump | Large get PASS | "all passes"; asked about the fanfare: "fanfare played, the one before that too". Bridge before: `IsGet.Item_Melody_StormSong` 0; the read after did not answer (no flag evidence). |
+| WP-G3 Bolero of Fire as Kak Anju as Child, seed WP11, save child-kakariko-anju-last-cucco | Large get PASS | "fanfare played". Bridge before: `IsGet.Item_Melody_FireBolero` 0; the read after did not answer (no flag evidence). |
+| WP-G4 Nocturne of Shadow as HC Great Fairy Reward, seed WP11, save child-castle-great-fairy | Large get PASS | "fanfare played, all passes". Bridge: `IsGet.Item_Melody_ShadowNocturne` 0 before, 1 after. |
+
+With this the Large get of W35 is played at every delivery kind phase 1 touches: boss heart, floor heart piece,
+rupee spot, Skulltula drop, chest, three gifts with a get pose, and an unshuffled lesson (unchanged). The gifts
+played are songs; an ocarina at a gift stays out of this phase (W33).
