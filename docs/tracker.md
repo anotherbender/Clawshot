@@ -242,6 +242,10 @@ connections and is always location-spoiler-free, even while the app tab's spoile
 A paired seed needs its actual seed number and complete versioned map to reconstruct in-logic.
 Missing, incompatible or altered map metadata disables in-logic with a reason; inventory tracking
 continues. [Experimental setting and play boundary](settings.md#dungeon-entrances-experimental).
+Known paired-map limit: the revealed Forest blue-warp label says **KF Outside Deku Tree** instead of
+native logic's **Kokiri Forest**. Those adult regions connect freely, but the precise landing is unplayed.
+No physical warp is changed. An actual entrance swap also needs a complete, unmodified supported dump:
+altered arrival/preload values can pass the writer's checks and produce broken routes.
 
 ## OBS Browser Source
 

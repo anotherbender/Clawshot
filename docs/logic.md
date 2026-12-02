@@ -55,10 +55,10 @@ Boomerang ban. [Per-rule evidence and unplayed alternatives](../plans/rounds/r20
 Dodongo's torch-room route accepts plain adult arrows through its permanently lit candle: Kareem
 played that method on Longshot 3.2.0 (0.2.6), without Fire Arrows. Child Sticks and Din's remain valid
 **for those candles**. Its three candles open the room-8 door to the room-9 floor switch, which opens
-the staircase door; they do not directly open the latter. The unplayed adult lobby ledge and
-Climb→Bomb Bag ledge Hover/Longshot shortcuts are closed (R25 T1/T2); the lower-Lizalfos/candle and
+the staircase door; they do not directly open the latter. The adult lobby archway bypass and unverified
+Climb→Bomb Bag ledge Hover/Longshot shortcuts are closed; the lower-Lizalfos/candle and
 upper-Lizalfos/timed-eye approaches remain. Din's is not admitted as staircase Bomb Flower-chain
-startup (T3): its ignition-to-manager timing is unproved. Normal explosives and carried flowers
+startup: its ignition-to-manager timing is unproved. Normal explosives and carried flowers
 remain; no Hammer startup or disabled movement trick is newly admitted.
 
 **Gerudo Training Ground lobby eye:** Kareem's short Hookshot activated the entrance eye and
@@ -69,21 +69,21 @@ remain unchanged; no timed-statue or hidden-eye Hookshot method is inferred.
 [Played result and scope](../plans/rounds/r25-audit.md#gtg-lobby-eye-hs-played-pass-and-dc-closed--2026-12-01).
 
 **Shadow Temple's absent Time Blocks:** the reverse Before Boss→SoT Block edge and two
-Invisible Blades recovery-heart rules are closed (R25 T5/T6). The remake places no Time Blocks
+Invisible Blades recovery-heart rules are closed. The remake places no Time Blocks
 in this dungeon. Its forward block-to-boss bypass was already closed; neither that guard,
 the ordinary bomb bridge, the fifth-key Boss Key chest nor the boss-key door is loosened.
 The unsupported heart rules gain no new physical pickup link.
 
 **Sacred Forest Meadow's upper hole:** `can_blast_or_smash` matches Zora's Domain's cover
 predicate, as Kareem accepted via Claude on2026-11-30 for the same native bomb-cover class.
-Adult ordinary bombs are PLAYED (R8-SFM-TOPHOLE,2026-11-09); Hammer and child bombs are accepted
+Adult ordinary bombs were played on 2026-11-09; Hammer and child bombs are accepted
 by analogy, not site play. The helper retains its existing Bombchu branch without a separate
 site receipt. The chest and Gossip Stone use this cover gate but retain their **adult + Song
 of Time** clearing gates; child entry alone does not admit those checks. Storms still opens
 only the separate Wolfos hole. The ordinary bag/lift and adult-only Hammer capability are unchanged.
 
 **Forest Temple's blue warp:** first-clear and repeat escapes land in **Kokiri Forest**,
-not Sacred Forest Meadow (R25 BW1). Native `Dm_SY_BancChange_EscapeDungeon` Event209 and
+not Sacred Forest Meadow. Native `Dm_SY_BancChange_EscapeDungeon` Event209 and
 Event212 both reserve `KokiriForest_Adult`, named start `WarpFromForestTemple`; first clear
 visits the Sage Room before that final hop. The inherited direct Meadow edge is closed,
 so completion no longer bypasses the ordinary Lost Woods/Mido approach. This corrects the
@@ -558,8 +558,10 @@ Shadow, Spirit and all other mouths remain native. No physical age blocker, boss
 
 Source access rules remain at the outer mouth; dungeon traversal, locations and key ownership remain
 inside. Native Spirit hand routes remain separate. The on-mode graph uses native blue-warp final
-landings, not inverse shuffled returns. Forest ends in Kokiri Forest; MAIN now agrees after
-cs25c's separate BW1 audit, integrated at `fdf03079`. No blue-warp game resource is patched here.
+landings, not inverse shuffled returns. Forest ends in Kokiri Forest in native logic.
+Paired metadata instead names **KF Outside Deku Tree**, even on an identity map. These adult regions
+connect freely, so no lost check is demonstrated; the exact landing remains unplayed.
+No blue-warp game resource is patched here.
 Existing first-clear clock metadata is retained; it is not a claim that repeat warps reset the clock.
 
 On mode enables actual time-access predicates without enabling inherited OoTR entrance shortcuts.
@@ -568,16 +570,23 @@ and Goron Tunic approach families, never assumes they are already held. The no-s
 adds admitted front-arrival/return components to the native scope, including identity maps;
 it does not certify every unmodeled ordinary room. The Crater centre/Fire-front certificate and
 verified-return Bolero arrival rule now belong to the native world for **all seeds**, not to paired
-mode. This preserves paired behavior from `6dca38b2`; there is no second override or shortcut.
+mode. There is one shared arrival guard, not a separate paired-mode shortcut.
 The inherited walking edges stay unchanged; Hover Boots and bean returns still need play checks
 in both directions. Arrival rewards cannot supply their own first escape, and pooled sphere
 checks are not an exhaustive certificate for every optional pickup order.
+Bolero without the Hookshot or another warp song strands you; load an earlier save.
+For logic, an adult's escape is an already usable Hookshot/Longshot or already playable Minuet,
+Serenade, Nocturne or Prelude. Requiem alone, Farore's Wind, Hover Boots, beans or the arrival's own
+reward do not establish a safe escape.
 
 The writer validates native actor Hash/type/routes, destination starts and era layers, then transplants
 whole compatible arrival bundles in both directions. It changes front prefetch resource pointers while
 preserving source bounds/radii/gates and native boss/side preloads. Resource-size support for loose
 GameBancParam files was checked against all 80 native allocations; shapes, not guessed padding, determine
 their size. Pack inputs include the destination/start registries and those parameter files.
+Known input limit: on an actual swap, unfamiliar arrival events, an incomplete intro-field pair or an
+altered preload path can pass validation and produce broken routes from an incomplete or changed dump.
+This was not observed on the intact supported dump; use a complete, unmodified dump.
 [Contracts, evidence and pending play](../plans/rounds/r25-entrances.md).
 
 ## Spoiler contract
