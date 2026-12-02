@@ -93,11 +93,13 @@ can be marked.
   hearts, Gold Skulltula tokens, bottles, magic and dungeon items, plus the seed's starting items.
   The spoiler's placements are never used, so in-logic gives nothing away.
   An adult holding only the Fairy Ocarina (possible only in a seed) counts as able to use a learned song,
-  as the seed logic does. Kareem played Sun's Song, Epona's Song, Song of Storms and Zelda's Lullaby that
-  way; warp arrivals are headless-verified, and the marks for the remaining responses rest on Claude's
-  ruling that keeps all nine switches on, not play
-  ([adult Fairy record](../plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)). Fairy stock is not ownership of the
-  Ocarina of Time: the tracker still distinguishes the two for the closed Door of Time.
+  as the seed logic does. On Longshot 3.2.0, Kareem got Sun's Song recognition, Epona's Song's effect,
+  Storms opening a hole and Lullaby calling a Great Fairy. Automated checks reached the Prelude and
+  Minuet destinations. Song of Time blocks, Mido, Scarecrow summons, gossip-stone fairies and other
+  warp escapes still count without individual play checks
+  ([song evidence](../plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches)). This is
+  automatic, not an extra tracker switch. Fairy stock is not ownership of the Ocarina of Time:
+  the tracker still distinguishes the two for the closed Door of Time.
 - **Used-up items.** A trade item, Ruto's Letter or a shield counts once the save shows you got it,
   even after you traded it on, delivered it, or lost the shield. Bombchus count once found, even when
   used, but only with a held Bomb Bag. Bought Bombchus without the bag are not explosives.

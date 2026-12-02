@@ -154,13 +154,13 @@ What has in-game evidence:
   and the corrected first adult arrival have passed checks.
 
 The two Bombchu Bowling prizes and both normal shooting-gallery prizes are confirmed in game
-(`R10-MINIGAMES-CHILD-JABU`, `R10-MINIGAMES-ADULT`). The first expert gallery wins are the only
+([minigame play records](../../plans/playtest/answers.md)). The first expert gallery wins are the only
 minigame checks not shuffled yet; their tests have not run. Four kinds of one-time Deku Scrub
 sale are enabled; not every shuffled sale has recorded acceptance.
 
 With Gift shuffle, the child Market Potion Shop bottle tutorial and Dampé's graveyard digging
 prize now give shuffled rewards. Both passed their in-game checks on 2026-11-10
-(`R10-MARKET-BOTTLE-FIX`, `R10-DIGGING`); the corrected shop swap passed re-entry and shopping.
+([play records](../../plans/playtest/answers.md)); the corrected shop swap passed re-entry and shopping.
 Digging still shows a heart prize but gives the shuffled item.
 
 With **Gift** on, Medigoron, Granny and the Wasteland carpet seller each sell one shuffled item
