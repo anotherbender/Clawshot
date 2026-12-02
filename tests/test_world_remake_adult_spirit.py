@@ -72,3 +72,15 @@ def test_five_keys_do_not_clear_the_iron_knuckle_on_the_right_hand_route():
     search.collect("Megaton Hammer")
     assert search.can_access(chest, ADULT)
     assert search.can_reach("Desert Colossus Hands", ADULT)
+
+
+def test_boulder_hall_reward_needs_five_diamonds_and_a_playable_song_of_time():
+    world = spirit_world("Spirit Temple Boulder Room")
+    chest = world.locations["Spirit Temple Early Adult Right Chest"]
+    diamond = "Silver Rupee (Spirit Temple Adult Boulders)"
+    search = Search(world, [diamond] * 5 + ["Ocarina of Time"])
+    assert not search.can_access(chest, ADULT)
+    search.collect("Song of Time")
+    assert search.can_access(chest, ADULT)
+    short = Search(world, [diamond] * 4 + ["Ocarina of Time", "Song of Time"])
+    assert not short.can_access(chest, ADULT)
