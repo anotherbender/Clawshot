@@ -381,9 +381,8 @@ not make Granny's shuffled reward a fixed five rupees; she can sell another item
 Without `Gift`, these merchants keep their normal sales.
 
 Medigoron needs **no wallet upgrade**: the starting wallet holds his 200-rupee price. His adult
-room-access requirement remains. To reach the carpet seller, come from the **Gerudo Fortress
-side of the Wasteland** and cross with **Hover Boots or Longshot**, or enable the existing opt-in
-Wasteland crossing trick. The trick is off by default; it is not a new merchant shortcut.
+room-access requirement remains. Approach the carpet seller from the Gerudo Fortress side.
+Clawshot counts Hover Boots or the Longshot for the sand crossing.
 
 Kareem played the shuffled purchases, saved returns and normal repeat sales on Longshot 3.2.0
 (2026-11-27), including Blue Potion refills without extra bottles and Medigoron's replacement

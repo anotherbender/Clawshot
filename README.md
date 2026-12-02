@@ -131,10 +131,11 @@ Kareem checked each one's model, text and use from a chest on Longshot 3.2.0 (20
 to Scrubs. Fixed Deku Stick (20) and Nut (30) capacity upgrades may go to Scrubs, chests and, with Token shuffle,
 Skulltulas: both were played from chests, and both from Skulltulas (the Nut upgrade earlier, on Longshot rc.3).
 
-**Confirmed with Gift shuffle:** the first two Bombchu Bowling wins and both normal
-shooting-gallery prizes give the seed's rewards. Later wins give the game's usual rupees
-([minigame play records](plans/playtest/answers.md)). Expert galleries stay unshuffled:
-their native rewards are repeatable wallet rupees (Market 30, Kakariko 70), not unique first prizes.
+**Confirmed with Gift shuffle:** Kareem confirmed the first two Bowling rewards and the normal first
+prize at both galleries. He also saw the repeat rupee at the child gallery and the third Bowling win.
+Later wins retain the usual rupee payouts; the adult gallery repeat was not part of that check
+([minigame play records](plans/playtest/answers.md)). Expert galleries stay unshuffled: each perfect
+expert win, including the first, pays the usual wallet rupees: Market 30, Kakariko 70.
 
 **In every seed, the Lost Woods ocarina memory game's first won round gives its prize once**, whether
 shuffled or the vanilla Heart Piece; later sessions retain native payouts. The separate **Bag bombs without the
