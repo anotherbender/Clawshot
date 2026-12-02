@@ -276,4 +276,87 @@ Not rerun tonight: corpus timings, whole-corpus native requalification, full pro
 The original 208-file seed proof is pre-merge evidence, not a new post-merge A/B claim.
 No player-run folder was touched. Play rows: none, 0 minutes. Final head is in the one-line FROZEN post.
 
+## Explicit native sample gate invocation (Claude's 22:58 answer)
+
+This is documentation/handoff only; no tests, seeds, sweeps, gate or boot were run for this update.
+Kareem accepted the macOS 15 native-wheel floor on 2026-12-01; the shipping design now records his words,
+his available macOS 12 iMac's Python path, and the absence of native macOS hardware qualification.
+
+### Where the Windows DLL comes from
+
+The existing **local development build**, not an installed/published wheel:
+`E:/OOTRemake/clawshot-r25/rust-byml/rust/byml/target/release/_native.dll`.
+It was built by the earlier approved `cargo build --release --locked --manifest-path
+rust/byml/Cargo.toml -j 2` and copied, without transformation, to
+`E:/OOTRemake/work/r26-rust-phase1/native/clawshot_byml/_native.pyd`.
+The same directory contains the adapter copied from `rust/byml/python/clawshot_byml/__init__.py`.
+The source DLL and staged PYD both currently hash to:
+
+```text
+SHA-256 5abdf28339b7017376c75e86443673281cb16ec2afad9edf403d256ac3a74acb
+```
+
+Source/staged adapter SHA-256 is
+`2b70e17d623bafb7dcef8425817fcadc7db2484401c7b85923f827527174d867`.
+Both pairs were checked by static hashing only. No rebuild is needed to repeat this branch's bounded proof.
+This is a Windows x64 development artifact, not macOS qualification or a release dependency.
+
+### Exact command, from the gate's merged checkout
+
+Run the following PowerShell block **from the batch/gate checkout containing this track** when Claude
+permits the run. It deliberately uses that checkout's `src`, not this track's source tree. The launcher
+uses the existing Python executable only for stdlib process creation; uv runs pytest in the gate project.
+Environment changes are child-local. No player-game, gate-lock or scheduling permission is implied by
+this command; obey Claude's current limits.
+
+```powershell
+@'
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path.cwd()
+env = dict(
+    os.environ,
+    PYTHONPATH=os.pathsep.join((
+        str(root / "src"),
+        "E:/OOTRemake/work/r26-rust-phase1/native",
+    )),
+    CLAWSHOT_WORKERS="1",
+    CLAWSHOT_BYML_BACKEND="python",
+    CLAWSHOT_TEST_NATIVE_REQUIRED="1",
+    OOT_ROMFS="E:/Games/Hookshot/romfs",
+)
+result = subprocess.run(
+    [
+        "uv", "run", "--with", "pytest-xdist", "pytest", "-n", "2",
+        "-m", "dump",
+        "tests/test_byml_native.py::test_dump_fixed_native_sample",
+        "-q", "-rP",
+    ],
+    cwd=root,
+    env=env,
+    creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS,
+)
+sys.exit(result.returncode)
+'@ | & E:/OOTRemake/clawshot-r25/rust-byml/.venv/Scripts/python.exe -
+```
+
+`PYTHONPATH`'s native entry is the **parent** of `clawshot_byml`, not the package directory or DLL.
+This single test compares the independent Python codec with the required native codec; the public facade
+remains Python. `OOT_NUP`/`OOT_DUMP` are unnecessary here. Expected proof is one passing test with
+49 supported documents / 60,335,656 decoded bytes, five common unsupported controls, zero mismatches.
+An absent/incompatible native binary fails the required fixture rather than skipping it.
+
+### Gate without the native settings
+
+**Yes: the ordinary gate can pass without these native settings and its default backend stays pure
+Python.** With no compatible native package available and `CLAWSHOT_TEST_NATIVE_REQUIRED` unset, the
+optional native tests (including this dump test) **skip**. That is permitted for the Python-only release
+but **does not prove native equality**. If `OOT_ROMFS` is unset, dump tests also skip independently.
+Leave `CLAWSHOT_BYML_BACKEND` unset or `python`; no native retry or automatic selection is introduced.
+This describes the gate's contract, not a claim that a new full-project gate was run tonight.
+
+
 

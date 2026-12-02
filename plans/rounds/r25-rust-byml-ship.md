@@ -190,6 +190,12 @@ macOS 15 is deliberate: qualify the oldest runtime actually covered by the writt
 setting an older deployment tag and implying it was tested. Lowering that floor requires a real old-runtime
 qualification row. No universal2 initially; no Rosetta-only proof in place of a native architecture test.
 
+**Floor accepted by Kareem, 2026-12-01.** Asked whether macOS 15 native wheels with the Python path on
+older Macs are acceptable, he answered: "That's fine, only Mac currently available to me is an old iMac on 12".
+That macOS 12 iMac must take the Python fallback; it cannot qualify either native macOS wheel.
+No native macOS build has a hardware test yet. Acceptance of the floor is not native build/runtime
+qualification; the Linux/macOS workflow rows remain unrun and the workflow remains disabled.
+
 Explicitly out of the native matrix: Windows ARM64/x86, Linux ARM64/i686/other CPUs, musllinux/Alpine,
 glibc < 2.28, macOS < 15, PyPy, GraalPy, free-threaded Python, and other Python minor versions until qualified.
 The shared source/Python path remains available where the rest of Clawshot works. `abi3` can reduce future
