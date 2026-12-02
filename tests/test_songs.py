@@ -7,7 +7,7 @@ import pytest
 from synthetic_effects import HEART_ACTION_USERS, HEART_USERS, build_bffh, build_table
 
 from clawshot.formats import byml, elink, sarc, vfx, zsdic
-from clawshot.patch import getitem, songs
+from clawshot.patch import getitem, pickup_builder, songs
 from clawshot.patch.plan import PatchError
 
 EFFECTS = songs.load_effects()
@@ -372,8 +372,8 @@ def test_actor_info_works_on_a_table_earlier_steps_changed():
 
 def test_pickup_rows_come_from_the_arrow_and_the_song():
     info = rows_by_id(songs.patch_actor_info(doc(actor_info()), pickups=True))
-    game = byml.read(songs.patch_game_actor_info(doc(game_actor_info())))
-    pouch = byml.read(songs.patch_pouch_actor_info(doc(pouch_actor_info())))
+    game = byml.read(pickup_builder.patch_game_actor_info(doc(game_actor_info()), getitem.SONG_MODELS))
+    pouch = byml.read(pickup_builder.patch_pouch_actor_info(doc(pouch_actor_info()), getitem.SONG_MODELS))
     before = {r["__RowId"]: r for r in actor_info()}
     for table in (list(info.values()), game, pouch):
         ids = [r["__RowId"] for r in table]
@@ -395,7 +395,8 @@ def test_pickup_rows_come_from_the_arrow_and_the_song():
         ]
         assert got["InstanceHeapSize"] == arrow["InstanceHeapSize"]
         assert game_ids[pickup] == {**game_actor_info()[1], "__RowId": pickup}
-        assert pouch_ids[pickup] == {**native_pouch[song], "__RowId": pickup}
+        assert pouch_ids[pickup] == {**native_pouch[song], "PouchGetType": "Large", "__RowId": pickup}  # W34
+        assert pouch_ids[song] == native_pouch[song]  # the native row is unchanged
 
 
 def test_pickup_pack_is_the_arrow_with_the_song_identity(built):
@@ -439,6 +440,7 @@ def test_pickup_pack_is_the_arrow_with_the_song_identity(built):
             {
                 "$parent": "Work/Component/PouchContentParam/KeyItemMelody.game__component__PouchContentParam.gyml",
                 "GetDemoOffsetPos": [byml.F32(0.0), byml.F32(0.2), byml.F32(0.0)],
+                "GetType": pickup_builder.LARGE_GET_TYPE,  # W34: Large on the pickup, the native song names none
                 "PouchActor": f"Work/Actor/{song}.engine__actor__ActorParam.gyml",
             },
         )

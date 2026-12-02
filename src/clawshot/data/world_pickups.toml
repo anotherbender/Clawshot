@@ -1,0 +1,336 @@
+# The world-pickups compatibility table (spec 1.1, 7.1; plans/world-pickups.md). Clawshot data; no game resources.
+# Read by clawshot.patch.pickup_table.
+#
+# It holds only TECHNICAL admission: which item the game can deliver at which location type, and the evidence for it.
+# Policy (songs only with songs = anywhere, a seed's world.items, a given location_type_items palette, world
+# excluded_items, Missable, dungeon_rewards, W14) is applied outside this file and can only narrow it (spec 1.3).
+#
+# [location_types.<Kind>]: provides = the grant types the kind's source adapter delivers, from the closed set
+#   single, equipment, bundle, bottle, progressive, foreign.
+# [items."<logic item>"] (names as in the world and data/item_actors.toml):
+#   actor          the canonical native actor the pickup grants (its PouchActorInfo row is the grant; amounts, bundle
+#                  counts and equipment targets are that row's, read from the player's dump, never copied here)
+#   grant          one grant type; a native BundleActor count above one is a bundle
+#   representation "native" (the game's own floor actor, named by world_actor) or "generated" (no world_actor: the
+#                  name is derived from actor, see below; an explicit name is refused)
+#   source         where the grant type was read: the actor's PouchActorInfo shape, as data/token_rewards.toml cites it
+#   admitted       { <Kind> = "<evidence>" }: who played it, which build, which row; or, for a pairing without its
+#                  own play, "inferred from <played rows>" (W8, spec 6.5). Every entry must cite evidence.
+#   trial          { <Kind> = "<evidence>" }: played in part; no seed builds or places it there until the entry moves
+#                  to admitted. No item has one at present.
+#   builder        a generated item only: the [builders.<name>] options its pickup is built with (default "item").
+#
+# [builders.<name>]: the options of the shared pickup builder (clawshot.patch.pickup_builder), each a declared
+# choice, never a resource name. Every key is required:
+#   animation          "native": the item's own AnimationParam member, copied; its animation set (ASRef) must be the
+#                      arrow body's, else the item is refused. "ocarina": an AnimationParam built in code from the
+#                      ocarina the item shows (getitem.animation_param), for items with no floor animation of their own
+#   pack               "native": the dump's pack of the item. "song_get_effects": the song pack as the song step writes
+#                      it (songs.patch_song_pack: the ocarina's model), whose members the pickup copies
+#   heaps              ActorInfo heaps: "body" keeps the arrow body's; "summed": InstanceHeapSize both natives' summed,
+#                      PreActorRenderInfoHeapSize the larger
+#   pouch_get_type     "explicit": the pickup's pouch component writes the native GetType itself; "inherited": it
+#                      inherits it from the item's pouch member ($parent), as the native item does; "large" (W34): the
+#                      pickup has the Large get whatever the native item's is: its pouch component writes GetType
+#                      Large unless the chain it inherits already gives Large, and its registry row's PouchGetType is
+#                      Large. The native item's own pack and row are unchanged
+#   large_get          true: the item's native get (pouch GetType and registry PouchGetType) must be Large, else refused
+#   pouch_row_dropped  PouchActorInfo fields the pickup's row leaves out of the item's native row
+#   glow               "light": the warm-white floor light (ELink user = glow user, static's light clone);
+#                      "song": the song's own effect user, which the song step writes
+#   receipt            true: the seed also gets the ocarina receipt in Dm_SY_Get / Dm_SY_Get_WithoutPlayer
+#                      (ocarina_pickup.receipt_changes)
+#
+# Generated name: "Obj_Clawshot_" + actor, where the Item_Melody_ and Item_Ocarina_ families drop the leading
+# "Item_" (Item_Melody_ZeldaLullaby -> Obj_Clawshot_Melody_ZeldaLullaby, Item_Ocarina_Time ->
+# Obj_Clawshot_Ocarina_Time, Item_Boomerang -> Obj_Clawshot_Item_Boomerang). A generated actor stands on the
+# Obj_Arrow_Fire body and is lifted (drops.FLOOR_LIFT); a native one keeps its own body and is not lifted.
+#
+# Order: the file order is the palette order of each kind (it reaches the effective settings string).
+
+[location_types.BossHeart]
+provides = ["single", "equipment", "bundle"]
+
+[location_types.Freestanding]
+provides = ["single", "equipment", "bundle"]
+
+[location_types.Rupee]
+provides = ["single", "equipment", "bundle"]
+
+# --- Builder options (plan task 6; the old per-item modules' behaviour, kept byte for byte except the songs' and
+# the Fairy Ocarina's Large get, W34) ---
+
+# A single item with its own floor animation on the arrow body's set and a Large get (round 25 Boomerang slice).
+[builders.item]
+animation = "native"
+pack = "native"
+heaps = "summed"
+pouch_get_type = "explicit"
+large_get = true
+pouch_row_dropped = []
+glow = "light"
+receipt = false
+
+# The twelve songs (plans/song-get-effects.md, "Floor pickups"): the ocarina's model with the song's effect.
+[builders.song]
+animation = "ocarina"
+pack = "song_get_effects"
+heaps = "body"
+pouch_get_type = "large"
+large_get = false
+pouch_row_dropped = []
+glow = "song"
+receipt = false
+
+# Both ocarinas (ocarina-song-drops-everywhere O7): the native row without OcarinaTypeValue (run G1t), the receipt (T1-a).
+[builders.ocarina]
+animation = "ocarina"
+pack = "native"
+heaps = "body"
+pouch_get_type = "large"
+large_get = false
+pouch_row_dropped = ["OcarinaTypeValue"]
+glow = "light"
+receipt = true
+
+# --- Native floor actors (W6): the D27 palette, kept where played ---
+
+[items."Heart Container"]
+actor = "Obj_Heart_Container"
+grant = "single"
+representation = "native"
+world_actor = "Obj_Heart_Container"
+source = "PouchActorInfo Obj_Heart_Container: KeyItem/KeyItem, Heart/HeartContainer, no BundleActor (token_rewards.toml)"
+admitted.BossHeart = "the boss rooms' own native actor; D27 palette (Claude, 2026-11-08, after Kareem's King Dodongo test; plans/decisions.md D27, plans/rounds/r7-drops.md)"
+admitted.Freestanding = "D27 native palette at the fourteen floor hearts (plans/rounds/r8-freestanding.md); inferred from Kareem's Ranch Hylian Shield floor row (plans/rounds/r18-equipment.md, Freestanding row) and the shipped floor checks"
+admitted.Rupee = "Kareem, r24 letter-source arm A: Heart Container replacement retired with its own Hash (plans/rounds/r24-rupees.md, letter-flag audit); full-palette family authorization by Claude/Kareem (r24-rupees.md, 'Authorized admission and unchanged bodies')"
+
+[items."Piece of Heart"]
+actor = "Obj_Heart_Piece"
+grant = "single"
+representation = "native"
+world_actor = "Obj_Heart_Piece"
+source = "PouchActorInfo Obj_Heart_Piece: KeyItem/KeyItem, Medium/HeartPiece, no BundleActor (token_rewards.toml)"
+admitted.BossHeart = "D27 palette (Claude, 2026-11-08, after Kareem's King Dodongo test; plans/decisions.md D27); inferred from the played King Dodongo Hylian Shield row (plans/rounds/r18-equipment.md, Boss heart row)"
+admitted.Freestanding = "the floor hearts' own native actor (vanilla); D27 palette (plans/rounds/r8-freestanding.md)"
+admitted.Rupee = "Kareem, r24 RUP01: Piece-of-Heart replacement, once, persistence PASS (plans/rounds/r24-rupees.md, row table); letter-source arm A retired with its own Hash"
+
+[items."Deku Shield"]
+actor = "Obj_Shield_Deku"
+grant = "equipment"
+representation = "native"
+world_actor = "Obj_Shield_Deku"
+source = "PouchActorInfo Obj_Shield_Deku: Shield/Equipment tab, Large, Adult/ChildEquipment Weapon_Shield_Deku (token_rewards.toml)"
+admitted.BossHeart = "D27 palette (Claude, 2026-11-08, after Kareem's King Dodongo test; plans/decisions.md D27); inferred from the played King Dodongo Hylian Shield row (plans/rounds/r18-equipment.md, Boss heart row), same shield family"
+admitted.Freestanding = "D27 native palette (plans/rounds/r8-freestanding.md); inferred from Kareem's Ranch Hylian Shield floor row (plans/rounds/r18-equipment.md, Freestanding row), same shield family"
+admitted.Rupee = "Kareem, r24 letter-source arm B: Deku Shield replacement retired with its own Hash (plans/rounds/r24-rupees.md, letter-flag audit); full-palette family authorization by Claude/Kareem ('Authorized admission and unchanged bodies')"
+
+[items."Hylian Shield"]
+actor = "Obj_Shield_Hylian"
+grant = "equipment"
+representation = "native"
+world_actor = "Obj_Shield_Hylian"
+source = "PouchActorInfo Obj_Shield_Hylian: Shield/Equipment tab, Large, Adult/ChildEquipment Weapon_Shield_Hylian (token_rewards.toml)"
+admitted.BossHeart = "Kareem, King Dodongo boss heart = Hylian Shield, played (plans/rounds/r18-equipment.md, Boss heart row; D27, plans/decisions.md)"
+admitted.Freestanding = "Kareem, LLR ranch tower floor heart Hash 9814903750835309225 = Hylian Shield, played (plans/rounds/r8-freestanding.md, llr checklist; r18-equipment.md, Freestanding row)"
+admitted.Rupee = "Kareem, r24 RUP02: Field Hylian Shield grant, equip and persistence PASS; RUP05 already-owned shield (plans/rounds/r24-rupees.md, row table)"
+
+[items."Rupees (20)"]
+actor = "Obj_Rupee_Red"
+grant = "bundle"
+representation = "native"
+world_actor = "Obj_Rupee_Red"
+source = "PouchActorInfo Obj_Rupee_Red: Rupee/KeyItem, Small/None, BundleActor Obj_Rupee_Green x20 (token_rewards.toml)"
+admitted.BossHeart = "D27 palette (Claude, 2026-11-08, after Kareem's King Dodongo test; plans/decisions.md D27); inferred from the played King Dodongo Hylian Shield row (plans/rounds/r18-equipment.md, Boss heart row)"
+admitted.Freestanding = "D27 native palette (plans/rounds/r8-freestanding.md); inferred from Kareem's Ranch Hylian Shield floor row (plans/rounds/r18-equipment.md, Freestanding row) and the shipped floor checks"
+admitted.Rupee = "Kareem, r24 RUP00: native red replacement, once, return and reload PASS at the southwest enclosure (plans/rounds/r24-rupees.md, row table)"
+
+# --- The other rupee colours: Rupee sources only (moved from token_rewards.toml's citations for rupees.ITEMS) ---
+
+[items."Rupee (1)"]
+actor = "Obj_Rupee_Green"
+grant = "single"
+representation = "native"
+world_actor = "Obj_Rupee_Green"
+source = "PouchActorInfo Obj_Rupee_Green: Rupee/KeyItem, Small/None, stockable, no BundleActor; one rupee (token_rewards.toml)"
+admitted.Rupee = "the rupee sources' own native colour (r24 all-109 port, Kareem/Claude); inferred from Kareem's RUP00 native red row, same rupee body family (plans/rounds/r24-rupees.md, row table)"
+
+[items."Rupees (5)"]
+actor = "Obj_Rupee_Blue"
+grant = "bundle"
+representation = "native"
+world_actor = "Obj_Rupee_Blue"
+source = "PouchActorInfo Obj_Rupee_Blue: Rupee/KeyItem, Small/None, BundleActor Obj_Rupee_Green x5 (token_rewards.toml)"
+admitted.Rupee = "the rupee sources' own native colour (r24 all-109 port, Kareem/Claude); inferred from Kareem's RUP00 native red row, same rupee body family (plans/rounds/r24-rupees.md, row table)"
+
+[items."Rupees (50)"]
+actor = "Obj_Rupee_Purple"
+grant = "bundle"
+representation = "native"
+world_actor = "Obj_Rupee_Purple"
+source = "PouchActorInfo Obj_Rupee_Purple: Rupee/KeyItem, Small/None, BundleActor Obj_Rupee_Green x50 (token_rewards.toml)"
+admitted.Rupee = "the rupee sources' own native colour (r24 all-109 port, Kareem/Claude); inferred from Kareem's RUP00 native red row, same rupee body family (plans/rounds/r24-rupees.md, row table)"
+
+# --- Generated ocarinas (patch/ocarina_pickup.py; kinds as ocarina_pickup.KINDS, the 2026-11-27 kind cutover) ---
+
+[items."Ocarina of Time"]
+actor = "Item_Ocarina_Time"
+grant = "single"
+representation = "generated"
+builder = "ocarina"
+source = "PouchActorInfo Item_Ocarina_Time: KeyItem/KeyItem, Large, SpecialDeal Ocarina, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's TG2 rows (2026-11-24: Fairy at Queen Gohma's heart, Time at Kak Impas House PoH, same actor and writers; plans/ocarina-song-drops-everywhere.md); kept at every floor kind by Kareem/Claude's 2026-11-27 kind cutover"
+admitted.Freestanding = "BBender, G1 and TG2 (2026-11-24): Kak Impas House Freestanding PoH = Obj_Clawshot_Ocarina_Time, no box, pickup, played at once, gone on return (plans/ocarina-song-drops-everywhere.md)"
+admitted.Rupee = "Kareem, r24 letter-source arm C: generated Time replacement retired with its own Hash (plans/rounds/r24-rupees.md, letter-flag audit, RUP12); full-palette family authorization by Claude/Kareem ('Authorized admission and unchanged bodies')"
+
+[items."Fairy Ocarina"]
+actor = "Item_Ocarina_Fairy"
+grant = "single"
+representation = "generated"
+builder = "ocarina"
+source = "PouchActorInfo Item_Ocarina_Fairy: KeyItem/KeyItem, native GetType Small, SpecialDeal Ocarina, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "BBender, G1, TG1 and TG2 (2026-11-24): Queen Gohma's heart = Obj_Clawshot_Ocarina_Fairy, pickup, played at once (plans/ocarina-song-drops-everywhere.md); kept by Kareem/Claude's 2026-11-27 kind cutover (Gohma PASS)."
+admitted.Freestanding = "BBender, WP-F1b PASS, 2026-12-02, Longshot 3.2.0: Kak Impas House Freestanding PoH (Hash 17926402522258180222) as original child, Large get, gone after save, title, load (plans/world-pickups.md, Played rows); the r22 failure there did not recur on the shared builder"
+admitted.Rupee = "BBender, WP-R2 PASS, 2026-12-01, Longshot 3.2.0: KF Training Enclosure Northeast Rupee (Hash 6618764049130440222) (plans/world-pickups.md, Played rows)"
+
+# --- Generated songs (patch/songs.py); reach a palette only with songs = anywhere (policy, applied outside) ---
+
+[items."Bolero of Fire"]
+actor = "Item_Melody_FireBolero"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_FireBolero: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Eponas Song"]
+actor = "Item_Melody_EponaSong"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_EponaSong: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Minuet of Forest"]
+actor = "Item_Melody_ForestMinuet"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_ForestMinuet: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Nocturne of Shadow"]
+actor = "Item_Melody_ShadowNocturne"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_ShadowNocturne: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Prelude of Light"]
+actor = "Item_Melody_LightPrelude"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_LightPrelude: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "BBender, F3 (2026-11-24): Queen Gohma's heart = Obj_Clawshot_Melody_LightPrelude, looked right, pickup, gone after re-entering, IsGet read 1 (plans/ocarina-song-drops-everywhere.md)"
+admitted.Freestanding = "BBender, F1 (2026-11-24): ZR Near Open Grotto PoH = Prelude of Light, model and effect, pickup, song played, IsGet 1 (plans/ocarina-song-drops-everywhere.md)"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Requiem of Spirit"]
+actor = "Item_Melody_SpiritRequiem"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_SpiritRequiem: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Sarias Song"]
+actor = "Item_Melody_SariaSong"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_SariaSong: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Serenade of Water"]
+actor = "Item_Melody_WaterSerenade"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_WaterSerenade: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Song of Storms"]
+actor = "Item_Melody_StormSong"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_StormSong: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Song of Time"]
+actor = "Item_Melody_TimeSong"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_TimeSong: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Suns Song"]
+actor = "Item_Melody_SunSong"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_SunSong: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "inferred from BBender's F3 (Prelude of Light) and F4 (Zeldas Lullaby) at Queen Gohma's heart, 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Freestanding = "inferred from BBender's F1 (Prelude of Light, ZR Near Open Grotto) and F1B-1 (Zeldas Lullaby, ZR waterfall ledge), 2026-11-24 (plans/ocarina-song-drops-everywhere.md); same row shape and generated body"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+[items."Zeldas Lullaby"]
+actor = "Item_Melody_ZeldaLullaby"
+grant = "single"
+representation = "generated"
+builder = "song"
+source = "PouchActorInfo Item_Melody_ZeldaLullaby: KeyItem/KeyItem, Small, SpecialDeal Melody, BundleActorNum 1 (token_rewards.toml)"
+admitted.BossHeart = "BBender, F4 (2026-11-24): Queen Gohma's heart = Obj_Clawshot_Melody_ZeldaLullaby, appeared, clean pickup, gone after re-entering (plans/ocarina-song-drops-everywhere.md)"
+admitted.Freestanding = "BBender, F1B-1 (2026-11-24): ZR Near Domain waterfall-ledge PoH = Zeldas Lullaby lifted 0.3 m, 'perfect', IsGet 1 (plans/ocarina-song-drops-everywhere.md, F1-b cause and pass)"
+admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
+
+# --- Generated items not yet publicly admitted ---
+
+[items."Boomerang"]
+actor = "Item_Boomerang"
+grant = "single"
+representation = "generated"
+source = "PouchActorInfo Item_Boomerang: Material/Item tab, GetType Large, SpecialDeal None, BundleActorNum 1 (token_rewards.toml)"
+admitted.Freestanding = "Kareem, WP-L (LLR Freestanding PoH, Hash 9814903750835309225) and WP-K (Kak Impas House Freestanding PoH, Hash 17926402522258180222) PASS, 2026-11-30, Longshot 3.2.0, build a16763a176 (plans/rounds/r25-world-pickups.md, played update and section 15)"
+admitted.Rupee = "BBender, WP-R1 PASS, 2026-12-01, Longshot 3.2.0: KF Kokiri Shop Back Corner Rupee (Hash 14381003020707329822), thrown, gone after save and continue (plans/world-pickups.md, Played rows)"
+admitted.BossHeart = "inferred (W31, W8): its own rows WP-L, WP-K and WP-R1, and the BossHeart adapter with a generated item of the same builder, WP-B1 (Megaton Hammer at Phantom Ganon's heart, BBender, 2026-12-01)"
+
+[items."Megaton Hammer"]
+actor = "Item_Hammer"
+grant = "single"
+representation = "generated"
+source = "PouchActorInfo Item_Hammer: Material/Item tab, PouchGetType Large, SpecialDeal None, BundleActorNum 1 (read from the 1.1.1 dump by Claude, 2026-12-01)"
+admitted.BossHeart = "BBender, WP-B1 PASS, 2026-12-01, Longshot 3.2.0: Forest Temple Phantom Ganon Heart (Hash 18379569660496940670), swung, blue warp and reward scene, save and continue (plans/world-pickups.md, Played rows)"
+admitted.Freestanding = "Kareem, WP-H PASS, 2026-12-01, Longshot 3.2.0: Kak Impas House Freestanding PoH as adult, head 58d122ed (his note of 2026-12-01 and record section 17; swing shown by WP-B1)"
+admitted.Rupee = "inferred (W31, W8): its own rows WP-H and WP-B1, and the Rupee adapter with a generated item of the same builder, WP-R1 (Boomerang, BBender, 2026-12-01)"

@@ -88,9 +88,7 @@ def test_with_songs_anywhere_the_kind_matrix_holds_for_songs_and_ocarinas(new_me
         for item in (*OCARINAS, *SONGS):
             if kind == "Token" and item == "Ocarina of Time":
                 continue  # admitted long before this feature; in the world palette as in the real one
-            assert allowed(world, settings, f"{kind} Check", item) == (
-                kind != "Freestanding" or item != "Fairy Ocarina"
-            ), (kind, item)
+            assert allowed(world, settings, f"{kind} Check", item), (kind, item)
 
 
 def test_shops_never_take_an_ocarina_or_a_song():

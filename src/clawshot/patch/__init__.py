@@ -89,8 +89,8 @@ class SeedOutput:
 OCARINA_GET_MODEL = "ocarina_get_model"
 SONG_GET_EFFECTS = "song_get_effects"
 OCARINA_PICKUPS = "ocarina_pickups"
-PRIVATE_WORLD_PICKUPS = "private_world_pickups"
-OPTIONAL_STEPS = (OCARINA_GET_MODEL, SONG_GET_EFFECTS, OCARINA_PICKUPS, PRIVATE_WORLD_PICKUPS)
+WORLD_PICKUPS = "world_pickups"
+OPTIONAL_STEPS = (OCARINA_GET_MODEL, SONG_GET_EFFECTS, OCARINA_PICKUPS, WORLD_PICKUPS)
 """Settings-selected display steps, plus explicitly opted-in private pickup experiments."""
 
 
@@ -106,7 +106,6 @@ def make_seed(
     possessive_text: bool = False,
     receive_event: bool = False,
     event_models: Collection[str] | None = None,
-    private_world_pickups: bool = False,
 ) -> SeedOutput:
     """Fill a seed; kind-specific steps turn placements into decompressed file transforms.
 
@@ -115,15 +114,9 @@ def make_seed(
     ``foreign`` names the player and item of each location placed ``Archipelago Item``; ``possessive_text`` makes
     the get line of every item the seed holds say "your" (``clawshot.patch.custom_items``); ``receive_event`` adds
     the event a runtime module requests to give an item with the game's own notice (``patch.receive_event``).
-    A solo seed places neither custom item and sets neither switch, so none of this changes its output.
-
-    ``private_world_pickups`` enables only the approved private Freestanding world pickups (``world_pickups``:
-    Boomerang, Megaton Hammer) on private seeds; default palettes and the app/CLI remain unchanged. It is recorded
-    as an explicit patch step."""
+    A solo seed places neither custom item and sets neither switch, so none of this changes its output."""
     spec = load_spec() if spec is None else spec
     validate_logic_overrides(spec, settings.logic)
-    if private_world_pickups and freestanding.SHUFFLE not in settings.shuffle:
-        raise PatchError("private world pickups require Freestanding shuffle")
     definitions = census_definitions.load()
     if scrubs.SHUFFLE in settings.shuffle:
         spec, settings, step = scrubs.seed_setup(spec, settings)
@@ -197,9 +190,7 @@ def make_seed(
     vanilla = remake_vanilla(world, links, table)
     spec = restrict_event_openings(spec, world, links, chest_events.load())
     if freestanding.SHUFFLE in settings.shuffle:
-        settings, step = freestanding.seed_setup(
-            world, settings, census, definitions, vanilla, private_world_pickups=private_world_pickups
-        )
+        settings, step = freestanding.seed_setup(world, settings, census, definitions, vanilla)
         extra_steps = (*extra_steps, step)
     if drops.SHUFFLE in settings.shuffle:
         settings, step = drops.seed_setup(world, settings, census, definitions, vanilla)
@@ -227,7 +218,7 @@ def make_seed(
     flags = list(custom.flags)
     new_files = dict(custom.new_files)
     token_rows: tuple[tokens.SourceChange, ...] = ()
-    from clawshot.patch import ocarina_pickup, songs, world_pickups
+    from clawshot.patch import ocarina_pickup, pickup_builder, songs
 
     # Built here, composed at their usual place below: a Skulltula pickup may take one of their actors as its donor.
     # Both run when the settings could produce what they show (PR #41's rule, the maintainers' option 2); a placement
@@ -242,14 +233,18 @@ def make_seed(
     ocarina_delivery = None
     if ocarinas := ocarina_pickup.pickups_for(settings.shuffle):
         # The ocarinas' glow reuses the songs' light clone in static: added here only when no song step adds it.
-        ocarina_delivery = ocarina_pickup.build(romfs, ocarinas, with_static=song_delivery is None)
+        ocarina_delivery = pickup_builder.build(romfs, ocarinas, with_static=song_delivery is None)
     elif ocarinas := ocarina_pickup.needed(shuffled_placements, out.world, table):
         raise PatchError(f"{ocarinas} sit at world pickups, but the settings do not run the ocarina pickups")
+    # Every other generated item the table admits at a shuffled kind (W18).
+    world_items = pickup_builder.items_for(settings.shuffle)
     world_delivery = (
-        world_pickups.build(romfs, with_static=song_delivery is None and ocarina_delivery is None)
-        if private_world_pickups
+        pickup_builder.build(romfs, world_items, with_static=song_delivery is None and ocarina_delivery is None)
+        if world_items
         else None
     )
+    # W35: the songs' and the ocarinas' own get is Large in every seed, wherever they are found.
+    changes += (pickup_builder.large_get_changes(),)
     if token_sources:
         placed_actors = {
             token_rewards[out.placements[name]][0] for name in token_sources if out.placements[name] in token_rewards
@@ -405,7 +400,7 @@ def make_seed(
     plan, progressive_changes = progressive.changes(romfs, plan, prior_changes=changes)
     changes += (progressive_changes, bags.changes(romfs))
     # Both normal and camera-obstructed world receipts precede the shared keep-Time guard.
-    if ocarina_delivery is not None:
+    if ocarina_delivery is not None and ocarina_delivery.receipt:
         changes += (ocarina_pickup.receipt_changes(romfs),)
     changes += (ocarina.changes(romfs, prior_changes=changes),)
     # Cosmetic get-display steps follow settings, not actual placements (PR #41 option 2).
@@ -446,9 +441,9 @@ def make_seed(
     if world_delivery is not None:
         changes += (world_delivery.changes,)
         if overlap := sorted(new_files.keys() & world_delivery.new_files.keys()):
-            raise PatchError(f"another step and private world pickups both create {overlap}")
+            raise PatchError(f"another step and the world pickups both create {overlap}")
         new_files.update(world_delivery.new_files)
-        steps.append(PRIVATE_WORLD_PICKUPS)
+        steps.append(WORLD_PICKUPS)
     # Last on both Fortress arrival flows: preserve Door, Sword, fast-start and scene-handoff edits.
     changes += (fortress.changes(romfs, mode=settings.gerudo_fortress),)
     return SeedOutput(out, links, plan, changes, fast_files, item_names, new_files, token_rows, tuple(steps))

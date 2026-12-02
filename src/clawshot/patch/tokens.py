@@ -209,8 +209,9 @@ FAMILIES = {
     ),
     # Only a donor that carries its own AnimationRef composes: Obj_Ocarina_Time, not the Item_ ocarinas.
     "ocarina": Family(_shape("KeyItem", "KeyItem", frozenset({"Small", "Large"}), "Ocarina")),
-    # A song learned (Melody deal); its donors are the generated Obj_Clawshot_Melody_* (patch.songs).
-    "song": Family(_shape("KeyItem", "KeyItem", "Small", "Melody", BundleActorNum=1)),
+    # A song learned (Melody deal); its donors are the generated Obj_Clawshot_Melody_* (patch.songs), whose rows have
+    # the Large get where the native song rows say Small (plans/world-pickups.md W34).
+    "song": Family(_shape("KeyItem", "KeyItem", frozenset({"Small", "Large"}), "Melody", BundleActorNum=1)),
 }
 
 

@@ -1,7 +1,7 @@
 """Ocarinas and songs at Skulltulas and on floors, on the player's dump (ocarina-song-drops-everywhere 3.2, 2.5).
 
 The real steps build both ocarinas' world actors, a Skulltula drop for each admitted new item group, both ocarinas
-at boss hearts, and Time/songs at Freestanding hearts. Fairy Freestanding is explicitly refused. The common writer
+at boss hearts, and both ocarinas and the songs at Freestanding hearts. The common writer
 writes them all, and every written file reads back with the expected contents and size entry.
 """
 
@@ -9,9 +9,9 @@ import pytest
 
 from clawshot.census.scan import FREESTANDING, GOLD_SKULLTULA, HEART_CONTAINER, scan
 from clawshot.formats import byml, rstb, sarc, zsdic
-from clawshot.patch import drops, freestanding, getitem, ocarina_pickup, songs, tokens
+from clawshot.patch import drops, freestanding, getitem, ocarina_pickup, pickup_builder, songs, tokens
 from clawshot.patch.actor_packs import closure, resolve_node
-from clawshot.patch.plan import PatchError, Plan
+from clawshot.patch.plan import Plan
 from clawshot.patch.write import write
 
 pytestmark = pytest.mark.dump
@@ -42,17 +42,14 @@ def written(romfs, tmp_path_factory):
         (loc for loc in census if loc.kind == FREESTANDING and freestanding._saved_heart(loc)), key=lambda loc: loc.id
     )
     fairy, song = (
-        ocarina_pickup.build(romfs, ocarina_pickup.PICKUPS, with_static=False),
+        pickup_builder.build(romfs, ocarina_pickup.PICKUPS, with_static=False),
         songs.build(romfs, pickups=True),
     )
     generated = tokens.generated_donors(romfs, [(song.changes, song.new_files), (fairy.changes, fairy.new_files)])
     sources = dict(zip(skulltulas, GROUPS.values(), strict=False))
     delivery = tokens.build(romfs, sources, census, rewards=FAMILIES, generated=generated)
     boss = {loc.id: actor for loc, actor in zip(hearts, FLOORS.values(), strict=False)}
-    floor = {
-        loc.id: actor
-        for loc, actor in zip(pieces, (actor for group, actor in FLOORS.items() if group != "fairy"), strict=False)
-    }
+    floor = {loc.id: actor for loc, actor in zip(pieces, FLOORS.values(), strict=False)}
     floor_changes = (drops.changes(boss, census), freestanding.changes(floor, census))
     changes = (delivery.changes, song.changes, fairy.changes, *floor_changes)
     new_files = {**delivery.new_files, **song.new_files, **fairy.new_files}
@@ -97,15 +94,19 @@ def test_dump_ocarina_pickup_pack_and_rows_read_back(written, ocarina):
     builtin = "Component/PouchContentParam/Default.game__component__PouchContentParam.bgyml"
     inherited = resolve_node([native], parent_pouch, builtin=builtin)
     resolved = resolve_node([pack], own_pouch, builtin=builtin)
-    assert byml.same(resolved.get("GetType"), inherited.get("GetType"))
+    assert byml.same(resolved.get("GetType"), pickup_builder.LARGE_GET_TYPE)  # W34: Large on every pickup
+    if ocarina == getitem.FAIRY:  # the native chain: the Fairy's names none, the Time's is Large already
+        assert inherited.get("GetType") is None
+    else:
+        assert byml.same(inherited.get("GetType"), pickup_builder.LARGE_GET_TYPE)
     table = rstb.read(read(rstb.TABLE_PATH))
     assert table.get(path) == rstb.required_size(path, len(read(path)))
     for registry in tokens.REGISTRIES:
         rows = {row["__RowId"]: row for row in byml.read(read(registry))}
         assert list(rows) == sorted(rows, key=str.encode) and pickup in rows
-        if registry == ocarina_pickup.POUCH_ACTOR_INFO:
+        if registry == pickup_builder.POUCH_ACTOR_INFO:
             originals = {row["__RowId"]: row for row in byml.read(written["dump"](registry))}
-            assert rows[pickup]["PouchGetType"] == originals[ocarina]["PouchGetType"]
+            assert rows[pickup]["PouchGetType"] == "Large"  # W34, whatever the native row says
             for native_ocarina in ocarina_pickup.PICKUPS:
                 assert byml.write(rows[native_ocarina]) == byml.write(originals[native_ocarina])
 
@@ -133,9 +134,12 @@ def test_dump_a_skulltula_drop_per_group_reads_back(written, group):
         inherited = resolve_node(
             [native], parent, builtin="Component/PouchContentParam/Default.game__component__PouchContentParam.bgyml"
         )
-        assert byml.same(pouch.get("GetType"), inherited.get("GetType"))
-        rows = {row["__RowId"]: row for row in byml.read(read(ocarina_pickup.POUCH_ACTOR_INFO))}
-        assert rows[pickup]["PouchGetType"] == rows[getitem.FAIRY]["PouchGetType"]
+        assert byml.same(pouch.get("GetType"), pickup_builder.LARGE_GET_TYPE)  # W34
+        assert inherited.get("GetType") is None  # the native Fairy's chain names none
+        rows = {row["__RowId"]: row for row in byml.read(read(pickup_builder.POUCH_ACTOR_INFO))}
+        originals = {row["__RowId"]: row for row in byml.read(written["dump"](pickup_builder.POUCH_ACTOR_INFO))}
+        assert rows[pickup]["PouchGetType"] == "Large"
+        assert byml.write(rows[getitem.FAIRY]) == byml.write(originals[getitem.FAIRY])  # the native row unchanged
     for path in written["census"][source].files:
         actors = byml.read(read(path))["Actors"]
         assert [a["Dynamic"][tokens.DROP] for a in actors if a.get("Hash") == source] == [pickup]
@@ -147,11 +151,6 @@ def test_dump_a_skulltula_drop_per_group_reads_back(written, group):
 @pytest.mark.parametrize("kind", ["boss", "floor"])
 def test_dump_a_floor_heart_per_group_is_swapped_and_keeps_its_wiring(written, romfs, group, kind):
     read = written["read"]
-    if kind == "floor" and group == "fairy":
-        heart = next(loc for loc in written["census"].values() if freestanding._saved_heart(loc))
-        with pytest.raises(PatchError, match="not a supported floor pickup"):
-            freestanding.changes({heart.id: FLOORS[group]}, [heart])
-        return
     (heart,) = [hash_ for hash_, actor in written[kind].items() if actor == FLOORS[group]]
     dictionaries = zsdic.Dictionaries.from_romfs(romfs)
     for path in written["census"][heart].files:

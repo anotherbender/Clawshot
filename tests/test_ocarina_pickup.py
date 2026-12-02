@@ -8,7 +8,7 @@ from synthetic_effects import HEART_USERS, build_table
 from test_songs import arrow_pack, static_doc
 
 from clawshot.formats import byml, elink, sarc, vfx
-from clawshot.patch import drops, getitem, ocarina_pickup, songs
+from clawshot.patch import drops, getitem, ocarina_pickup, pickup_builder, songs
 from clawshot.patch.items import ItemActors
 from clawshot.patch.plan import PatchError
 from clawshot.world.load import build_world
@@ -56,8 +56,8 @@ def ocarina_members(ocarina: str) -> dict[str, bytes]:
 
 
 def built(ocarina: str) -> tuple[dict[str, bytes], dict[str, str]]:
-    file = ocarina_pickup.pickup_pack(
-        ocarina, arrow=sarc.write(arrow_members()), ocarina_pack=sarc.write(ocarina_members(ocarina))
+    file = pickup_builder.pickup_pack(
+        ocarina, arrow=sarc.write(arrow_members()), item_pack=sarc.write(ocarina_members(ocarina))
     )
     return sarc.read(file.data), dict(file.copied)
 
@@ -85,7 +85,7 @@ def test_pickup_is_the_arrow_pointing_at_the_ocarina(ocarina):
     param = byml.read(members[param_name])
     native = byml.read(arrow_members()[ARROW_PARAM])
     assert param["$parent"] == native["$parent"]
-    expected = {k: v for k, v in native["Components"].items() if k not in ocarina_pickup.DROPPED}
+    expected = {k: v for k, v in native["Components"].items() if k not in pickup_builder.DROPPED}
     expected |= {
         "ActorNameRef": f"?ActorSystem/ActorName/{ocarina}.engine__actor__ActorName.bgyml",
         "ModelInfoRef": "?" + model(ocarina),
@@ -94,23 +94,27 @@ def test_pickup_is_the_arrow_pointing_at_the_ocarina(ocarina):
         "ELinkRef": "?" + link,
     }
     assert param["Components"] == expected
-    assert byml.read(members[link]) == {"UserName": ocarina_pickup.USERS[ocarina]}
+    assert byml.read(members[link]) == {"UserName": pickup_builder.glow_user(ocarina)}
     assert byml.read(members[own_pouch]) == {
         "$parent": "Work/" + pouch(ocarina).replace(".bgyml", ".gyml"),
         "GetDemoOffsetPos": byml.read(arrow_members()[ARROW_POUCH])["GetDemoOffsetPos"],
         "PouchActor": f"Work/Actor/{ocarina}.engine__actor__ActorParam.gyml",
+        # W34: the Fairy's native chain names no get, so the pickup writes Large; the Time's already is
+        **({"GetType": pickup_builder.LARGE_GET_TYPE} if ocarina == FAIRY else {}),
     }
 
 
 @pytest.mark.parametrize("ocarina", [FAIRY, TIME])
-def test_world_ocarina_inherits_its_native_get_without_changing_pouch_or_grant(ocarina):
+def test_world_ocarina_has_the_large_get_without_changing_the_native_pouch_or_grant(ocarina):
     from clawshot.patch.actor_packs import resolve_node
 
     members, _ = built(ocarina)
     native = ocarina_members(ocarina)
     own_pouch = names(ocarina)[2]
     resolved = resolve_node([members], own_pouch)
-    assert byml.same(resolved.get("GetType"), byml.read(native[pouch(ocarina)]).get("GetType"))
+    assert byml.same(resolved.get("GetType"), pickup_builder.LARGE_GET_TYPE)
+    native_get = resolve_node([native], pouch(ocarina)).get("GetType")
+    assert native_get is None if ocarina == FAIRY else byml.same(native_get, pickup_builder.LARGE_GET_TYPE)
     assert resolved["PouchActor"] == f"Work/Actor/{ocarina}.engine__actor__ActorParam.gyml"
     assert resolved["SpecialDeal"] == 7
     assert members[pouch(ocarina)] == native[pouch(ocarina)]
@@ -160,12 +164,15 @@ def test_pickup_copies_only_the_model_and_pouch_from_the_ocarina(ocarina):
 
 
 def test_an_unknown_ocarina_or_a_broken_arrow_is_refused():
-    with pytest.raises(PatchError, match="not an ocarina"):
-        ocarina_pickup.pickup_pack("Item_Bow", arrow=sarc.write(arrow_members()), ocarina_pack=sarc.write({}))
+    with pytest.raises(PatchError, match="no world pickup"):
+        pickup_builder.pickup_pack("Item_Bow", arrow=sarc.write(arrow_members()), item_pack=sarc.write({}))
     members = arrow_members()
     del members[ARROW_PARAM]
     with pytest.raises(PatchError, match="Obj_Arrow_Fire"):
-        ocarina_pickup.pickup_pack(FAIRY, arrow=sarc.write(members), ocarina_pack=sarc.write(ocarina_members(FAIRY)))
+        pickup_builder.pickup_pack(FAIRY, arrow=sarc.write(members), item_pack=sarc.write(ocarina_members(FAIRY)))
+
+
+OCARINAS = (FAIRY, TIME)
 
 
 def row(name: str, **fields) -> dict:
@@ -204,7 +211,7 @@ def actor_info() -> list[dict]:
 
 
 def test_actor_info_rows_are_the_arrow_with_the_ocarina_model():
-    out = {r["__RowId"]: r for r in byml.read(ocarina_pickup.patch_actor_info(byml.write(actor_info())))}
+    out = {r["__RowId"]: r for r in byml.read(pickup_builder.patch_actor_info(byml.write(actor_info()), OCARINAS))}
     assert list(out) == sorted(out, key=str.encode)
     before = {r["__RowId"]: r for r in actor_info()}
     for ocarina, pickup in ocarina_pickup.PICKUPS.items():
@@ -214,7 +221,7 @@ def test_actor_info_rows_are_the_arrow_with_the_ocarina_model():
             assert byml.same(new[field], before[ocarina][field])
         assert new["AnimationResources"] == byml.read(getitem.animation_param(ocarina))["AnimationResources"]
         assert new["InstanceHeapSize"] == before["Obj_Arrow_Fire"]["InstanceHeapSize"]
-        assert new["ELinkUserName"] == ocarina_pickup.USERS[ocarina]
+        assert new["ELinkUserName"] == pickup_builder.glow_user(ocarina)
         assert not {"CalcPriority", "SLinkUserName"} & set(new)
     for name, original in before.items():
         assert byml.same(out[name], original)
@@ -222,32 +229,36 @@ def test_actor_info_rows_are_the_arrow_with_the_ocarina_model():
 
 def test_game_actor_info_rows_are_the_arrow_renamed():
     rows = [row("Obj_Arrow_Fire", IsRespawn=True, MainRigidBodyLayer="Object"), row("Zzz")]
-    out = {r["__RowId"]: r for r in byml.read(ocarina_pickup.patch_game_actor_info(byml.write(rows)))}
+    out = {r["__RowId"]: r for r in byml.read(pickup_builder.patch_game_actor_info(byml.write(rows), OCARINAS))}
     for pickup in ocarina_pickup.PICKUPS.values():
         assert out[pickup] == {"__RowId": pickup, "IsRespawn": True, "MainRigidBodyLayer": "Object"}
 
 
-def test_pouch_actor_info_keeps_native_classification_and_rows_byte_identical():
+def test_pouch_actor_info_makes_the_pickup_rows_large_and_keeps_the_native_rows_byte_identical():
     rows = [
         row(FAIRY, PouchGetType="Small", PouchSpecialDeal="Ocarina", OcarinaTypeValue=byml.I32(1)),
         row(TIME, PouchGetType="Large", PouchSpecialDeal="Ocarina", OcarinaTypeValue=byml.I32(2)),
     ]
-    out = {r["__RowId"]: r for r in byml.read(ocarina_pickup.patch_pouch_actor_info(byml.write(rows)))}
+    out = {r["__RowId"]: r for r in byml.read(pickup_builder.patch_pouch_actor_info(byml.write(rows), OCARINAS))}
     fairy, time = ocarina_pickup.PICKUPS[FAIRY], ocarina_pickup.PICKUPS[TIME]
-    assert out[fairy] == {"__RowId": fairy, "PouchGetType": "Small", "PouchSpecialDeal": "Ocarina"}
+    assert out[fairy] == {"__RowId": fairy, "PouchGetType": "Large", "PouchSpecialDeal": "Ocarina"}
     assert out[time] == {"__RowId": time, "PouchGetType": "Large", "PouchSpecialDeal": "Ocarina"}
     for native in rows:
         assert byml.write(out[native["__RowId"]]) == byml.write(native)
 
 
 def test_the_rows_can_be_limited_to_one_ocarina():
-    out = {r["__RowId"] for r in byml.read(ocarina_pickup.patch_actor_info(byml.write(actor_info()), [TIME]))}
+    out = {r["__RowId"] for r in byml.read(pickup_builder.patch_actor_info(byml.write(actor_info()), [TIME]))}
     assert ocarina_pickup.PICKUPS[TIME] in out and ocarina_pickup.PICKUP not in out
 
 
 @pytest.mark.parametrize(
     "patch",
-    [ocarina_pickup.patch_actor_info, ocarina_pickup.patch_game_actor_info, ocarina_pickup.patch_pouch_actor_info],
+    [
+        lambda data: pickup_builder.patch_actor_info(data, OCARINAS),
+        lambda data: pickup_builder.patch_game_actor_info(data, OCARINAS),
+        lambda data: pickup_builder.patch_pouch_actor_info(data, OCARINAS),
+    ],
 )
 def test_a_table_already_holding_the_pickup_is_refused(patch):
     rows = [*actor_info(), row(ocarina_pickup.PICKUP)]
@@ -282,7 +293,7 @@ def kinds_world():
     [
         ("Skulltula", "Fairy Ocarina", [FAIRY]),
         ("Boss Heart", "Fairy Ocarina", [FAIRY]),
-        ("Floor", "Fairy Ocarina", []),
+        ("Floor", "Fairy Ocarina", [FAIRY]),
         ("Boss Heart", "Ocarina of Time", [TIME]),
         ("Floor", "Ocarina of Time", [TIME]),
         ("Skulltula", "Ocarina of Time", [TIME]),  # its own donor since run TB3 (finding TB3-a)
@@ -305,7 +316,7 @@ def test_both_ocarinas_are_listed_in_a_fixed_order():
 @pytest.mark.parametrize(
     "shuffle, fairy_token, expected",
     [
-        (("Gift", "Freestanding"), True, [TIME]),
+        (("Gift", "Freestanding"), True, [FAIRY, TIME]),
         (("Gift", "BossHeart"), True, [FAIRY, TIME]),
         (("Gift", "Token"), True, [FAIRY, TIME]),
         (("Gift", "Token"), False, [TIME]),
@@ -323,10 +334,13 @@ def test_settings_build_only_admitted_world_packs_rows_and_token_donors(
         monkeypatch.setitem(ocarina_pickup.KINDS, FAIRY, ("BossHeart",))
 
     tables = {
-        ocarina_pickup.ACTOR_INFO: byml.write(actor_info()),
-        ocarina_pickup.GAME_ACTOR_INFO: byml.write([row("Obj_Arrow_Fire", IsRespawn=True)]),
-        ocarina_pickup.POUCH_ACTOR_INFO: byml.write(
-            [row(FAIRY, OcarinaTypeValue=byml.I32(1)), row(TIME, OcarinaTypeValue=byml.I32(2))]
+        pickup_builder.ACTOR_INFO: byml.write(actor_info()),
+        pickup_builder.GAME_ACTOR_INFO: byml.write([row("Obj_Arrow_Fire", IsRespawn=True)]),
+        pickup_builder.POUCH_ACTOR_INFO: byml.write(
+            [
+                row(FAIRY, PouchGetType="Small", OcarinaTypeValue=byml.I32(1)),
+                row(TIME, PouchGetType="Large", OcarinaTypeValue=byml.I32(2)),
+            ]
         ),
     }
     files = {
@@ -339,7 +353,7 @@ def test_settings_build_only_admitted_world_packs_rows_and_token_donors(
     }
     write_romfs(tmp_path, zsdic_pack, files)
     time_pack = f"Pack/Actor/{ocarina_pickup.PICKUPS[TIME]}.pack.zs"
-    delivery = ocarina_pickup.build(tmp_path, ocarina_pickup.pickups_for(shuffle))
+    delivery = pickup_builder.build(tmp_path, ocarina_pickup.pickups_for(shuffle))
     expected_packs = {f"Pack/Actor/{ocarina_pickup.PICKUPS[actor]}.pack.zs" for actor in expected}
     assert set(delivery.new_files) == expected_packs
     for actor in expected:
@@ -352,21 +366,21 @@ def test_settings_build_only_admitted_world_packs_rows_and_token_donors(
             assert (pickup in ids) == (actor in expected)
     users = elink.decode(delivery.changes[songs.ELINK](files[songs.ELINK])).user_names()
     for actor in ocarina_pickup.PICKUPS:
-        assert (ocarina_pickup.USERS[actor] in users) == (actor in expected)
+        assert (pickup_builder.glow_user(actor) in users) == (actor in expected)
     donors = tokens.generated_donors(tmp_path, [(delivery.changes, delivery.new_files)])
     assert set(donors) == {ocarina_pickup.PICKUPS[actor] for actor in expected}
     grown = byml.read(delivery.changes[songs.STATIC](files[songs.STATIC]))["PtclBin"].data
     assert songs.LIGHT in vfx.effect_names(grown)
     # A seed whose song step already grows static leaves it to that step.
-    assert songs.STATIC not in ocarina_pickup.build(tmp_path, [TIME], with_static=False).changes
-    both = ocarina_pickup.build(tmp_path, [TIME, FAIRY])
+    assert songs.STATIC not in pickup_builder.build(tmp_path, [TIME], with_static=False).changes
+    both = pickup_builder.build(tmp_path, [TIME, FAIRY])
     assert list(both.new_files) == [f"Pack/Actor/{ocarina_pickup.PICKUP}.pack.zs", time_pack]
-    with pytest.raises(PatchError, match="no ocarina"):
-        ocarina_pickup.build(tmp_path, [])
+    with pytest.raises(PatchError, match="no world pickup to build"):
+        pickup_builder.build(tmp_path, [])
     # A dump already holding a pack is refused.
     write_romfs(tmp_path, zsdic_pack, {time_pack: sarc.write({})})
     with pytest.raises(PatchError, match="already has"):
-        ocarina_pickup.build(tmp_path, [TIME])
+        pickup_builder.build(tmp_path, [TIME])
 
 
 def test_the_app_working_set_holds_the_pickup_inputs():
@@ -375,43 +389,45 @@ def test_the_app_working_set_holds_the_pickup_inputs():
     from clawshot.pack.source import resource_spec, working_files
 
     wanted = working_files(SimpleNamespace(files=[]), resource_spec())
-    assert set(ocarina_pickup.native_inputs()) <= wanted, sorted(set(ocarina_pickup.native_inputs()) - wanted)
+    assert set(pickup_builder.native_inputs(OCARINAS)) <= wanted, sorted(
+        set(pickup_builder.native_inputs(OCARINAS)) - wanted
+    )
 
 
 def test_glow_users_play_only_the_songs_light_in_warm_white():
     native = build_table(HEART_USERS)
     effects = songs.load_effects()
     before = elink.decode(native)
-    table = elink.decode(ocarina_pickup.patch_elink(native, effects=effects))
-    assert sorted(table.user_names()) == sorted([*before.user_names(), *ocarina_pickup.USERS.values()])
-    for user in ocarina_pickup.USERS.values():
+    table = elink.decode(pickup_builder.patch_elink(native, OCARINAS, effects=effects))
+    assert sorted(table.user_names()) == sorted([*before.user_names(), *map(pickup_builder.glow_user, OCARINAS)])
+    for user in map(pickup_builder.glow_user, OCARINAS):
         calls = table.calls(user)
         for key, condition in (("Wait", effects.floor_condition), ("GetDemo", effects.get_pose_condition)):
             kind, first, last = table.container(user, key)
             assert kind == 3 and first == last  # one child: the light, no sparks or aura
             child = table.call_params(user, first)
             assert child["RuntimeAssetName"] == songs.LIGHT and child["Bone"] == "Root"
-            colour = ocarina_pickup.GLOW_COLOUR if key == "Wait" else (0.0, 0.0, 0.0)  # TG1: none when held up
+            colour = pickup_builder.GLOW_COLOUR if key == "Wait" else (0.0, 0.0, 0.0)  # TG1: none when held up
             assert (child["Red"], child["Green"], child["Blue"]) == pytest.approx(colour)
-            assert child["Scale"] == pytest.approx(ocarina_pickup.GLOW["Scale"])
+            assert child["Scale"] == pytest.approx(pickup_builder.GLOW["Scale"])
             assert calls[first].condition == condition
 
 
 def test_the_glow_is_warm_white_on_the_floor_and_sized_as_preludes_floor_light():
-    red, green, blue = ocarina_pickup.GLOW_COLOUR
+    red, green, blue = pickup_builder.GLOW_COLOUR
     assert red >= green >= blue > 0  # warm white: no channel missing, red leading
     prelude = songs.load_effects().songs["Item_Melody_LightPrelude"]
-    assert ocarina_pickup.GLOW["Scale"] == prelude.floor.scale
-    assert ocarina_pickup.GLOW["PositionY"] == -drops.FLOOR_LIFT  # at the floor, not close under the model (TG1)
-    assert ocarina_pickup.GLOW["RotationX"] == prelude.rotation_x
-    assert ocarina_pickup.GLOW["LifeScale"] == prelude.life_scale
+    assert pickup_builder.GLOW["Scale"] == prelude.floor.scale
+    assert pickup_builder.GLOW["PositionY"] == -drops.FLOOR_LIFT  # at the floor, not close under the model (TG1)
+    assert pickup_builder.GLOW["RotationX"] == prelude.rotation_x
+    assert pickup_builder.GLOW["LifeScale"] == prelude.life_scale
 
 
 def test_a_table_already_holding_a_glow_user_is_refused():
     effects = songs.load_effects()
-    once = ocarina_pickup.patch_elink(build_table(HEART_USERS), [FAIRY], effects=effects)
+    once = pickup_builder.patch_elink(build_table(HEART_USERS), [FAIRY], effects=effects)
     with pytest.raises(PatchError, match="already has the user"):
-        ocarina_pickup.patch_elink(once, [FAIRY], effects=effects)
+        pickup_builder.patch_elink(once, [FAIRY], effects=effects)
 
 
 @pytest.mark.parametrize(
@@ -419,8 +435,8 @@ def test_a_table_already_holding_a_glow_user_is_refused():
     [
         (("Chest", "Gift", "Token"), [FAIRY, TIME]),
         (("Gift", "BossHeart"), [FAIRY, TIME]),
-        (("NPC", "Freestanding"), [TIME]),  # an expanded Gift kind still supplies the native get model
-        (("Gift", "Rupee"), [TIME]),
+        (("NPC", "Freestanding"), [FAIRY, TIME]),  # an expanded Gift kind still supplies the native get model
+        (("Gift", "Rupee"), [FAIRY, TIME]),
         (("Chest", "Rupee"), []),
         (("Chest", "Token", "BossHeart", "Freestanding"), []),  # no Gift kind
         (("Chest", "Gift", "Scrub"), []),  # no world-pickup kind

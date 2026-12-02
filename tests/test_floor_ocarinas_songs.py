@@ -10,7 +10,7 @@ from clawshot.census.definitions import Definition
 from clawshot.census.scan import Location
 from clawshot.formats import byml
 from clawshot.formats.byml import F32, U64
-from clawshot.generate import FillError, Settings, from_placements, prepare
+from clawshot.generate import Settings, prepare
 from clawshot.patch import drops, freestanding, getitem, ocarina_pickup, songs
 from clawshot.patch import items as item_actors
 from clawshot.patch.plan import PatchError
@@ -45,8 +45,7 @@ def test_the_ocarinas_floor_actors_are_the_generated_ones():
 @pytest.mark.parametrize("kind", ["BossHeart", "Freestanding"])
 def test_each_floor_kind_keeps_its_admitted_ocarinas(kind):
     found = drops.floor_items(world(*OCARINAS, *SONG_ITEMS), Settings(songs="anywhere"), ACTORS, kind=kind)
-    ocarinas = OCARINAS if kind == "BossHeart" else {"Ocarina of Time": OCARINAS["Ocarina of Time"]}
-    assert found == {**drops.NATIVE_ITEMS, **ocarinas, **SONG_PICKUPS}
+    assert found == {**drops.NATIVE_ITEMS, **OCARINAS, **SONG_PICKUPS}
 
 
 def test_a_gated_ocarina_stays_off_floors(monkeypatch):
@@ -59,8 +58,7 @@ def test_a_gated_ocarina_stays_off_floors(monkeypatch):
 @pytest.mark.parametrize("mode", ["song", "anywhere"])
 def test_the_floor_palette_takes_admitted_ocarinas_and_songs_only_anywhere(mode, kind):
     found = drops.floor_items(world(*OCARINAS, *SONG_ITEMS), Settings(songs=mode), ACTORS, kind=kind)
-    ocarinas = OCARINAS if kind == "BossHeart" else {"Ocarina of Time": OCARINAS["Ocarina of Time"]}
-    expected = {**drops.NATIVE_ITEMS, **ocarinas, **(SONG_PICKUPS if mode == "anywhere" else {})}
+    expected = {**drops.NATIVE_ITEMS, **OCARINAS, **(SONG_PICKUPS if mode == "anywhere" else {})}
     assert found == expected
 
 
@@ -120,10 +118,6 @@ def floor_tree():
 @pytest.mark.parametrize("pickup", NEW_PICKUPS)
 def test_both_floor_writers_swap_a_saved_heart_to_an_ocarina_or_song_actor(pickup):
     for writer, loc, tree in ((drops, boss_heart(), boss_tree()), (freestanding, floor_heart(), floor_tree())):
-        if writer is freestanding and pickup == OCARINAS["Fairy Ocarina"]:
-            with pytest.raises(PatchError, match="not a supported floor pickup"):
-                writer.changes({loc.id: pickup}, [loc])
-            continue
         (transform,) = writer.changes({loc.id: pickup}, [loc]).values()
         after = byml.read(transform(byml.write(tree)))
         assert after["Actors"][0]["Gyaml"] == pickup
@@ -203,7 +197,7 @@ def test_a_replayed_palette_without_the_new_items_stays_native():
 
 
 @pytest.mark.parametrize("item", [*OCARINAS, *SONG_ITEMS])
-def test_freestanding_setup_refuses_fairy_and_writes_time_and_every_song(item):
+def test_freestanding_setup_writes_both_ocarinas_and_every_song(item):
     spec, census, definitions = boss_setup(item)
     spec["locations"]["Heart A"] = {"type": "Collectable", "vanilla": "Piece of Heart"}
     spec["items"]["Piece of Heart"] = {"class": "normal"}
@@ -218,20 +212,11 @@ def test_freestanding_setup_refuses_fairy_and_writes_time_and_every_song(item):
     restricted = freestanding.restrict_spec(spec, definitions)
     _, prepared = prepare(restricted, settings)
     effective, step = freestanding.seed_setup(prepared, settings, census, definitions, {})
-    if item == "Fairy Ocarina":
-        assert item not in effective.location_type_items["Freestanding"]
-        with pytest.raises(PatchError, match="no floor pickup"):
-            step({"Heart A": item})
-        with pytest.raises(FillError, match="may not hold"):
-            from_placements(restricted, 1, effective, {"Heart A": item, "Chest": "Piece of Heart"})
-        safe = from_placements(restricted, 1, effective, {"Heart A": "Piece of Heart", "Chest": item})
-        assert safe.placements["Chest"] == item
-    else:
-        assert item in effective.location_type_items["Freestanding"]
-        (transform,) = step({"Heart A": item}).values()
-        gyaml = byml.read(transform(byml.write(floor_tree())))["Actors"][0]["Gyaml"]
-        expected = OCARINAS[item] if item in OCARINAS else SONG_PICKUPS[item]
-        assert gyaml == expected
+    assert item in effective.location_type_items["Freestanding"]
+    (transform,) = step({"Heart A": item}).values()
+    gyaml = byml.read(transform(byml.write(floor_tree())))["Actors"][0]["Gyaml"]
+    expected = OCARINAS[item] if item in OCARINAS else SONG_PICKUPS[item]
+    assert gyaml == expected
 
 
 @pytest.mark.parametrize("item", [*OCARINAS, *SONG_ITEMS])
@@ -241,11 +226,6 @@ def test_each_admitted_floor_item_is_written_with_source_identity_intact(item, k
     writer, loc, tree = (
         (drops, boss_heart(), boss_tree()) if kind == "BossHeart" else (freestanding, floor_heart(), floor_tree())
     )
-    if item == "Fairy Ocarina" and kind == "Freestanding":
-        assert item not in pickups
-        with pytest.raises(PatchError, match="not a supported floor pickup"):
-            writer.changes({loc.id: OCARINAS[item]}, [loc])
-        return
     (transform,) = writer.changes({loc.id: pickups[item]}, [loc]).values()
     after = byml.read(transform(byml.write(tree)))
     actor = after["Actors"][0]
