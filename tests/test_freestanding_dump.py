@@ -4,7 +4,7 @@ from clawshot.census import definitions
 from clawshot.census.scan import GAME_DATA_LIST, read_romfs_byml, scan
 from clawshot.formats import byml, zsdic
 from clawshot.generate import Settings
-from clawshot.patch import freestanding, make_seed, write_seed
+from clawshot.patch import freestanding, make_seed, pickup_table, write_seed
 from clawshot.patch.write import patch_tree
 from clawshot.world.search import Search
 
@@ -47,7 +47,7 @@ def test_all_anchored_floor_hearts_keep_permanent_identity_and_only_gyaml_change
 
 
 @pytest.mark.dump
-def test_freestanding_seed_uses_only_native_pickups_and_preserves_access_and_other_families(romfs, tmp_path):
+def test_freestanding_seed_uses_only_admitted_pickups_and_preserves_access_and_other_families(romfs, tmp_path):
     output = make_seed(
         romfs,
         14,
@@ -59,7 +59,8 @@ def test_freestanding_seed_uses_only_native_pickups_and_preserves_access_and_oth
     selected = {name for name in seed.shuffled if seed.world.locations[name].type == freestanding.SHUFFLE}
     assert selected == set(names.values())
     assert len(selected) == 14
-    assert all(seed.placements[name] in freestanding.NATIVE_ITEMS for name in selected)
+    palette = pickup_table.table().palette(freestanding.SHUFFLE)  # native floor actors and generated pickups
+    assert all(seed.placements[name] in palette for name in selected)
     assert all(
         loc.type != "Collectable" and not loc.keep_vanilla
         for name, loc in seed.world.locations.items()
@@ -81,6 +82,10 @@ def test_freestanding_seed_uses_only_native_pickups_and_preserves_access_and_oth
                 continue
             item = seed.placements[names[actor_id]]
             actor = next(a for a in actual["Actors"] if a["Hash"] == actor_id)
-            assert actor["Gyaml"] == (loc.actor if item == "Piece of Heart" else freestanding.NATIVE_ITEMS[item])
+            assert actor["Gyaml"] == (loc.actor if item == "Piece of Heart" else palette[item])
             actor["Gyaml"] = loc.actor
+            if item not in freestanding.NATIVE_ITEMS:  # a generated pickup floats above the spot
+                native = next(a for a in expected["Actors"] if a["Hash"] == actor_id)
+                assert float(actor["Translate"][1]) > float(native["Translate"][1])
+                actor["Translate"] = native["Translate"]
         assert byml.same(actual, expected), path

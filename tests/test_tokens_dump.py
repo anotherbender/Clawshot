@@ -20,6 +20,7 @@ from clawshot.patch import (
     getitem,
     items,
     make_seed,
+    pickup_builder,
     saria_farewell,
     tokens,
     write_seed,
@@ -445,6 +446,10 @@ def test_custom_chest_items_and_token_pickups_write_one_valid_set_of_tables(romf
         assert set(ids) == native.keys() | expected | (event_rows & set(ids))
         assert saria_farewell.FAREWELL in ids or path not in (getitem.ACTOR_INFO, tokens.GAME_ACTOR_INFO), path
         actual = {row["__RowId"]: row for row in rows}
+        if path == pickup_builder.POUCH_ACTOR_INFO:  # W35: the songs' and ocarinas' own rows are Large
+            for actor in pickup_builder.large_get_actors():
+                assert actual[actor]["PouchGetType"] == pickup_builder.LARGE  # the Ocarina of Time natively
+                native[actor]["PouchGetType"] = pickup_builder.LARGE
         assert all(byml.same(row, actual[name]) for name, row in native.items() if name not in placed), path
         assert original(path) == before[path]
     old_sizes = rstb.read(original(rstb.TABLE_PATH))
