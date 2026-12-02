@@ -59,3 +59,16 @@ def test_hand_key_cannot_ignore_the_return_route_to_the_other_hand():
     assert not search.can_access(chest, ADULT)
     search.collect("Scarecrow Song")
     assert search.can_access(chest, ADULT)
+
+
+def test_five_keys_do_not_clear_the_iron_knuckle_on_the_right_hand_route():
+    spec = load_spec()
+    spec["start"] = "Spirit Temple Central Chamber"
+    world = build_world(spec, {"shuffle_master_sword": True})
+    search = Search(world, ["Small Key (Spirit Temple)"] * 5)
+    chest = world.locations["Spirit Temple Silver Gauntlets Chest"]
+    assert not search.can_access(chest, ADULT)
+    assert not search.can_reach("Desert Colossus Hands", ADULT)
+    search.collect("Megaton Hammer")
+    assert search.can_access(chest, ADULT)
+    assert search.can_reach("Desert Colossus Hands", ADULT)

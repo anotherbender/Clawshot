@@ -42,3 +42,8 @@ source = "https://www.eurogamer.net/spirit-temple-walkthrough-zelda-ocarina-of-t
 rule = "can_play(Zeldas_Lullaby) and can_use(Distant_Scarecrow)"
 was = "can_play(Zeldas_Lullaby)"
 source = "https://www.eurogamer.net/spirit-temple-walkthrough-zelda-ocarina-of-time: Zelda's Lullaby on one hand spawns the small-key chest on the opposite hand; summon Pierre on the corner ledge, grapple over and jump to the chest. The same Pierre route as GS Sun on Floor Room (Longshot and Scarecrow's Song). Direct hand-to-hand/target alternatives remain an in-game question."
+
+[exits."Spirit Temple Central Chamber"."Desert Colossus Hands"]
+rule = "((Small_Key_Spirit_Temple, 5) or (is_adult and has_explosives and (Small_Key_Spirit_Temple, 3))) and can_kill_iron_knuckle"
+was = "(Small_Key_Spirit_Temple, 5) or (is_adult and has_explosives and (Small_Key_Spirit_Temple, 3))"
+source = "Build e0f3ccfa: SpiritTemple room 11 shutter 1055894830919592114 opens after the Iron Knuckle dies (Room_12_Prefab_036c); right-hand exit 2667258531464582023 is beyond it."

@@ -135,6 +135,8 @@ Longshot 3.2.0, 0.2.6); only Beamos-kill predicates gain that alternative, not c
 extending that kill to Spirit Anubis Room → Beyond Anubis, GTG Beamos Chest and GTG Lobby → Lava Room Front
 (2026-11-25); their other fight and heat requirements stay, and no high Beamos or unidentified target gains it
 ([Mirror Shield evidence](../plans/rounds/r22-logic.md)).
+The Spirit Temple's Silver Gauntlets chest and the exit onto the right hand both require a way to
+defeat the Iron Knuckle. Five Spirit keys can open the doors but cannot clear the fight.
 King Dodongo (bombs, or Bomb Flowers with the Bracelet), the Shadow Temple skull pots and webs
 (Hammer rate 0), eye switches, in-place Bomb Flower chains, high-Beamos Hammer reach and boss
 fights keep their prior requirements. [Hammer evidence](../plans/rounds/r21-hammer.md).
