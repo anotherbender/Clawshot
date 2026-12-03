@@ -420,17 +420,23 @@ After collection the native second race and its timed prize resume. Kareem playe
 Without either tool, Dampé explains the requirement before race setup, then returns Link to the surface.
 [Native trigger chain and played evidence](../plans/rounds/r22-dampe.md).
 
-**Crater boulders and conservative arrival safety.** The two grey crater boulders are **Megaton Hammer
-rocks**. Logic requires a usable Hammer between Goron City's crater door or the Bolero pad and the summit
-in either direction, and for the Great Fairy. The left rock blocks the summit path; the right independently
-blocks the Fairy. This is not the Trail's bombable-rock rule.
+**Crater boulders and conservative arrival safety.** The left grey rock blocks the summit path;
+the right independently blocks the Great Fairy. New-seed logic counts **adult usable Hover Boots
+in both directions** past the left rock, or a usable Hammer going up. The summit-side Hammer
+alternative also requires `can_take_damage`; the Hover alternatives do not. The Fairy keeps its
+independent Hammer entrance/return, with no free summit-side connection. This is not the Trail's
+bombable-rock rule.
 
 Kareem reached Goron City from the Bolero island with Hover Boots on Longshot 3.2.0 (2026-12-01).
-His summit check had the rocks already broken. On 2026-12-02 he passed the standing left rock with
-Hover Boots **both ways**, broke it with a jumping Hammer hit followed by a void-out, and reported
-that the Fairy rock needs the Hammer. **Known limit:** logic does not count that Hover bypass yet.
-The Hammer is an added requirement, not a replacement for the existing approach, tunic, reach or damage
-conditions. Bean exits remain unplayed.
+His first summit check had the rocks already broken. On 2026-12-02, on the unmodified game with restored
+rocks, he passed the standing left rock with Hover Boots **both ways**, broke it with a jumping Hammer
+hit followed by a nonfatal void-out to the takeoff side, and reported that the Fairy rock needs the Hammer.
+**Plain walk-down was not stated. INFERENCE (Claude):** accept the break/respawn as opening the reverse
+path, with the existing `can_take_damage` survival precaution for one unavoidable hit.
+That helper is `damage_multiplier != 'ohko' or Fairy or can_use(Nayrus_Love)`: bare Hammer fails at
+one-hit-KO; Fairy or usable Nayru passes the existing abstraction, not a played void-out protection test.
+The Hover alternatives credit neither child possession nor a trick. Bridge, heat, direct Longshot and
+bean clauses are unchanged; bean exits remain unplayed.
 
 Keep an earlier safe save outside the Crater. Death opens the load-save menu, not a safe respawn.
 For every seed, adult Bolero arrival still requires usable Hookshot or an already adult-playable Minuet,
