@@ -345,7 +345,7 @@ def make_seed(
         {name: out.world.locations[name].vanilla for name in out.shuffled},
         table.actor,
     )
-    changes += (event_lines.changes(romfs, moved_lines),)
+    changes += (event_lines.changes(romfs, moved_lines, big_poe_count=settings.big_poe_count),)
     if settings.event_item_models or event_models is not None:
         # Events show the given item through containers (event-items, setting event_item_models); the pilot's
         # event_models keyword limits it to the events named.

@@ -15,12 +15,12 @@ with :class:`PatchError`, never guessed at.
 import hashlib
 import tomllib
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from clawshot.formats import msbt, sarc, zsdic
 from clawshot.formats.msbt import Part
-from clawshot.patch import talon, text
+from clawshot.patch import big_poes, talon, text
 from clawshot.patch.plan import PatchError
 from clawshot.patch.write import FileChanges
 
@@ -226,20 +226,25 @@ def load(path: str | Path = MARKS_TOML) -> tuple[Line, ...]:
 Swaps = Mapping[Message, Sequence[tuple[Line, str]]]
 
 
+def _validated_marks(language: str, parts: Sequence[Part], line: Line) -> Marks | None:
+    mine = line.marks.get(language)
+    if mine is not None and (found := fingerprint(parts)) != mine.fingerprint:
+        raise PatchError(
+            f"{line.file}:{line.label} {language}: the line is not the one marked (fingerprint {found}, marks "
+            f"read on {mine.fingerprint}): a game update changed it; read its marks again"
+        )
+    return mine
+
+
 def edit_line(language: str, parts: Sequence[Part], swaps: Sequence[tuple[Line, Sequence[Part]]]) -> list[Part] | None:
     """One language's ``parts`` with every swap's marks replaced by its given name, or None when no swap marks
     anything in that language. A fingerprint that differs from the line's refuses it. The same words marked for two
     moved checks (a line said before either of two events) take the first swap's name."""
     marks: dict[Span, Sequence[Part]] = {}
     for line, given in swaps:
-        mine = line.marks.get(language)
+        mine = _validated_marks(language, parts, line)
         if mine is None:
             continue
-        if (found := fingerprint(parts)) != mine.fingerprint:
-            raise PatchError(
-                f"{line.file}:{line.label} {language}: the line is not the one marked (fingerprint {found}, marks "
-                f"read on {mine.fingerprint}): a game update changed it; read its marks again"
-            )
         for span in mine.spans:
             marks.setdefault(span, given)
     return apply_marks(parts, [(start, length, given) for (start, length), given in marks.items()]) if marks else None
@@ -295,8 +300,38 @@ def native_inputs(actors: Iterable[str]) -> tuple[str, ...]:
     return (zsdic.PACK_PATH, *(text.ACTOR_PACK.format(actor=actor) for actor in sorted(set(actors))))
 
 
-def changes(romfs: str | Path, moved: Mapping[Message, Sequence[tuple[Line, str]]]) -> FileChanges:
-    """The transforms of the language archives holding marks of ``moved`` (from :func:`moved_lines`)."""
+def _after_big_poe_count(language: str, swaps: Swaps, native: bytes, count: int) -> Swaps:
+    """Compile the collector's marks after the known preceding count edit, never after an unchecked source change.
+
+    Validate the native fingerprint first. The configured count transform then supplies the one exact expected
+    fingerprint at write time. Its three-digit replacement leaves the original name spans valid; the marks data
+    stays native and unchanged. Count editing still precedes naming, so an item's name may itself contain "500".
+    """
+    message = (big_poes.MESSAGES, "Talk_63")
+    files = sarc.read(native)
+    if message[0] not in files or message[1] not in (messages := msbt.read(files[message[0]]).messages):
+        raise PatchError(f"{message[0]}:{message[1]}: no such message in {language}")
+    parts = messages[message[1]]
+    checked = [(line, key, _validated_marks(language, parts, line)) for line, key in swaps[message]]
+    counted = msbt.read(sarc.read(big_poes.messages(native, count))[message[0]]).messages[message[1]]
+    if len(raw_text(counted)) != len(raw_text(parts)):
+        raise PatchError(f"{message[0]}:{message[1]} {language}: Big Poe count edit moved the name marks")
+    expected = fingerprint(counted)
+    compiled = dict(swaps)
+    compiled[message] = [
+        (
+            replace(line, marks={**line.marks, language: replace(mine, fingerprint=expected)}) if mine else line,
+            key,
+        )
+        for line, key, mine in checked
+    ]
+    return compiled
+
+
+def changes(
+    romfs: str | Path, moved: Mapping[Message, Sequence[tuple[Line, str]]], *, big_poe_count: int = 5
+) -> FileChanges:
+    """Language archive transforms for moved names, guarded against native and unplanned preceding text changes."""
     if not moved:
         return {}
     romfs = Path(romfs)
@@ -307,4 +342,14 @@ def changes(romfs: str | Path, moved: Mapping[Message, Sequence[tuple[Line, str]
     marked = sorted({language for pairs in swaps.values() for line, _ in pairs for language in line.marks})
     if missing := [language for language in marked if language not in present]:
         raise PatchError(f"event line marks for languages the dump does not have: {missing}")
-    return {text.archive_path(language): archive_transform(language, swaps) for language in marked}
+    transforms = {}
+    for language in marked:
+        path = text.archive_path(language)
+        compiled = swaps
+        if big_poe_count != 5 and any(
+            language in line.marks for line, _ in swaps.get((big_poes.MESSAGES, "Talk_63"), ())
+        ):
+            native = dicts.decompress(path, (romfs / path).read_bytes())
+            compiled = _after_big_poe_count(language, swaps, native, big_poe_count)
+        transforms[path] = archive_transform(language, compiled)
+    return transforms
