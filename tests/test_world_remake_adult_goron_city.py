@@ -141,8 +141,9 @@ def test_medigoron_requires_adult_and_verified_room_access_not_a_wallet_upgrade(
     [
         (["Progressive Quiver"], False),
         (["Progressive Quiver", "Progressive Bomb Bag"], False),
-        # Accepted summit-side Hammer break/void-out; normal damage permits the crater backdoor.
-        (["Progressive Quiver", "Progressive Bomb Bag", "Megaton Hammer"], True),
+        # The summit-side Hammer break/void-out is counted only with the Goron Tunic (Kareem's seed, 2026-12-03).
+        (["Progressive Quiver", "Progressive Bomb Bag", "Megaton Hammer"], False),
+        (["Progressive Quiver", "Progressive Bomb Bag", "Megaton Hammer", "Goron Tunic"], True),
     ],
 )
 def test_arrows_do_not_stop_the_adult_goron_or_open_his_doors(items, crater_backdoor):
@@ -153,7 +154,7 @@ def test_arrows_do_not_stop_the_adult_goron_or_open_his_doors(items, crater_back
     assert not search.can_access(world.locations["GC Rolling Goron as Adult"], ADULT)
     assert not search.holds("Stop GC Rolling Goron as Adult")
     assert not search.can_reach("GC Shop", ADULT)
-    # The city door stays shut; only the Hammer inventory reaches the chamber from the crater side.
+    # The city door stays shut; only the Hammer with the Goron Tunic reaches the chamber from the crater side.
     assert search.can_reach("DMC Lower Nearby", ADULT) is crater_backdoor
     assert search.can_reach("GC Darunias Chamber", ADULT) is crater_backdoor
 
