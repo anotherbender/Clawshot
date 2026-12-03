@@ -62,12 +62,12 @@ def test_every_external_colossus_arrival_needs_a_preheld_usable_escape(age, inst
     }
 
 
-@pytest.mark.parametrize("instrument", [None, "Fairy Ocarina"])
-def test_adult_colossus_does_not_borrow_child_instrument(instrument):
+@pytest.mark.parametrize("instrument,expected", [(None, False), ("Fairy Ocarina", True)])
+def test_adult_colossus_needs_a_held_instrument_for_the_escape(instrument, expected):
     spec = load_spec()
     spec["start"] = "Requiem of Spirit Warp"
     search = Search(build_world(spec), ["Prelude of Light", *([instrument] if instrument else [])])
-    assert not search.can_reach("Desert Colossus", ADULT), search.inventory(ADULT)
+    assert search.can_reach("Desert Colossus", ADULT) is expected, search.inventory(ADULT)
 
 
 @pytest.mark.parametrize("age", [CHILD, ADULT])

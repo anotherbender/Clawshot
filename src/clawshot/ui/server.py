@@ -29,6 +29,7 @@ from clawshot.app.paths import absolute_path, default_output_root, dump_root, ga
 from clawshot.app.play import play_refusal
 from clawshot.app.preferences import Preferences, suggested_eden_folder
 from clawshot.app.sharing import import_settings, player_settings, share_settings
+from clawshot.app.updates import UpdateChecker
 from clawshot.ui import tracker
 from clawshot.ui.dialogs import FILE_KINDS, KINDS
 
@@ -37,6 +38,7 @@ STATIC = {
     "": ("index.html", "text/html"),
     "app.js": ("app.js", "text/javascript"),
     "style.css": ("style.css", "text/css"),
+    "updates.js": ("updates.js", "text/javascript"),
     "tracker.html": ("tracker.html", "text/html"),
     "tracker.js": ("tracker.js", "text/javascript"),
     "tracker.css": ("tracker.css", "text/css"),
@@ -63,7 +65,9 @@ def browser_window(value):
 
 
 class Application:
-    def __init__(self, jobs=None, *, spec=None, chooser=None, allow_open=False, allow_play=False, preferences=None):
+    def __init__(
+        self, jobs=None, *, spec=None, chooser=None, allow_open=False, allow_play=False, preferences=None, updates=None
+    ):
         self.jobs = jobs if jobs is not None else Jobs()
         self.spec = spec
         self.chooser = chooser
@@ -71,6 +75,8 @@ class Application:
         self.allow_play = allow_play
         self.player = Player()
         self.preferences = preferences if preferences is not None else Preferences()
+        # Construction/schema/tracker access never activates networking; only the full app opts in.
+        self.updates = updates if updates is not None else UpdateChecker(self.preferences, version("clawshot"))
         self.library = SeedLibrary(self.preferences)
         self.selected = None
         self.editing = False
@@ -112,6 +118,16 @@ class Application:
     def call(self, method, route, body):
         if route.startswith("tracker"):
             return tracker.call(self, method, route, body)
+        if method == "GET" and route == "updates":
+            return self.updates.snapshot() | {"warning": self.preferences.warning}
+        if method == "POST" and route in ("updates/start", "updates/consent", "updates/dismiss"):
+            if route == "updates/start":
+                self.updates.start()
+            elif route == "updates/consent":
+                self.updates.set_consent(body.get("enabled"))
+            else:
+                self.updates.dismiss(body.get("version"))
+            return self.updates.snapshot() | {"warning": self.preferences.warning}
         if method == "GET" and route == "schema":
             choices = presets(spec=self.spec)
             recommended = next(p for p in choices if p["id"] == "recommended")
@@ -121,6 +137,7 @@ class Application:
                 "output_root": str(default_output_root()),
                 "paths": self.preferences.snapshot(),
                 "preferences_warning": self.preferences.warning,
+                "updates": self.updates.snapshot(),
                 "dialogs_available": self.chooser is not None,
                 "copy_available": self.chooser is not None,
                 "eden_folder": suggested_eden_folder(),

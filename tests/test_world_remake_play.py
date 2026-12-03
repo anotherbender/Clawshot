@@ -106,6 +106,16 @@ def test_jabu_tonsil_switch_needs_a_projectile_not_bombs(weapon):
     assert search.can_reach("Jabu Jabus Belly Main", CHILD)
 
 
+def test_jabu_boomerang_opens_the_route_but_cannot_clear_the_room_9_stingers():
+    world = starting_at("Jabu Jabus Belly Beginning")
+    search = Search(world, ["Boomerang"])
+    chest = world.locations["Jabu Jabus Belly Boomerang Chest"]
+    assert search.can_access(world.locations["Jabu Jabus Belly Compass Chest"], CHILD)
+    assert not search.can_access(chest, CHILD)
+    search.collect("Slingshot")
+    assert search.can_access(chest, CHILD)
+
+
 def test_child_heart_piece_grave_needs_night_access_but_no_song_bombs_or_weapon():
     world = starting_at("Graveyard")
     chest = world.locations["Graveyard Heart Piece Grave Chest"]

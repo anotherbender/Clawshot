@@ -6,6 +6,7 @@
     <title>Clawshot — Seed generator</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="tracker.css" />
+    <script src="updates.js" defer></script>
     <script src="app.js" defer></script>
     <script src="tracker.js" defer></script>
   </head>
@@ -29,6 +30,12 @@
       <main class="main-panel">
         <div id="alert" class="alert" role="alert" hidden></div>
         <p id="preferences-warning" class="help" role="status" hidden></p>
+        <section id="release-banner" class="release-banner" role="status" hidden>
+          <strong>Clawshot <span id="release-version"></span> is available.</strong>
+          <a id="release-link" target="_blank" rel="noopener noreferrer">View release</a>
+          <button id="release-dismiss">Dismiss this version</button>
+          <p>Finish a seed on the Clawshot version that made it.</p>
+        </section>
         <section id="game" class="screen">
           <div class="heading">
             <h1>Your game</h1>
@@ -128,6 +135,18 @@
             <h1>Settings</h1>
             <p>Choose what to shuffle, or replay a settings string.</p>
           </div>
+          <h2 class="section-title">Clawshot updates</h2>
+          <div class="menu-row">
+            <label for="release-update-toggle">Check for new versions at startup</label>
+            <div class="value-cell">
+              <input id="release-update-toggle" type="checkbox" aria-describedby="release-update-status release-update-privacy" />
+              <span id="release-update-status" role="status"></span>
+            </div>
+          </div>
+          <p class="help" id="release-update-privacy">
+            One request to GitHub at most once a day. No player, game or seed data is sent.
+            Nothing is downloaded or installed. This app preference does not change seeds.
+          </p>
           <div class="settings-toolbar">
             <div id="presets" class="preset-actions"></div>
           </div>
@@ -307,6 +326,22 @@
         <p class="legal">Unofficial · Not affiliated with Nintendo</p>
       </aside>
     </div>
+    <dialog id="release-consent-dialog" aria-labelledby="release-consent-title" aria-describedby="release-consent-privacy">
+      <div class="dialog-heading">
+        <h2 id="release-consent-title">May Clawshot check for new versions when it starts?</h2>
+      </div>
+      <p id="release-consent-privacy">
+        One request to GitHub for the latest Clawshot release.
+        No player, game or seed data is sent. Nothing is downloaded or installed.
+      </p>
+      <p>GitHub sees standard connection information, such as your IP address.</p>
+      <p>You can change your answer in Settings → Clawshot updates.</p>
+      <div class="result-actions">
+        <button id="release-consent-no" autofocus>No</button>
+        <button id="release-consent-yes">Yes</button>
+      </div>
+      <p id="release-consent-error" role="alert"></p>
+    </dialog>
     <dialog id="dump-dialog">
       <div class="dialog-heading">
         <h2>Choose game files</h2>

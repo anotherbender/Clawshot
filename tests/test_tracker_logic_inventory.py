@@ -63,6 +63,16 @@ def test_inventory_comes_from_the_save_not_the_spoiler(world):
     assert "Megaton Hammer" not in one.counts and "Light Arrows" not in one.counts
 
 
+def test_adult_fairy_only_save_can_play_to_mido_without_counting_time_as_owned(world):
+    stocks = stock("Item_Ocarina_Fairy") | stock("Item_Ocarina_Time", 0)
+    mido = next(e.rule for e in world.regions["Lost Woods"].exits if e.target == "LW Beyond Mido")
+    for learned in (False, True):
+        held = inv(world, {"IsGet.Item_Melody_SariaSong": learned}, stocks)
+        counts = Search(world, tracker_logic.search_items(held, world)).counts
+        assert counts["Ocarina"] == 1
+        assert mido(counts, ADULT, 3) is learned
+
+
 def test_tier_cells_grant_chain_copies(world):
     counts = inv(world, ints=stock("Item_Hookshot") | stock("Item_Longshot") | stock("Item_Wallet_Small")).counts
     assert counts["Progressive Hookshot"] == 2

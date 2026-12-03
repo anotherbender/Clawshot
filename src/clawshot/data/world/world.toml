@@ -202,6 +202,39 @@ destinations = ["Chest"]
 # master_sword). In a pool only with Master Sword shuffle, from the pedestal check clawshot.generate.swords adds.
 "Master Sword" = { class = "progression" }
 
+[helpers]
+# Claude's row 8 ruling (2026-12-02): keep all nine on, including unplayed responses. These are solver
+# rules, not player settings. Set a single line to "False" to require Time for that kind as adult.
+# Per-kind evidence: plans/rounds/r26-adult-fairy-ocarina.md. Lessons and closed-Door ownership are separate.
+adult_fairy_clock = "True"
+adult_fairy_warp = "True"
+adult_fairy_mido = "True"
+adult_fairy_time_block = "True"
+adult_fairy_lullaby = "True"
+adult_fairy_scarecrow = "True"
+adult_fairy_storms = "True"
+adult_fairy_epona = "True"
+adult_fairy_gossip = "True"
+
+# The port's can_play calls use these melodies for the corresponding actions. Compare the *name* at
+# compile time, not songs held at runtime. A new, unclassified tune does not grant an adult Fairy route.
+# Gossip stones have their own reaction to several of the same tunes; they bypass this dispatch.
+"adult_fairy_at_site(song)" = """
+    (song == Suns_Song and adult_fairy_clock) or
+    (song == Sarias_Song and adult_fairy_mido) or
+    (song == Song_of_Time and adult_fairy_time_block) or
+    (song == Zeldas_Lullaby and adult_fairy_lullaby) or
+    (song == Scarecrow_Song and adult_fairy_scarecrow) or
+    (song == Song_of_Storms and adult_fairy_storms) or
+    (song == Eponas_Song and adult_fairy_epona) or
+    ((song == Minuet_of_Forest or song == Bolero_of_Fire or song == Serenade_of_Water or
+      song == Requiem_of_Spirit or song == Nocturne_of_Shadow or song == Prelude_of_Light) and adult_fairy_warp)
+"""
+"site_ocarina(song)" = "Ocarina and (adult_fairy_at_site(song) or is_child or (Ocarina, 2))"
+free_play_ocarina = "Ocarina and (adult_fairy_clock or is_child or (Ocarina, 2))"
+"knows_melody(song)" = "song and (not shuffle_individual_ocarina_notes or has_all_notes_for_song(song))"
+"gossip_melody(song)" = "((Ocarina and (adult_fairy_gossip or is_child or (Ocarina, 2))) or can_oi) and knows_melody(song)"
+
 [helpers.Progressive_Strength_Upgrade]
 # The quoted counted form reads the raw counter, not this age-aware helper.
 rule = "(progressive_copies_only and is_child and 'Goron Bracelet') or ((not progressive_copies_only or not is_child) and ('Progressive Strength Upgrade', 1))"
@@ -210,6 +243,10 @@ source = "Claude, 2026-11-13, Round 14 deliberate child-capability exception: na
 [helpers.dc_bomb_flower]
 rule = "Progressive_Strength_Upgrade or (is_adult and 'Goron Bracelet')"
 source = "Round 22 cs22d: only audited Dodongo's Cavern local flower routes. Fruit Obj_BombFlower_A_01 requires Low, and its pick prompt reads IsGet.Armor_Child_Gauntlet_Goron without an age check. Kareem, Longshot 3.2.0, 0.2.6, carried these flowers as adult before the Bomb Bag; copied saves show Bracelet stock1, PlayerStatus.LiftGrade Low, no adult gauntlets. The same canonical Low-lift capability admits the fixed Bracelet here without adding a progressive copy. R14's global strength policy and non-flower rocks stay unchanged; plans/rounds/r22-logic.md."
+
+[helpers.can_clear_light_trial_room_12]
+rule = "(can_kill_skulltula and can_kill_keese) or (can_use(Lens_of_Truth) and can_use(Bow) and has_soul(Skulltula) and has_soul(Keese))"
+source = "InsideGanonCastle room 12 (e0f3ccfa): the Skulltula_Truth and three Keese_Truth use EnemyCommon.common.enableglasstruth. NormalArrow's Arrow damage type has rate 1 on the Skulltula (2 HP) and 3 on the Keese (1 HP). Credit aimed shots with a usable Lens, not an unverified blind shot."
 
 [helpers.adult_sword]
 # OoT Randomizer's adult always holds the Master Sword, so its rules read is_adult for an armed adult.

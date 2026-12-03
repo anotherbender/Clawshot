@@ -75,7 +75,7 @@ the ordinary bomb bridge, the fifth-key Boss Key chest nor the boss-key door is 
 The unsupported heart rules gain no new physical pickup link.
 
 **Sacred Forest Meadow's upper hole:** `can_blast_or_smash` matches Zora's Domain's cover
-predicate, as Kareem accepted via Claude on2026-11-30 for the same native bomb-cover class.
+predicate, as Kareem accepted on 2026-11-30 for the same native bomb-cover class.
 Adult ordinary bombs were played on 2026-11-09; Hammer and child bombs are accepted
 by analogy, not site play. The helper retains its existing Bombchu branch without a separate
 site receipt. The chest and Gossip Stone use this cover gate but retain their **adult + Song
@@ -135,6 +135,10 @@ Longshot 3.2.0, 0.2.6); only Beamos-kill predicates gain that alternative, not c
 extending that kill to Spirit Anubis Room → Beyond Anubis, GTG Beamos Chest and GTG Lobby → Lava Room Front
 (2026-11-25); their other fight and heat requirements stay, and no high Beamos or unidentified target gains it
 ([Mirror Shield evidence](../plans/rounds/r22-logic.md)).
+The Spirit Temple's Silver Gauntlets chest and the exit onto the right hand both require a way to
+defeat the Iron Knuckle. Five Spirit keys can open the doors but cannot clear the fight.
+In the Spirit Temple's adult boulder hall, one of the five diamonds starts inside a Song of Time
+block. The chest waits for the playable song; individual diamond sphere entries do not identify the blocked one.
 King Dodongo (bombs, or Bomb Flowers with the Bracelet), the Shadow Temple skull pots and webs
 (Hammer rate 0), eye switches, in-place Bomb Flower chains, high-Beamos Hammer reach and boss
 fights keep their prior requirements. [Hammer evidence](../plans/rounds/r21-hammer.md).
@@ -246,12 +250,14 @@ selected; there is no added local item requirement and no rupee-only entrance wo
 requires the Boomerang. On Longshot 3.2.0 (2026-11-26), on a test seed, the room-12 chest opened both with Ruto
 left in the entryway and with her carried into the room. That is one played purple-rupee reward, not every
 reward or save state.
+The room-9 Boomerang chest is a different reward: all four Stingers must die before it appears.
+The Boomerang opens the entrance switch but does no damage to them; the Slingshot works.
 
 ## Freestanding rupee routes (experimental)
 
 All109 identities have remake file/Hash bindings, not imported N64 rupee ordinals. Native-route
-observations were reported by Kareem on Longshot3.2.0; Claude accepted the conservative rules
-in the [round24 evidence](../plans/rounds/r24-rupees.md#final-native-route-observations-and-implementation-authorization--2026-11-30).
+observations were reported by Kareem on Longshot3.2.0; the conservative rules and their limits are in
+the [route evidence](../plans/rounds/r24-rupees.md#final-native-route-observations-and-implementation-authorization--2026-11-30).
 
 - Field's waterfall pool keeps child + Silver Scale: its origins are about3.10m down, beyond
   the nominal3m no-Scale limit. Kokiri's six singles, including its two shallower pools, need
@@ -273,8 +279,8 @@ in the [round24 evidence](../plans/rounds/r24-rupees.md#final-native-route-obser
 
 Reward choice does not change these routes. Every source admits the full floor/Time/song palette
 (songs only with `--songs anywhere`; the palette also holds the Boomerang, the Megaton Hammer and both ocarinas) on every surface class, including shallow
-and deep water, the river current, Dampé's race and the Lake letter pair. Claude/Kareem authorized
-this after Kareem's five body-family sessions; it is not a played pass of every source/reward pair.
+and deep water, the river current, Dampé's race and the Lake letter pair. This was admitted
+after Kareem's five body-family sessions; it is not a played pass of every source/reward pair.
 
 ## Rule language
 
@@ -414,19 +420,36 @@ After collection the native second race and its timed prize resume. Kareem playe
 Without either tool, Dampé explains the requirement before race setup, then returns Link to the surface.
 [Native trigger chain and played evidence](../plans/rounds/r22-dampe.md).
 
-**Bolero without the Hookshot or another warp song strands you; load an earlier save.**
-Requiem alone is **not** a way out: it only takes you to warp-only Desert Colossus. Death opens
-the load-save menu, not a safe respawn; keep an earlier safe save outside the Crater.
+**Crater boulders and conservative arrival safety.** The left grey rock blocks the summit path;
+the right independently blocks the Great Fairy. New-seed logic counts **adult usable Hover Boots
+in both directions** past the left rock, or a usable Hammer going up. The summit-side Hammer
+alternative also requires `can_take_damage`; the Hover alternatives do not. The Fairy keeps its
+independent Hammer entrance/return, with no free summit-side connection. This is not the Trail's
+bombable-rock rule.
 
-For every seed, adult Bolero arrival requires usable Hookshot or an already adult-playable Minuet,
-Serenade, Nocturne or Prelude. Child Link still needs one of those four playable songs; he cannot
-use Hookshot. Farore's Wind ownership proves no saved point; Hover Boots and bean escapes remain
-unverified. This tightens logic, not the game's warp menu or a physical blocker.
+Kareem reached Goron City from the Bolero island with Hover Boots on Longshot 3.2.0 (2026-12-01).
+His first summit check had the rocks already broken. On 2026-12-02, on the unmodified game with restored
+rocks, he passed the standing left rock with Hover Boots **both ways**, broke it with a jumping Hammer
+hit followed by a nonfatal void-out to the takeoff side, and reported that the Fairy rock needs the Hammer.
+**Plain walk-down was not stated. INFERENCE (Claude):** accept the break/respawn as opening the reverse
+path, with the existing `can_take_damage` survival precaution for one unavoidable hit.
+That helper is `damage_multiplier != 'ohko' or Fairy or can_use(Nayrus_Love)`: bare Hammer fails at
+one-hit-KO; Fairy or usable Nayru passes the existing abstraction, not a played void-out protection test.
+The Hover alternatives credit neither child possession nor a trick. Bridge, heat, direct Longshot and
+bean clauses are unchanged; bean exits remain unplayed.
+
+Keep an earlier safe save outside the Crater. Death opens the load-save menu, not a safe respawn.
+For every seed, adult Bolero arrival still requires usable Hookshot or an already adult-playable Minuet,
+Serenade, Nocturne or Prelude. Child Link still needs one of those four playable songs; he cannot use
+Hookshot. The played Hover route is not yet accepted by this arrival guard. Farore's Wind ownership
+proves no saved point, and bean escapes remain unverified. This changes logic, not the game's warp menu
+or a physical blocker.
 Both-age Requiem and the final one-way Wasteland leg require one of those four playable songs.
-Kareem ruled Colossus warp-exit-only: reverse desert walking is impractical. Neither hazardous
-arrival rescues the other, and a destination reward cannot provide its own first escape.
-The generator and tracker compile this same native rule for all new seeds, including Defaults.
-[Evidence and remaining audit questions](../plans/rounds/r18-logic.md).
+Colossus is treated as warp-exit-only: reverse desert walking is impractical. Neither hazardous arrival
+rescues the other, and a destination reward cannot provide its own first escape.
+The generator and tracker compile the same native rules for all new seeds, including Defaults.
+[Crater rule record](../plans/rounds/r26-crater-exits.md);
+[arrival evidence](../plans/rounds/r18-logic.md).
 
 New seeds also validate the incoming native era-change Kokiri Sword equipment candidate against pouch
 ownership before equipping it. An absent sword clears only that candidate; no item is granted and logic
@@ -469,6 +492,14 @@ The Light Arrows scene (LACS) and vanilla bridge follow completion of the Shadow
 not owned medallions, including with default settings. This is a logic correction based on **static
 event-data evidence only, not played**; the six trials and finale still require usable Light Arrows
 ([Light Arrows scene research](../plans/rounds/r19-lacs.md)).
+The castle collapse needs the Longshot for the 3F grapple. The nearest measured point on the connected
+approach is 17.01 m horizontally from the target centre, beyond the short Hookshot’s 10 m range.
+Logic checks this before the one-way Ganondorf fight and again for victory. This is a route measurement,
+not a played short-versus-long test.
+In the Light trial, the six boxes already on the room-12 floor do not require a fight. The spawned
+chest and the shutter to room 13 require killing the Skulltula and all three Keese. This gates both
+room-13 rewards and the route to the boulder room; the one small-key lock is unchanged.
+A swordless adult can use the Bow with an active Lens to aim at the invisible enemies.
 
 The persistent `Met Child Zelda` event models the **whole courtyard/Impa lesson and accepted
 send-off through DoorOfTime Step02**, not first courtyard contact. Both moat rewards, Saria's
@@ -496,12 +527,12 @@ woken adult Talon stays until Epona is freed from Ingo. Sources: `remake/child_m
 `Dm_MelodyGet_*` checks: either instrument at either age. Kareem reproduced the old no-ocarina Minuet
 softlock and passed its Ocarina control on
 2026-11-18. On 2026-11-20 his [Minuet control](../plans/rounds/r19-scenes.md) (adult, Fairy Ocarina
-only, main build) played the native lesson and granted its Boomerang; the earlier issue #34 adult-Fairy control
-had already played Sun's Song
-([check13](../plans/rounds/r18-equipment.md#check13-acceptance-and-combined-integration)). Lessons therefore no
-longer ask an adult for the Ocarina of Time. Generic song playing (`remake/age_ocarina.toml`) keeps its
-Time-only adult rule, and existing age, story, source and weapon prerequisites stay. Shuffled gifts
-retain the native lesson when either instrument has pouch stock.
+only, main build) played the native lesson and granted its Boomerang; the earlier issue #34 control had
+already played adult Sun's Song with Fairy selected and Time also owned
+([check13](../plans/rounds/r18-equipment.md#check13-acceptance-and-combined-integration)). Lessons therefore
+accept either instrument at either age. That dated lesson receipt stands on its own, apart from the ordinary
+song rules below. Age, story, source and weapon prerequisites stay.
+Shuffled gifts retain the native lesson when either instrument has pouch stock.
 The post-lesson Impa send-off and Ice Cavern Water-quest event share the requirement; the moat Ocarina
 and Iron Boots chest rewards are given before their lessons, so those reward rules are not gated.
 The physical guard now replaces the lesson with a normal get only when **both instruments have zero
@@ -520,9 +551,23 @@ copies. Issue #34 showed that a later Fairy receipt can overwrite the native sel
 logic retains tier2. New outputs preserve Time selection after the genuine Fairy grant when Time is
 owned; stock, `IsGet` and source flags remain native. Kareem passed the child and adult checks on
 Longshot rc.7 on 2026-11-19: adult Sun's Song worked and Time remained selected after Continue.
-Adult Sun's Song also worked with Fairy in the control; adult-Fairy Minuet has the separate
-lesson acceptance above. Neither proves every adult melody; ordinary adult song-playing logic keeps Time.
-Older outputs can still select Fairy after Time; ownership history alone does not prove the active instrument.
+**Adult Fairy Ocarina, Longshot 3.2.0, 2026-12-01/02.** On the unmodified game with a private edited adult
+save, Kareem took out a preselected Fairy Ocarina without owning Time. Sun's Song was recognized in
+Hyrule Field. He then played Epona's Song in Hyrule Field, Song of Storms at an unopened hole and
+Zelda's Lullaby at a Great Fairy, each with its expected effect. Choosing a newly acquired Fairy from
+an empty instrument slot, the first adult return and a controlled day/night change were not played.
+Automated checks reached the Temple with Prelude and the Meadow with Minuet, the latter from indoors;
+these are not human play checks or proof of every warp escape. Ordinary unmodified progression never
+leaves an adult with only Fairy, but a seed can.
+
+**What the solver counts vs what was played.** Either owned ocarina counts for learned songs at either
+age, including puzzles, scene triggers, warps and safe escapes. No extra player setting is needed.
+Song of Time blocks, Saria's Song at Mido, Scarecrow summons and gossip-stone fairies remain inferred,
+not played with an adult holding only Fairy. The sampled horse, Storms and Great Fairy responses do not
+prove every site. An early-Door seed can rely on an adult-Fairy warp escape not individually checked.
+Children and lesson rules are unchanged; the closed Door still requires Time itself.
+[Played scope and remaining responses](../plans/rounds/r26-adult-fairy-ocarina.md#policy-nine-response-switches).
+Older outputs can still select Fairy after Time; this does not remove owned Time from the closed Door's item check.
 
 The independent adult-return proof retains compulsory child story events using the same
 count-cap test as items; optional history is excluded. Both early-door construction bounds include
@@ -569,13 +614,13 @@ adds admitted front-arrival/return components to the native scope, including ide
 it does not certify every unmodeled ordinary room. The Crater centre/Fire-front certificate and
 verified-return Bolero arrival rule now belong to the native world for **all seeds**, not to paired
 mode. There is one shared arrival guard, not a separate paired-mode shortcut.
-The inherited walking edges stay unchanged; Hover Boots and bean returns still need play checks
-in both directions. Arrival rewards cannot supply their own first escape, and pooled sphere
-checks are not an exhaustive certificate for every optional pickup order.
-Bolero without the Hookshot or another warp song strands you; load an earlier save.
+The crater's Hammer gates and conservative arrival guard apply here too. Hover Boots reached Goron
+City and bypassed the summit rock in game, but logic does not count them as the initial Bolero escape;
+bean returns remain unplayed. Arrival rewards cannot supply their own first escape, and pooled sphere
+checks are not an exhaustive certificate for every optional pickup order. Keep an earlier safe save.
 For logic, an adult's escape is an already usable Hookshot/Longshot or already playable Minuet,
 Serenade, Nocturne or Prelude. Requiem alone, Farore's Wind, Hover Boots, beans or the arrival's own
-reward do not establish a safe escape.
+reward do not establish that certificate.
 
 The writer validates native actor Hash/type/routes, destination starts and era layers, then transplants
 whole compatible arrival bundles in both directions. It changes front prefetch resource pointers while

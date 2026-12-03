@@ -13,8 +13,14 @@
 # field send-off plus the Hyrule Field arrival ('Field Owl Arrival'). Song-only retains
 # its song/either-ocarina requirement; open needs no songs/stones. Closed keeps its
 # native item gate. Adult return is separate.
+# R26, cs25j altar review: the adult traverses the Door the child opened. Keep the
+# song-only melody, notes and instrument/trick check independent of Time block responses.
 
 [exits."Temple of Time"."Beyond Door of Time"]
-rule = "(door_of_time == 'open' and 'Met Child Zelda' and 'Field Owl Arrival') or (can_play(Song_of_Time) and ((door_of_time == 'song_only' and 'Met Child Zelda' and 'Field Owl Arrival') or (door_of_time == 'closed' and has_all_stones and (Ocarina, 2) and 'Met Child Zelda')))"
+rule = """
+    ('Met Child Zelda' and 'Field Owl Arrival' and
+     (door_of_time == 'open' or (door_of_time == 'song_only' and (Ocarina or can_oi) and knows_melody(Song_of_Time))))
+    or (door_of_time == 'closed' and has_all_stones and (Ocarina, 2) and 'Met Child Zelda' and can_play(Song_of_Time))
+"""
 was = "can_open_door_of_time"
 source = "Kareem, 2026-11-16, round16 (r16-time.md), plus Claude's explicit both-early-modes confirmation: open and song_only stay shut until the unsaved Clawshot.Door.ClockReady = HyruleField_ArriveEntrance ('Field Owl Arrival') AND HavePlayedEvent.Dm_HrlField_0020 (Impa's send-off, 'Met Child Zelda'), the exact native clock predicate (work/r16-time/clock-full-predicate-findings.md). Open needs no songs/stones; song_only needs learned Time song and either child ocarina, no stones. Closed keeps sections41/46's courtyard/Impa, stones, Time ocarina/song requirements; its branch is closed-only because every early-mode opening reads ClockReady. Native escape and moat checks remain available after an early pull via guarded late-step predicates and forward-only quest writes. Forest return and Prelude remain separate."

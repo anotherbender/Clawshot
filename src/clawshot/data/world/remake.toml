@@ -77,12 +77,14 @@ was = "True"
 source = "D16; census 'Ganons Castle Shadow Trial Golden Gauntlets Chest' holds Item_Gauntlet_Gold. Rule: track B (cs4b), thread cs-r4, 2026-11-07 20:56: in the remake the chest is reached by a hidden switch path that needs the Lens of Truth (plans/rounds/r4-logic-adult.md)"
 
 # Moved: the remake places these two Spirit Temple chests in the DesertColossus Banc folder (03-game-data.md
-# section 9, "Moved"; census, round 2). Logic unchanged: they are reached from inside the temple as on N64.
+# section 9, "Moved"; census, round 2). Both are reached through fights inside the temple.
 
 [locations."Spirit Temple Silver Gauntlets Chest"]
 vanilla_fixed = "Silver Gauntlets"
 area = "DesertColossus"
-source = "census: Item_Gauntlet_Silver, in DesertColossus (03-game-data.md section 9, 'Moved'); D16 for the tier"
+rule = "((Small_Key_Spirit_Temple, 5) or (has_explosives and Longshot and (Small_Key_Spirit_Temple, 3))) and can_kill_iron_knuckle"
+was = "(Small_Key_Spirit_Temple, 5) or (has_explosives and Longshot and (Small_Key_Spirit_Temple, 3))"
+source = "Build e0f3ccfa: SpiritTemple room 11 Iron Knuckle 7930694341815014340 drives the Room12_Unlocked shutters (Room_12_Prefab_036c) before the right-hand exit. DesertColossus chest 2490063409521505179 holds the fixed Silver Gauntlets tier (D16)."
 
 [locations."Spirit Temple Mirror Shield Chest"]
 # Round 19 Master Sword shuffle (remake/master_sword.toml header): the Iron Knuckle (Nabooru) fight before the
