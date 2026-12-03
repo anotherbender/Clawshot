@@ -1,5 +1,25 @@
 # Round 26 — adult Death Mountain Crater exits (cs25b)
 
+## 3 December follow-up — the summit-side Hammer descent needs the Goron Tunic (Claude)
+
+Not released without this condition: 0.3.3 shipped STRICT2, and the DESCENT loosening below reached main only.
+
+- **Crossing after the break is played.** Kareem, 2026-12-03: "Yeah, I jumped across and could access the
+  other side fine".
+- **The same leg in a real seed, without the Goron Tunic.** Kareem, 2026-12-03, his own seed on main,
+  Longshot 3.2.0, adult with the Hammer, no Tunic, no Hover Boots: "the voidout wasn't a problem, the issue
+  was not having Goron Tunic and trying to void-break the rock and run into the grotto before catching fire."
+- **Claude, 2026-12-03, Kareem informed:** `DMC Ladder Area Nearby -> DMC Lower Nearby` changes from
+  `(can_use(Megaton_Hammer) and can_take_damage) or (is_adult and can_use(Hover_Boots))` to
+  `(can_use(Megaton_Hammer) and can_take_damage and can_use(Goron_Tunic)) or (is_adult and can_use(Hover_Boots))`.
+  A tightening of one alternative on one edge: main's rule AND the Tunic. The Hover alternative, the ascent,
+  the Fairy rock, the bridge, bean and trail rules are unchanged.
+- **Still unplayed:** the Hammer descent with the Tunic worn in a seed (the 2 December break was on the
+  unmodified game with restored rocks); protection from the void-out under one-hit KO.
+- Tests: `tests/test_world_remake_adult_crater.py` (Hammer without the Tunic is not counted; protection does
+  not replace the Tunic; the lower grotto, Fairy and Goron City backdoor wait for it) and
+  `tests/test_world_remake_adult_goron_city.py` (the crater backdoor case).
+
 ## DESCENT — played Hover both ways and jumping Hammer with a void-out
 
 **Branch `r26/crater-descent`; NOT for 0.3.3.** Claude directed this change on

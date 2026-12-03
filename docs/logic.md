@@ -423,7 +423,8 @@ Without either tool, Dampé explains the requirement before race setup, then ret
 **Crater boulders and conservative arrival safety.** The left grey rock blocks the summit path;
 the right independently blocks the Great Fairy. New-seed logic counts **adult usable Hover Boots
 in both directions** past the left rock, or a usable Hammer going up. The summit-side Hammer
-alternative also requires `can_take_damage`; the Hover alternatives do not. The Fairy keeps its
+alternative also requires a usable **Goron Tunic** and `can_take_damage`; the Hover alternatives need
+neither. The Fairy keeps its
 independent Hammer entrance/return, with no free summit-side connection. This is not the Trail's
 bombable-rock rule.
 
@@ -431,8 +432,11 @@ Kareem reached Goron City from the Bolero island with Hover Boots on Longshot 3.
 His first summit check had the rocks already broken. On 2026-12-02, on the unmodified game with restored
 rocks, he passed the standing left rock with Hover Boots **both ways**, broke it with a jumping Hammer
 hit followed by a nonfatal void-out to the takeoff side, and reported that the Fairy rock needs the Hammer.
-**Plain walk-down was not stated. INFERENCE (Claude):** accept the break/respawn as opening the reverse
-path, with the existing `can_take_damage` survival precaution for one unavoidable hit.
+On 2026-12-03 he confirmed crossing after the break ("I jumped across and could access the other side
+fine"), then met the route in his own seed with the Hammer and no Goron Tunic: the void-out "wasn't a
+problem", but breaking the rock and reaching the lower grotto before the heat ran out was.
+**Claude, 2026-12-03, Kareem informed:** the Hammer alternative therefore also requires a usable Goron Tunic.
+**INFERENCE (Claude):** it keeps the existing `can_take_damage` survival precaution for one unavoidable hit.
 That helper is `damage_multiplier != 'ohko' or Fairy or can_use(Nayrus_Love)`: bare Hammer fails at
 one-hit-KO; Fairy or usable Nayru passes the existing abstraction, not a played void-out protection test.
 The Hover alternatives credit neither child possession nor a trick. Bridge, heat, direct Longshot and

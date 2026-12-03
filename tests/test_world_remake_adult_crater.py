@@ -140,10 +140,13 @@ def test_fairy_needs_usable_hammer_even_after_hover_crosses_the_summit_cut(age):
 @pytest.mark.parametrize(
     "damage,items,descends",
     [
-        pytest.param("normal", ["Megaton Hammer"], True, id="hammer-normal"),
-        pytest.param("quadruple", ["Megaton Hammer"], True, id="hammer-existing-non-ohko-helper"),
-        pytest.param("ohko", ["Megaton Hammer"], False, id="hammer-ohko-unprotected"),
-        pytest.param("ohko", ["Megaton Hammer", "Bottle"], False, id="empty-bottle-is-not-protection"),
+        pytest.param("normal", ["Megaton Hammer", "Goron Tunic"], True, id="hammer-normal"),
+        pytest.param("quadruple", ["Megaton Hammer", "Goron Tunic"], True, id="hammer-existing-non-ohko-helper"),
+        # Kareem, 2026-12-03, in his own seed: without the tunic the break, void-out and run down race the heat.
+        pytest.param("normal", ["Megaton Hammer"], False, id="hammer-without-tunic-is-not-counted"),
+        pytest.param("ohko", ["Megaton Hammer", "Nayrus Love"], False, id="protection-does-not-replace-the-tunic"),
+        pytest.param("ohko", ["Megaton Hammer", "Goron Tunic"], False, id="hammer-ohko-unprotected"),
+        pytest.param("ohko", ["Megaton Hammer", "Goron Tunic", "Bottle"], False, id="empty-bottle-is-not-protection"),
         # Fairy is a reachable refill event; this supplies the upper gossip source and a bottle.
         pytest.param(
             "ohko",
@@ -151,17 +154,32 @@ def test_fairy_needs_usable_hammer_even_after_hover_crosses_the_summit_cut(age):
             True,
             id="hammer-ohko-helper-fairy",
         ),
-        pytest.param("ohko", ["Megaton Hammer", "Nayrus Love"], True, id="hammer-ohko-helper-nayru"),
+        pytest.param("ohko", ["Megaton Hammer", "Goron Tunic", "Nayrus Love"], True, id="hammer-ohko-helper-nayru"),
         pytest.param("ohko", ["Hover Boots"], True, id="hover-ohko-needs-no-damage"),
         pytest.param("ohko", ["Megaton Hammer", "Hover Boots"], True, id="hover-is-independent-of-hammer"),
         pytest.param("ohko", ["Hookshot"], False, id="hookshot-does-not-cross-local-rock"),
     ],
 )
-def test_summit_hammer_void_out_uses_damage_survival_without_gating_hover(damage, items, descends):
+def test_summit_hammer_void_out_needs_tunic_and_damage_survival_without_gating_hover(damage, items, descends):
     world = build_world(_local_crater_spec("DMC Ladder Area Nearby"), {"damage_multiplier": damage})
     search = Search(world, items)
     assert search.can_reach("GC Darunias Chamber", ADULT) is descends
     assert not search.can_reach("GC Darunias Chamber", CHILD)
+
+
+@pytest.mark.parametrize("start", ["Death Mountain Summit", "DMC Ladder Area Nearby"])
+def test_summit_hammer_route_to_the_lower_crater_waits_for_the_goron_tunic(start):
+    world = build_world(_local_crater_spec(start))
+    search = Search(world, ["Megaton Hammer"])
+    grotto = world.locations["Death Mountain Crater Chest (TBox_Rupee_Purple)"]
+    for target in ("DMC Lower Nearby", "DMC Hammer Grotto", "DMC Great Fairy Fountain", "GC Darunias Chamber"):
+        assert not search.can_reach(target, ADULT), target
+    assert not search.can_access(grotto, ADULT)
+    search.collect("Goron Tunic")
+    for target in ("DMC Lower Nearby", "DMC Hammer Grotto", "DMC Great Fairy Fountain", "GC Darunias Chamber"):
+        assert search.can_reach(target, ADULT), target
+    assert search.can_access(grotto, ADULT)
+    assert not search.can_reach("DMC Lower Nearby", CHILD)
 
 
 def test_ohko_does_not_add_a_damage_requirement_to_the_existing_fairy_return():
