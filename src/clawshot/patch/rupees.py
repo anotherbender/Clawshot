@@ -1,10 +1,10 @@
 """Ordinary placed rupees: retain native pickup identity and each source's saved Hash.
 
-Every qualified source admits the full authorized palette on every surface class: the native floor
-pickups, generated Time and anywhere songs. Explicit world exclusions still narrow a source.
-Native Hash, placement ID, parameters and every copy are retained. Scripted sources need
-their exact fingerprinted wiring, and generated pickups reuse the existing floor lift.
-Fairy Ocarina and raw major-item actors never enter this writer's palette.
+Every qualified source admits the full authorized palette on every surface class: native floor pickups and
+rupee colours, generated Fairy/Time ocarinas, Boomerang, Megaton Hammer and anywhere songs, as the compatibility
+table admits them. Explicit world exclusions still narrow a source. Native Hash, placement ID, parameters and
+every copy are retained. Scripted sources need their exact fingerprinted wiring, and generated pickups reuse
+the existing floor lift. Raw inventory-only major-item actors never enter this writer's palette.
 """
 
 # SPDX-License-Identifier: Apache-2.0
@@ -28,21 +28,23 @@ from clawshot.census.scan import RUPEE, RUPEE_ACTORS, Location
 from clawshot.formats import byml
 from clawshot.generate import Settings
 from clawshot.generate.fill import shuffled_locations
-from clawshot.generate.tokens import REWARDS
-from clawshot.patch import drops, ocarina_pickup
+from clawshot.patch import drops
 from clawshot.patch import items as item_actors
-from clawshot.patch.drops import NATIVE_ITEMS, floor_items
+from clawshot.patch.drops import TABLE, floor_items
+from clawshot.patch.items import ItemActors
 from clawshot.patch.plan import PatchError
 from clawshot.patch.write import FileChanges
 from clawshot.world.model import World
 
 SHUFFLE = "Rupee"
-PICKUPS = RUPEE_ACTORS | (drops.PICKUPS - {ocarina_pickup.PICKUPS[ocarina_pickup.FAIRY]})
-"""Full native floor palette, generated Time and songs; Fairy and raw major items are excluded.
-A seed's item palette and any explicit world exclusions narrow it per source."""
-ITEMS = {**{item: actor for item, (actor, _) in REWARDS.items() if actor in RUPEE_ACTORS}, **NATIVE_ITEMS}
-"""Logic item -> the native actor a rupee source shows: each colour's PouchActorInfo-cited item
-(``token_rewards.toml``) and the shared native floor palette."""
+PICKUPS = TABLE.actors(SHUFFLE)
+"""The compatibility table's Rupee actors: the native floor palette, the rupee colours and the generated pickups it
+admits there (both ocarinas, the songs, the Boomerang and the Megaton Hammer). A major item's own native actor is
+never written. A seed's item palette and any explicit world exclusions narrow it per source."""
+_NATIVE = {item: actor for item, actor in TABLE.palette(SHUFFLE).items() if not TABLE.items[item].generated}
+ITEMS = {**{item: actor for item, actor in sorted(_NATIVE.items()) if actor in RUPEE_ACTORS}, **_NATIVE}
+"""Logic item -> the native actor a rupee source shows (the table's native Rupee palette): the source colours first,
+by name, then the other native floor pickups."""
 SCRUB_DROP_FLAG = "Enemy_Scrub_Deku_ItemDrop"
 EXCLUDED_AREAS = frozenset({"BancBasedResource", "DreamWorld", "SageRoom"})
 
@@ -192,13 +194,18 @@ def changes(placements: Mapping[int, str], sources: Sequence[Source]) -> FileCha
         source = by_id.get(actor_id)
         if source is None:
             raise PatchError(f"{actor_id}: no qualified rupee source")
-        if pickup not in PICKUPS:
-            raise PatchError(f"{actor_id}: {pickup!r} is not a qualified native rupee replacement")
+        TABLE.check_writer(pickup, SHUFFLE, f"{actor_id}: {pickup!r} is not a qualified native rupee replacement")
         if pickup == source.location.actor:
             continue
         for path, original in source.copies:
             files.setdefault(path, []).append((source, copy.deepcopy(original), pickup))
     return {path: partial(_transform, path=path, targets=tuple(targets)) for path, targets in sorted(files.items())}
+
+
+def ceiling(world: World, settings: Settings, actors: ItemActors) -> dict[str, str]:
+    """Logic item -> actor a Rupee source may take before a seed's palette and exclusions: :data:`ITEMS` (colours
+    first), then the floor palette the table admits here (``drops.floor_items``, policy applied)."""
+    return {**ITEMS, **floor_items(world, settings, actors, kind=SHUFFLE)}
 
 
 def seed_setup(
@@ -253,9 +260,10 @@ def seed_setup(
         raise PatchError(f"world {SHUFFLE} locations share a source: {sorted(linked)}")
     palettes = dict(settings.location_type_items)
     given = palettes.get(SHUFFLE)
-    ceiling = {**ITEMS, **floor_items(world, settings, item_actors.load(), kind=SHUFFLE)}
     pickups = {
-        item: actor for item, actor in ceiling.items() if item in world.items and (given is None or item in given)
+        item: actor
+        for item, actor in ceiling(world, settings, item_actors.load()).items()
+        if item in world.items and (given is None or item in given)
     }
     settings = replace(settings, location_type_items={**palettes, SHUFFLE: tuple(pickups)})
     sources = tuple(linked.values())

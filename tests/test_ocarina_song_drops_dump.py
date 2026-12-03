@@ -1,18 +1,40 @@
 """Ocarinas and songs at Skulltulas and on floors, on the player's dump (ocarina-song-drops-everywhere 3.2, 2.5).
 
 The real steps build both ocarinas' world actors, a Skulltula drop for each admitted new item group, both ocarinas
-at boss hearts, and Time/songs at Freestanding hearts. Fairy Freestanding is explicitly refused. The common writer
+at boss hearts, and both ocarinas and the songs at Freestanding hearts. The common writer
 writes them all, and every written file reads back with the expected contents and size entry.
+
+The ``written`` fixture composes the pickup steps alone (W34: Large on each pickup's own pouch and row), without
+``make_seed``'s Large get on the granted items' own rows (W35), so there the native ocarina rows stay as the dump's.
+W35 as a seed writes it is checked by the last three tests of this module: alone in a default seed, alone on the
+table's size entry, and composed with the generated pickups and their Skulltula drops in one written set of tables.
 """
 
 import pytest
 
 from clawshot.census.scan import FREESTANDING, GOLD_SKULLTULA, HEART_CONTAINER, scan
 from clawshot.formats import byml, rstb, sarc, zsdic
-from clawshot.patch import drops, freestanding, getitem, ocarina_pickup, songs, tokens
+from clawshot.generate import Settings
+from clawshot.patch import (
+    OCARINA_PICKUPS,
+    OPTIONAL_STEPS,
+    SONG_GET_EFFECTS,
+    WORLD_PICKUPS,
+    drops,
+    freestanding,
+    getitem,
+    make_seed,
+    ocarina_pickup,
+    pickup_builder,
+    songs,
+    tokens,
+    write_seed,
+)
 from clawshot.patch.actor_packs import closure, resolve_node
-from clawshot.patch.plan import PatchError, Plan
+from clawshot.patch.plan import Plan
+from clawshot.patch.shops import actor_path
 from clawshot.patch.write import write
+from clawshot.save import murmur3_32
 
 pytestmark = pytest.mark.dump
 
@@ -42,17 +64,14 @@ def written(romfs, tmp_path_factory):
         (loc for loc in census if loc.kind == FREESTANDING and freestanding._saved_heart(loc)), key=lambda loc: loc.id
     )
     fairy, song = (
-        ocarina_pickup.build(romfs, ocarina_pickup.PICKUPS, with_static=False),
+        pickup_builder.build(romfs, ocarina_pickup.PICKUPS, with_static=False),
         songs.build(romfs, pickups=True),
     )
     generated = tokens.generated_donors(romfs, [(song.changes, song.new_files), (fairy.changes, fairy.new_files)])
     sources = dict(zip(skulltulas, GROUPS.values(), strict=False))
     delivery = tokens.build(romfs, sources, census, rewards=FAMILIES, generated=generated)
     boss = {loc.id: actor for loc, actor in zip(hearts, FLOORS.values(), strict=False)}
-    floor = {
-        loc.id: actor
-        for loc, actor in zip(pieces, (actor for group, actor in FLOORS.items() if group != "fairy"), strict=False)
-    }
+    floor = {loc.id: actor for loc, actor in zip(pieces, FLOORS.values(), strict=False)}
     floor_changes = (drops.changes(boss, census), freestanding.changes(floor, census))
     changes = (delivery.changes, song.changes, fairy.changes, *floor_changes)
     new_files = {**delivery.new_files, **song.new_files, **fairy.new_files}
@@ -97,15 +116,19 @@ def test_dump_ocarina_pickup_pack_and_rows_read_back(written, ocarina):
     builtin = "Component/PouchContentParam/Default.game__component__PouchContentParam.bgyml"
     inherited = resolve_node([native], parent_pouch, builtin=builtin)
     resolved = resolve_node([pack], own_pouch, builtin=builtin)
-    assert byml.same(resolved.get("GetType"), inherited.get("GetType"))
+    assert byml.same(resolved.get("GetType"), pickup_builder.LARGE_GET_TYPE)  # W34: Large on every pickup
+    if ocarina == getitem.FAIRY:  # the native chain: the Fairy's names none, the Time's is Large already
+        assert inherited.get("GetType") is None
+    else:
+        assert byml.same(inherited.get("GetType"), pickup_builder.LARGE_GET_TYPE)
     table = rstb.read(read(rstb.TABLE_PATH))
     assert table.get(path) == rstb.required_size(path, len(read(path)))
     for registry in tokens.REGISTRIES:
         rows = {row["__RowId"]: row for row in byml.read(read(registry))}
         assert list(rows) == sorted(rows, key=str.encode) and pickup in rows
-        if registry == ocarina_pickup.POUCH_ACTOR_INFO:
+        if registry == pickup_builder.POUCH_ACTOR_INFO:
             originals = {row["__RowId"]: row for row in byml.read(written["dump"](registry))}
-            assert rows[pickup]["PouchGetType"] == originals[ocarina]["PouchGetType"]
+            assert rows[pickup]["PouchGetType"] == "Large"  # W34, whatever the native row says
             for native_ocarina in ocarina_pickup.PICKUPS:
                 assert byml.write(rows[native_ocarina]) == byml.write(originals[native_ocarina])
 
@@ -133,9 +156,12 @@ def test_dump_a_skulltula_drop_per_group_reads_back(written, group):
         inherited = resolve_node(
             [native], parent, builtin="Component/PouchContentParam/Default.game__component__PouchContentParam.bgyml"
         )
-        assert byml.same(pouch.get("GetType"), inherited.get("GetType"))
-        rows = {row["__RowId"]: row for row in byml.read(read(ocarina_pickup.POUCH_ACTOR_INFO))}
-        assert rows[pickup]["PouchGetType"] == rows[getitem.FAIRY]["PouchGetType"]
+        assert byml.same(pouch.get("GetType"), pickup_builder.LARGE_GET_TYPE)  # W34
+        assert inherited.get("GetType") is None  # the native Fairy's chain names none
+        rows = {row["__RowId"]: row for row in byml.read(read(pickup_builder.POUCH_ACTOR_INFO))}
+        originals = {row["__RowId"]: row for row in byml.read(written["dump"](pickup_builder.POUCH_ACTOR_INFO))}
+        assert rows[pickup]["PouchGetType"] == "Large"
+        assert byml.write(rows[getitem.FAIRY]) == byml.write(originals[getitem.FAIRY])  # the native row unchanged
     for path in written["census"][source].files:
         actors = byml.read(read(path))["Actors"]
         assert [a["Dynamic"][tokens.DROP] for a in actors if a.get("Hash") == source] == [pickup]
@@ -147,11 +173,6 @@ def test_dump_a_skulltula_drop_per_group_reads_back(written, group):
 @pytest.mark.parametrize("kind", ["boss", "floor"])
 def test_dump_a_floor_heart_per_group_is_swapped_and_keeps_its_wiring(written, romfs, group, kind):
     read = written["read"]
-    if kind == "floor" and group == "fairy":
-        heart = next(loc for loc in written["census"].values() if freestanding._saved_heart(loc))
-        with pytest.raises(PatchError, match="not a supported floor pickup"):
-            freestanding.changes({heart.id: FLOORS[group]}, [heart])
-        return
     (heart,) = [hash_ for hash_, actor in written[kind].items() if actor == FLOORS[group]]
     dictionaries = zsdic.Dictionaries.from_romfs(romfs)
     for path in written["census"][heart].files:
@@ -171,3 +192,173 @@ def test_dump_a_floor_heart_per_group_is_swapped_and_keeps_its_wiring(written, r
             assert byml.same(after["AiGroups"], before["AiGroups"])
             for key in ("SimultaneousGroups", "FarDeleteGroups"):
                 assert byml.same(after.get(key), before.get(key))
+
+
+def test_dump_a_seed_without_pickup_steps_writes_the_large_get_on_the_granted_items_own_rows(romfs, tmp_path):
+    """W35 as ``make_seed`` composes it: a default seed (Chest only, no pickup step) writes ``PouchGetType`` Large on
+    the Fairy Ocarina's and the twelve songs' own ``PouchActorInfo`` rows and changes no other field or native row.
+    The dump's rows stay once each in their order (no pickup or Token row in any registry) and the file keeps its
+    length, so the written size table keeps the dump's entry, the one it needs."""
+    settings = Settings()
+    assert settings.shuffle == ("Chest",)
+    # No kind an ocarina, song or other generated pickup stands at, and no Token. The ocarina get model is a display
+    # step (gift settings), not a floor pickup, so this test does not count it among the pickup steps.
+    output = make_seed(romfs, 1, settings)
+    assert WORLD_PICKUPS not in output.steps
+    assert set(output.steps) <= set(OPTIONAL_STEPS)
+    assert not {SONG_GET_EFFECTS, OCARINA_PICKUPS, WORLD_PICKUPS} & set(output.steps)
+    assert output.token_sources == ()
+    pickups = {pickup_builder.pickup_name(actor) for actor in pickup_builder.generated_actors()}
+    assert not {getitem.pack_path(pickup) for pickup in pickups} & output.new_files.keys()
+    assert not [path for path in output.new_files if tokens.PICKUP_PREFIX in path]
+    path = pickup_builder.POUCH_ACTOR_INFO
+    files = {info.path: info for info in write_seed(output, romfs, tmp_path / "seed")}
+    dictionaries = zsdic.Dictionaries.from_romfs(romfs)
+    before = dictionaries.decompress(path, (romfs / path).read_bytes())
+    originals = {row["__RowId"]: row for row in byml.read(before)}
+    written_file = tmp_path / "seed" / "romfs" / path
+    after = dictionaries.decompress(path, written_file.read_bytes())
+    rows = {row["__RowId"]: row for row in byml.read(after)}
+    large = pickup_builder.large_get_actors()
+    assert set(large) == {getitem.FAIRY, getitem.TIME, *getitem.SONG_MODELS}
+    changed = sorted(name for name, row in originals.items() if not byml.same(rows[name], row))
+    print("PouchActorInfo rows:", len(originals), "changed:", changed)
+    assert changed == sorted(actor for actor in large if originals[actor]["PouchGetType"] != pickup_builder.LARGE)
+    assert len(changed) == 13  # the Ocarina of Time's row is Large natively
+    for name in changed:
+        assert byml.same(rows[name], {**originals[name], "PouchGetType": pickup_builder.LARGE})
+    # Complete row identities: the dump's rows, each once, in the dump's order, and the bytes W35 alone writes.
+    ids, native_ids = ([row["__RowId"] for row in byml.read(data)] for data in (after, before))
+    assert ids == native_ids == sorted(set(native_ids), key=str.encode)
+    assert len(ids) == len(set(ids)) == len(originals) == len(rows)
+    assert after == pickup_builder.patch_large_gets(before)
+    for registry in tokens.REGISTRIES:  # a registry the seed leaves out is the dump's own
+        seed_file = tmp_path / "seed" / "romfs" / registry
+        source = seed_file if seed_file.is_file() else romfs / registry
+        names = {row["__RowId"] for row in byml.read(dictionaries.decompress(registry, source.read_bytes()))}
+        assert not names & pickups and not [name for name in names if name.startswith(tokens.PICKUP_PREFIX)]
+    # The size entry: the same length, so the dump's entry, which is exactly what that length requires.
+    native_table = rstb.read(dictionaries.decompress(rstb.TABLE_PATH, (romfs / rstb.TABLE_PATH).read_bytes()))
+    need = rstb.required_size(path, len(after))
+    assert files[path].size == files[path].new_size == len(before) == len(after)
+    assert files[path].entry == files[path].new_entry == native_table.get(path) == need
+    if rstb.TABLE_PATH in files:
+        table_file = tmp_path / "seed" / "romfs" / rstb.TABLE_PATH
+        table = rstb.read(dictionaries.decompress(rstb.TABLE_PATH, table_file.read_bytes()))
+    else:  # the writer leaves the table out only when no entry changed: the game keeps the dump's
+        assert all(info.entry is not None and info.entry == info.new_entry for info in files.values())
+        table = native_table
+    assert table.get(path) == native_table.get(path) == need
+
+
+def test_dump_the_large_get_rows_alone_leave_the_tables_size_entry_as_it_is(romfs):
+    """W35 by itself changes no size entry: the rows keep their length, so the file's required size stays the dump's."""
+    dictionaries = zsdic.Dictionaries.from_romfs(romfs)
+    path = pickup_builder.POUCH_ACTOR_INFO
+    before = dictionaries.decompress(path, (romfs / path).read_bytes())
+    after = pickup_builder.patch_large_gets(before)
+    table = rstb.read(dictionaries.decompress(rstb.TABLE_PATH, (romfs / rstb.TABLE_PATH).read_bytes()))
+    print("lengths:", len(before), len(after), "entry:", table.get(path))
+    assert after != before and len(after) == len(before)
+    assert rstb.required_size(path, len(after)) == rstb.required_size(path, len(before)) == table.get(path)
+
+
+def table_rows(data):
+    """A row table's rows by ``__RowId``; the IDs must be unique and sorted by their UTF-8 bytes, as the game's are."""
+    rows = byml.read(data)
+    ids = [row["__RowId"] for row in rows]
+    assert ids == sorted(set(ids), key=str.encode)
+    return {row["__RowId"]: row for row in rows}
+
+
+def test_dump_the_large_gets_generated_pickups_and_token_drops_compose_in_one_written_registry(romfs, tmp_path):
+    """W35 (``pickup_builder.large_get_changes``), both ocarinas' and the twelve songs' generated pickups (W34) and a
+    Skulltula drop of each item group, in ``make_seed``'s order (W35, the Token delivery, the songs, the ocarinas),
+    written as one set of registries. Each registry is what every step writes alone on the dump, put together, with
+    no row changed or added by two steps. In ``PouchActorInfo`` the canonical rows (W35), the generated pickups' rows
+    and the Token drops' rows each keep their item's grant family and fields with the Large get, and every pickup's
+    pack and ``ActorInfo`` row name the item its pouch grants, with the get its ``PouchActorInfo`` row names."""
+    census = scan(romfs)
+    skulltulas = sorted(loc.id for loc in census if loc.kind == GOLD_SKULLTULA and loc.has_save_flag and loc.files)
+    song = songs.build(romfs, pickups=True)
+    fairy = pickup_builder.build(romfs, ocarina_pickup.PICKUPS, with_static=False)  # the song step adds the static
+    generated = tokens.generated_donors(romfs, [(song.changes, song.new_files), (fairy.changes, fairy.new_files)])
+    sources = dict(zip(skulltulas, GROUPS.values(), strict=False))
+    assert len(sources) == len(GROUPS)
+    delivery = tokens.build(romfs, sources, census, rewards=FAMILIES, generated=generated)
+    steps = (pickup_builder.large_get_changes(), delivery.changes, song.changes, fairy.changes)
+    new_files = {**delivery.new_files, **song.new_files, **fairy.new_files}
+    out = tmp_path / "composed"
+    files = {info.path: info for info in write(Plan([], [], []), romfs, out, extra_changes=steps, new_files=new_files)}
+    dictionaries = zsdic.Dictionaries.from_romfs(romfs)
+
+    def dump(path):
+        return dictionaries.decompress(path, (romfs / path).read_bytes())
+
+    def read(path):
+        return dictionaries.decompress(path, (out / "romfs" / path).read_bytes())
+
+    large = pickup_builder.large_get_actors()
+    items = {pickup_builder.pickup_name(item): item for item in large}  # generated pickup -> the item it grants
+    assert set(items) == set(generated)
+    assert {getitem.pack_path(pickup) for pickup in items} == song.new_files.keys() | fairy.new_files.keys()
+    token_drops = {donor: tokens.pickup_name(donor) for donor in GROUPS.values()}  # generated pickup -> Token drop
+    assert delivery.pickups == token_drops
+    added = {*items, *token_drops.values()}
+
+    assert rstb.TABLE_PATH in files
+    native_table, table = rstb.read(dump(rstb.TABLE_PATH)), rstb.read(read(rstb.TABLE_PATH))
+    for path in tokens.REGISTRIES:
+        dump_rows, rows = table_rows(dump(path)), table_rows(read(path))
+        union, owners = dict(dump_rows), {}  # each step's own changed or added rows, over the dump's
+        for index, step in enumerate(steps):
+            alone = table_rows(step[path](dump(path))) if path in step else {}
+            for name, row in alone.items():
+                if name not in dump_rows or not byml.same(row, dump_rows[name]):
+                    assert owners.setdefault(name, index) == index, (path, name)
+                    union[name] = row
+        assert len(rows) == len(dump_rows) + len(added) and rows.keys() == dump_rows.keys() | added, path
+        assert byml.same(rows, union), byml.difference(union, rows)
+        need = rstb.required_size(path, len(read(path)))
+        assert files[path].new_entry == table.get(path) == max(native_table.get(path), need), path
+
+    pouch = table_rows(read(pickup_builder.POUCH_ACTOR_INFO))
+    originals = table_rows(dump(pickup_builder.POUCH_ACTOR_INFO))
+    actor_rows = table_rows(read(tokens.ACTOR_INFO))
+    game_rows, native_game = table_rows(read(tokens.GAME_ACTOR_INFO)), table_rows(dump(tokens.GAME_ACTOR_INFO))
+    changed = sorted(name for name, row in originals.items() if not byml.same(pouch[name], row))
+    assert changed == sorted(item for item in large if originals[item]["PouchGetType"] != pickup_builder.LARGE)
+    assert len(changed) == 13  # as without pickups: the Ocarina of Time's row is Large natively
+    for pickup, item in items.items():
+        family = "song" if item in getitem.SONG_MODELS else "ocarina"
+        native = originals[item]
+        assert tokens.grant_family(native) == family, item
+        dropped = pickup_builder.options(item).pouch_row_dropped
+        kept = {key: value for key, value in native.items() if key not in dropped}
+        expected = {
+            item: {**native, "PouchGetType": pickup_builder.LARGE},  # W35: the canonical row
+            pickup: {**kept, "PouchGetType": pickup_builder.LARGE, "__RowId": pickup},  # W34: the generated pickup's
+        }
+        assert byml.same(game_rows[pickup], {**native_game[pickup_builder.BODY], "__RowId": pickup})
+        if pickup in token_drops:  # the Token drop's: its generated donor's row, renamed; the token's world row
+            drop = token_drops[pickup]
+            assert FAMILIES[pickup] == family
+            expected[drop] = {**expected[pickup], "__RowId": drop}
+            assert byml.same(game_rows[drop], {**native_game[tokens.TOKEN], "__RowId": drop})
+        for name, row in expected.items():
+            assert byml.same(pouch[name], row), byml.difference(row, pouch[name])
+            assert tokens.grant_family(pouch[name]) == family, name
+            assert pouch[name]["PouchGetType"] == pickup_builder.LARGE, name
+            if name == item:
+                continue
+            path = getitem.pack_path(name)
+            pack = sarc.read(read(path))
+            assert pack == sarc.read(new_files[path].data)
+            components = closure([pack], name).components
+            pouch_node = resolve_node(
+                [pack], components["PouchContentRef"].removeprefix("?"), builtin=tokens.POUCH_DEFAULT
+            )
+            assert tokens.canonical(components) == actor_rows[name]["ActorName"] == item, name
+            assert tokens.pouch_grant(pouch_node, components) == actor_path(item), name
+            assert byml.same(pouch_node.get("GetType"), pickup_builder.LARGE_GET_TYPE), name
+            assert int(pouch_node["GetType"]) == murmur3_32(pouch[name]["PouchGetType"].encode()), name

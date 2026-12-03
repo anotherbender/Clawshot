@@ -278,7 +278,7 @@ the [route evidence](../plans/rounds/r24-rupees.md#final-native-route-observatio
   Collected rupees stay gone; rerun the timed race to get the rest.
 
 Reward choice does not change these routes. Every source admits the full floor/Time/song palette
-(songs only with `--songs anywhere`; never Fairy Ocarina) on every surface class, including shallow
+(songs only with `--songs anywhere`; the palette also holds the Boomerang, the Megaton Hammer and both ocarinas) on every surface class, including shallow
 and deep water, the river current, Dampé's race and the Lake letter pair. This was admitted
 after Kareem's five body-family sessions; it is not a played pass of every source/reward pair.
 

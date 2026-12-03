@@ -13,7 +13,7 @@ instead of the green rupee every ``Item_Melody_*`` natively shows (plans/song-ge
 - with ``pickups`` only: twelve floor pickups ``Obj_Clawshot_Melody_<Song>`` built from ``Obj_Arrow_Fire``
   (:func:`pickup_pack`) with their ActorInfo, GameActorInfo and PouchActorInfo rows. Seeds build without them:
   they are written only once a feature places them (Kareem, 2026-11-23, rounds/r21-pr41.md finding 4). The
-  Arrow-body pack itself (:func:`arrow_pickup_pack`) is shared with ``ocarina_pickup`` and ``world_pickups``.
+  Arrow-body pack itself (``pickup_builder.arrow_pickup_pack``) is shared with every other generated pickup.
 
 The effect values live in ``data/song_effects.toml`` (:func:`load_effects`).
 """
@@ -445,150 +445,25 @@ def shown_row(row: Mapping, ocarina: Mapping, song: str) -> dict:
     return out
 
 
-def patch_actor_info(data: bytes, *, pickups: bool = False) -> bytes:
+def patch_actor_info(
+    data: bytes, *, pickups: bool = False, packs: Mapping[str, Mapping[str, bytes]] | None = None
+) -> bytes:
     """Song rows get the ocarina's model fields, ``ELinkUserName`` and heaps (``InstanceHeapSize`` plus the
     ocarina's, ``PreActorRenderInfoHeapSize`` the larger: as the gallery confirmed in game); with ``pickups`` the
-    pickups' rows, copied from ``Obj_Arrow_Fire``'s, are inserted by name. Works on a table earlier steps changed."""
+    floor pickups' rows from the shared builder (``pickup_builder.actor_info_rows``; ``packs``: song -> its pickup
+    pack's members, which each row must agree with) are inserted by name, in the same write. Works on a table earlier
+    steps changed."""
     document, rows = _rows(data, ACTOR_INFO)
     _need(rows, ACTOR_INFO, *getitem.SONG_MODELS, *getitem.OCARINAS, *([PICKUP_DONOR] if pickups else []))
-    new = []
     for song in getitem.SONG_MODELS:
-        ocarina = getitem.model_actor(song)  # the get pose's model
-        row, donor = rows[song], rows[ocarina]
+        row, donor = rows[song], rows[getitem.model_actor(song)]  # the get pose's model
         row.update(shown_row(row, donor, song))
-        if not pickups:
-            continue
-        pickup = copy.deepcopy(rows[PICKUP_DONOR])
-        pickup["__RowId"] = pickup_name(song)
-        for field in getitem.MODEL_FIELDS:
-            pickup[field] = copy.deepcopy(donor[field])
-        pickup["ELinkUserName"] = user_name(song)
-        pickup.pop("SLinkUserName", None)
-        if "AnimationResources" in pickup:
-            pickup["AnimationResources"] = byml.read(getitem.animation_param(ocarina))["AnimationResources"]
-        pickup["ActorName"] = song
-        new.append(pickup)
+    new = []
+    if pickups:
+        from clawshot.patch import pickup_builder  # pickup_builder -> songs
+
+        new = pickup_builder.actor_info_rows(rows, getitem.SONG_MODELS, packs=packs)
     return _insert(document, ACTOR_INFO, new)
-
-
-def patch_game_actor_info(data: bytes) -> bytes:
-    """The pickups' rows: ``Obj_Arrow_Fire``'s (world behaviour), renamed."""
-    document, rows = _rows(data, GAME_ACTOR_INFO)
-    _need(rows, GAME_ACTOR_INFO, PICKUP_DONOR)
-    new = [{**copy.deepcopy(rows[PICKUP_DONOR]), "__RowId": pickup_name(song)} for song in getitem.SONG_MODELS]
-    return _insert(document, GAME_ACTOR_INFO, new)
-
-
-def patch_pouch_actor_info(data: bytes) -> bytes:
-    """The pickups' rows: each song's own, renamed."""
-    document, rows = _rows(data, POUCH_ACTOR_INFO)
-    _need(rows, POUCH_ACTOR_INFO, *getitem.SONG_MODELS)
-    new = [{**copy.deepcopy(rows[song]), "__RowId": pickup_name(song)} for song in getitem.SONG_MODELS]
-    return _insert(document, POUCH_ACTOR_INFO, new)
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# Floor pickups
-
-
-def arrow_pickup_pack(
-    arrow: bytes,
-    *,
-    pickup: str,
-    item: str,
-    item_members: Mapping[str, bytes],
-    item_pack: str,
-    model: str,
-    pouch_parent: str,
-    animation: str,
-    animation_data: bytes | None,
-    user: str,
-    pouch_fields: Mapping[str, object] | None = None,
-    dependencies: Sequence[str] = (),
-) -> NewFile:
-    """The Arrow-body floor pickup the song, ocarina and world-item actors share: ``Obj_Arrow_Fire``'s pack
-    (``arrow``, decompressed) with its ActorParam renamed to ``pickup`` and pointing at ``item`` (its ActorName, the
-    ``model`` ModelInfo member, the ``animation`` AnimationParam member, a PouchContentParam of its own ``{$parent:
-    pouch_parent, GetDemoOffsetPos: the arrow's, PouchActor: item, **pouch_fields}`` and an ELinkParam naming
-    ``user``); the arrow's GameParameterTable, SLink and Capture references dropped; every other member, the item
-    base's AI and the pickup body included, copied unchanged.
-
-    ``model`` and ``pouch_parent`` are copied from ``item_members``, the members of ``item_pack`` as the seed writes
-    it (their copy provenance); so is ``animation`` when ``animation_data`` is None, else it is that AnimationParam,
-    built in code; so are ``dependencies``, further members these reach. Raises :class:`PatchError` for a donor or
-    item pack that lacks what this reads, and for a member the arrow's pack already holds."""
-    donor = sarc.read(arrow)
-    old_param = member_path(actor_path(PICKUP_DONOR))
-    if old_param not in donor:
-        raise PatchError(f"{PICKUP_DONOR}: the pack has no {old_param}")
-    copied_members = (model, pouch_parent, *((animation,) if animation_data is None else ()), *dependencies)
-    for member in copied_members:
-        if member not in item_members:
-            raise PatchError(f"{item}: {member!r} is not a member of its pack")
-    pack = dict(donor)
-    document = byml.load(pack.pop(old_param))
-    components = document.root["Components"]
-    for key in ("ModelInfoRef", "PouchContentRef", "AnimationRef"):
-        if key not in components:
-            raise PatchError(f"{PICKUP_DONOR}: its ActorParam has no {key}")
-    donor_pouch = byml.read(donor[member_path(components["PouchContentRef"])])
-    if "GetDemoOffsetPos" not in donor_pouch:
-        raise PatchError(f"{PICKUP_DONOR}: its pouch component has no GetDemoOffsetPos")
-    for key in PICKUP_DROPPED:
-        components.pop(key, None)
-    param, link, pouch = member_path(actor_path(pickup)), elink_member(pickup), pouch_member(pickup)
-    for member in (param, animation, pouch, link, model, pouch_parent, *dependencies):
-        if member in pack:
-            raise PatchError(f"{PICKUP_DONOR}: the pack already holds {member}")
-    components["ActorNameRef"] = f"?ActorSystem/ActorName/{item}.engine__actor__ActorName.bgyml"
-    components["ModelInfoRef"] = "?" + model
-    components["AnimationRef"] = "?" + animation
-    components["PouchContentRef"] = "?" + pouch
-    components["ELinkRef"] = "?" + link
-    pack[link] = byml.write({"UserName": user})
-    pack[model] = item_members[model]
-    pack[pouch_parent] = item_members[pouch_parent]
-    pack[animation] = item_members[animation] if animation_data is None else animation_data
-    for member in dependencies:
-        pack[member] = item_members[member]
-    pack[pouch] = byml.write(
-        {
-            "$parent": "Work/" + pouch_parent.replace(".bgyml", ".gyml"),
-            "GetDemoOffsetPos": donor_pouch["GetDemoOffsetPos"],
-            "PouchActor": actor_path(item),
-            **(pouch_fields or {}),
-        }
-    )
-    pack[param] = byml.dump(document)
-    data = sarc.write(pack)
-    if sarc.read(data) != pack:
-        raise PatchError(f"{pickup}: the pickup pack does not read back")
-    copied = {name: getitem.pack_path(PICKUP_DONOR) for name in donor if name != old_param}
-    for member in copied_members:
-        copied[member] = item_pack
-    return NewFile(data, copied=copied)
-
-
-def pickup_pack(song: str, *, arrow: bytes, song_pack: bytes) -> NewFile:
-    """``Obj_Clawshot_Melody_<Song>``: ``Obj_Arrow_Fire``'s pack with its ActorParam renamed and pointing at the
-    song (ActorName, the song's ModelInfo as ``song_pack`` holds it), its own AnimationParam, PouchContentParam
-    ``{$parent: the song's, PouchActor: the song, GetDemoOffsetPos: the arrow's}`` and ELinkParam; the arrow's
-    GameParameterTable, SLink and Capture references dropped (plans/song-get-effects.md, "Floor pickups")."""
-    pickup, ocarina = pickup_name(song), getitem.SONG_MODELS[song]
-    song_members = sarc.read(song_pack)
-    song_components = byml.read(song_members[member_path(actor_path(song))])["Components"]
-    return arrow_pickup_pack(
-        arrow,
-        pickup=pickup,
-        item=song,
-        item_members=song_members,
-        item_pack=getitem.pack_path(song),
-        model=member_path(song_components["ModelInfoRef"]),
-        pouch_parent=member_path(song_components["PouchContentRef"]),
-        animation=getitem.animation_member(pickup),
-        animation_data=getitem.animation_param(ocarina),
-        user=user_name(song),
-    )
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -695,15 +570,18 @@ def build(romfs: str | Path, *, pickups: bool = False) -> Delivery:
         STATIC: partial(patch_static, effects=effects),
         ACTOR_INFO: partial(patch_actor_info, pickups=True) if pickups else patch_actor_info,
     }
-    if pickups:
-        changes[GAME_ACTOR_INFO] = patch_game_actor_info
-        changes[POUCH_ACTOR_INFO] = patch_pouch_actor_info
-        arrow = read(getitem.pack_path(PICKUP_DONOR))
     new_files = {}
+    if pickups:  # the twelve floor pickups, from the shared builder (option "song": the ocarina with this effect)
+        from clawshot.patch import pickup_builder  # pickup_builder -> songs
+
+        built = pickup_builder.build(romfs, getitem.SONG_MODELS)
+        packs = {
+            song: sarc.read(built.new_files[getitem.pack_path(pickup_name(song))].data) for song in getitem.SONG_MODELS
+        }
+        changes[ACTOR_INFO] = partial(patch_actor_info, pickups=True, packs=packs)
+        changes[GAME_ACTOR_INFO] = built.changes[GAME_ACTOR_INFO]
+        changes[POUCH_ACTOR_INFO] = built.changes[POUCH_ACTOR_INFO]
+        new_files = dict(built.new_files)
     for song in getitem.SONG_MODELS:
-        path = getitem.pack_path(song)
-        changes[path] = partial(patch_song_pack, song=song, effect_donor=heart)
-        if pickups:
-            changed = patch_song_pack(read(path), song=song, effect_donor=heart)
-            new_files[getitem.pack_path(pickup_name(song))] = pickup_pack(song, arrow=arrow, song_pack=changed)
+        changes[getitem.pack_path(song)] = partial(patch_song_pack, song=song, effect_donor=heart)
     return Delivery(changes, new_files)

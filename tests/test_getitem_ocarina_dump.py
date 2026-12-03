@@ -22,6 +22,7 @@ from clawshot.patch import (
     make_seed,
     ocarina,
     ocarina_pickup,
+    pickup_builder,
     songs,
     write_seed,
 )
@@ -212,7 +213,8 @@ def ocarina_step(output) -> int:
     steps = [{step_module(t) for t in step.values()} for step in output.extra_changes]
     index = max(i for i, modules in enumerate(steps) if getitem.__name__ in modules)
     assert steps[index] == {getitem.__name__}, steps[index]
-    after = {songs.__name__, ocarina_pickup.__name__}
+    # pickup_builder: the generated pickups' rows and the Large get on the songs' and Fairy Ocarina's own pouch rows
+    after = {songs.__name__, ocarina_pickup.__name__, pickup_builder.__name__}
     assert all(modules <= after for modules in steps[index + 1 :]), steps[index + 1 :]
     return index
 

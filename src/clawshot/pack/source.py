@@ -309,12 +309,11 @@ def working_files(source: "NupRomfs | NxRomfs | StackedRomfs | FolderRomfs", spe
         getitem,
         items,
         jail_keys,
-        ocarina_pickup,
+        pickup_builder,
         saria_farewell,
         shops,
         songs,
         tokens,
-        world_pickups,
     )
 
     actors = set(items.load().actors.values())
@@ -332,12 +331,11 @@ def working_files(source: "NupRomfs | NxRomfs | StackedRomfs | FolderRomfs", spe
     # Every seed's ocarina get model reads the ocarina packs, its donor and the animation files it names.
     wanted.update(getitem.native_inputs())
     # The song get effects read the ELink table, static, the song and donor packs and three actor tables; with the
-    # song floor pickups (songs = anywhere with a Skulltula or floor kind) also the arrow donor. The ocarina pickups
-    # read the same tables and their own packs.
+    # song floor pickups (songs = anywhere with a Skulltula or floor kind) also the arrow donor.
     wanted.update(songs.native_inputs(pickups=True))
-    wanted.update(ocarina_pickup.native_inputs())
-    # Private world representations use the same resource-closure/cache contract, never source-dump writes.
-    wanted.update(world_pickups.native_inputs())
+    # Every generated world pickup of the compatibility table (ocarinas, songs, single items) uses the
+    # same resource-closure/cache contract, never source-dump writes.
+    wanted.update(pickup_builder.native_inputs(pickup_builder.generated_actors()))
     # The event-items steps (plans/event-items.md), for any item a grant can give: event containers and placed
     # objects (event_item_models on) read the container donor, each item's model pack and the placed objects' packs;
     # prize lines read the given item's pack for its text key; every seed's Saria farewell reads Saria's pack and

@@ -1,10 +1,10 @@
 """Boss-heart pickups, retaining the room's spawn and persistence wiring.
 
-BossHeart destinations accept the explicit native palette (:data:`NATIVE_ITEMS`) plus the ocarinas' and songs' world
-actors (:func:`floor_items`; ocarina-song-drops-everywhere), never inventory-only Item_* actors or the bare
-known-crashing Obj_Arrow_Fire. The song and ocarina floor actors are built from Obj_Arrow_Fire's pack
-(``patch.songs``, ``patch.ocarina_pickup``). Ocarina admission is per kind (``ocarina_pickup.KINDS``):
-Fairy retains the Gohma BossHeart PASS but not the failed Freestanding delivery. See r7-drops.md for the eight
+BossHeart destinations accept the compatibility table's native palette (:data:`NATIVE_ITEMS`) and generated
+ocarina, song, Boomerang and Megaton Hammer world actors (:func:`floor_items`), never inventory-only Item_*
+actors or the bare known-crashing Obj_Arrow_Fire. Generated floor actors use that body's pack through the
+shared builder (``patch.pickup_builder``). Ocarina admission is per kind (``ocarina_pickup.KINDS``); the table
+now admits Fairy at all three floor kinds after its recorded roof and rupee plays. See r7-drops.md for the eight
 Logic_Create gates and the pending King Dodongo Save/Continue check.
 """
 
@@ -16,7 +16,7 @@ from clawshot.census.scan import HEART_CONTAINER, Location
 from clawshot.formats import byml
 from clawshot.generate import Settings
 from clawshot.generate.fill import shuffled_locations
-from clawshot.patch import getitem, ocarina_pickup, songs, world_pickups
+from clawshot.patch import getitem, ocarina_pickup, pickup_table
 from clawshot.patch import items as item_actors
 from clawshot.patch.items import ItemActors
 from clawshot.patch.plan import PatchError
@@ -24,30 +24,17 @@ from clawshot.patch.write import FileChanges
 from clawshot.world.model import World
 
 SHUFFLE = "BossHeart"
-HEART = "Obj_Heart_Container"
-# Logical grants, not chest actors: Rupees (20) uses a native Obj_ pickup here.
-NATIVE_ITEMS = {
-    "Heart Container": HEART,
-    "Piece of Heart": "Obj_Heart_Piece",
-    "Deku Shield": "Obj_Shield_Deku",
-    "Hylian Shield": "Obj_Shield_Hylian",
-    "Rupees (20)": "Obj_Rupee_Red",
-}
-# World actors beyond the native palette (ocarina-song-drops-everywhere 1.4): the ocarinas' and songs' generated
-# floor actors, which a seed placing them also writes.
+HEART = "Obj_Heart_Container"  # the boss heart source's own actor
+TABLE = pickup_table.table()
+NATIVE_ITEMS = {item: actor for item, actor in TABLE.palette(SHUFFLE).items() if not TABLE.items[item].generated}
+"""Logical grant -> native floor actor (D27's palette), from the compatibility table; shared with Freestanding."""
 OCARINA_PICKUPS = {
-    "Ocarina of Time": ocarina_pickup.PICKUPS[ocarina_pickup.TIME],
-    "Fairy Ocarina": ocarina_pickup.PICKUPS[ocarina_pickup.FAIRY],
+    item: actor for item, actor in TABLE.palette(SHUFFLE).items() if TABLE.items[item].actor in ocarina_pickup.PICKUPS
 }
-PICKUPS = frozenset(
-    {
-        *NATIVE_ITEMS.values(),
-        *OCARINA_PICKUPS.values(),
-        *(songs.pickup_name(song) for song in getitem.SONG_MODELS),
-    }
-)
-"""Every actor a floor writer may put on a saved heart."""
-LIFTED = (PICKUPS | frozenset(world_pickups.PICKUPS.values())) - frozenset(NATIVE_ITEMS.values())
+"""The ocarinas' generated floor actors (ocarina-song-drops-everywhere 1.4) the table admits at boss hearts."""
+PICKUPS = TABLE.actors(SHUFFLE)
+"""Every actor the boss-heart writer may put on a saved heart: the table's BossHeart actors."""
+LIFTED = TABLE.lifted_actors()
 """Generated Arrow-body actors needing lift; body classification does not admit a destination."""
 FLOOR_LIFT = 0.3
 """Metres a lifted pickup floats above the heart's spot. The ocarinas sat very low, one clipping into the Kakariko
@@ -65,18 +52,25 @@ def place(path: str, actor: dict, pickup: str) -> None:
     translate[1] = type(translate[1])(float(translate[1]) + FLOOR_LIFT)
 
 
-def floor_items(world: World, settings: Settings, actors: ItemActors, *, kind: str) -> dict[str, str]:
-    """Logic item -> the actor for this floor kind: native pickups, kind-admitted ocarinas and anywhere songs."""
-    extra = {
-        item: actor
-        for item, actor in OCARINA_PICKUPS.items()
-        if kind in ocarina_pickup.KINDS.get(actors.actors.get(item, ""), ())
-    }
-    if settings.songs == "anywhere":
-        extra |= {
-            item: songs.pickup_name(actor) for item, actor in actors.actors.items() if actor in getitem.SONG_MODELS
-        }
-    return {**NATIVE_ITEMS, **{item: actor for item, actor in extra.items() if item in world.items}}
+def floor_items(
+    world: World, settings: Settings, actors: ItemActors, *, kind: str, trial: bool = False
+) -> dict[str, str]:
+    """Logic item -> the actor for this floor kind: the compatibility table's palette (with ``trial``, also its
+    private-trial items), narrowed by policy only (spec 1.3). Native pickups always stay; a generated one needs its
+    item in the world, an ocarina a kind of ``ocarina_pickup.KINDS`` (the table's, plus Token) and a song
+    ``songs = anywhere``."""
+    out = {}
+    for item, actor in TABLE.palette(kind, trial=trial).items():
+        if TABLE.items[item].generated:
+            native = actors.actors.get(item, "")
+            if (
+                item not in world.items
+                or (native in ocarina_pickup.KINDS and kind not in ocarina_pickup.KINDS[native])
+                or (native in getitem.SONG_MODELS and settings.songs != "anywhere")
+            ):
+                continue
+        out[item] = actor
+    return out
 
 
 def changes(placements: Mapping[int, str], census: Sequence[Location]) -> FileChanges:
@@ -87,8 +81,7 @@ def changes(placements: Mapping[int, str], census: Sequence[Location]) -> FileCh
         loc = locations.get(actor_id)
         if loc is None or loc.kind != HEART_CONTAINER or loc.actor != HEART or not loc.has_save_flag:
             raise PatchError(f"{actor_id}: not a saved boss Heart Container")
-        if pickup not in PICKUPS:
-            raise PatchError(f"{actor_id}: {pickup!r} is not a supported boss-heart pickup")
+        TABLE.check_writer(pickup, SHUFFLE, f"{actor_id}: {pickup!r} is not a supported boss-heart pickup")
         for path in loc.files:
             files.setdefault(path, {})[actor_id] = pickup
     return {path: _transform(path, targets) for path, targets in sorted(files.items())}

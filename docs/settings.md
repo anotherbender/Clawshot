@@ -131,10 +131,10 @@ in chests only; see [Progressive items](#progressive-items).
 | `Shop` | Ordinary shop shelves, native-display items only; slot swaps, restock and Castle Town purchases have in-game evidence. Bought goods (refills, ammo, Bombchus, bottle contents, hearts and magic jars) go only to shop shelves in every seed; no setting moves one to a chest, gift, scrub, floor pickup or Skulltula. Mask loans stay unchanged. |
 | `Gift` | Eligible NPC and song gifts, including Great Fairies, Kokiri shopkeeper, the adult Rolling Goron's and King Zora's tunic gifts, all seven frog checks, and the first paid item from Medigoron, Granny and the Wasteland carpet seller. These families have in-game evidence, not every individual swap. The shopkeeper's late window passed. See the remaining held checks below. |
 | `Scrub` | Four kinds of one-time Deku Scrub sale; repeat vendors unchanged. The adult Mirror Shield purchase that previously froze now finishes; other item/age combinations are not all played. |
-| `BossHeart` | Eight boss-heart checks, off by default. Limited to the floor palette below (five native pickups, both ocarinas, songs with `--songs anywhere`). King Dodongo's Hylian Shield grant/no-respawn was observed; not every combination. |
-| `Freestanding` | Fourteen anchored floor Heart Pieces, off by default; the native five, Ocarina of Time and songs with `--songs anywhere`. Fairy Ocarina is excluded after the empty original-child roof failure; BossHeart/chest/NPC delivery stays admitted. Ranch tower Hylian Shield collected/equipped with its saved Hash set; other surfaces, underwater pickup and complete reload coverage are not all verified. |
+| `BossHeart` | Eight boss-heart checks, off by default. Limited to the floor palette below (five native pickups, Boomerang, Megaton Hammer, both ocarinas, songs with `--songs anywhere`). King Dodongo's Hylian Shield grant/no-respawn was observed; not every combination. |
+| `Freestanding` | Fourteen anchored floor Heart Pieces, off by default; the native five, Boomerang, Megaton Hammer, both ocarinas and songs with `--songs anywhere`. The Fairy Ocarina is admitted again: the Kakariko Impa's-house Heart Piece spot that gave an empty roof as original child in an earlier build passed on 2026-12-02. Ranch tower Hylian Shield collected/equipped with its saved Hash set; other surfaces, underwater pickup and complete reload coverage are not all verified. |
 | `Token` | All 100 native Gold Skulltulas, off in both presets; needs `Chest` (Token alone is refused). Admitted rewards: native tokens, fixed Boomerang/Hammer, shields/swords/boots/tunics, new empty/Milk bottles, all rupee colours, Heart Pieces/Containers, fixed Nut/Stick capacity, ordinary arrow/bomb/nut/stick bundles, Bombchus, magic jars/spells/arrows, Lens, Echo Gem, Double Defense, Scrub Business Seed, both ocarinas and (with `--songs anywhere`) the twelve songs. Core, packets 1–3 and the separate first-Time-ocarina part passed on rc.3; each catalogue member still needs its own native structural check, not every member/boundary was played. See `src/clawshot/data/token_rewards.toml`. Tokens spill only into shuffled chests; non-token grants add no token. The Field tree works by day, the ranch tower needs night/retrieval, and wetlands needs the child wall kill before the adult crate. |
-| `Rupee` | **Freestanding rupees (experimental)**: off by default and in both presets. All 109 ordinary green/blue/red/purple sources keep their saved `Hash` across all 167 child/adult/Alternative copies; completion is the source, never `IsGet.<reward>`. Pots, crates, enemy/scrub drops and silver rupees stay unchanged. The full delivery palette is native hearts, both shields and rupee colours, generated Ocarina of Time and (with `--songs anywhere`) song pickups; **not Fairy Ocarina or raw major items such as Hookshot**. Every source admits that whole palette on every surface class (dry, shallow and deep water, river current, Dampé's race, the scripted Lake letter pair) after Kareem's five body-family sessions; this is not a played pass of every source/reward pair. “Native rupee colours only” means rupee rewards only, not a rupee model secretly granting another item. Missing/held/uncatalogued sources block global admission before native I/O; area slices may contain fewer checks only after global admission. [Evidence and session limits](../plans/rounds/r24-rupees.md). |
+| `Rupee` | **Freestanding rupees (experimental)**: off by default and in both presets. All 109 ordinary green/blue/red/purple sources keep their saved `Hash` across all 167 child/adult/Alternative copies; completion is the source, never `IsGet.<reward>`. Pots, crates, enemy/scrub drops and silver rupees stay unchanged. The full delivery palette is native hearts, both shields and rupee colours, Boomerang, Megaton Hammer, both ocarinas and (with `--songs anywhere`) song pickups; **not raw major items such as Hookshot**. Every source admits that whole palette on every surface class (dry, shallow and deep water, river current, Dampé's race, the scripted Lake letter pair) after Kareem's five body-family sessions; this is not a played pass of every source/reward pair. “Native rupee colours only” means rupee rewards only, not a rupee model secretly granting another item. Missing/held/uncatalogued sources block global admission before native I/O; area slices may contain fewer checks only after global admission. [Evidence and session limits](../plans/rounds/r24-rupees.md). |
 
 **Dampé's race:** rupees you take stay gone, so you can rerun the race to collect the rest.
 
@@ -208,7 +208,7 @@ with `--manifest`, `--baseline`, `--save` and `--phase` to check a staged family
 
 **Ocarinas and songs at Skulltulas and on floors.** Both instruments use generated
 `Obj_Clawshot_Ocarina_*` actors; songs use `Obj_Clawshot_Melody_*`. These packs are selected by settings:
-a Gift kind plus an admitted destination for that instrument (`Token`/`BossHeart` for Fairy, also `Freestanding` for Time); additionally `--songs anywhere` for songs.
+a Gift kind plus an admitted destination for that instrument (`Token`, `BossHeart`, `Freestanding` or `Rupee`, for either ocarina); additionally `--songs anywhere` for songs.
 The native moat `Obj_Ocarina_Time` is not their world donor. Pickups float above the original spot;
 ocarinas glow warm white, songs use their own effect, and every non-token Skulltula reward spins.
 BBender's H1/H2/TG2/TB3/TB4/SP1 records span Longshot 3.1.1 and 3.2.0, not every source/reward pair.
@@ -219,17 +219,29 @@ accepted this as cosmetic. Individual historical observations and remaining chec
 [integration evidence](../plans/rounds/r22-pr42-integration.md); they are not a pass of every floor pickup,
 song, source or collection order.
 
-Fairy's final world-pickup kinds are **Token and BossHeart, not Freestanding**; supported chest/NPC
+The Fairy Ocarina can be at **Token, BossHeart, Freestanding and Rupee**; supported chest/NPC
 delivery is unchanged. Kareem's daylight Market GS gave a spinning Fairy, full item-get animation, playable
 instrument and updated D-pad. The same child's shed roof gave Bolero with a Time-ocarina model/red VFX;
 Bolero was playable and Fairy stayed selected. These passes were on7968343, before the ineffective
 generated-Fairy Large override was reverted. Final-head Token artifact comparison/replay is tracked in the
-integration record; this play does not prove the reverted classification. Fairy at a freestanding roof remains excluded.
+integration record; this play does not prove the reverted classification. The empty Fairy roof did not
+recur: BBender's 2026-12-02 run at the same Kakariko Impa's-house Heart Piece spot, as original child,
+showed the Fairy Ocarina with the full get, and it was gone after save, title and load.
 
-Both floor kinds keep **Heart Container, Piece of Heart, Deku Shield, Hylian Shield and red rupee**,
-**Ocarina of Time** and, with `--songs anywhere`, **the twelve songs**. **Fairy Ocarina is BossHeart-only
-among floors**, retaining the played Gohma case; it cannot be generated or forced externally at Freestanding.
-Other major items on the floor can crash. Heart Containers from chests have no recorded in-game acceptance.
+All three floor kinds (`BossHeart`, `Freestanding`, `Rupee`) hold **Heart Container, Piece of Heart, Deku Shield,
+Hylian Shield and red rupee**, the **Boomerang**, the **Megaton Hammer**, **both ocarinas** and, with
+`--songs anywhere`, **the twelve songs**. No setting turns the Boomerang or Hammer on separately: each
+shuffle's own switch decides. They are generated floor pickups, played on Longshot 3.2.0 from 2026-11-30 to
+2026-12-02 (for example the Hammer at Phantom Ganon's heart, the Boomerang at a freestanding rupee spot); not
+every source/pair was played ([played rows](../plans/world-pickups.md)). Other major items on the floor can crash.
+Heart Containers from chests have no recorded in-game acceptance.
+
+**Item-get fanfare.** Every seed gives the Fairy Ocarina and the twelve songs the Large get type
+the Ocarina of Time always had. Full fanfare was seen at the played item/source pairs: boss hearts, a
+freestanding Heart Piece spot, freestanding rupee spots, a Gold Skulltula drop, chests and three gifts (the Lost
+Woods target prize, Anju's prize, the Hyrule Castle Great Fairy). Saria's farewell gift and unshuffled song
+lessons keep their own scenes; the checked unshuffled lesson was unchanged. Not every source was played
+([played rows](../plans/world-pickups.md)).
 
 ### Starting inventory (experimental)
 

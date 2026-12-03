@@ -232,14 +232,11 @@ def test_every_river_pickup_preserves_the_native_instance_parameter(pickup):
     [
         "Item_Hookshot",
         "Item_Boomerang",
-        "Obj_Clawshot_Item_Boomerang",
         "Item_Hammer",
-        "Obj_Clawshot_Item_Hammer",
         "Obj_Arrow_Fire",
         "Obj_GerudoValley_Heart_Piece",
         "Obj_Token_Gold",
         "",
-        "Obj_Clawshot_Ocarina_Fairy",
     ],
 )
 def test_raw_writer_cannot_widen_the_native_rupee_palette(pickup):
@@ -530,7 +527,7 @@ def test_script_binding_freshness_is_checked_during_qualification_and_write(monk
 
 
 @pytest.mark.parametrize("song_mode", ["song", "anywhere"])
-def test_full_palette_has_time_and_only_anywhere_songs_never_fairy_or_raw_major_items(song_mode):
+def test_full_palette_has_time_fairy_boomerang_hammer_and_only_anywhere_songs_never_raw_major_items(song_mode):
     spec, census, definitions, banc, data = seed_inputs()
     spec["items"].update(
         {name: {} for name in ("Ocarina of Time", "Fairy Ocarina", "Song of Time", "Boomerang", "Megaton Hammer")}
@@ -546,4 +543,13 @@ def test_full_palette_has_time_and_only_anywhere_songs_never_fairy_or_raw_major_
     palette = effective.location_type_items[rupees.SHUFFLE]
     assert "Ocarina of Time" in palette
     assert ("Song of Time" in palette) is (song_mode == "anywhere")
-    assert not {"Fairy Ocarina", "Sword", "Boomerang", "Megaton Hammer"}.intersection(palette)
+    assert {"Fairy Ocarina", "Boomerang", "Megaton Hammer"} <= set(palette)
+    assert "Sword" not in palette
+
+
+@pytest.mark.parametrize(
+    "pickup", ["Obj_Clawshot_Item_Boomerang", "Obj_Clawshot_Item_Hammer", "Obj_Clawshot_Ocarina_Fairy"]
+)
+def test_raw_writer_accepts_the_table_admitted_world_actors(pickup):
+    source, _ = qualify()
+    assert rupees.changes({42: pickup}, [source])

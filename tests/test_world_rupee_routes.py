@@ -194,7 +194,16 @@ def test_every_source_on_every_surface_admits_the_full_authorized_palette(world,
     shuffle = ("Chest", rupees.SHUFFLE)
     floor = floor_items(world, Settings(shuffle=shuffle, songs=songs), item_actors.load(), kind=rupees.SHUFFLE)
     palette = tuple({**rupees.ITEMS, **floor})
-    bodies = {"Heart Container", "Piece of Heart", "Deku Shield", "Hylian Shield", "Ocarina of Time"}
+    bodies = {
+        "Heart Container",
+        "Piece of Heart",
+        "Deku Shield",
+        "Hylian Shield",
+        "Ocarina of Time",
+        "Fairy Ocarina",
+        "Boomerang",
+        "Megaton Hammer",
+    }
     colours = {"Rupee (1)", "Rupees (5)", "Rupees (20)", "Rupees (50)"}
     assert set(palette) == bodies | colours | (set(SONGS) if songs == "anywhere" else set())
     settings = Settings(shuffle=shuffle, songs=songs, location_type_items={rupees.SHUFFLE: palette})

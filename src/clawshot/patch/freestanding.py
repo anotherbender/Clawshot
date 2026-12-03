@@ -16,9 +16,8 @@ from clawshot.formats import byml
 from clawshot.generate import Settings
 from clawshot.generate.fill import shuffled_locations
 from clawshot.patch import items as item_actors
-from clawshot.patch import ocarina_pickup, world_pickups
 from clawshot.patch.drops import NATIVE_ITEMS as NATIVE_ITEMS  # the native palette, shared with drops
-from clawshot.patch.drops import PICKUPS, floor_items, place
+from clawshot.patch.drops import TABLE, floor_items, place
 from clawshot.patch.plan import PatchError
 from clawshot.patch.write import FileChanges
 from clawshot.world.model import World
@@ -55,22 +54,15 @@ def _saved_heart(loc: Location) -> bool:
     return loc.kind == FREESTANDING and loc.actor in HEART_PIECES and loc.has_save_flag and bool(loc.files)
 
 
-def changes(
-    placements: Mapping[int, str], census: Sequence[Location], *, private_world_pickups: bool = False
-) -> FileChanges:
-    """Replace only saved heart-piece bodies; the unplayed world pickups require the explicit private opt-in."""
+def changes(placements: Mapping[int, str], census: Sequence[Location]) -> FileChanges:
+    """Replace only saved heart-piece bodies with an actor the compatibility table admits at Freestanding."""
     locations = {loc.id: loc for loc in census}
     files: dict[str, dict[int, tuple[str, str]]] = {}
-    accepted = PICKUPS | frozenset(world_pickups.PICKUPS.values()) if private_world_pickups else PICKUPS
     for actor_id, pickup in placements.items():
         loc = locations.get(actor_id)
         if loc is None or not _saved_heart(loc):
             raise PatchError(f"{actor_id}: not a saved freestanding heart piece")
-        if pickup not in accepted or any(
-            pickup == actor and SHUFFLE not in ocarina_pickup.KINDS[ocarina]
-            for ocarina, actor in ocarina_pickup.PICKUPS.items()
-        ):
-            raise PatchError(f"{actor_id}: {pickup!r} is not a supported floor pickup")
+        TABLE.check_writer(pickup, SHUFFLE, f"{actor_id}: {pickup!r} is not a supported floor pickup")
         for path in loc.files:
             files.setdefault(path, {})[actor_id] = (loc.actor, pickup)
     return {path: _transform(path, targets) for path, targets in sorted(files.items())}
@@ -112,13 +104,8 @@ def seed_setup(
     census: Sequence[Location],
     definitions: Sequence[Definition],
     vanilla: Mapping[str, str],
-    *,
-    private_world_pickups: bool = False,
 ):
-    """Restrict saved hearts to the public ceiling, or add the approved private world pickups the world holds.
-
-    The opt-in is not a user setting or public admission; explicit palettes still intersect this ceiling.
-    """
+    """Restrict saved hearts to the compatibility table's ceiling; explicit palettes still intersect it."""
     shuffled = shuffled_locations(world, settings)
     checks = [name for name in shuffled if world.locations[name].type == SHUFFLE]
     locations = {loc.id: loc for loc in census}
@@ -132,8 +119,6 @@ def seed_setup(
             raise PatchError(f"{name}: not a saved native heart piece in its world area")
         linked[name] = loc
     pickups = floor_items(world, settings, item_actors.load(), kind=SHUFFLE)
-    if private_world_pickups:
-        pickups |= {item: actor for item, actor in world_pickups.LOGICAL_ITEMS.items() if item in world.items}
     palettes = dict(settings.location_type_items)
     palette = [item for item in pickups if item in palettes.get(SHUFFLE, pickups)]
     pickups = {item: pickups[item] for item in palette}
@@ -148,6 +133,6 @@ def seed_setup(
             # An unmoved piece retains its native GV variant, physics and AI too.
             if item != "Piece of Heart":
                 targets[loc.id] = pickups[item]
-        return changes(targets, census, private_world_pickups=private_world_pickups)
+        return changes(targets, census)
 
     return settings, step
