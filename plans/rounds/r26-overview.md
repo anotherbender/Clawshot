@@ -23,7 +23,7 @@ Reports on main are linked; reports that live only on an unmerged branch are nam
 | rust-phase1 (cs25i) | **SHIPPED 0.3.3**: codec facade and selection, Python default. Native implementation remains experimental and is not packaged for players. | No play row. **EVALUATED**: codec equality and separate native sample; no player speedup or native-release claim. | [r26-rust-phase1.md](r26-rust-phase1.md):35-50,152-177,346-359 |
 | adult-fairy-ocarina (cs25l; cs25a rows) | **SHIPPED 0.3.3**: either held ocarina counts for adult learned-song responses; the closed Door still requires Time. | **PLAYED**, 1-2 Dec, Longshot 3.2.0: Sun recognition, Epona, Storms opening a hole, Lullaby at a Great Fairy. **EVALUATED** only: Prelude/Minuet arrivals; other response families **INFERRED, NOT PLAYED**. | [r26-adult-fairy-ocarina.md](r26-adult-fairy-ocarina.md):7-41,49-51 |
 | crater-exits (cs25b) | **SHIPPED 0.3.3**: STRICT2 requires Hammer across the summit cut and preserves the old descent approach; Fairy entrance/return independently gated. | **PLAYED**, 1 Dec, Longshot 3.2.0: Hover route to Goron City; summit reached with rocks already broken. Later 2 Dec Hover bypass did not alter this released strict head. | [r26-crater-exits.md](r26-crater-exits.md):35-90,319-330 |
-| crater-descent (cs25b) | **FROZEN, NOT IN 0.3.3**: `8fa74919`; adult Hover both ways, damage-guarded Hammer reverse alternative; batch 3 running. | **PLAYED**, 2 Dec, Longshot 3.2.0: standing left-rock Hover bypass both ways; jumping Hammer break with void-out/respawn; Fairy rock needs Hammer. A safe plain walk-down and protection at one-hit-KO remain **INFERRED / NOT PLAYED**. | `plans/rounds/r26-crater-exits.md` on branch `r26/crater-descent` (`8fa74919`). |
+| crater-descent (cs25b) | **ON MAIN, NOT RELEASED**: `8fa74919`, merged with batch 3 at `40838158`; adult Hover both ways, damage-guarded Hammer reverse alternative; ships with round 27. | **PLAYED**, 2 Dec, Longshot 3.2.0: standing left-rock Hover bypass both ways; jumping Hammer break with void-out/respawn; Fairy rock needs Hammer. A safe plain walk-down and protection at one-hit-KO remain **INFERRED / NOT PLAYED**. | `plans/rounds/r26-crater-exits.md` on branch `r26/crater-descent` (`8fa74919`). |
 | dungeon-entrances (cs25f) | **PRIVATE / NOT SHIPPED**: Shadow/Spirit front-pair prototype; public 0.3.3 remains Forest/Fire only. | **PLAYED**, 1 Dec, Longshot 3.2.0: adult and child fronts both ways and reported reload persistence. Not full dungeon/boss-warp or restart qualification. The branch report predates play; use the later receipt, not its stale unplayed line. | `plans/rounds/r26-entrances.md` on branch `r26/dungeon-entrances` (`dc7c3574`). |
 | entrance-hardening (cs25f) | **BUILT, NOT PLAYED / HELD**: fail-closed Forest/Fire front contracts and Forest warp metadata correction; absent from 0.3.3. | No new human landing or route proof. **EVALUATED**: focused checks and synthetic OFF-byte equality, not a new native seed-folder A/B. Shadow/Spirit integration still needs its own contracts. | `plans/rounds/r26-entrance-hardening.md` on branch `r26/entrance-hardening` (`fa05d2e8`). |
 | ocarina-handover (cs25a) | **PRIVATE / MERGE-HELD**: genuine item-get presentation at two cold hand-overs; waits on BBender. | **PLAYED**, 1 Dec, Longshot 3.2.0: LF and QT item-get/text, usable rewards, persistence/no-repeat as reported. Other serial combinations are not a blanket pass. Public text-only behavior is not replaced by this private success. | `plans/rounds/r26-ocarina-handover.md` on branch `r26/ocarina-handover` (`293350fa`). |
@@ -53,10 +53,14 @@ All times below are 2026-12-02, using the orchestrator's recorded clock.
   Released the two batches with reviewed docs/help corrections and the version bump; the release-chain
   fast tier, two first starts and title-screen boot passed. That title-screen boot is not gameplay
   acceptance of the combined build. PR #44, shelf goods and crater descent were not included.
-- **Batch 3 — crater descent: gate running; result recorded at merge.**
+- **Batch 3 — crater descent: passed and merged 2026-12-02 21:46 at `40838158`.**
   `r26/batch-3` = `4083815897c1f9eae29d65877a6c0ed226d5caa6`, released main `d530e840` plus
-  descent `8fa74919`. Started 19:26; the orchestrator holds the lock. No final result or merge is claimed.
-  Conditional merge is separate from Kareem's decision to ship it with round 27.
+  descent `8fa74919`. Fast tier 6036 passed; dump 1019 passed, 2 skipped; native sample passed.
+  Against a fresh `d530e840` arm: Defaults and Recommended 0 of 50 moved with entrances off and on;
+  placements moved in 4 of 200 Broad and 5 of 200 QoL seeds (6 of 200 Broad with entrances on), sphere
+  order in 96 of 200 Broad; no location entered or left logic. The fresh `d530e840` arm also matched the
+  stored `a0df47eb` arm in every recipe, so 0.3.3's version and help-text changes moved no seed.
+  On main, not released: it ships with round 27.
 
 ## Lessons and process changes
 
@@ -81,8 +85,8 @@ All times below are 2026-12-02, using the orchestrator's recorded clock.
 
 ## Carried to round 27
 
-- **Crater descent:** ships with round 27's release, **no separate hotfix**. Merge only after the batch-3
-  gate passes; do not equate a main merge with release admission.
+- **Crater descent:** on main since batch 3 (`40838158`); ships with round 27's release, **no separate
+  hotfix**.
 - **Age flip, option A:** headless Dodongo check tonight, then the fix to preserve dungeon entry age.
   Dodongo's earlier account is uncertain; the Shadow case was second-hand. This is not a human-played
   fix.
