@@ -53,8 +53,7 @@ The standing Settings backlog below was separated from round 8, not discarded.
 | 23 | 2026-11-26–28 | Shuffled merchant sales, PR #42 (ocarinas and songs everywhere but shops), tunic get models, BBender's audit (DMT roof heart, Lake Hylia tree wall with AbyssDragonModding's fix), ocarina delivery rows, PR #43 review, rupee study; unreleased, ships in 0.3.0. | [Round 23](rounds/r23-overview.md) |
 | 24 | 2026-11-28– | Adult Rolling Goron and Lost Woods shortcut fixes, DMT roof closed, Zora's Domain hidden-hole rule, PR #43 (event items), released 0.3.0; the all-109 freestanding rupee port and 0.3.1 pending. | [Round 24](rounds/r24-overview.md) |
 | 25 | 2026-11-30–2026-12-01 | Released 0.3.2 (`109d8cbc`): logic audit, Fast Fortress and Big Poe options, static hints, experimental Forest/Fire entrances and bounded ocarina/pickup checks; private and held work continued in round 26. | [Round 25](rounds/r25-overview.md) |
-| 26 | 2026-12-01–2026-12-02 | Released 0.3.3: dungeon access corrections, opt-in update notice, Python-default BYML facade, adult Fairy song logic and strict crater gates; descent gate running, descent release and held work carried to round 27. | [Round 26](rounds/r26-overview.md) |
-<!-- Release receipts: work/rounds/r25/pending.md:184-185 (0.3.2), :249-252 (0.3.3 and r27 carryover); r26 close commission work/rounds/r26/close-a.txt:1-6. -->
+| 26 | 2026-12-01–2026-12-02 | Released 0.3.3: dungeon access corrections, opt-in update notice, a faster file-codec groundwork (players unaffected), adult Fairy song logic and strict crater gates; descent gate running, descent release and held work carried to round 27. | [Round 26](rounds/r26-overview.md) |
 
 Outside the rounds, awaiting a maintainer's played check: tracker auto checks (gifts read from native flags,
 [design record](tracker-auto-checks.md)), checklist [tracker-auto-checks-play.md](tracker-auto-checks-play.md), static
