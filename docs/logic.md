@@ -435,10 +435,10 @@ hit followed by a nonfatal void-out to the takeoff side, and reported that the F
 On 2026-12-03 he confirmed crossing after the break ("I jumped across and could access the other side
 fine"), then met the route in his own seed with the Hammer and no Goron Tunic: the void-out "wasn't a
 problem", but breaking the rock and reaching the lower grotto before the heat ran out was.
-**Claude, 2026-12-03, Kareem informed:** the Hammer alternative therefore also requires a usable Goron Tunic.
-**INFERENCE (Claude):** it keeps the existing `can_take_damage` survival precaution for one unavoidable hit.
-That helper is `damage_multiplier != 'ohko' or Fairy or can_use(Nayrus_Love)`: bare Hammer fails at
-one-hit-KO; Fairy or usable Nayru passes the existing abstraction, not a played void-out protection test.
+The Goron Tunic requirement is a conservative logic decision prompted by that heat report, not Kareem
+ruling that the Tunic is physically mandatory. A Tunic-worn descent in a seed remains unplayed.
+The Hammer route also retains the existing one-hit survival precaution: with one-hit-KO, logic requires
+a Fairy or usable Nayru's Love. Neither was played as protection from this void-out.
 The Hover alternatives credit neither child possession nor a trick. Bridge, heat, direct Longshot and
 bean clauses are unchanged; bean exits remain unplayed.
 
@@ -780,9 +780,11 @@ All 109 native sources have catalog labels and source-Hash metadata. Kareem sele
 data-backed subset. Per-spot route and delivery qualification still blocks admission.
 Selecting the option without admitted sources refuses output, never silently shuffles zero checks.
 
-Setup supplies the allowed native floor items to the existing ordered fill and external-assignment
-checks before placement. The writer preserves the source Hash and every other actor field when
-changing its native reward actor; it does not certify engine persistence, lift, water physics or
-generated own-AI rewards. Untraced instance parameters allow native rupee colours only; script-bound
-sources stay refused. Tracker completion uses the source Hash, never owning the replacement item;
-an unset Hash remains unknown until the replacement's saved-state behavior is certified.
+Setup supplies the full admitted palette before placement: native floor hearts, shields and rupee colours,
+the Boomerang, Megaton Hammer, both ocarinas and, with songs anywhere, songs. This is the same
+[family-level admission](#freestanding-rupee-routes-experimental) described above, not every-pair play proof.
+The writer preserves the source Hash, instance parameters, audited group wiring and every age copy;
+generated replacements use the existing floor lift. Untraced instance parameters or unaudited script
+bindings refuse output, rather than falling back to rupee colours. The Lake letter pair has audited
+bindings and is supported. A seed's explicit palette and exclusions can only narrow delivery.
+Tracker completion uses the source Hash, never ownership of the replacement item.
