@@ -14,7 +14,8 @@ both ocarinas and the Boomerang are built here; a new single item needs a table 
   use, the only actor it names is the grant, and that grant is the canonical item once with its native get.
 - the rows: ``ActorInfo`` is the arrow's without its SLink user, with the shown model's fields, ``ActorName``,
   animations and the glow user (:func:`actor_info_rows`); ``GameActorInfo`` the arrow's (world behaviour);
-  ``PouchActorInfo`` the item's own, renamed. Native rows are unchanged.
+  ``PouchActorInfo`` the item's own, renamed. These builder transforms leave native rows unchanged;
+  the separate W35 transform below changes the canonical song/ocarina get types.
 - the glow: the warm-white ``Wait`` floor light and none in the get pose (:func:`patch_glow`), or a song's own effect
   user, which the song step writes (``songs.patch_elink``).
 
@@ -24,12 +25,13 @@ item is refused; never a guessed resource name), which pack the members come fro
 component writes the native GetType itself, whether the item must have the Large get, the PouchActorInfo fields left
 out, the glow and the ocarina receipt (``ocarina_pickup.receipt_changes``, composed by ``make_seed``).
 
-The get (W10, W34): every generated pickup has the Large get. The pouch component's ``GetType`` and the registry's
-``PouchGetType`` are separate contracts (rounds/r22-pr42-integration.md) that must agree: a GetType written anywhere in
-the pickup's pouch chain must be its registry row's (murmur3 of its name). Single items must be Large natively
-(``large_get``) and write it themselves; the songs and the Fairy Ocarina, whose native chains name no GetType and
-whose rows say Small, get both written Large on the pickup alone (``pouch_get_type = "large"``); the Ocarina of Time
-inherits Large already. Native packs and rows are unchanged.
+The generated get types (W10, W34): every generated pickup has Large in both representations. The pouch component's
+``GetType`` and the registry's ``PouchGetType`` are separate contracts (rounds/r22-pr42-integration.md) that must agree:
+a GetType written anywhere in the pickup's pouch chain must be its registry row's (murmur3 of its name). Single
+items must be Large natively (``large_get``) and write it themselves. W34 writes both fields Large on generated
+song/Fairy pickups (``pouch_get_type = "large"``); Time inherits Large. Those builder transforms leave native packs
+and rows unchanged. Separately, W35 (:func:`large_get_changes`) sets Large on the canonical song/ocarina rows in
+every seed. That registry change does not replace scripted gifts' or lessons' own presentation.
 
 Which packs a seed writes is chosen by settings, not placements (W18): the song step (``songs.pickups_possible``), the
 ocarina pickups (``ocarina_pickup.pickups_for``) and every other item (:func:`items_for`: admitted at a shuffled
@@ -438,7 +440,7 @@ def patch_pouch_actor_info(
 
 
 def large_get_actors() -> list[str]:
-    """The items whose get is Large wherever they are found (W35): the generated items built with
+    """The canonical items whose ``PouchGetType`` W35 sets to Large: generated items built with
     ``pouch_get_type = "large"`` (the songs and the ocarinas), in table order."""
     return [actor for actor in generated_actors() if options(actor).pouch_get_type == "large"]
 
@@ -446,9 +448,9 @@ def large_get_actors() -> list[str]:
 def patch_large_gets(data: bytes) -> bytes:
     """Set ``PouchGetType`` Large on the own ``PouchActorInfo`` row of every :func:`large_get_actors` item (W35).
 
-    The game picks the get scene from the granted item's row, not from the pickup's (played: BBender, WP-B2 and
-    WP-B2b, 2026-12-01, ``plans/world-pickups.md``), so the item itself is changed, at every kind of location. A row
-    that is Large already (the Ocarina of Time's) is left as it is; every other field and row is unchanged."""
+    The granted item's row, not the pickup's, controls its native get type (played: BBender, WP-B2 and WP-B2b,
+    2026-12-01, ``plans/world-pickups.md``). W35 changes that field independently of location; scripted gifts and
+    lessons can retain their own scenes. An already-Large row (Time's), every other field and row stay unchanged."""
     document, rows = _rows(data, POUCH_ACTOR_INFO)
     actors = large_get_actors()
     _need(rows, POUCH_ACTOR_INFO, *actors)

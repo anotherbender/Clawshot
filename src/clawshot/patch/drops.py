@@ -1,10 +1,10 @@
 """Boss-heart pickups, retaining the room's spawn and persistence wiring.
 
-BossHeart destinations accept the explicit native palette (:data:`NATIVE_ITEMS`) plus the ocarinas' and songs' world
-actors (:func:`floor_items`; ocarina-song-drops-everywhere), never inventory-only Item_* actors or the bare
-known-crashing Obj_Arrow_Fire. The song and ocarina floor actors are built from Obj_Arrow_Fire's pack
-(``patch.songs``, ``patch.ocarina_pickup``). Ocarina admission is per kind (``ocarina_pickup.KINDS``):
-Fairy retains the Gohma BossHeart PASS but not the failed Freestanding delivery. See r7-drops.md for the eight
+BossHeart destinations accept the compatibility table's native palette (:data:`NATIVE_ITEMS`) and generated
+ocarina, song, Boomerang and Megaton Hammer world actors (:func:`floor_items`), never inventory-only Item_*
+actors or the bare known-crashing Obj_Arrow_Fire. Generated floor actors use that body's pack through the
+shared builder (``patch.pickup_builder``). Ocarina admission is per kind (``ocarina_pickup.KINDS``); the table
+now admits Fairy at all three floor kinds after its recorded roof and rupee plays. See r7-drops.md for the eight
 Logic_Create gates and the pending King Dodongo Save/Continue check.
 """
 

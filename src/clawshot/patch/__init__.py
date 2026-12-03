@@ -91,7 +91,7 @@ SONG_GET_EFFECTS = "song_get_effects"
 OCARINA_PICKUPS = "ocarina_pickups"
 WORLD_PICKUPS = "world_pickups"
 OPTIONAL_STEPS = (OCARINA_GET_MODEL, SONG_GET_EFFECTS, OCARINA_PICKUPS, WORLD_PICKUPS)
-"""Settings-selected display steps, plus explicitly opted-in private pickup experiments."""
+"""Settings-selected public display steps, including table-admitted generated world pickups."""
 
 
 def make_seed(
@@ -243,7 +243,7 @@ def make_seed(
         if world_items
         else None
     )
-    # W35: the songs' and the ocarinas' own get is Large in every seed, wherever they are found.
+    # W35 sets the canonical song/ocarina PouchGetType to Large in every seed; scripted scenes can retain their get.
     changes += (pickup_builder.large_get_changes(),)
     if token_sources:
         placed_actors = {

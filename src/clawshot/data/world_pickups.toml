@@ -315,7 +315,7 @@ admitted.BossHeart = "BBender, F4 (2026-11-24): Queen Gohma's heart = Obj_Clawsh
 admitted.Freestanding = "BBender, F1B-1 (2026-11-24): ZR Near Domain waterfall-ledge PoH = Zeldas Lullaby lifted 0.3 m, 'perfect', IsGet 1 (plans/ocarina-song-drops-everywhere.md, F1-b cause and pass)"
 admitted.Rupee = "inferred from Kareem's r24 letter-source arm C (generated Time on the same Obj_Arrow_Fire body and lift) and the song floor rows F1/F1B-1; r24 full-palette family authorization by Claude/Kareem (plans/rounds/r24-rupees.md)"
 
-# --- Generated items not yet publicly admitted ---
+# --- Other generated items admitted by floor kind ---
 
 [items."Boomerang"]
 actor = "Item_Boomerang"

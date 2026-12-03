@@ -607,6 +607,8 @@ run before opening this pr for review". So:
 - Confirmed: W35 in every seed (the spec's 5.5 "shuffles off = byte-identical" gives way for `RSDB/PouchActorInfo`;
   the size table is not changed by W35, see the correction above); the private keyword's removal; Kareem's Hammer test cases covered by the byte comparison and
   ported only if he asks; this branch's docs wording; save, title, load as the leave-and-return check.
+  **Maintainer note, 2026-12-03:** save, title and load prove persistence, not a separate map unload.
+  WP9's actual Kokiri Forest–Hyrule Field round trip is recorded below; it does not extend WP-R1–WP-R3's checks.
 - **The `trial` category is removed** from the table reader, the builder and the tests (a `trial` key is now an
   unknown key). Undone the same day after Kareem's review, see the last section.
 - **Another run before review** (the pull request is a draft until then): seed WP9 (new game, built from head
@@ -635,8 +637,8 @@ recorded above.
 | WP-B4a Boomerang at Deku Tree Queen Gohma Heart, seed WP10 (base 8001, head `1c00380`), save child-deku-tree-gohma-beaten, **Boomerang already owned** | PASS as a repeat pickup | BBender, Longshot 3.2.0, 2026-12-02: model and glow pass; "no fanfare, simple ui over link like when he picks up ammo he already picked up before, but i think this is normal behavior if the item is already owned"; throw passes. The library's walk saves all own a Boomerang (`IsGet.Item_Boomerang` 1 in the save file; found when BBender asked). |
 | WP-B4 the same seed, save child-deku-tree-gohma-beaten-no-boomerang (copy edited by Claude, `ootr/work/world-pickups/tools/save_unown.py`: `IsGet`, `HavePlayedGetEvent` and `PouchData...StockNum` of `Item_Boomerang` set to 0; bridge at start: both flags 0) | PASS | BBender: "all passes" (not owned at start, model at the heart's spot, Large get with text, throw, save, title, load: spot empty, still owned). Log: `mods: Pack/Actor/Obj_Clawshot_Item_Boomerang.pack.zs`. Bridge after: `IsGet.Item_Boomerang` 1, `HavePlayedGetEvent.Item_Boomerang` 1. The Boomerang's BossHeart pairing now has its own row (was inferred). |
 
-After this run no admitted pairing of phase 1 is inferred: the table's entries for Boomerang at BossHeart (WP-B4)
-and Megaton Hammer at Rupee (WP-R4) cite their own rows. Still unplayed with W35: gifts that show a get pose, and
+The two previously pending major-item pairings now have their own receipts: the table's entries for Boomerang
+at BossHeart (WP-B4) and Megaton Hammer at Rupee (WP-R4). Still unplayed with W35: gifts that show a get pose, and
 the Fairy Ocarina's Large get at a rupee spot (its row WP-R2 predates W35; songs at rupees are shown by WP-R5, WP-R6).
 
 ### Third run, 2026-12-02: gifts with a get pose, an unshuffled lesson, the Fairy Ocarina at a rupee
@@ -655,6 +657,10 @@ Seeds built from head `ea94ce9`, no QA change; BBender, Longshot 3.2.0. Every ru
 With this the Large get of W35 is played at every delivery kind phase 1 touches: boss heart, floor heart piece,
 rupee spot, Skulltula drop, chest, three gifts with a get pose, and an unshuffled lesson (unchanged). The gifts
 played are songs; an ocarina at a gift stays out of this phase (W33).
+
+**Maintainer note, 2026-12-03:** full fanfare was observed at the listed item/source pairs, not every source
+of each kind. WP-L1 is an unchanged-lesson regression check, not a Large-get presentation pass; WP-G1 retained
+Saria's scene without a Large get. Neither counts as evidence of full fanfare.
 
 ### Kareem's review of pull request 44, 2026-12-02
 
@@ -676,6 +682,9 @@ worktree of `feature/world-pickups` (Claude, on BBender's "go ahead, do the fixe
 - **The W35 claim went further than what was played.** Covered by the second and third runs above (chests, gifts
   with a get pose, an unshuffled lesson, the Fairy Ocarina at a rupee) and the wording of `docs/settings.md`, both
   from after the reviewed head. No further change.
+  **Maintainer note, 2026-12-03:** the additional plays do not justify the universal presentation promise.
+  The settings paragraph now distinguishes the every-seed Large get type from the fanfare observed in the
+  listed rows, retaining Saria's and native lessons' own scenes. The historical answer above is preserved.
 - **The evidence record:** WP-R2 and WP-R3 are relabelled (pickup and ownership passed, Large get not demonstrated
   there; shown by WP-R7 and WP-R5). The size-table claim is corrected: W35 changes 13 of the 395 `PouchActorInfo`
   rows, `PouchGetType` only, the decompressed file stays 49380 bytes and its required size 49672 (printed from the
@@ -701,3 +710,8 @@ worktree of `feature/world-pickups` (Claude, on BBender's "go ahead, do the fixe
 Checks (Claude, 2026-12-02, worktree on `c4f5e05` plus these changes): the dump tests of the three changed test
 files, 16 passed with `OOT_ROMFS` set (run before the `trial` category was restored); ruff format and lint clean;
 the synthetic suite passed after it. The whole dump suite was not rerun.
+
+**Maintainer note, 2026-12-03:** Kareem approved taking this PR by merge, with our follow-up fixes and a passing
+gate: "Yes that sounds good, we can take it and merge it after a gate, we're expecting the seeds to change so it's fine".
+The integration preserves contributor head `1e3c1ad3`; no rebase or rewrite is requested. Recommended seed
+changes are accepted. This approval is not a report that the integration gate has run.

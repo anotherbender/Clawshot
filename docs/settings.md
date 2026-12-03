@@ -236,11 +236,12 @@ shuffle's own switch decides. They are generated floor pickups, played on Longsh
 every source/pair was played ([played rows](../plans/world-pickups.md)). Other major items on the floor can crash.
 Heart Containers from chests have no recorded in-game acceptance.
 
-**Item-get fanfare.** The Fairy Ocarina and the twelve songs give the full item-get fanfare (the "Large" get
-the Ocarina of Time always had) wherever they are found, in every seed. Played at boss hearts, a
+**Item-get fanfare.** Every seed gives the Fairy Ocarina and the twelve songs the Large get type
+the Ocarina of Time always had. Full fanfare was seen at the played item/source pairs: boss hearts, a
 freestanding Heart Piece spot, freestanding rupee spots, a Gold Skulltula drop, chests and three gifts (the Lost
-Woods target prize, Anju's prize, the Hyrule Castle Great Fairy). Saria's farewell gift and an unshuffled song
-lesson keep their own scenes as before. Not every source was played.
+Woods target prize, Anju's prize, the Hyrule Castle Great Fairy). Saria's farewell gift and unshuffled song
+lessons keep their own scenes; the checked unshuffled lesson was unchanged. Not every source was played
+([played rows](../plans/world-pickups.md)).
 
 ### Starting inventory (experimental)
 

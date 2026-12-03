@@ -46,7 +46,7 @@ _TABLE = pickup_table.table()
 PICKUPS = {ocarina: _TABLE.by_actor(ocarina).world_actor for ocarina in (FAIRY, TIME)}
 """Native ocarina -> its generated world actor (the compatibility table's derived name)."""
 PICKUP = PICKUPS[FAIRY]  # the Fairy's, also its Skulltula donor
-# Kareem, d′2026-11-27: Fairy Token PASS; BossHeart keeps Gohma PASS. Empty child roof holds Freestanding.
+# Fairy Token/Gohma passes and the later roof/Rupee replays are cited by the current admission tables.
 # The floor kinds are the compatibility table's (data/world_pickups.toml); Token stays admitted by
 # data/token_rewards.toml until the table takes the Token adapter (P6).
 KINDS = {ocarina: ("Token", *_TABLE.by_actor(ocarina).kinds()) for ocarina in (FAIRY, TIME)}
@@ -56,7 +56,7 @@ def pickups_for(shuffle: Iterable[str]) -> list[str]:
     """Native ocarina identities whose world actors the settings can need, in stable policy order.
 
     Keep PR #41's settings-selected rule: a Gift kind plus an admitted destination, not actual placements.
-    Freestanding and Rupee recipes build Time, while BossHeart can still build Fairy.
+    Both ocarinas are admitted at the three floor kinds; Token admission remains in its own table.
     """
     shuffle = set(shuffle)
     if not getitem.gift_kinds(shuffle):

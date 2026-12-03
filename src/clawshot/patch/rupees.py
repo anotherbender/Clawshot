@@ -1,10 +1,10 @@
 """Ordinary placed rupees: retain native pickup identity and each source's saved Hash.
 
-Every qualified source admits the full authorized palette on every surface class: the native floor
-pickups, generated Time and anywhere songs. Explicit world exclusions still narrow a source.
-Native Hash, placement ID, parameters and every copy are retained. Scripted sources need
-their exact fingerprinted wiring, and generated pickups reuse the existing floor lift.
-Fairy Ocarina and raw major-item actors never enter this writer's palette.
+Every qualified source admits the full authorized palette on every surface class: native floor pickups and
+rupee colours, generated Fairy/Time ocarinas, Boomerang, Megaton Hammer and anywhere songs, as the compatibility
+table admits them. Explicit world exclusions still narrow a source. Native Hash, placement ID, parameters and
+every copy are retained. Scripted sources need their exact fingerprinted wiring, and generated pickups reuse
+the existing floor lift. Raw inventory-only major-item actors never enter this writer's palette.
 """
 
 # SPDX-License-Identifier: Apache-2.0
