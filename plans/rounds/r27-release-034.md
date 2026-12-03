@@ -36,7 +36,7 @@ tests, settings, item pools, runtime files or resource-list changes.
   in-game-check heading.
 - All surviving stale-play scan hits remain bounded unplayed checks: trial counts 3–5, Light Arrows story,
   rupee routes, memory-game Heart Piece control, other scene replacements, adult-Fairy responses and
-  wrong-age item-bar expectations. Private shelf, hand-over and Shadow/Spirit success is not public acceptance.
+  wrong-age item-bar expectations. No play results from unmerged work are claimed here.
 
 ## Verification
 

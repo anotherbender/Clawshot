@@ -279,8 +279,9 @@ the [route evidence](../plans/rounds/r24-rupees.md#final-native-route-observatio
 
 Reward choice does not change these routes. Every source admits the full floor/Time/song palette
 (songs only with `--songs anywhere`; the palette also holds the Boomerang, the Megaton Hammer and both ocarinas) on every surface class, including shallow
-and deep water, the river current, Dampé's race and the Lake letter pair. This was admitted
-after Kareem's five body-family sessions; it is not a played pass of every source/reward pair.
+and deep water, the river current, Dampé's race and the Lake letter pair. Kareem's five sessions
+supported the earlier rupee palette. The later world-pickup checks added the Fairy Ocarina, Boomerang
+and Megaton Hammer. Neither set of checks covers every source/reward pair.
 
 ## Rule language
 
@@ -437,8 +438,8 @@ fine"), then met the route in his own seed with the Hammer and no Goron Tunic: t
 problem", but breaking the rock and reaching the lower grotto before the heat ran out was.
 The Goron Tunic requirement is a conservative logic decision prompted by that heat report, not Kareem
 ruling that the Tunic is physically mandatory. A Tunic-worn descent in a seed remains unplayed.
-The Hammer route also retains the existing one-hit survival precaution: with one-hit-KO, logic requires
-a Fairy or usable Nayru's Love. Neither was played as protection from this void-out.
+The Hammer descent uses the model's damage-survival check. Released seeds use normal damage, so it
+imposes no extra item requirement. The standalone model's one-hit-KO branch is not a supported seed option.
 The Hover alternatives credit neither child possession nor a trick. Bridge, heat, direct Longshot and
 bean clauses are unchanged; bean exits remain unplayed.
 
@@ -787,4 +788,7 @@ The writer preserves the source Hash, instance parameters, audited group wiring 
 generated replacements use the existing floor lift. Untraced instance parameters or unaudited script
 bindings refuse output, rather than falling back to rupee colours. The Lake letter pair has audited
 bindings and is supported. A seed's explicit palette and exclusions can only narrow delivery.
-Tracker completion uses the source Hash, never ownership of the replacement item.
+These file checks preserve the source and apply the shared lift. They do not establish persistence,
+visible pickup height, water behaviour or the generated actor's own behaviour for every reward at every spot.
+A set source Hash means collected. An unset Hash or a missing placement list means unknown, not
+uncollected. Owning the replacement doesn't settle it.

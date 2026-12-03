@@ -7,9 +7,11 @@ Fix design proposed by openai-codex/gpt-6.1-sol for Claude's scoped follow-up.
 
 ## Reported released failure
 
-Kareem reported generation failing at **Write and verify the mod** when the collector's bottle reward,
-`Market 10 Big Poes`, moved with Gift shuffle and `big_poe_count` was not the native 5. The orchestrator
-identified the same code in releases 0.3.2 and 0.3.3; no reproduction was run during this follow-up.
+Kareem reported generation failing at **Write and verify the mod** when the collector's
+`Market 10 Big Poes` check gave something other than Bottle with Gift shuffle and `big_poe_count` was
+not the native 5. The same code was present in 0.3.2 and 0.3.3. The original audit did not rerun the release
+tags. Claude later reproduced the refusal on main and wrote the same count-1 Gift-shuffle test case on
+the candidate.
 
 The native `Talk_63` line in `EventFlowMsg/Npc_Hylia_048_BottleShop.msbt` has hand-read item-name marks.
 `big_poes.messages` first replaces its point target `500` with `100 * count`; the later marked-name editor
@@ -190,10 +192,10 @@ Claude reported **57 synthetic tests passed** and **5 every-language dump tests 
 release gate.
 
 Claude also checked the production path on gate head
-`34596dde8046f2d0c4e4912d879a41a03d2378b0`: the real CLI wrote private test seed 27034001 with Big Poe
-count 1 and Gift shuffle on, with the collector's check moved. The four collector lines showed 100 in
-place of 500 in USen, CNzh, JPja and EUde; only the reward line changed beyond the number. The same seed
-on main `f1a4a5adc5f6c67ddc4c609670a423797d5b1343` refused with the released “the line is not the one
-marked” error. This is a generated-file check, not a played sale, reward or reload.
+`34596dde8046f2d0c4e4912d879a41a03d2378b0`: the real CLI wrote a count-1 Gift-shuffle test case with
+the collector's check giving something other than Bottle. The four collector lines showed 100 in place
+of 500 in USen, CNzh, JPja and EUde; only the reward line changed beyond the number. Main
+`f1a4a5adc5f6c67ddc4c609670a423797d5b1343` refused the same case with the released “the line is not the
+one marked” error. This is a generated-file check, not a played sale, reward or reload.
 
 **Tested on the game files in every language; not played.** In-game acceptance remains outstanding.

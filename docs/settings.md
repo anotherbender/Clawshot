@@ -230,11 +230,12 @@ showed the Fairy Ocarina with the full get, and it was gone after save, title an
 
 All three floor kinds (`BossHeart`, `Freestanding`, `Rupee`) hold **Heart Container, Piece of Heart, Deku Shield,
 Hylian Shield and red rupee**, the **Boomerang**, the **Megaton Hammer**, **both ocarinas** and, with
-`--songs anywhere`, **the twelve songs**. No setting turns the Boomerang or Hammer on separately: each
-shuffle's own switch decides. Defaults shuffle only chests, so neither item can replace a boss heart there.
-Recommended includes boss hearts and can put either item there; floor Heart Pieces and rupee spots remain
-off in both presets. BBender and Kareem played these generated Boomerang and Hammer pickups on Longshot
-3.2.0; not every source/pair was played ([played rows](../plans/world-pickups.md)). Other raw major-item
+`--songs anywhere`, **the twelve songs**. No separate Boomerang or Hammer option is needed.
+Shuffle chests to put those items in the pool, and enable the floor kind where they may appear.
+Recommended already does this for boss hearts; Defaults shuffles chests only.
+Floor Heart Pieces and rupee spots remain off in both presets. BBender and Kareem played these
+generated Boomerang and Hammer pickups on Longshot 3.2.0; not every source/pair was played
+([played rows](../plans/world-pickups.md)). Other raw major-item
 actors are not supported on the floor and can crash.
 Heart Containers from chests have no recorded in-game acceptance.
 
@@ -842,11 +843,12 @@ repeat talk gave no additional reward. Its 1000-point golden-reward line remains
 **Save → Continue: Kareem confirmed everything stayed as is and nothing repeated.** Other counts have no new play claim.
 Evidence: [Big Poe evidence](../plans/rounds/r25-qol.md).
 
-**Fixed in new seeds:** in 0.3.2 and 0.3.3, choosing a count other than 5 with Gift shuffle could stop
-**Write and verify the mod** with “the line is not the one marked” when the collector's bottle reward
-moved elsewhere. No seed was written, so this could not produce a broken seed. Found by Kareem.
+**Fixed in 0.3.4:** in 0.3.2 and 0.3.3, with **Gifts and songs** on and **Big Poe count (experimental)**
+set to 1–4 or 6–9, writing stopped if the collector's **Market 10 Big Poes** check was set to give
+something other than Bottle. **Write and verify the mod** stopped with “the line is not the one marked”.
+No seed was written, so this could not produce a broken seed. Found by Kareem.
 The fix needs no new settings: tested on the game files in every language, not yet played.
-On 0.3.3, keep Big Poe count at 5 to avoid this failure
+On 0.3.3, set **Big Poe count (experimental)** to 5 to avoid this failure
 ([fix record](../plans/rounds/r27-big-poe-lines.md)).
 
 

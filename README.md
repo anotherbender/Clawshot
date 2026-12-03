@@ -210,7 +210,7 @@ plus the linked play records, and [playtest answers](https://github.com/hiKareee
 
 ### Recent in-game checks
 
-Kareem reported these played checks:
+In-game checks are credited to the people who reported them.
 
 **Longshot rc.7 (2026-11-19):**
 
@@ -335,22 +335,22 @@ Kareem reported these played checks:
 - **Crater paths:** Hover Boots reached Goron City from the Bolero island. With restored rocks, Hover
   passed the left grey boulder both ways; a jumping Hammer hit broke it with a void-out to the takeoff side.
   Kareem later confirmed crossing after the break. New-seed logic counts adult usable Hover Boots both ways;
-  the summit-side Hammer descent also requires the Goron Tunic and surviving the void-out damage.
+  the summit-side Hammer descent also requires the Goron Tunic.
   The separate Great Fairy rock still needs the Hammer ([logic and limits](docs/logic.md)).
-- **World pickups:** BBender played the Boomerang and Megaton Hammer at rupee spots and boss hearts,
-  and the Fairy Ocarina at a floor Heart Piece and a rupee spot. Kareem also checked Hammer/rupee use
-  and reload, and Boomerang/boss-heart use; his Boomerang reload and blue warp were not verified.
-  Full fanfare was seen at the listed Fairy/song source pairs, not every combination. Saria's tested farewell
-  had no standard full get; Impa's tested unshuffled lesson looked unchanged. Existing farewell-skip and
-  instrument-stock rules still apply ([played rows](plans/world-pickups.md)).
+- **World pickups:** on Longshot 3.2.0, BBender tested these pickups during development. Kareem separately
+  checked Hammer use and reload at one rupee spot and Boomerang use at one boss heart; he did not verify
+  the Boomerang reload or blue warp. Full fanfare was seen at the listed Fairy/song source pairs, not every
+  combination. Saria's tested farewell had no standard full get; Impa's tested unshuffled lesson looked
+  unchanged. Existing farewell-skip and instrument-stock rules still apply
+  ([played rows](plans/world-pickups.md)).
 
 Story-dialogue skipping is not available yet; it is withdrawn for 0.2.3.
 
 ### Known issues
 
-- **Crater safety limits:** the summit-side Hammer descent is counted only with the Goron Tunic and
-  surviving the void-out damage. The Tunic condition is a conservative logic decision after Kareem's
-  no-Tunic heat report; a Tunic-worn seed replay, one-hit-KO protection and bean exits remain unplayed.
+- **Crater safety limits:** the summit-side Hammer descent is counted only with the Goron Tunic.
+  The Tunic condition is a conservative logic decision after Kareem's no-Tunic heat report.
+  The descent wearing the Tunic in a seed and the bean exits remain unplayed.
   Adult Hover Boots pass the left rock both ways, but the Great Fairy still needs the Hammer.
   Bolero's separate arrival guard is unchanged ([logic and limits](docs/logic.md)).
 - **Older seed outputs can skip Dampé's first prize.** The former item-based selector always chose the second
