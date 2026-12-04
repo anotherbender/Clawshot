@@ -1056,3 +1056,8 @@ the Iron Boots' pickup is admitted now, the case uses the Fire Arrows' instead) 
 ran. After the two updates: **6243 passed, 1031 skipped**. The dump suite was not run on this state (BBender,
 2026-12-04: "dont run the dump suite, kareem will do that anyway"); its last run is the one recorded above, before
 the admissions at heart pieces and boss hearts.
+
+**Rebase onto main `f8daa66` (release 0.3.4), 2026-12-04 (Claude):** pull request 44 was merged on 2026-12-04, so
+phase 2 targets `main`, not the phase 1 branch. The three phase 2 commits were rebased onto it; one conflict, in
+this file (the maintainer note at its end and the phase 2 section: both kept). On the rebased head: ruff format and
+lint clean, `uv run pytest -q`: **6563 passed, 1054 skipped**. The dump suite was not run on it.
