@@ -8,6 +8,8 @@ The maintainer approved neutralizing those effects on the dedicated digging
 carrier for non-Heart-Piece, non-song rewards, without a new option. This branch
 also includes the approved merchant stock-capacity, Lake shoreline wording,
 observed Dodongo Hammer routes, Goron City maze and Trail bean endpoint corrections below.
+The western Well key and child Spirit bridge restrictions are Kareem-approved
+but remain unplayed; their community/native evidence is distinguished below.
 No version change is included.
 
 ## Cause and change
@@ -48,7 +50,7 @@ synthetic selection passed **270 tests in 18.18 seconds**, two pytest workers,
 uv run --with pytest-xdist pytest -n 2 tests/test_digging.py tests/test_digging_composition.py tests/test_elink.py tests/test_gifts_merchants.py tests/test_gifts.py tests/test_names.py tests/test_tracker_name_wording.py tests/test_dodongo_hammer_eyes.py tests/test_dodongo_hammer_floor.py tests/test_world_remake_hammer.py tests/test_r22_dodongo_flowers.py tests/test_r22_tracker_reports.py tests/test_starting_inventory.py::test_starting_spell_has_native_magic_floor_without_completing_its_source -m "not dump" -q --tb=short
 ```
 
-The player-game hold still applies to native/dump tests and byte comparisons.
+The native/dump rerun and merchant-off byte comparison are not yet complete.
 No seed/packet build, staging or game run has occurred. Native read-back is not
 a rendered VFX or merchant acceptance result.
 
@@ -322,7 +324,7 @@ player seed or save was used. External AINB decoding used the existing
 unmodified GPL decoder outside the repository; no decoder code or decoded
 native records are added here.
 
-## Community Well water report: findings only
+## Community Well water: Kareem-approved, unplayed
 
 The maintainer forwarded Marioman64's Discord report (2026-12-12) of a
 western Well floor pickup apparently in logic without Scale or Lullaby,
@@ -377,20 +379,19 @@ down to a key on the basement floor:
   Room9 dirty-water actors at y87.311 are distinct from the moving B1
   group; do not interpret this as draining every basement pool.
 
-**Proposed, held for approval/play:** conservatively change only
-`Bottom of the Well Freestanding Key` to
+**Kareem-approved, unplayed:** on 2026-12-12 Kareem approved applying both
+community restrictions: “we can apply both now, I'll confirm in game eventually”.
+The remake override now changes only `Bottom of the Well Freestanding Key` to
 `(Sticks or can_use(Dins_Fire)) and can_play(Zeldas_Lullaby)`.
-This retains the existing fire/puzzle condition until independently
-resolved and adds the supported drain route for the western approach.
-Do not add a Silver/Golden Scale alternative merely from water coordinates.
-The exact dive depth, Scale tier, and any retrieval/dismount bypass remain
-unqualified. The 5.161m number above is drawdown, not proof of a required
-diving depth. Do not gate the whole Main Area on Lullaby.
-Kareem should identify the western passage before/after draining and
-qualify any Scale bypass separately. No rule or item-admission change is
-made from this community report.
+This retains the fire/puzzle condition and adds the supported drain route
+for the western approach. It does not gate the whole Main Area on Lullaby.
 
-## Community child Spirit metal-wall report: findings only
+No Silver/Golden Scale alternative is inferred from water coordinates.
+The exact dive depth, Scale tier and retrieval/dismount bypasses remain
+unqualified. The 5.161m number is drawdown, not required diving depth.
+Kareem's approval is not a played confirmation of the passage or a Scale bypass.
+
+## Community child Spirit metal wall: Kareem-approved, unplayed
 
 Marioman64 reported that a first-floor Slingshot substitute no longer works
 because the remake's metal wall is wider. The likely match is the Stalfos
@@ -441,14 +442,15 @@ the **higher child-climb/Lizalfos-room crystal** for the Bombchu chest.
 `Child Spirit Before Locked Door` is also independently reached from the
 lobby, so externally available keys can matter without this bridge.
 
-**Proposed, held:** if Kareem confirms the no-Boomerang bridge obstruction,
-remove only Slingshot from the lobby's bridge clause. Preserve the fight
-clause's Slingshot use, the existing off Bombchu trick, the diamond
-alternative and unrelated projectile rules. Do not require Boomerang for
-the whole child temple or remove the valid higher Slingshot route.
-Native bounds and the community/public-guide agreement are corroboration,
-not a complete all-angle line-of-sight oracle. No rule change, test,
-build, game or player-data read accompanies these findings.
+**Kareem-approved, unplayed:** the same 2026-12-12 approval permits removing
+only Slingshot from the lobby's remote-switch bridge clause. The remake
+override retains the fight clause's Slingshot use, the five-diamond
+alternative and unrelated projectile rules. The existing unverified
+Bombchu trick remains off and cannot be enabled as a qualified remake route.
+The independent higher child-climb Slingshot route and its existing five-key
+condition remain unchanged. Boomerang is not required for the whole child temple.
+Native bounds and community/public-guide agreement corroborate the restriction;
+they are not a complete all-angle line-of-sight oracle or an in-game result.
 
 ## Community stick hover: record only
 
@@ -458,3 +460,20 @@ not provided. No dedicated stick-hover predicate was found in the current
 world data. This community trick report is not promoted into base logic,
 not used to bypass the Well water or Spirit wall, and does not enable or
 introduce any public trick setting.
+
+## Approved water/bridge verification
+
+Focused route regressions passed **24 tests in 2.17 seconds**
+(`tests/test_community_dungeon_routes.py`, two pytest workers,
+`CLAWSHOT_WORKERS=1`, BelowNormal/windowless, native-input variables unset).
+Existing world/remake and adult-Spirit caller selections also passed.
+Scoped format, Ruff and explicit F821 checks pass for all sixteen changed
+Python files.
+
+Cases cover each retained fire branch, playable Lullaby versus absent
+song/ocarina, no Scale-only bypass, Boomerang versus Slingshot at the bridge,
+Slingshot's retained combat role, four/five diamonds, adult refusal, the
+unverified Bombchu configuration rejection and the separate higher climb.
+Synthetic incoming-song/tool witnesses keep the affected key/chest out of the
+opening spoiler sphere until Lullaby/Boomerang is collected. They are logical
+witnesses, not generated native seeds or played qualification.
