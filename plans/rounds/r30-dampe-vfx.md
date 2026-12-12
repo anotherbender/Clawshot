@@ -1,4 +1,4 @@
-# Dampé's digging reward: source-private effects
+# Round 30 small fixes: digging, merchant stock, names and observed logic
 
 ## Scope
 
@@ -6,8 +6,9 @@ Fix based on `e37819352690a408e1abd4d398669c15c232df90` (0.3.11).
 A shuffled non-heart reward can rise with the original Heart Piece effects.
 The maintainer approved neutralizing those effects on the dedicated digging
 carrier for non-Heart-Piece, non-song rewards, without a new option. This branch
-also includes the approved merchant stock-capacity, Lake shoreline wording and
-observed Dodongo Hammer-route fixes below. No version change is included.
+also includes the approved merchant stock-capacity, Lake shoreline wording,
+observed Dodongo Hammer routes and Goron City maze corrections below.
+No version change is included.
 
 ## Cause and change
 
@@ -38,8 +39,8 @@ change. No runtime-side code is needed.
 
 ## Verification
 
-After the last product/test edits, scoped Ruff formatting, lint and explicit
-F821 checks passed for all thirteen changed Python files. The authorized focused
+Before the maze follow-up below, scoped Ruff formatting, lint and explicit
+F821 checks passed for all thirteen changed Python files. That authorized focused
 synthetic selection passed **270 tests in 18.18 seconds**, two pytest workers,
 `CLAWSHOT_WORKERS=1`, BelowNormal/windowless, with native-input variables unset:
 
@@ -192,3 +193,114 @@ The expanded access rules can change future fill placements, required-item
 analysis and spoilers/spheres. Existing output folders are not rewritten.
 The observed eyes/floor/fight evidence does not qualify unplayed staircase
 Hammer ignition or any other crack-wall reach; their holds remain.
+
+## Goron City: common brown-rock maze entrance
+
+**OBSERVED — Kareem, 2026-12-12:** adult Silver Gauntlets without Bombs or
+Hammer did not open the boulder maze. The public tester report in
+[ootrr issue 85](https://github.com/ootrando/ootrr/issues/85) corroborates that
+the remake has brown entrance rocks rather than a Silver-only entrance.
+Its Center/Right premise differs from this repository: all three inherited
+chest rules here still credited Silver alone, as did the extra fourth chest.
+
+Native `Banc/GoronCity/GoronCity_Adult_Dynamic.bcett.byml.zs` and its
+`Child_Dynamic` counterpart place the common entrance's `Obj_BrokenRock_A_01`
+group at Hashes `3009822989781876601`, `3721220525082878677`,
+`1144847674319821543`, `16561044195918001352`. Their pack inherits
+`Actor/WallCrack`: life6; `CrackStoneObject` Bomb3237216321 and Hammer85358548
+damage rates100; no inherited `LiftableRef`. Silver lifting is not a
+replacement for brown-rock destruction.
+
+| Maze branch | Stable chest Hash | Interior barrier; additional common entrance gate |
+|---|---|---|
+| Left, dark-rock corner | `4402942101476009858` | A02 dark rocks, including `3559172832032073716`; alternative silver row including `7587980043199731531`. Preserve Hammer/Silver inner alternatives, require blast/smash to enter. |
+| Center, Gossip Stone pocket | `1176975953041865014` | Brown A01 pocket barrier `13404489088146365032`; blast/smash, not Silver alone. |
+| Right, same pocket | `14647422914070455120` | Same brown pocket access as Center. |
+| Fourth, silver-ringed chest | `3870071239709713434` | B01 silver rocks; require **both** blast/smash entrance and usable Silver. Native `LiftableParam/Obj_LiftRock_B_01` requests Middle `3064057055`. |
+
+Rock-to-branch associations use placement geometry and the earlier
+[maze identity audit](r4-logic-child.md).
+They are not a fresh played inventory matrix. The dark A02 pack shares the
+generic damage table: that alone does not qualify a new Bombs-only Left
+route, so its existing inner alternatives are retained, not widened.
+
+The approved fixes live only in
+[adult Goron City overrides](../../src/clawshot/data/world/remake/adult_goron_city.toml)
+and the [extra-chest override](../../src/clawshot/data/world/remake/extra_goron_city.toml).
+The shared entrance gate also replaces the Silver shortcut on the maze
+crate, Gossip Stone and bottled Bugs source. Bottle and crate-breaking
+requirements remain; this does not establish that the old standalone rupee
+crate exists, nor enable an off-by-default trick. Translated rules, location
+identities and item admission are unchanged.
+
+Focused logic/spoiler verification passed **15 tests in 1.92 seconds**:
+`uv run --with pytest-xdist pytest -n 2 tests/test_goron_city_maze.py -m "not dump" -q --tb=short`,
+BelowNormal/windowless, `CLAWSHOT_WORKERS=1`, native-input variables unset.
+Scoped format, Ruff and explicit F821 checks pass for all fourteen changed
+Python files. Cases cover no tool, Silver alone, adult Hammer, Silver plus
+usable Bombs/Hammer, child Bombs, child Hammer, and bottle retention.
+
+The spoiler regression uses a fully prepared copies-only world with a
+synthetic incoming-tool chest and two owned strength copies. All four maze
+chests wait until the sphere after a Bomb Bag copy, instead of receiving
+false Silver-only opening credit. No native seed is built. The tightening
+can change future fills, progression dependencies, hints and sphere logs;
+existing output is not rewritten or certified beatable. A released seed
+that relied on reaching a needed blasting tool inside this maze with only
+Silver could therefore be blocked.
+
+No native seed build, dump test or new game run accompanies this correction.
+
+## Death Mountain Trail bean: summit credit held
+
+The inherited Trail → Summit rule still accepts the adult planted-bean
+branch; `helpers.guarantee_trade_path` separately accepts `plant_beans`.
+The latter is consumed by `DMT Trade Eyedrops`. `plant_beans` defaults false;
+the ordinary child-planted route is still a separate inherited alternative.
+No bean-related rule is changed in this branch.
+
+Public report [ootrr issue 284](https://github.com/ootrando/ootrr/issues/284)
+says the remake leaf returns from Goron City, below the climbing rocks.
+No linked spoiler attachment or player seed/save was read.
+
+Read-only native trace:
+
+- `Banc/DeathMountainTrail/DeathMountainTrail_Adult_Static.bcett.byml.zs`:
+  adult `Obj_SmallFarm_A_03` Hash `14786437737796557996` links the child soil
+  `18350441421271687772` and directly references Guide rail
+  `10949434005966762707`; adult-only Presence.
+- The rail is closed, **10 points**. WaitFrame180 stop:
+  `(-41.879,126.350,-25.461)`; WaitFrame30 stop:
+  `(-27.000,125.887,-11.500)`. DestinationAnchors
+  `12712417337813587535` and `17172508224328295614` align with those stops.
+- Point/control envelope tops at y127.067. The first uphill brown A01 rock
+  `14984065111564053892` is at y135.150; summit Gossip Stone
+  `7368081947113185901` is at y198.464. These are authored positions, not
+  measured jump/climb limits.
+- `Pack/Actor/Obj_SmallFarm_A_03.pack.zs` identifies
+  `ActorLogicBeansHoleAdultActor`. Its native AI uses the `Plant` link to
+  read the soil's `IsPlantedMagicBean_SmallFarm` state and creates the held
+  `leaf` actor; the unrelated underground `Obj_Plant_MagicBeanLeaf_A_02`
+  exit flowers are not this ride.
+
+This corroborates the reported endpoint below the first climbing rock, but
+does **not** prove there is no mid-ride dismount plus connected-terrain
+bypass. The maintainer explicitly holds removal until Kareem rides it.
+If that confirms no summit access, propose removing only the summit bean
+alternative, and remove `plant_beans` from `guarantee_trade_path` if it has
+no independent trade-route certificate. Preserve blast/smash, independently
+qualified movement and other trade alternatives; do not change the
+separate Heart Piece bean route or other areas' beans.
+
+The trade helper has only one direct world consumer, `DMT Trade Eyedrops`.
+Its existing comment describes clearing the Trail boulders or the
+Darunia/Crater route. Bare `plant_beans` supplies no independent region,
+landing or movement certificate; the Bolero/Crater alternative is separately
+guarded. No independently qualified bean trade route was found. Removal of
+this bare credit is therefore the proposed companion to a played Trail
+refutation, not a removal of the other trade alternatives.
+
+Verification for this research is native field/link readout only: no tests,
+builds, game, player seeds or saves. External AINB decoding used the existing
+unmodified GPL decoder outside the repository; no decoder code or decoded
+native records are added here.
