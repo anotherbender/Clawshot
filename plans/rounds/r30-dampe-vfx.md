@@ -7,7 +7,7 @@ A shuffled non-heart reward can rise with the original Heart Piece effects.
 The maintainer approved neutralizing those effects on the dedicated digging
 carrier for non-Heart-Piece, non-song rewards, without a new option. This branch
 also includes the approved merchant stock-capacity, Lake shoreline wording,
-observed Dodongo Hammer routes and Goron City maze corrections below.
+observed Dodongo Hammer routes, Goron City maze and Trail bean endpoint corrections below.
 No version change is included.
 
 ## Cause and change
@@ -251,16 +251,17 @@ Silver could therefore be blocked.
 
 No native seed build, dump test or new game run accompanies this correction.
 
-## Death Mountain Trail bean: summit credit held
+## Death Mountain Trail bean: observed endpoints, not summit access
 
-The inherited Trail → Summit rule still accepts the adult planted-bean
-branch; `helpers.guarantee_trade_path` separately accepts `plant_beans`.
-The latter is consumed by `DMT Trade Eyedrops`. `plant_beans` defaults false;
-the ordinary child-planted route is still a separate inherited alternative.
-No bean-related rule is changed in this branch.
+**OBSERVED — Kareem, 2026-12-12, verbatim:** “The Bean Sprout outside
+Dodongo's Cavern takes me to the Cavern Roof check, then by the entrance of
+Goron City. It does not go to the summit.”
 
-Public report [ootrr issue 284](https://github.com/ootrando/ootrr/issues/284)
-says the remake leaf returns from Goron City, below the climbing rocks.
+The maintainer approved removing the summit bean branch and bare
+`plant_beans` trade credit after this played confirmation. Changes are in
+[the adult Trail remake override](../../src/clawshot/data/world/remake/adult_death_mountain_trail.toml),
+not the translated rules. Public corroboration:
+[ootrr issue 284](https://github.com/ootrando/ootrr/issues/284).
 No linked spoiler attachment or player seed/save was read.
 
 Read-only native trace:
@@ -283,24 +284,40 @@ Read-only native trace:
   `leaf` actor; the unrelated underground `Obj_Plant_MagicBeanLeaf_A_02`
   exit flowers are not this ride.
 
-This corroborates the reported endpoint below the first climbing rock, but
-does **not** prove there is no mid-ride dismount plus connected-terrain
-bypass. The maintainer explicitly holds removal until Kareem rides it.
-If that confirms no summit access, propose removing only the summit bean
-alternative, and remove `plant_beans` from `guarantee_trade_path` if it has
-no independent trade-route certificate. Preserve blast/smash, independently
-qualified movement and other trade alternatives; do not change the
-separate Heart Piece bean route or other areas' beans.
+The native roof reward is `Obj_Heart_Piece` Hash `715147239509454487` at
+`(-39.661,122.212,-26.001)`, below the first stop. This aligns with the
+played roof dismount. The city-side stop is an approach landing within
+the existing `Death Mountain` region, not a new direct warp into the
+`Goron City` scene. The native entrance request still names
+`DeathMountainTrail_ToGoronCity` and `GoronCity_MountainTrailSide`.
 
-The trade helper has only one direct world consumer, `DMT Trade Eyedrops`.
-Its existing comment describes clearing the Trail boulders or the
-Darunia/Crater route. Bare `plant_beans` supplies no independent region,
-landing or movement certificate; the Bolero/Crater alternative is separately
-guarded. No independently qualified bean trade route was found. Removal of
-this bare credit is therefore the proposed companion to a played Trail
-refutation, not a removal of the other trade alternatives.
+The existing adult roof bean rule is retained, including child-plant and
+plot-access requirements; damage/backflip and Hover alternatives remain
+excluded. The ordinary Trail → Goron City exit stays `True`, so reaching
+the reported city side is not lost or newly gated on beans.
 
-Verification for this research is native field/link readout only: no tests,
-builds, game, player seeds or saves. External AINB decoding used the existing
+Trail → Summit now needs the retained blast/smash route or existing off
+Hover trick, not beans. No new mid-ride dismount/climb trick is qualified.
+`guarantee_trade_path` has one direct world consumer, `DMT Trade Eyedrops`.
+Its bare `plant_beans` shortcut had no independent route certificate.
+Timer-disabled trade, blasting, stopped Goron, and separately guarded
+Hover/Bolero/Crater alternatives remain, including the latter's local
+bean clause. Other areas' bean rules are unchanged.
+
+Focused verification passed **33 Trail logic/spoiler tests in 12.29 seconds**:
+`uv run --with pytest-xdist pytest -n 2 tests/test_world_remake_adult_trail.py -m "not dump" -q --tb=short`,
+BelowNormal/windowless, `CLAWSHOT_WORKERS=1`, native-input variables unset.
+Format, Ruff and explicit F821 checks pass for all fifteen changed Python
+files. The related Crater control file also passed all **55 cases** in the
+preceding combined selection; its bean/Hammer/heat rules were not changed.
+
+Existing roof regressions are retained; new cases cover planted/child-planted
+summit refusal, real rock-breaking access, city connectivity, and trade routes.
+A synthetic incoming-tool/summit pair keeps the real roof pickup in the
+opening sphere while summit progression waits for the rock breaker. This is
+a logical witness, not a generated native seed or a played patched output.
+
+Native provenance is field/link readout; no dump test, native build, game,
+player seed or save was used. External AINB decoding used the existing
 unmodified GPL decoder outside the repository; no decoder code or decoded
 native records are added here.
