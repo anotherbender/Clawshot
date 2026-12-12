@@ -149,7 +149,7 @@ What has in-game evidence:
 - Optional boss-heart and floor-heart-piece replacements use only native floor pickups; a Hylian Shield
   was observed at King Dodongo and the ranch tower. Other locations/pickups are not all verified.
 - Gossip Stone hints without the mask, fast start, the forest option that opens only the exit bridge
-  (`--forest closed_deku`) and cheap Kokiri prices have been observed. Experimental free time travel
+  (`--forest closed_deku`) and cheap Kokiri prices have been observed. Free time travel
   is off by default; early return, Prelude
   and the corrected first adult arrival have passed checks.
 

@@ -27,7 +27,7 @@ are regenerated from the selected mode; stored copies cannot override the world.
 Versioned seed-replay checks are unchanged; the app's separate, explicit settings carry-over is described below.
 
 Bag bombs without the Bracelet is also supported, off by default:
-`--logic bombs_without_bracelet=true` (app: **Bag bombs without the Bracelet (experimental)**).
+`--logic bombs_without_bracelet=true` (app: **Bag bombs without the Bracelet**).
 It lowers only the ordinary bag bomb's lift requirement and removes strength from the shared `Bombs`
 logic predicate. The Bomb Bag is still necessary, including for Bombchus. Bomb Flowers and strength-gated
 rocks keep their native requirements; this does not open Dodongo's Cavern's child entrance with bag bombs.
@@ -243,7 +243,7 @@ out-of-pool items are not silently added.
 By default the 100-token House reward accepts only non-progression items, including Gift shuffle with
 Token off. This is an explicit placement rule, not a consequence of which Skulltulas are reachable.
 
-`--shuffle-100-token-reward` (app: **100-token reward (experimental)**, under Items) is a separate
+`--shuffle-100-token-reward` (app: **100-token reward**, under Items) is a separate
 default-off opt-in for [#12](https://github.com/hiKareeem/Clawshot/issues/12); both presets keep it off.
 It needs `Gift` shuffle (an effective spoiler string's `NPC` also counts) and is refused otherwise.
 When on, only that automatic non-progression rule is lifted: the first 100-token reward may hold a
@@ -341,6 +341,7 @@ still apply ([scene handoffs](#scene-handoffs-experimental)). Not every source w
 ### Starting inventory (experimental)
 
 Empty/off by default; new games only. Existing saves are never changed.
+Starting item choices remain experimental; the separate full-wallet switch does not carry that label.
 `--starting-items "Kokiri Sword" "Slingshot" "Ocarina of Time" "Zeldas Lullaby"`
 chooses audited native items. The app lists the supported choices, including all twelve songs and
 each ordinary dungeon's map/compass. `--starting-items` alone clears a settings string's selection.
@@ -978,8 +979,8 @@ It requires two existing settings ([Master Sword play record](../plans/rounds/r1
 
 - **Chest shuffle.** Without `Chest` the settings are refused everywhere: a settings string, the
   command line, `--print-settings` and the app.
-- **Free time travel** (`--logic free_time_travel=true`, or the app's **Free time travel
-  (experimental)** switch). Natively an adult returns to child only after the Forest Temple, which an
+- **Free time travel** (`--logic free_time_travel=true`, or the app's **Free time travel**
+  switch). Natively an adult returns to child only after the Forest Temple, which an
   adult without a sword may be unable to clear; free travel keeps that return open instead of a new
   fill guarantee. App validation and seed generation refuse Master Sword shuffle unless the effective
   logic has `free_time_travel=true`. `--print-settings` only encodes the string and does not check
@@ -1002,7 +1003,7 @@ evidence: [Master Sword play record](../plans/rounds/r19-sword.md) and
 | `--door-of-time closed` | Default: meet Zelda and Impa, then Ocarina of Time and playable Song of Time. With vanilla rewards, keep the native completed-stone route. With reward shuffle, require all three **owned** Spiritual Stones instead; finding stones never completes their dungeons. |
 | `--door-of-time song_only` | Field-arrival clock state and Impa's real field send-off, then either child ocarina and the learned Song of Time. No stones needed to open the Door. |
 | `--door-of-time open` | The Door waits for Field-arrival clock state and Impa's real field send-off, then opens without songs or stones; the first-pull pedestal has no extra item gate. |
-| `--logic free_time_travel=true` | Experimental, default off: adult return before Forest completion. The app's **Free time travel (experimental)** switch is the same override. Required by [Master Sword shuffle](#master-sword-shuffle). |
+| `--logic free_time_travel=true` | Default off: adult return before Forest completion. The app's **Free time travel** switch is the same override. Required by [Master Sword shuffle](#master-sword-shuffle). |
 
 Door mode and reverse travel are independent. The default return guarantee proves an adult can
 unlock return from the minimum mandatory first-pull inventory and adult checks; optional child
@@ -1065,7 +1066,7 @@ reached the Prelude and Minuet destinations; other responses and escape situatio
 The logic already counts either ocarina, without a separate song-response option. Free travel does
 not teach songs, grant an instrument or remove the closed Door's Time ownership check.
 
-The app shows this override as the **Free time travel (experimental)** switch under World, not as a
+The app shows this override as the **Free time travel** switch under World, not as a
 separate generator setting. On writes the same settings string as `--logic free_time_travel=true`;
 turning it Off removes the override (the default meaning). Importing a CLI or spoiler string sets
 the switch from its value. Explicit overrides, including `free_time_travel=false`, keep their exact

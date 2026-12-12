@@ -214,7 +214,7 @@ so it never enters the pool: `gifts.logic_spec` replaces it one-for-one with `Ru
 alias exists); only an explicit `keep_vanilla` pin keeps her native refill.
 [Player summary](settings.md#gifts-enabled-versus-held), [play record and traces](../plans/rounds/r22-merchants.md).
 
-**Bag bombs without the Bracelet (experimental, default off):** `bombs_without_bracelet` is paired with
+**Bag bombs without the Bracelet (default off):** `bombs_without_bracelet` is paired with
 `patch.bombs`, which lowers only `Item_Bomb`'s required lift grade. `remake/bombs.toml` then requires the
 Bomb Bag but no strength for `Bombs`; `can_use(Bombs)`, explosives and both Octorok bomb shortcuts inherit it.
 Bomb Flowers, child Dodongo's Cavern entrance and other local lift routes retain strength; Bombchus remain

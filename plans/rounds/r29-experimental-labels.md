@@ -1,21 +1,67 @@
 # Experimental settings — evidence audit
 
-## Decision requested
+## Audit scope and approved wording
 
-**Recommendations, not approved label changes.** Audit dated 12 December 2026, against
-`e37819352690a408e1abd4d398669c15c232df90`. No product, help, label or test changes.
-Kareem decides the release wording and acceptance bar.
+Audit dated 12 December 2026, against `e37819352690a408e1abd4d398669c15c232df90`.
+The original receipts and stale-text observations preserve that pre-change snapshot; the 12 December
+player report below updates the evidence and recommendations without inventing versioned passes.
+Kareem subsequently approved removing the experimental wording for **free time travel**, **bag bombs
+without the Bracelet**, **100-token reward** and **starting full wallet**, plus correcting stale
+unplayed claims to bounded historical played evidence. The follow-up changes presentation only:
+no settings defaults, validation, logic, placements or runtime patches change. The other thirteen
+setting families retain their experimental wording and the coverage limits below.
 
-**17 experimental setting choices/families: 4 DROP, 2 KEEP, 11 KEEP-UNTIL.** The proposed
-retirement packets total **132 hand minutes**, in independently stoppable packets of at most
-15 minutes. Preparation and dump checks are maintainer work, not additional player errands.
-Nothing was built or staged for this audit. These are estimates/caps, not measured completion times.
-A row that cannot finish inside its cap stays unproven; do not silently extend it.
-
+**Updated recommendations: 17 setting families — 4 DROP, 3 KEEP, 10 KEEP-UNTIL.** The original audit
+had 2 KEEP / 11 KEEP-UNTIL and 132 retirement minutes. The new owl report changes O to **KEEP**:
+its 15-minute packet is diagnostic, not an automatic label-retirement pass.
+The remaining retirement packets total **117 hand minutes**, each independently stoppable within
+15 minutes. O is a separate, optional 15-minute diagnostic, for 132 minutes if all are requested.
+Preparation and dump checks are maintainer work, not player errands. Nothing was built or staged
+for this audit. These are estimates/caps, not measured completion times; unfinished rows stay unproven.
 The highest-value packets are **P (pedestal, 15 minutes)**, **S (farewell, 9 minutes)** and
 **B (bridge modes, 12 minutes)**: two exercise changed code behind older played claims; the
 third closes two wholly unplayed count modes. Fortress jail keys are the higher-severity risk,
 but their unreproduced missing-reward fault cannot honestly be retired by a short ordinary-path pass.
+
+## Player playthrough evidence
+
+**PLAYER REPORT — 12 December 2026; version UNSTATED.** Kareem reports using the latest Clawshot
+and Longshot available whenever he starts a run; exact versions/revisions per seed and individual
+play dates were not stated. His furthest runs reached several bosses; **no seed was completed**.
+Source: Kareem's report of 12 December, relayed by the maintainer; this is informal first-person play
+evidence, not a packet with a retained build identity or mod-load receipt. No player seed or save was read.
+
+Reported settings: `all_anywhere`, `dungeon_rewards`, `shuffle_master_sword`, `shuffle_hideout_keys`,
+`free_time_travel`, `big_poe_count=1`, kaepora owl skips, Rupee shuffle, songs anywhere, and open
+Door of Time/forest. The exact forest mode is unstated.
+
+- **all_anywhere:** small keys **and boss keys** found outside their own dungeons opened the right doors.
+  Targets, current preload/opening chains and map/compass behavior were not itemized.
+- **Master Sword:** found in a chest and worked. This does not describe the current pedestal's first
+  stick/nut bag grant, repeat unowned handoff or finale refusal.
+- **Dungeon rewards:** swapped rewards granted correctly, including Rauru's normally Light Medallion
+  slot being randomized. No reward contents, individual boss list or full story-order pass is inferred.
+- **Fortress jail keys:** working after the earlier fix. Exact pickup order, reload, repair revision
+  and original lost-key trigger were not stated.
+- **Kaepora:** janky: scene opening plays, dialogue skips, then the ending with the owl flying away.
+  Lake Hylia, Kakariko and Zora looked roughly normal; Gerudo Valley's fly-away looked odd.
+  This does not identify both separate Zora flows or all flight/state branches.
+- **Hyrule Field owl absent entirely — UNCLEAR:** consistent with suppression by first-talk flags,
+  **or a regression**. Neither cause is established by the report. Do not call the absence intended
+  or repaired without a controlled first-talk/story-state comparison.
+- Other listed settings have **reported use only**, not new setting-specific acceptance observations.
+
+These observations materially strengthen the named played paths. Their staleness is **UNCLEAR**:
+“latest each time” cannot be pinned before or after the commits below, and does not establish a
+3.2.0 / 4.0.0 / 4.1.0 pass individually. Historical VOID certificates stay VOID; the new report is
+additional evidence, not another failed or void pass. No full-playthrough claim follows.
+
+**Re-evaluation:** keep D/R/P **KEEP-UNTIL** their remaining branch-specific packets, rather than
+claim those settings were never played. Keep J **KEEP**: successful keys after a fix do not isolate
+the earlier lost-reward trigger. Change O to **KEEP** because the reported result remains visibly
+partial/janky and Field absence is unresolved; its packet diagnoses those issues and cannot by
+itself approve that presentation. G stays **DROP** as approved; Q and U retain their specific
+unplayed gaps. Songs anywhere and the early Door/forest modes are not extra experimental families.
 
 ## What “cutscenes” and “open pedestal” mean
 
@@ -68,28 +114,29 @@ No tracked CHANGELOG exists at this revision; release history is in README, sett
 
 ## Setting-by-setting decision table
 
-Evidence IDs link to the detailed receipts, historical test results, staleness and unplayed packets below.
-Defaults are generator Defaults; these experimental switches also remain off in Recommended.
+Evidence IDs link to detailed receipts, historical checks and packets. The [player report](#player-playthrough-evidence)
+supplements the dated receipts without claiming a known build. Defaults are generator Defaults;
+these experimental switches also remain off in Recommended.
 
 | Setting / choice | What it does; default | Played evidence | Staleness at audit head | Material gap | Recommendation; smallest packet; dump first? |
 |---|---|---|---|---|---|
-| `dungeon_items=all_anywhere` | Chest-only remote small/boss keys, maps and compasses, including Ganon boss key; default `own_dungeon` | [D](#d--all-dungeon-items-anywhere): remote Forest boss door; map/compass display; named-key gates | VOID current compiler: `d5fd8d3f`; earlier receipts remain historical | Ganon boss door, nested opening, remote menus on current output; no full playthrough | **KEEP-UNTIL D**, 9 min; yes, family/target/opening sweep |
-| `shuffle_hideout_keys` | Shuffle Fortress key sources with chests; false | [J](#j--fortress-jail-keys): rc.7 one rescue; 3.0.0 four; 4.0.0 repair pair | Old adapter VOID `881c7d58`; Dec 8/9 fixed rows VALID, narrowly | Original invisible/lost reward not reproduced; cache/order and reload gaps | **KEEP**; no short pass establishes a universal cure |
+| `dungeon_items=all_anywhere` | Chest-only remote small/boss keys, maps and compasses, including Ganon boss key; default `own_dungeon` | [D](#d--all-dungeon-items-anywhere): remote Forest door/maps; PLAYER REPORT: remote small **and boss** keys opened correct doors | Old compiler certificate VOID `d5fd8d3f`; new report version UNSTATED, continuity UNCLEAR | Ganon target, current nested opening and menus not identified; no full playthrough | **KEEP-UNTIL D**, 9 min; yes, family/target/opening sweep |
+| `shuffle_hideout_keys` | Shuffle Fortress key sources with chests; false | [J](#j--fortress-jail-keys): dated rescue/repair rows; PLAYER REPORT: keys working after fix | Old adapter VOID `881c7d58`; Dec 8/9 fixed rows VALID narrowly; new report continuity UNCLEAR | Original lost-reward trigger not isolated; report does not identify order/reload | **KEEP**; no short pass establishes a universal cure |
 | `shuffle_100_token_reward` | Permit progression at the first House100 gift, retain native repeat; false, needs Gift | [H](#h--100-token-reward): Hammer at 100, then repeat gold rupee, Kareem 3.0.0 | VALID policy/Hammer receipt; no later House100-specific grant change found | Not a natural 100-token collection run, child check or every reward | **DROP**; retain the explicit 100-token/grind description; no new hand packet |
-| `dungeon_rewards` | Permute stones/medallions within nine slots; false | [R](#r--dungeon-rewards): first pull/owned-Stones Door; later contributor scene checks | Old scene receipts VOID `d68d0664`; Door-only gate VALID; later scene scope separate | Several swapped boss scenes; awakening versus ownership/LACS order | **KEEP-UNTIL R**, 12 min; yes, all nine grants/readers |
-| `shuffle_master_sword` | Chest sword, silent pedestal first reward; false, needs Chest/free travel | [P](#p--master-sword-shuffle): two unowned pulls, sword chest/use, owned age trip, Kareem 3.0.0 | VOID current first-pull grant `02808136`; owned/unowned pose mechanism unchanged | First stick/nut bags, current handoff, finale refusal; no full playthrough | **KEEP-UNTIL P**, 15 min; yes, current first-pull/cut/registration cases |
+| `dungeon_rewards` | Permute stones/medallions within nine slots; false | [R](#r--dungeon-rewards): dated Door/scenes; PLAYER REPORT: swapped grants, including random Rauru slot | Old scene receipts VOID `d68d0664`; Door-only gate VALID; new report version UNSTATED | Fire/Water and LACS story-order branches not itemized; no completed seed | **KEEP-UNTIL R**, 12 min; yes, all nine grants/readers |
+| `shuffle_master_sword` | Chest sword, silent pedestal first reward; false, needs Chest/free travel | [P](#p--master-sword-shuffle): dated pulls/age trips; PLAYER REPORT: chest sword found and usable | Old first-pull certificate VOID `02808136`; new report version UNSTATED, continuity UNCLEAR | Chest use reported; current first stick/nut bags, repeat handoff and finale refusal still not described | **KEEP-UNTIL P**, 15 min; yes, current first-pull/cut/registration cases |
 | `bridge` / `bridge_count` | Vanilla story/0; optional owned stones 0–3, medals 0–6, combined 0–9, tokens 0–100 | [B](#b--bridge): rc.7 medals below/at; 3.0.0 tokens 15/16/reload | Medals writer VOID `bed90b1b`; token mechanism VALID | Stones/combined unplayed; late story order; current runtime | **KEEP-UNTIL B**, 12 min; yes, ownership subsets/101 token bounds |
 | `trials_count` | Seed-selected 0–6 remaining; default 6 | [T](#t--trials): 0 adjusted save/lift; 1 entry/final; 2 non-final, Kareem 3.0.0 | Original zero VOID `cb56d1bc`; corrected zero and Forest 1/2 VALID within scope | 3–5 unplayed; count2 final/Continue; no fresh-zero adulthood proof | **KEEP-UNTIL T**, 15 min; yes, all subsets/defaults/text |
 | `dungeon_entrances=paired` | Reciprocal Forest/Fire fronts only; default off | [E](#e--dungeon-entrances): adult fronts/spawns/Continue, Kareem 3.2.0 | VOID current qualification/warp description `fa05d2e8`, `c9e05a75` | Other mouths intentionally excluded; boss-clear/native warp landing unplayed | **KEEP**: genuinely partial feature, not retired by replaying two mouths |
 | `gerudo_fortress=fast` | One actual yard-cell rescue, other cells empty/locked; default normal | [F](#f--fast-fortress): guard/key/cell/Card/Continue, Kareem 3.2.0 | VALID normal-key fast path `649c839e`; shuffled-key combination not certified | Alternate arrivals, partial-save refusal, patrol/bridge/entry continuation | **KEEP-UNTIL F**, 9 min; yes, arrival/composition and one-key pool |
-| `big_poe_count` | Bottle on sale N, 1–9; default native 5 | [Q](#q--big-poe-count): count1 hunt/decline/sale/repeat/Continue, Kareem 3.2.0 | VALID native-Bottle threshold; moved-reward composition VOID `e253f49f` | Other thresholds, non-Bottle reward with count, separate tenth sale | **KEEP-UNTIL Q**, 9 min; yes, every count/language/moved name |
-| `logic.free_time_travel` | Return before Forest after first Sheik scene; false | [G](#g--free-time-travel): repeated trips/Continue, repaired first arrival, Prelude, child-return repair | Old first-arrival/return variants VOID; repaired ordinary-travel mechanisms VALID | Not an old-save repair; later runtime clock changes and every story order unplayed | **DROP** for ordinary free travel; retain those scope notes, not a blanket sword-shuffle pass |
+| `big_poe_count` | Bottle on sale N, 1–9; default native 5 | [Q](#q--big-poe-count): count1 hunt/decline/sale/repeat/Continue, Kareem 3.2.0; PLAYER REPORT: count1 used only | VALID native-Bottle threshold; moved composition VOID `e253f49f`; new report version UNSTATED | Other thresholds, moved reward/count and separate tenth sale not newly observed | **KEEP-UNTIL Q**, 9 min; yes, every count/language/moved name |
+| `logic.free_time_travel` | Return before Forest after first Sheik scene; false | [G](#g--free-time-travel): dated repeated trips/arrival/Prelude/repair; PLAYER REPORT: used only | Repaired ordinary-travel mechanisms VALID; new report version UNSTATED | Not an old-save repair; no new story-order or runtime-specific acceptance | **DROP** as approved for ordinary free travel; not a blanket sword-shuffle pass |
 | `logic.bombs_without_bracelet` | Bag bombs without strength; flowers unchanged, bag still required; false | [A](#a--bag-bombs-without-the-bracelet): bag bombs/flower refusal/reload, Kareem 3.2.0 | VALID `bombs.py` and remake bomb rule unchanged since `b64f9592` | Not every newly available route; not proof of correct first Bomb Bag capacity | **DROP**; bounded mechanic is tested, wider route/runtime notes remain |
 | `starting_items` | Audited native New Game inventory/tier prefixes; empty | [I](#i--starting-inventory-and-extra-hearts): broad start, lessons, maps; Kareem 3.0.0 | Initial Sword/map claim VOID `5f37734f`; repaired map receipt VALID; other choices unplayed | Other upgrade families/spells/maps; latest chest Bomb Bag defect does not test starts | **KEEP-UNTIL I**, 12 min; yes, all choices/tier/container and pool compensation |
 | `starting_full_wallet` | Fill selected wallet once at New Game, not on upgrades; false | [W](#w--starting-full-wallet): 500 at broad start/Continue, Kareem 3.0.0 | VALID scalar initialization; no later wallet-start implementation change | 200/1000 not individually hand-played; no continuing-save refill promised | **DROP**; retain New Game-only and capacity wording |
 | `skip_saria_farewell` | Plain actual reward instead of bridge movie/animated gift; false | [S](#s--sarias-farewell-skip): Time ocarina text/direct Field, Kareem 3.0.0 | VOID `97e0304d`, `a20e1ab7`; later non-skip scenes are not a replay | Heart heal/count, once-only/reload, changed Saria actor, skip with instrument rewards | **KEEP-UNTIL S**, 9 min; yes, stock/heart/source/production-order handoffs |
-| `fast_start` contains `kaepora` | First-talk flags plus nine later owl-flow speech trims, retain flights; absent | [O](#o--owl-skips): castle, Field Kakariko/Lake, summit/Lake flights, Kareem 3.0.0 | VALID later-flow trimmer since `de36c43c`; old Field preset changed before these plays | Valley, later Woods, two Zora scenes; Field map and reported quest-text regression | **KEEP-UNTIL O**, 15 min; yes, nine-flow inverses, initial flags and quest text |
-| `shuffle` contains `Rupee` | All 109 saved floor-rupee sources/167 copies, admitted palette; absent | [U](#u--freestanding-rupees): native surfaces/routes, generated bodies, 3.2/4.0/4.1 receipts | Old delivery VOID `2e1f4236`, `8f7e52d1`; latest builds VOID `ff053959` selection path | Current placed-only output; 3.2 size behavior; natural ridge; inferred item pairs | **KEEP-UNTIL U**, 15 min; yes, all sources/copies/contracts/member sizes |
+| `fast_start` contains `kaepora` | First-talk flags plus nine later owl-flow speech trims, retain flights; absent | [O](#o--owl-skips): dated flights; PLAYER REPORT: Lake/Kakariko/Zora roughly normal, Valley odd, Field owl absent | VALID historical later-flow trimmer `de36c43c`; new report version UNSTATED; Field absence UNCLEAR | Partial/janky cuts remain; Field suppression versus regression unresolved; not every flow/quest text | **KEEP**; O is a 15-min diagnostic, not retirement; dump/state comparison first |
+| `shuffle` contains `Rupee` | All 109 saved floor-rupee sources/167 copies, admitted palette; absent | [U](#u--freestanding-rupees): dated routes/bodies/runtime receipts; PLAYER REPORT: used only | Old delivery/build certificates VOID at named commits including `ff053959`; new report version UNSTATED | No new named current-output, surface, reload or natural-ridge observation | **KEEP-UNTIL U**, 15 min; yes, all sources/copies/contracts/member sizes |
 
 ## Runtime differences that apply to every row
 
@@ -148,6 +195,11 @@ its stated 3.2.0 comparison while that runtime remains supported. No migration o
   Named small-key gates also include outside/inside-dungeon credit, spending, reload and whole-seed
   presentation; [key record](r12-keys.md), “Gate 3” and later presentation records. These are prior
   mechanisms, not additional dated all-anywhere passes.
+- **PLAYER REPORT, version UNSTATED:** [12 December report](#player-playthrough-evidence) confirms
+  remote small keys and boss keys opening their correct doors in real runs. This is stronger than
+  isolated fixture evidence, but no targets, opening chain or runtime were identified. Continuity
+  against `d5fd8d3f` is **UNCLEAR**, not a new current-compiler pass. **KEEP-UNTIL D** remains for
+  the specific Ganon/menu/nested-opening gaps; it is no longer accurate to call remote keys unplayed.
 - **Staleness:** all old current-compiler certificates **VOID** at `d5fd8d3f` (5 December), which changes
   generated nested preload declarations in `patch/keys.py`. The newer Jabu three-arm run is **automated**
   by the maintainer on 3.2.0, not Kareem's all-anywhere replay; it tests one Giant Wallet chain.
@@ -178,6 +230,10 @@ its stated 3.2.0 comparison while that runtime remains supported. No migration o
   ended with one key in both arms; released wallet ended 20 lower, fixed wallet paid correctly.
   No retained intermediate save attributes that loss to either pickup. Original invisible-pickup fault
   remains unreproduced. [Guard report](r29-fortress-guards.md), “Played follow-up” and “Played paired follow-up”.
+- **PLAYER REPORT, version UNSTATED:** [12 December report](#player-playthrough-evidence) says
+  Fortress jail keys work after the earlier fix. This corroborates repaired ordinary use; it does
+  not identify the repair commit or reproduce/isolate the invisible/lost-reward condition.
+  Staleness of this new report is **UNCLEAR**; **KEEP** remains for that unresolved failure class.
 - **Built/static:** 16 native/replaced configurations × 24 pack orders; 62 focused synthetic, 17 native
   matrix and 3 native writer-consumer passes; 129 off-mode output files identical. No runtime all-order
   proof follows. Untaken recovery, fixed repeat/reload and adverse publication order remain unplayed.
@@ -220,6 +276,11 @@ its stated 3.2.0 comparison while that runtime remains supported. No migration o
   [Event items](../event-items.md), “Result” / “Evidence”;
   [PR43 integration](r24-pr43.md), “Kareem's tier1 play report”. Source-pin continuity of contributor
   pre-integration presentations is **UNCLEAR**, not automatic final-head qualification.
+- **PLAYER REPORT, version UNSTATED:** [12 December report](#player-playthrough-evidence) adds
+  correct swapped grants in real runs and explicitly random Rauru-slot behavior. It supplies no
+  boss list or LACS/awakening-order result, and cannot be pinned around `d68d0664` (**UNCLEAR**).
+  **KEEP-UNTIL R** remains for Fire/Water and ownership-versus-awakening branches, not for a claim
+  that randomized reward grants or Rauru have never worked.
 - **Built/unplayed:** Forest post-warp diagnostic, absent natural child-warp/late-LACS controls,
   and Round21 P6 late-story packet (hours, not a short requested row).
   Historical 300 reward/count-bridge seeds, 3768 synthetic / 486 dump passes; 512 ownership subsets
@@ -242,6 +303,10 @@ its stated 3.2.0 comparison while that runtime remains supported. No migration o
   [Sword record](r19-sword.md), “played failure”, “v3 played repeat-pull failure”, “Final acceptance”.
 - **Staleness:** v4 pose/era guards unchanged, but full first-pull pass **VOID** for current grant code
   at `02808136` (3 December), adding missing stick/nut bags. Later writer compositions also differ.
+- **PLAYER REPORT, version UNSTATED:** [12 December report](#player-playthrough-evidence) adds a
+  chest-found, usable sword during actual runs. Chest acquisition/use is not an unplayed feature.
+  The report does not qualify the changed pedestal bag path at `02808136`; revision continuity
+  stays **UNCLEAR** and **KEEP-UNTIL P** remains for bags, handoffs and finale refusal.
 - **Automated/built:** 300 option-on seeds; v4 415 native-cut and 14 registration checks, integrated
   4007 synthetic / 749 dump passes. Later bag guard has native/synthetic first-pull and repeat controls.
   The three 10/10/5-minute follow-up suggestions were **not staged**, not played; no existing executable
@@ -489,22 +554,34 @@ its stated 3.2.0 comparison while that runtime remains supported. No migration o
   rc.7 natural-owl control had speech/map/clock and closed Door: not skip-on map proof.
   [Fast-start reference](../../docs/settings.md), “Forest and fast start”;
   [minimap record](r16-minimap.md), “Staged handoff”; [time](r16-time.md), played results.
-- **Built/unplayed:** Valley `Dm_HrlField_0040`, later Woods `Dm_LostWood_0000`, Zora
-  `Dm_ZoraRiver_0000` and `_0005`; source list in [owl patch](../../src/clawshot/patch/owl_skips.py),
-  `SCENES`. Nine-flow projection preserves non-speech/choices/state. The earlier integrated stack
-  has3606 synthetic/465 dump passes, not every owl played.
+- **Coverage after the PLAYER REPORT:** Valley's fly-away and Zora-area scenes were seen, so they
+  must no longer be described as wholly unplayed. Exact correspondence to `Dm_HrlField_0040`,
+  `Dm_ZoraRiver_0000` and `_0005` is **UNCLEAR**; later Woods `Dm_LostWood_0000` still has no
+  identified player receipt. The [owl patch](../../src/clawshot/patch/owl_skips.py), `SCENES`, lists
+  nine later flows. Projection preserves non-speech/choices/state; historical coverage was
+  3606 synthetic/465 dump passes, not every owl played.
   [Story](r18-story.md), “Kaepora audit and safe extension”, final verification;
   [Round18 overview](r18-overview.md), engineering evidence.
+- **PLAYER REPORT, version UNSTATED:** [12 December report](#player-playthrough-evidence) describes
+  opening/movie-ending fragments with dialogue omitted; Lake/Kakariko/Zora roughly normal, Valley
+  visibly odd, and Field owl absent. Later-flow revision/runtime continuity is **UNCLEAR**.
+  Field absence is separately **UNCLEAR**: first-talk flags may intentionally suppress that actor,
+  or the absent actor may be a regression. No controlled on/off or first-talk comparison was reported.
+- **KEEP**, changed from KEEP-UNTIL: real use confirms the presentation remains partial/janky.
+  Retain the experimental label. A clean diagnostic cannot alone decide that visible cuts are
+  acceptable; that acceptance is the maintainer's product call, not an invented played pass.
 - **Unresolved report:** Threads of Time quest entry showed `MsgNotFound` after kaepora skip plus
   the Deku blue warp. Date/runtime/exact packet are **UNCLEAR**; no independently recorded repair
   was found. Do not call this a reproduced current fault or silently ignore it.
   [Event items](../event-items.md), “Open questions and known issues”, final bullet.
-- **O packet, 15 minutes:** O1 Valley approach plus skipped Field pause map/clock observation (3);
-  O2 later Woods (3); O3 first Zora scene (3); O4 second Zora scene and saved reload (3);
-  O5 from a prepared pre-Gohma-warp state with kaepora selected, take the actual blue warp and
-  inspect Threads of Time's quest entry (3). If O5 reproduces missing text, fix/reverify before retirement.
-  Stage directly before each trigger with required story state. Dump nine-flow inverses, first-talk
-  flags and quest-text references first. No redundant flight replay is requested.
+- **O diagnostic, 15 minutes; not label retirement:** O1 Valley fly-away plus Field's owl, pause
+  map and clock from matched pre-first-talk states with skip off/on (3); O2 later Woods (3);
+  O3 first Zora scene (3); O4 second Zora scene and saved reload (3); O5 prepared pre-Gohma
+  blue warp, then inspect Threads of Time's quest entry (3). Compare actual trigger/actor state,
+  not just whether Field's owl was visible. A reproduced absence must be classified as intended
+  first-talk suppression or repaired regression before any retirement decision.
+  Stage directly before each trigger; dump nine-flow inverses, initial flags and quest text first.
+  Reported jank still needs explicit maintainer acceptance or a separately played presentation fix.
 
 ### U — Freestanding rupees
 
@@ -621,8 +698,9 @@ Checkpoints may remove travel, but not the mechanism being tested. Distinguish n
 scripted writer output and deliberately adjusted test saves. An adjusted castle save cannot become
 proof of natural initialization. Shader preparation/building is completed by the maintainer before
 hand staging; no player should be asked to wait through an unready runtime inside a three-minute row.
-If loading or a movie exceeds the cap, stop and keep the relevant label: the132-minute total is a bounded
-request, not a guarantee that all eleven labels will be retired that evening.
+If loading or a movie exceeds the cap, stop and keep the relevant label: the 117-minute retirement
+total is bounded, not a promise that all ten KEEP-UNTIL labels can go. O adds an optional 15-minute
+diagnostic but remains KEEP even if its state/quest checks pass.
 
 Every played pass needs the runtime's actual mod-load proof and the visible effect, plus real saved
 state where the row promises persistence. A title boot, screenshots without grant state, an unobserved
@@ -640,6 +718,25 @@ cited by basename/date or record key, never linked or copied with private filesy
 corrections take precedence over earlier pending/built wording; private chest experiments do not
 establish the starting inventory path.
 
-No pytest, Ruff, seed generation, dump/native sweep, game, launcher, driver or gate was run. Historical
-pass counts above belong only to their cited revisions. Final verification for this document is a
-static inventory/link/packet-arithmetic/private-path check; no product verification is implied.
+The original audit ran no pytest, Ruff, seed generation, dump/native sweep, game, launcher, driver or
+gate. Its verification was a static inventory/link/packet-arithmetic/private-path check; historical
+pass counts belong only to their cited revisions.
+
+The approved wording follow-up passed focused synthetic settings/app/UI and play-note caller tests:
+`pytest -n 2 -m "not dump"` across 22 selected test files returned exit 0, with one Clawshot worker,
+BelowNormal priority and all three dump variables removed. No new tests were added; existing
+carry-over/preset assertions now use the approved label. The windowless subprocess did not retain
+pytest's individual-test summary, so no individual pass/skip count is claimed.
+
+Scoped `ruff format --check` and `ruff check` passed for all seven touched Python files.
+The real `--help` output passed wording checks. Headless Edge rendered the actual Settings surface:
+all four approved labels were visible without experimental wording, while Master Sword kept its
+badge. The site rendered the approved House reward/free-travel headings without badges and retained
+the other experimental headings. Six screenshots were viewed: `app-bombs_without_bracelet.png`,
+`app-free_time_travel.png`, `app-shuffle_100_token_reward.png`, `app-starting_full_wallet.png`,
+`site-keys.png` and `site-world.png` (private evidence, not committed).
+
+The round record passed relative-link/heading-anchor and private-path checks. No dump/native check,
+real seed build, game, launcher, driver, gate or full test suite ran. The subsequent player report
+was incorporated without reading seeds: progress and bounded observations are now recorded, while
+per-run dates/revisions/runtime versions and exact mode/branch details remain unstated.

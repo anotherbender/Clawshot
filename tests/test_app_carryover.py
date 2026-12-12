@@ -523,7 +523,7 @@ def test_supplied_release_settings_remain_strict_and_survive_preset_restart(tmp_
         "Fixed Great Fairy fee: 10 (default).",
     ]
     assert report["notice"] == ""
-    assert report["details"] == ["Logic overrides: Free time travel (experimental): On."]
+    assert report["details"] == ["Logic overrides: Free time travel: On."]
     path = tmp_path / "preferences/paths.json"
     Preferences(path).presets.save("Release choices", preset_record(asdict(restored)))
     record = Preferences(path).presets.get("Release choices")
@@ -614,7 +614,7 @@ def test_default_internal_controls_are_absent_from_the_unknown_source_report():
 @pytest.mark.parametrize(
     "key,value,expected",
     [
-        ("logic", {"free_time_travel": False}, "Logic overrides: Free time travel (experimental): Off."),
+        ("logic", {"free_time_travel": False}, "Logic overrides: Free time travel: Off."),
         ("areas", ["Test"], "Playtest areas: Test."),
         ("goal", "Sword", "Playtest goal: Sword."),
         ("item_location_types", {"Sword": ["Chest"]}, "Item destination restrictions: Sword: Chest."),
