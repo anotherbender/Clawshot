@@ -321,3 +321,140 @@ Native provenance is field/link readout; no dump test, native build, game,
 player seed or save was used. External AINB decoding used the existing
 unmodified GPL decoder outside the repository; no decoder code or decoded
 native records are added here.
+
+## Community Well water report: findings only
+
+The maintainer forwarded Marioman64's Discord report (2026-12-12) of a
+western Well floor pickup apparently in logic without Scale or Lullaby,
+despite deep water. This is community evidence, **not a Kareem-played
+qualification**. The reported check identity was tentative.
+
+There is one placed native `Obj_Dungeon_SmallKey` in the Well:
+Hash `17649154319341333603`, room3, western coffin hall at
+`(-62.333,100.890,-18.493)` in
+`Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs`.
+It maps to `Bottom of the Well Freestanding Key`, displayed as
+“Well Floor Key Pickup”; it is not a room9/B2 floor key.
+The [inherited location rule](../../src/clawshot/data/world/bottom_of_the_well.toml)
+is `Sticks or can_use(Dins_Fire)`, with no drain or diving requirement.
+The [floor-key adapter](../../src/clawshot/patch/floor_keys.py) preserves
+the actor's position, physics and source lifetime; the room3 module retires
+it with `BottomOfTheWell_Level_Room_03_Get_SmallKey`.
+The earlier [pickup acceptance](r18-keys.md) does not establish pre-drain
+access. The source admits its own key or the constrained rupee replacement,
+not arbitrary progression items.
+
+The key itself is above the authored flood surface. The likely missing
+prerequisite is the **approach to the western coffin hall**, not diving
+down to a key on the basement floor:
+
+- West approach water: `Obj_WaterPlaneDynamic_A_01`
+  Hash `12314379229464622672`, `(-32.231,99.899,-18.420)`.
+- Its `Phive.Placement.GroupID=8931` matches
+  `GroundControlActor_ResidentMoveTo` Hash `8321247507807386485`.
+  `PhiveHeader.PlacementGroups[].TypeData.Transforms` authors a
+  y99.184 → y94.023 group movement, a **5.161m drawdown**. Applied to the
+  placed water surface, the calculated low target is approximately y94.738.
+  This is authored relative motion, not a measured pool-floor depth or
+  proof of a particular Scale tier's reach.
+- The native room1 module
+  `Logic/BottomOfTheWell_Level_Room_01_Prefab_c8ac.logic.module.ainb`
+  binds four water controllers and records
+  `BottomOfTheWell_Room_01_WaterLevel_Down` from their movement completion.
+- `Obj_TriForcePoint_A_10` Hash `4188361037485949024` uses
+  `GameParameter/ReplaceEventParam/Obj_TriForcePoint_A_10` to request
+  `BottomOfTheWell_Level_Room_01_Ocarina`.
+  `Event/EventFlow/BottomOfTheWell.bfevfl.zs` checks the recommended
+  melody, plays `Dm_SY_Ocarina:PlayOcarinaSequence` with MelodyType0,
+  and transitions to `BottomOfTheWell_Level_Room01_WaterLevel_Down`.
+  EventSetting resolves that name to
+  `BottomOfTheWell_Gimmick.bfevfl.zs:WaterLevel_Down`, whose Event1 and
+  Event6 set `BottomOfTheWell_Room_01_Blow_Ocarina` and
+  `BottomOfTheWell_Room_01_StopWater`.
+- The [remake Well walkthrough](https://zeldacentral.com/games/ocarina-of-time-remake/walkthrough/bottom-of-the-well/)
+  corroborates Zelda's Lullaby on the Triforce lowering the water, followed
+  by the western water-pit/grate route to the crypt.
+  Room9 dirty-water actors at y87.311 are distinct from the moving B1
+  group; do not interpret this as draining every basement pool.
+
+**Proposed, held for approval/play:** conservatively change only
+`Bottom of the Well Freestanding Key` to
+`(Sticks or can_use(Dins_Fire)) and can_play(Zeldas_Lullaby)`.
+This retains the existing fire/puzzle condition until independently
+resolved and adds the supported drain route for the western approach.
+Do not add a Silver/Golden Scale alternative merely from water coordinates.
+The exact dive depth, Scale tier, and any retrieval/dismount bypass remain
+unqualified. The 5.161m number above is drawdown, not proof of a required
+diving depth. Do not gate the whole Main Area on Lullaby.
+Kareem should identify the western passage before/after draining and
+qualify any Scale bypass separately. No rule or item-admission change is
+made from this community report.
+
+## Community child Spirit metal-wall report: findings only
+
+Marioman64 reported that a first-floor Slingshot substitute no longer works
+because the remake's metal wall is wider. The likely match is the Stalfos
+bridge room, Banc room2, rather than every child projectile check.
+
+Native `Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs` binds:
+
+- `Obj_SwitchHit_A_03` Hash `14462237492087080970`,
+  `(-51.900,104.737,-58.581)`.
+- `Obj_SpiritTemple_FallNet_B_04` Hash `12594774514080527410`,
+  `(-51.900,104.811,-57.220)`, approximately 1.360m in front of the
+  switch along z.
+- The fall-net pack's
+  `Phive/ShapeParam/Obj_SpiritTemple_FallNet_B_04__Physical_01`
+  has an authored overall x span3.600m and y span8.200m.
+  Its rigid-body entity is `GroundObject`, not a merely visual curtain.
+  These are native collider bounds, **not a comparison measured against
+  the N64 wall**, nor proof that every possible straight shot is blocked.
+- `Logic/SpiritTemple_Level_Room_03_Prefab_e2d9.logic.module.ainb`
+  connects the hit-switch state to
+  `SpiritTemple_Level_Room_03_BoardNetFall`, whose EventSetting selects
+  `SageOfSpirit_FocusOnGimmick.bfevfl.zs`.
+  Event194 returns the event Bool that activates the net; the module saves
+  `SpiritTemple_Room03_BoardNet_On`. The scene's green Bubbles follow that
+  flag. The native switch uses the generic `SwitchHitOnce` behavior;
+  this readout does not establish a Boomerang-only weapon whitelist.
+
+The [inherited lobby exit](../../src/clawshot/data/world/spirit_temple.toml)
+to `Child Spirit Temple Beyond Metal Bridges` has two separate clauses:
+an enemy/fight capability and
+`Boomerang or Slingshot or (has_bombchus and logic_spirit_child_bombchu) or (Silver_Rupee_Spirit_Temple_Child_Early_Torches, 5)`.
+The Slingshot alternative in this **bridge clause** is the suspected
+false access credit. It exposes:
+
+- `Spirit Temple Child Bridge Chest`, native
+  `5309180490719879013`, room2, unconditional once across.
+- `Spirit Temple Child Early Torches Chest`, native
+  `5703423643219134246`, room4 far side via the Anubis crawl-hole, still
+  requiring its separate fire condition.
+- The region's five early-torch silver rupees, bridge flying pots and
+  Anubis pots, plus the route to `Spirit Temple GS Metal Fence`.
+  The token retains its own Boomerang/rupee/trick collection rule.
+
+The [remake Spirit walkthrough](https://www.eurogamer.net/spirit-temple-walkthrough-zelda-ocarina-of-time)
+explicitly uses Boomerang on this first bridge crystal, then crosses to
+the corner chest and Anubis crawl-hole. It separately uses Slingshot on
+the **higher child-climb/Lizalfos-room crystal** for the Bombchu chest.
+`Child Spirit Before Locked Door` is also independently reached from the
+lobby, so externally available keys can matter without this bridge.
+
+**Proposed, held:** if Kareem confirms the no-Boomerang bridge obstruction,
+remove only Slingshot from the lobby's bridge clause. Preserve the fight
+clause's Slingshot use, the existing off Bombchu trick, the diamond
+alternative and unrelated projectile rules. Do not require Boomerang for
+the whole child temple or remove the valid higher Slingshot route.
+Native bounds and the community/public-guide agreement are corroboration,
+not a complete all-angle line-of-sight oracle. No rule change, test,
+build, game or player-data read accompanies these findings.
+
+## Community stick hover: record only
+
+Marioman64 also reported “deku stick hover works on this version”
+(2026-12-12). Exact build, inputs, repeatability and qualified reach were
+not provided. No dedicated stick-hover predicate was found in the current
+world data. This community trick report is not promoted into base logic,
+not used to bypass the Well water or Spirit wall, and does not enable or
+introduce any public trick setting.
