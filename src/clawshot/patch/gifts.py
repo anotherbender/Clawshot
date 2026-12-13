@@ -1667,7 +1667,7 @@ def seed_setup(
     files = flow_files(Path(romfs), versions)
     stock_actors = (
         _stock_sale_actors(read_romfs_byml(Path(romfs), dicts, "RSDB/PouchActorInfo.Product.111.rstbl.byml.zs"))
-        if set(shuffled) & MERCHANT_SHOPS.keys()
+        if any(name in MERCHANT_SHOPS and world.locations[name].type in settings.shuffle for name in shuffled)
         else frozenset()
     )
     # Generic pouch grants do not credit dungeon maps/compasses. Reuse the chest grant's target/field contract.

@@ -50,9 +50,9 @@ synthetic selection passed **270 tests in 18.18 seconds**, two pytest workers,
 uv run --with pytest-xdist pytest -n 2 tests/test_digging.py tests/test_digging_composition.py tests/test_elink.py tests/test_gifts_merchants.py tests/test_gifts.py tests/test_names.py tests/test_tracker_name_wording.py tests/test_dodongo_hammer_eyes.py tests/test_dodongo_hammer_floor.py tests/test_world_remake_hammer.py tests/test_r22_dodongo_flowers.py tests/test_r22_tracker_reports.py tests/test_starting_inventory.py::test_starting_spell_has_native_magic_floor_without_completing_its_source -m "not dump" -q --tb=short
 ```
 
-The native/dump rerun and merchant-off byte comparison are not yet complete.
-No seed/packet build, staging or game run has occurred. Native read-back is not
-a rendered VFX or merchant acceptance result.
+The focused native resource checks and fixed-placement byte comparisons below
+pass. No staging or game run has occurred. Native read-back or building a hand
+packet is not a rendered VFX or merchant acceptance result.
 
 ## Hand acceptance: two minutes
 
@@ -477,3 +477,36 @@ unverified Bombchu configuration rejection and the separate higher climb.
 Synthetic incoming-song/tool witnesses keep the affected key/chest out of the
 opening spoiler sphere until Lullaby/Boomerang is collected. They are logical
 witnesses, not generated native seeds or played qualification.
+
+## Native resource and unchanged-path verification
+
+The initial focused selection passed **31 native tests in 90.26 seconds**:
+dedicated digging model/animation/effect resources, composed shared writers
+and the merchant private-sale gates. After the shuffle-scope correction below,
+the merchant native file passed **13 tests in 32.69 seconds**, including the
+new shuffled/unshuffled Carpet cases. These selections overlap; they are not
+44 distinct tests. Native runs used two pytest workers,
+`CLAWSHOT_WORKERS=1`, BelowNormal/windowless and a clear game-process query.
+
+The first merchant-off comparison exposed a real scope bug: the eligible gift
+list still includes both NPC merchants when only chests are shuffled.
+Classifying that entire list enabled the new bypass on the unshuffled native
+Carpet refill. Classification is now activated only for a merchant whose
+location type is actually shuffled. This also avoids the new pouch-table
+read when those sources are off. The correction passed **99 gift/merchant
+synthetic tests in 3.33 seconds**, then the native cases and byte comparison.
+Native repeat entries remain unchanged.
+
+Against the original-main writer, native inputs give identical decompressed
+and recompressed bytes for every resource in each unchanged path:
+
+- Heart Piece digging reward: **20 resources**, identical transform keys.
+- Song of Time digging reward: **21 resources**, identical transform keys.
+- Gift shuffle off: identical spec/settings and **26 gift resources**;
+  no new merchant capacity bypass.
+
+This is exact fixed-placement writer/resource parity, not a claim that full
+seed folders remain identical across the separately approved logic changes.
+Existing Goron flower/maze caller regressions also passed **7 tests in
+3.07 seconds**. No whole synthetic suite, whole-dump sweep, runtime boot,
+in-game check or player seed/save read was performed.

@@ -75,3 +75,29 @@ def test_real_gift_setup_classifies_the_stock_reward_before_compiling_the_privat
     ]
     assert isinstance(gate, evfl.ActionEvent)
     assert changed.actors[gate.actor].actions[gate.action] == "EventTriggerParticipateEvent"
+
+
+@pytest.mark.parametrize("shuffle,bypassed", [(("Chest",), False), (("Chest", "Gift"), True)])
+def test_unshuffled_carpet_refill_keeps_its_pre_payment_capacity_gate(romfs, merchant_context, shuffle, bypassed):
+    dictionaries, files, census, _ = merchant_context
+    spec, settings, step = gifts.seed_setup(romfs, load_spec(), Settings(shuffle=shuffle))
+    _, world = prepare(spec, settings)
+    placements = {name: location.vanilla for name, location in world.locations.items()}
+    path = files["SimpleShop"]
+    raw = dictionaries.decompress(path, (romfs / path).read_bytes())
+    flow = gifts.check_steps(census, definitions.load())["Wasteland Bombchu Salesman"][0].flow
+    entry_name = "ClawshotGiftPurchase" + flow
+    changed = evfl.read(step(placements)[path](raw)).flowchart
+    entry = changed.entry_point(entry_name)
+    [gate] = [
+        changed.events[index]
+        for index in reachable(changed, entry.main_event)
+        if changed.events[index].name.endswith("_Event17")
+    ]
+    if bypassed:
+        assert isinstance(gate, evfl.SubFlowEvent)
+        assert gate.entry_point == entry_name + "Buy"
+    else:
+        assert isinstance(gate, evfl.SwitchEvent)
+        assert changed.actors[gate.actor].queries[gate.query] == "EventQueryCanAddToPorch"
+        assert gate.params == {"Actor": evfl.Argument("ActorName")}
