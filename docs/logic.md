@@ -502,9 +502,11 @@ shuffled reward and a medallion-count bridge below/at its count also passed. The
 complete reward-shuffled playthrough. Other completion gates stay native; see [reward settings](settings.md#dungeon-rewards-and-ganons-castle-bridge).
 
 The Light Arrows scene (LACS) and vanilla bridge follow completion of the Shadow and Spirit awakenings,
-not owned medallions, including with default settings. This is a logic correction based on **static
-event-data evidence only, not played**; the six trials and finale still require usable Light Arrows
-([Light Arrows scene research](../plans/rounds/r19-lacs.md)).
+not owned medallions, including with default settings. The six trials and finale still require usable Light Arrows.
+In new seeds, the first Forest Temple exit and first Prelude of Light lesson no longer roll back a later sages'
+quest step. The Light Arrows scene and its reward are unchanged. The two late orders were checked against the
+game files, not played in that order. Existing affected saves are not repaired
+([Light Arrows scene research](../plans/rounds/r19-lacs.md), [story-order fix](../plans/rounds/r30-lacs-guard.md)).
 The castle collapse needs the Longshot for the 3F grapple. The nearest measured point on the connected
 approach is 17.01 m horizontally from the target centre, beyond the short Hookshot’s 10 m range.
 Logic checks this before the one-way Ganondorf fight and again for victory. This is a route measurement,

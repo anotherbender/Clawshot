@@ -202,6 +202,7 @@ shuffled check is excluded it gives its assigned non-progression reward. Other s
 later digs have ordinary results. Kareem checked the directions, an unshuffled Piece of Heart and an
 ordinary result after Save and Continue on Longshot 4.0.0 (2026-12-08). Earlier Boomerang/Hammer appearances passed;
 song appearances and the remaining payment/interruption cases are unplayed ([coverage](../plans/rounds/r29-digging.md#played-results-on-the-shipped-flow)).
+On Longshot 4.1.0 with game version 1.1.1, the shuffled Boomerang rose without the Piece of Heart glow.
 
 **Dampé's race:** rupees you take stay gone, so you can rerun the race to collect the rest.
 
@@ -317,7 +318,8 @@ A bundle found with its container full is still picked up, the spot is used up a
 placed at a floor spot that can be reached before their container (a stick picked up without a stick bag would be lost); bombs and
 Bombchus need a Bomb Bag (D25); nuts need nothing. BBender played these on Longshot 4.1.0 (2026-12-09): Bombs (5), Bombchus (5),
 Deku Nuts (5) and Deku Stick (1) at rupee spots; Arrows (10), Bombchus (5) and the red rupee at a floor Heart Piece; Bombs (5) and
-both capacity upgrades at boss hearts. Arrows (5) and the other pairs are inferred. None of them was played on Longshot 3.x.
+both capacity upgrades at boss hearts. Kareem also collected Bombchus (5) by walking into a shuffled rupee spot
+on Longshot 3.2.0 during development. Arrows (5) and the remaining pairs do not have individual play checks.
 
 At the Gerudo Valley waterfall, in an earlier build, uncollected Light Arrows disappeared after a reload made beside them and came back after leaving the valley. BBender's 2026-12-08 runs on Longshot 3.2.0 no longer showed this there or at the ranch tower.
 
@@ -429,6 +431,10 @@ then capacity; a fixed bag upgrade alone is not the weapon. Progressive Magic gi
 meter once Link has any magic, including the meter a spell, the Lens of Truth or magic arrows
 open. Logic counts only copies: the Nth copy is tier N ([logic reference](logic.md)).
 
+**First progressive Bomb Bag:** With **Chests** shuffled and no Bomb Bag already owned, a chest giving a
+progressive Bomb Bag can show the small bag while announcing and granting 30-bomb capacity instead of 20.
+This can happen in **Defaults** or **Recommended**; no additional option is required.
+
 **Names.** Hints, `spoiler.json` and `play-note.md` name the family ("Progressive Hookshot"),
 never a tier. The spoiler's `progressive_grants` and the note's Progressive items table list each
 copy's tiers in order and the tier it gives in one canonical replay of the seed's search spheres,
@@ -495,6 +501,8 @@ Clawshot counts Hover Boots or the Longshot for the sand crossing.
 Kareem played the shuffled purchases, saved returns and normal repeat sales on Longshot 3.2.0
 (2026-11-27), including Blue Potion refills without extra bottles and Medigoron's replacement
 Knife after a normal break. All merchant rows passed ([play record](../plans/rounds/r22-merchants.md)).
+On Longshot 4.1.0 with game version 1.1.1, Medigoron took 200 rupees from a full wallet before the shuffled rupee
+reward paid out, with no repeat. The carpet seller's equivalent full-stock purchase was not played.
 
 The Skulltula House's 10- and 40-token reward swaps passed; the 20-token preview was observed,
 not every later threshold.
@@ -701,6 +709,9 @@ Recommended. It omits later owl speech while preserving scene flags and travel.
 On Longshot 3.0.0 stable (2026-11-19/20), Kareem played the castle arrival: no speech, a short
 stop/fly-away, with banner/map/Malon preserved. The Field owls near Kakariko and the Lake approach
 also passed: no speech, a short look-and-fly-away. The summit and Lake travel owls kept a short offer and working flights.
+With **Skip Kaepora's introductions** on, Kareem confirmed on Longshot 4.1.0 with game version 1.1.1 that
+**Princess of Hyrule Castle** had readable quest text after Gohma's blue warp and the Deku Tree farewell.
+This does not repair existing affected saves.
 These results do not cover every owl scene; later Woods/Zora owl additions remain unplayed.
 
 Every new seed refuses Dampé's race without an owned Hookshot or Longshot: he explains the requirement
@@ -873,10 +884,11 @@ shuffle it still gives Light Arrows. In every mode its trigger remains the compl
 Shadow and Spirit awakening scenes, not owned medallions. The vanilla bridge follows
 that Temple story even when its reward is not Light Arrows; the six trials and finale
 still require usable Light Arrows. Ganon's boss key is never awarded by this scene:
-it follows the ordinary boss-key placement rules below. Default logic follows these native readers,
-without changing the scene or its saved writes.
-This is **static event-data evidence only, not played**
-([Light Arrows scene research](../plans/rounds/r19-lacs.md)).
+it follows the ordinary boss-key placement rules below. In new seeds, the first Forest Temple exit and first
+Prelude of Light lesson no longer roll back a later sages' quest step. The Light Arrows scene and its reward
+are unchanged. The two late orders were checked against the game files, not played in that order. Existing
+affected saves are not repaired ([Light Arrows scene research](../plans/rounds/r19-lacs.md),
+[story-order fix](../plans/rounds/r30-lacs-guard.md)).
 
 ## Ganon's trials remaining
 
