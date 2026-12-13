@@ -212,9 +212,14 @@ def _profile_location(selected: Path) -> tuple[Path, Path, Path] | None:
     return data.resolve(), library.resolve(), (data / "profiles" / profile).resolve()
 
 
+def _profile_game_binary(build: Path) -> Path:
+    suffix = native_suffix()
+    return build / f"longshot-game{'.exe' if suffix is None else suffix}"
+
+
 def _profile_build(version_folder: Path) -> tuple[Path, str | None, bool]:
     """The version's frontend, label and whether its default game has been built."""
-    suffixes = ("", ".exe") if native_suffix() == "" else (".exe", "")
+    suffixes = ("", ".x86_64", ".exe") if native_suffix() == "" else (".exe", "")
     exe = next(
         (
             version_folder / f"Longshot{suffix}"
@@ -224,7 +229,7 @@ def _profile_build(version_folder: Path) -> tuple[Path, str | None, bool]:
         version_folder / f"Longshot{suffixes[0]}",
     )
     build = version_folder / "builds/default"
-    binary = build / f"longshot-game{exe.suffix}"
+    binary = _profile_game_binary(build)
     version = _version(build, "Longshot")
     return exe, version, exe.is_file() and binary.is_file() and bool(version)
 
@@ -245,11 +250,11 @@ def _profile_installation(selected: Path, location: tuple[Path, Path, Path]) -> 
     exe, version, built = _profile_build(version_folder)
     reason = ""
     if not built:
-        needs_plain = not version or not (version_folder / "builds/default" / f"longshot-game{exe.suffix}").is_file()
+        needs_plain = not version or not _profile_game_binary(version_folder / "builds/default").is_file()
         has_other_build = False
         if needs_plain:
             for build in _subfolders(version_folder / "builds"):
-                if build.name == "default" or not (build / f"longshot-game{exe.suffix}").is_file():
+                if build.name == "default" or not _profile_game_binary(build).is_file():
                     continue
                 try:
                     label = _version(build, "Longshot")

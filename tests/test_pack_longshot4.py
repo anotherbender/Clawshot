@@ -96,7 +96,8 @@ def seed(tmp_path):
 
 @pytest.mark.parametrize("layout", ["observed", "portable", "installed", "linux"])
 @pytest.mark.parametrize("suffix", [".exe", ""])
-def test_launcher2_detects_program_or_data_read_only_without_hos_mods(tmp_path, layout, suffix):
+def test_launcher2_detects_program_or_data_read_only_without_hos_mods(tmp_path, monkeypatch, layout, suffix):
+    monkeypatch.setattr("clawshot.pack.hookshot.sys.platform", "win32" if suffix else "linux")
     home = launcher4(tmp_path, layout=layout, suffix=suffix)
     before = files(tmp_path)
     for chosen in (home.launcher, home.data):

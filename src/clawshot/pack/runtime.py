@@ -72,8 +72,11 @@ def play_refusal(exe: Path | str | None = None, platform: str | None = None) -> 
     native = native_suffix(platform)
     if native is None:
         return NO_PLAY
-    if exe is not None and Path(exe).suffix.lower() != native:
-        return OTHER_SYSTEM
+    if exe is not None:
+        path = Path(exe)
+        linux_frontend = native == "" and path.name == "Longshot.x86_64"
+        if not linux_frontend and path.suffix.lower() != native:
+            return OTHER_SYSTEM
     return ""
 
 
