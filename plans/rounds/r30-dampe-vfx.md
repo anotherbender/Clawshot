@@ -319,10 +319,11 @@ A synthetic incoming-tool/summit pair keeps the real roof pickup in the
 opening sphere while summit progression waits for the rock breaker. This is
 a logical witness, not a generated native seed or a played patched output.
 
-Native provenance is field/link readout; no dump test, native build, game,
-player seed or save was used. External AINB decoding used the existing
+Native route provenance is field/link readout, not a rendered ride or a
+played patched result. The later private item-fix acceptance mod does not
+play-qualify this bean route. External AINB decoding used the existing
 unmodified GPL decoder outside the repository; no decoder code or decoded
-native records are added here.
+native records are added here. No player seed or save was read.
 
 ## Community Well water: Kareem-approved, unplayed
 
@@ -510,3 +511,36 @@ seed folders remain identical across the separately approved logic changes.
 Existing Goron flower/maze caller regressions also passed **7 tests in
 3.07 seconds**. No whole synthetic suite, whole-dump sweep, runtime boot,
 in-game check or player seed/save read was performed.
+
+## Private hand packets: built, not played
+
+Two hand packets are complete and **unstaged**, sharing one already-built,
+oracle-checked private acceptance mod from
+`caebafde1acf2fcdd038c7c0623c089af749f7ea`. A second native build was unnecessary:
+that private mod supplies both the non-heart digging and rupee merchant rows.
+Each packet has its own independent library-derived slot-3 baseline,
+provenance, checksum manifest and two-minute checklist. All **207 referenced
+files per packet** passed hash verification; the mod files are shared.
+No player's seed/save or real profile was an input or output.
+
+- **Digging, 2 minutes:** Boomerang reward, child, unclaimed prize and night
+  access via Sun's Song. The library source had debug Boomerang ownership.
+  Only the new copy clears its stock, `IsGet` and get-event history; source
+  hashes remain unchanged. This permits checking an actual new grant.
+- **Medigoron, 2 minutes:** Rupees (20) reward, adult, exactly 200 rupees,
+  effective capacity 200 and Giant's Knife already owned. Payment must leave
+  zero before the reward raises the balance to 20. The fixture retains the
+  native small-wallet cell for that 200 cap; the native tier named Adult
+  Wallet holds 500 and must not be substituted merely because Link is adult.
+
+Inspection of the composed, written mod confirms the carrier pack and
+ActorInfo select the private neutral user; its `Wait` and `Digging_Hit`
+assets are both `@Blank`. The written private Medigoron sale bypasses capacity,
+while the original native capacity query remains. This is output-data proof,
+not a runtime-loaded-resource line or a visual/payment result.
+
+Both rows remain unplayed, including their relocated spawn suitability,
+actual grant/payment, cleanup and save/continue behavior. Runtime load proof
+and the observed result are still required. No game, launcher, staging tool
+or Longshot-folder write was performed. The Well/Spirit restrictions remain
+Kareem-approved and unplayed. No new resource-table input was added.
