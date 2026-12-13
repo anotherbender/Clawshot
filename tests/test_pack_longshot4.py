@@ -726,7 +726,7 @@ def test_legacy_full_plan_matches_037_contract_without_profile_changes(tmp_path,
     folder = tmp_path / "legacy"
     exe = put(folder / f"bin/{program}.exe", b"HOS_MODS\0")
     put(folder / f"{program}_version.txt", b"version=v3.2.0\n")
-    assert runtime.launch_plan(seed, folder) == {
+    expected = {
         "game": game,
         "version": "v3.2.0",
         "command": [str(exe), "--user", str(seed / "user")],
@@ -739,6 +739,10 @@ def test_legacy_full_plan_matches_037_contract_without_profile_changes(tmp_path,
         "player_options": str(folder / "longshot_options.ini") if program == "longshot" else None,
         "log": str(seed / f"{program}_log.txt"),
     }
+    plan = runtime.launch_plan(seed, folder)
+    # Display metadata is additive; the legacy executable, environment and save contract remains exact.
+    assert {key: plan[key] for key in expected} == expected
+    assert not (seed / "profile").exists()
 
 
 @pytest.mark.parametrize(

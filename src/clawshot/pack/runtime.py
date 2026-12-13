@@ -254,6 +254,7 @@ def launch_plan(root: Path, game: Path) -> dict:
     return {
         "game": installation.game,
         "version": installation.version,
+        "launch_target": installation.launch_target,
         "command": [str(installation.exe), "--user", str(user)],
         "cwd": str(installation.folder),
         # The folder launcher of each game starts bin/<program> with <PROGRAM>_NO_UPDATE_CHECK=1: Hookshot's game reads
@@ -309,6 +310,7 @@ def _profile_plan(root: Path, installation: GameInfo) -> dict:
     plan = {
         "game": installation.game,
         "version": installation.version,
+        "launch_target": installation.launch_target,
         "start_form": "profile",
         "version_id": installation.version_id,
         "command": [str(installation.exe), "play", "--profile", str(profile), "--output", "user"],

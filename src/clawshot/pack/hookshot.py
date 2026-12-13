@@ -69,6 +69,19 @@ class GameInfo:
     start_form: str = "legacy"  # legacy bin/<game> --user, or version frontend play --profile
     player_profile: Path | None = None
     version_id: str | None = None  # Launcher 2 library id, not the release label or a resolved folder's name
+    profile_name: str | None = None
+
+    @property
+    def launch_target(self) -> str:
+        target = f"{self.game} {self.version or 'version unknown'}"
+        if self.profile_name:
+            target = f"{self.profile_name}, {target}"
+        hint = ""
+        if self.reason:
+            hint = " — not ready; Detect on Game."
+        elif not self.version:
+            hint = " — Detect on Game for the version."
+        return f"Launches: {target}{hint}"
 
     @property
     def folders(self) -> tuple[Path, ...]:
@@ -313,6 +326,8 @@ def _profile_installation(selected: Path, location: tuple[Path, Path, Path]) -> 
         reason = "Open the Longshot Launcher and choose your current profile, then check again."
     elif record.get("v", 1) != 1 or not isinstance(record.get("game"), str) or not record["game"].strip():
         reason = "Check your current profile's game copy in the Longshot Launcher, then check again."
+    profile_name = record.get("name") if record is not None else None
+    profile_name = profile_name.strip() if isinstance(profile_name, str) else ""
     return GameInfo(
         "Longshot",
         selected,
@@ -327,6 +342,7 @@ def _profile_installation(selected: Path, location: tuple[Path, Path, Path]) -> 
         "profile",
         profile,
         version_id,
+        profile_name=profile_name or profile.name,
     )
 
 
