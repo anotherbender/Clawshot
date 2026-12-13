@@ -87,7 +87,7 @@ FILES = {
     "Event/EventFlow/Dm_LostWood_0040.bfevfl.zs": ("gifts", "event_models"),
     "Event/EventFlow/Dm_MelodyGet_Time.bfevfl.zs": ("gifts", "scene_gifts", "event_models", "ocarina"),
     "Event/EventFlow/Dm_SY_BancChangeArrive.bfevfl.zs": ("master_sword", "scene_handoff", "fortress"),
-    "Event/EventFlow/Dm_SY_BancChange_EscapeDungeon.bfevfl.zs": ("lacs_guard",),
+    "Event/EventFlow/Dm_SY_BancChange_EscapeDungeon.bfevfl.zs": ("gamedata", "lacs_guard"),
     "Event/EventFlow/Dm_SY_Get.bfevfl.zs": ("ocarina_receipt", "ocarina"),
     "Event/EventFlow/Dm_SY_GetInEvent.bfevfl.zs": ("gifts", "scrubs", "event_models", "bags", "ocarina"),
     "Event/EventFlow/Dm_SY_Get_WithoutPlayer.bfevfl.zs": ("ocarina_receipt", "ocarina"),
