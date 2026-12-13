@@ -109,6 +109,9 @@ The game folder is saved as `game`; a folder an older Clawshot saved as `hooksho
   percentages within the fill. Cancellation removes only this job's private staging/cache.
 - **Result:** Play in a detected mod-capable Hookshot or Longshot, Open seed folder, explicitly open
   **Play note (spoilers)**, or confirm revealing the raw spoiler JSON. Neither opens automatically.
+  The read-only **Launches** line beside Play names the selected Longshot launcher profile and version;
+  it follows the launcher's current selection, not a profile assumed to be named Clawshot. Change
+  the selection in the Longshot Launcher, then return to Clawshot to refresh it.
   Play uses `output/profile/saves` on Longshot 4 or `output/user` on Longshot 3.x and Hookshot, never your
   normal saves. The result shows the save folder and the log path. Changed seed files or a changed Longshot 4
   profile copy are refused without rewriting them; generate into a fresh folder and keep the old saves.
