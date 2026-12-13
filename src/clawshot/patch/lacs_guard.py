@@ -6,6 +6,7 @@ native. See plans/rounds/r19-lacs.md for the event chain. No save repair or sett
 """
 
 from functools import partial
+from pathlib import Path
 
 from clawshot.formats import byml, evfl
 from clawshot.patch.gamedata import GAME_DATA_LIST
@@ -42,7 +43,7 @@ def _expression(step: str) -> str:
 def _game_data(data: bytes) -> bytes:
     doc = byml.load(data)
     rows = doc.root["Data"]
-    order = [row for row in rows["Enum"] if row["Hash"] == key(_QUEST)]
+    order = [row for row in rows.get("Enum", ()) if row["Hash"] == key(_QUEST)]
     if len(order) != 1 or tuple(order[0]["RawValues"]) != _STEPS or order[0]["Values"] != [key(s) for s in _STEPS]:
         raise PatchError(f"LACS guard: changed native {_QUEST} enum: {order!r}")
     additions = {key(_expression(step)): step for _, _, _, _, _, step, _ in _WRITERS}
@@ -116,8 +117,16 @@ def _guard(spec: tuple[str, str, str, str, str, str, bool], data: bytes) -> byte
     return result
 
 
-def changes() -> FileChanges:
+def changes(romfs: str | Path) -> FileChanges:
+    """Guard the native story as a unit; small synthetic worlds omit both flows."""
+    root = Path(romfs)
+    paths = [f"Event/EventFlow/{spec[0]}.bfevfl.zs" for spec in _WRITERS]
+    missing = [path for path in paths if not (root / path).is_file()]
+    if len(missing) == len(paths):
+        return {}
+    if missing:
+        raise PatchError(f"LACS guard: incomplete native story; missing {', '.join(missing)}")
     return {
         GAME_DATA_LIST: _game_data,
-        **{f"Event/EventFlow/{spec[0]}.bfevfl.zs": partial(_guard, spec) for spec in _WRITERS},
+        **{path: partial(_guard, spec) for path, spec in zip(paths, _WRITERS, strict=True)},
     }

@@ -8,6 +8,7 @@ from test_door_stage import evaluate, indexed
 from clawshot.formats import byml, evfl, zsdic
 from clawshot.patch import lacs_guard, master_sword, reward_bridge
 from clawshot.patch.gamedata import GAME_DATA_LIST
+from clawshot.patch.plan import PatchError
 from clawshot.save import key
 
 STEPS = (
@@ -116,12 +117,44 @@ def _apply(changes, path, data):
     return changes[path](data) if path in changes else data
 
 
+def _write_flow(root, source):
+    path = root / f"Event/EventFlow/{source[0]}.bfevfl.zs"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(_flow(source))
+
+
+@pytest.fixture
+def story_romfs(tmp_path):
+    for source in (FOREST, PRELUDE):
+        _write_flow(tmp_path, source)
+    return tmp_path
+
+
+@pytest.mark.parametrize("source,missing", [(FOREST, PRELUDE[0]), (PRELUDE, FOREST[0])])
+def test_one_missing_story_flow_refuses_partial_guard(tmp_path, source, missing):
+    _write_flow(tmp_path, source)
+    with pytest.raises(PatchError, match=rf"incomplete native story; missing .*{missing}\.bfevfl"):
+        lacs_guard.changes(tmp_path)
+
+
+@pytest.mark.parametrize("missing", [True, False], ids=["absent", "reordered"])
+def test_native_story_flows_require_the_supported_enum(story_romfs, missing):
+    original = byml.load(_game_data())
+    data = original.root["Data"]
+    if missing:
+        del data["Enum"]
+    else:
+        data["Enum"][0]["RawValues"].reverse()
+    with pytest.raises(PatchError, match="changed native Step_AllSage enum"):
+        lacs_guard.changes(story_romfs)[GAME_DATA_LIST](byml.dump(original))
+
+
 @pytest.mark.parametrize("source", [FOREST, PRELUDE], ids=["forest", "prelude"])
 @pytest.mark.parametrize("current", STEPS)
-def test_late_writer_preserves_newer_steps_and_native_side_effects(source, current):
+def test_late_writer_preserves_newer_steps_and_native_side_effects(story_romfs, source, current):
     flow, _, _, target = source
     path = f"Event/EventFlow/{flow}.bfevfl.zs"
-    changes = lacs_guard.changes()
+    changes = lacs_guard.changes(story_romfs)
     rows = indexed(byml.read(_apply(changes, GAME_DATA_LIST, _game_data())))
     native = _flow(source)
     actual, trace = _execute(_apply(changes, path, native), rows, current)
@@ -142,7 +175,7 @@ def test_native_guard_preserves_every_other_event_and_saved_row(romfs, bridge_an
     def read(path):
         return dictionaries.decompress(path, (romfs / path).read_bytes())
 
-    changes = lacs_guard.changes()
+    changes = lacs_guard.changes(romfs)
     for flow, writer, _, _ in (FOREST, PRELUDE):
         path = f"Event/EventFlow/{flow}.bfevfl.zs"
         baseline = read(path)
