@@ -24,9 +24,9 @@ build, unknown metadata/name, a changed launcher selection and the actual runnin
 Read-only cases compare the invented launcher trees before/after. Browser cases inspect the actual
 Play surface at narrow and desktop widths; no screenshots are taken.
 
-## Verification
+## Original launch-line verification
 
-After the last code/test edit:
+Before integrating the Linux frontend fix:
 
 - Focused synthetic pytest: **275 passed, 1 skipped**, 57.74 seconds, `-n 2`, one Clawshot worker,
   BelowNormal, all dump variables and screenshot output unset. The skipped existing Linux process
@@ -48,3 +48,21 @@ A fresh successful game-process query found no Longshot/Hookshot before pytest. 
 start, screenshot, native game-data read, real seed build, dump suite, full suite or Longshot
 installation write occurred. The round record's relative link was checked statically.
 The [UI guide](../../docs/ui.md) describes the line and refreshing the launcher selection.
+
+## Linux integration verification
+
+Rebased cleanly onto Linux fix `d9aa2008b199b1fdd0650679c46a582164862427`; there were no conflicts.
+The [Linux fix record](r30-linux-frontend.md) contains the two failing-before regressions, complete
+suffix audit and standalone verification. An additional launch-line unit case recreates the reported
+Linux layout and asserts that the displayed target and Play command share the resolved
+`Longshot.x86_64` installation and version, without modifying it.
+
+After that last test edit, combined focused synthetic verification passed **354 tests, 1 skipped**
+in 54.75 seconds across thirteen selected test files, including all 24 Linux regression cases and
+17 launch-line unit/headless cases. The skip is the same host-inapplicable Linux process-name test.
+All nine affected Python files passed Ruff format/lint and explicit F821; the shipped UI script
+passed `node --check`. Runs used `-n 2`, one Clawshot worker, BelowNormal and fresh zero-game
+preflights, with dump variables/screenshots unset and no lock.
+
+No game, launcher, staging, real installation write, native game-data read or real seed build ran.
+Forced-Linux fixtures on this host do not claim an observed native Linux launch.

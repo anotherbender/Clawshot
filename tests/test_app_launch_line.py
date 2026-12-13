@@ -5,6 +5,7 @@ from importlib import import_module
 from types import SimpleNamespace
 
 import pytest
+from test_pack_linux_frontend import reported_layout
 from test_pack_longshot4 import files, launcher4, put, write_json
 from test_pack_longshot4 import seed as seed
 from test_ui import request, running_server
@@ -115,3 +116,13 @@ def test_started_snapshot_names_the_plan_not_an_earlier_preview(tmp_path, seed, 
     assert state["running"] and state["launch_target"] == "Launches: Clawshot, Longshot v4.1.0"
     assert plans[0]["version"] == "v4.1.0" and plans[0]["launch_target"] == state["launch_target"]
     assert files(home.launcher) == before
+
+
+def test_linux_frontend_and_launch_line_share_the_resolved_installation(tmp_path, monkeypatch, seed):
+    home = reported_layout(tmp_path, monkeypatch)
+    before = files(tmp_path)
+    info = detect_game(str(home.data))
+    plan = runtime.launch_plan(seed, home.data)
+    assert info["exe"] == plan["command"][0] == str(home.frontend)
+    assert info["launch_target"] == plan["launch_target"] == "Launches: Linux player, Longshot v4.1.0"
+    assert files(tmp_path) == before
