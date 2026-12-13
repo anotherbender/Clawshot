@@ -268,6 +268,7 @@ def registry_writers(romfs, native_census):
         getitem.pack_path(digging.CARRIER),
         tokens.ACTOR_INFO,
         tokens.GAME_ACTOR_INFO,
+        songs.ELINK,
         *archives,
     }
     return [
